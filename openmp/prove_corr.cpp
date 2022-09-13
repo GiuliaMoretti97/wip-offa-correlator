@@ -1,0 +1,323 @@
+#include "giulia_module.h"
+
+using Eigen::MatrixXf;
+using Eigen::VectorXf;
+using namespace std;
+
+int nthreads;
+const double pi = 3.141592653589793; //pi greco 
+		   
+int main(int argc, char* argv[])
+{	
+	
+	
+	int sample; //iterator
+	int tot; //num of sample calculated each second
+	int sec; //number of seconds
+	int chunks; //number of chunks
+	int cl; //chunk lenght
+	int cps;//cunks per second
+	double N01; //noise spectrum of first station
+      	double fc; //frequency hz (1sec=num of samples)
+	int plus = 150000; //addidion to the buffer
+			  
+	auto start=chrono::steady_clock::now();
+	
+	//first guess value 
+	double tau_clock = 0;
+	double phase_clock = 0;
+	float w1 = 0.5;
+	float w2 = 0.5;
+	
+	N01= pow(10, -65.71853736/10);
+	fc = 8000000; //MHz
+	sec = 60;
+	cl = 50*fc/1000; //50ms
+	chunks = sec*fc/cl; //100
+	cps = chunks/sec; //20
+	int ampcorr = 15; //correlation input
+
+	nthreads = atoi(argv[1]);
+
+	omp_set_num_threads(nthreads);
+
+	//read polyphase filter matrix
+	ifstream PF_data ("../data/Polyphase_Filter.txt");
+	vector<float> Fvec;
+	Fvec.reserve(128*64);
+	read_polyphase_filter_matrix(PF_data, Fvec);
+
+	//read signals files
+        vector<float> q1;
+        vector<float> i1;
+        vector<float> q2;
+        vector<float> i2;
+        ifstream Q1_file ("../TESTREALDATA_60SEC/stationQ_1",ios::binary);
+        ifstream I1_file ("../TESTREALDATA_60SEC/stationI_1",ios::binary);
+        ifstream Q2_file ("../TESTREALDATA_60SEC/stationQ_2",ios::binary);
+        ifstream I2_file ("../TESTREALDATA_60SEC/stationI_2",ios::binary);
+        read_2byte_vect(Q1_file, q1);
+        read_2byte_vect(I1_file, i1);
+        read_2byte_vect(Q2_file, q2);
+        read_2byte_vect(I2_file, i2);
+
+	int num;	
+	num = q1.size();
+	printf("controllo q1, i1, q2, i2 = %d, %d, %d, %d \n", q1.size(), i1.size(), q2.size(), i2.size());
+	/*
+	//complex signals creatiotern	
+	vector< complex<float> > complex_signal_1;
+	vector< complex<float> > complex_signal_2;
+	complex_signal(num,i1,q1,complex_signal_1);
+	i1.clear();
+	q1.clear();
+	complex_signal(num,i2,q2,complex_signal_2);
+	i2.clear();
+	q2.clear();
+	printf("complex signals ok");
+	*/
+
+	//read dynamics file
+        ifstream dyn_file("../TESTREALDATA_60SEC/dynamics");
+        vector<double> dt0;
+        vector<double> d0;
+        vector<double> d1;
+        vector<double> d2;
+        read_real_dynamics(dyn_file, dt0, d0, d1, d2);
+
+	printf("controllo dynamic syze = %d, %d, %d, %d \n", dt0.size(), d0.size(), d1.size(), d2.size());
+
+	//read phase file
+        ifstream phase1_file ("../TESTREALDATA_60SEC/phase_coeff1");
+        ifstream phase2_file ("../TESTREALDATA_60SEC/phase_coeff2");
+        vector<double> ft0_1;
+        vector<double> ft0_2;
+        vector<double> f0_1;
+        vector<double> f0_2;
+        vector<double> f1_1;
+        vector<double> f1_2;
+        vector<double> f2_1;
+        vector<double> f2_2;
+        vector<double> f3_1;
+        vector<double> f3_2;
+        read_real_phase(phase1_file, ft0_1, f0_1, f1_1, f2_1, f3_1);
+        read_real_phase(phase2_file, ft0_2, f0_2, f1_2, f2_2, f3_2);
+
+		
+
+	printf(" ----- GENERAL INFO ----- \n"); 
+	printf("chunks = %d \n", chunks);
+	printf("chunk length = %d corresponding to %e s \n", cl, double(cl)/fc);
+	printf("chunks per seocond = %d \n", cps);
+	printf("campioni num = %d \n", num);
+	printf("secondi = %d \n", sec);
+	printf(" fc = %f \n", fc); 
+	printf("-------------------------------\n");
+	
+		
+	//output file creation
+	ofstream clock_file ("../output_correlator/clock_file.txt");
+	ofstream phase_file ("../output_correlator/phase_file.txt");
+	ofstream SNR_file ("../output_correlator/SNR_file.txt");
+	ofstream CC_file("../output_correlator/CC_file.txt");
+	ofstream gain_file("../output_correlator/gain_file.txt");
+	//ofstream s2_int ("../output_correlator/s2_int.txt");
+	clock_file.precision(16);
+	phase_file.precision(16);
+	CC_file.precision(10);
+	SNR_file.precision(10);
+	gain_file.precision(10);
+	//s2_int.precision(6);
+
+	clock_file <<" " <<"iter" <<"     " <<"clock_offset" <<"error_on_clock_offset (time_cc_max)" <<"\n";
+	phase_file <<" " <<"iter" <<"     " <<"     " <<"phase_offset" <<"     " <<"CC_phase" <<"\n";
+	gain_file <<" " <<"iter" <<"     " <<"Gain_1" <<"     " <<"Gain_2" <<"\n";
+	CC_file <<" " <<"iter" <<"     " <<"max of cross correlation" <<"     " <<"offset time" <<"\n";
+	SNR_file <<" " <<"iter" <<"     "  <<"SNR_1" <<"     " <<"SNR_2" <<"     " <<"SNR_comb" <<"\n";
+
+
+	//ITERATIONS ON CHUNKS
+	for (int iter=0; iter< chunks; iter++)
+	{
+		if (iter == chunks-1)
+		{ 
+			tot = cl  - plus ;
+		}
+		else
+		{	
+			tot = cl ;
+		}
+
+		int first = iter*cl; 
+		int last = first + cl + plus  -1 ;
+
+		//s1 buffer (1sec)
+		vector< complex<float> > s1_new;
+		for (sample = first; sample < (first+tot); sample++)
+		{
+			//s1_new.push_back(complex_signal_1[sample]);
+			s1_new.push_back( complex<float> (i1[sample], q1[sample]));
+		}
+
+		//printf("s1_new fatto %d \n", iter);	
+
+		//s2 buffer (1sec)
+		vector< complex<float> > s2_buffer;
+		for (sample = first; sample <= last; sample++)
+		{
+			//s2_buffer.push_back(complex_signal_2[sample]);
+			s2_buffer.push_back(complex<float> (i2[sample], q2[sample]));
+		}
+		
+		//printf("s2_buffer fatto %d \n",iter);
+
+		//current scond
+		int now;
+		now = floor(iter*sec/chunks);
+		
+		//dyn creation --> dyn = [d2, d1, d0, dt0] at each second
+		vector<double> dyn;
+		//dyn.resize(4);
+		dyn.reserve(4);
+		dyn[0] = d2[now];
+		dyn[1] = d1[now];
+		dyn[2] = d0[now];
+		dyn[3] = dt0[now];
+
+		//printf("dynamic vector creato \n");
+		
+		// filtro polifase 
+		vector< complex<float> > s2_out;
+		try_polyphase_filter(now, iter, fc, tot, Fvec, tau_clock, dyn, s2_buffer, s2_out);	
+		//for (sample=0; sample<s2_out.size(); sample++)
+		//{
+		//	s2_int <<" " <<real(s2_out[sample]) <<"     " <<imag(s2_out[sample]) <<"\n";
+		//}
+		
+		//printf("filtro polifase fatto %d \n",iter);
+
+		//fringe rotation
+		vector< complex<float> > s2_new;
+		try_complete_fringe_rotation(iter, now, fc, phase_clock, dyn, f0_1, f0_2, f1_1, f1_2, f2_1, f2_2, f3_1, f3_2, ft0_1, ft0_2, s2_out, s2_new);
+		
+		//printf("fringe rotation fatta %d \n",iter);
+
+		//sigma 
+		complex<float> sigma_1, sigma_2;
+		standard_deviation(s1_new, sigma_1);
+		standard_deviation(s2_new, sigma_2);
+
+		//cross correlation 
+		vector< complex<float> > CC;
+		vector<float> CCnorm;
+		vector<int> nc;
+		seq_cross_correlation(ampcorr, s1_new, s2_new, sigma_1, sigma_2, CC, nc);
+
+		for (sample=0; sample < nc.size(); sample++)
+		{
+			CCnorm.push_back(sqrt(norm(CC[sample])));
+		}
+		
+		//parabilic fitting del coefficiente di correlazione
+		float CC_max=  *max_element(CCnorm.begin(), CCnorm.end());
+		int ind_max = max_element(CCnorm.begin(), CCnorm.end()) - CCnorm.begin();
+
+		vector<float> cc_points;
+		vector<int> time_points;
+		vector<int> index;
+		for (sample=0; sample < CC.size(); sample++)
+		{
+			if (CCnorm[sample] >= (CC_max/2))
+			{
+				index.push_back(sample); //indici che rispettano la condizione
+			}
+		}
+		for (sample=index[0]-1; sample <= index[index.size()-1]+1; sample++)
+		{
+			cc_points.push_back(CCnorm[sample]);
+			time_points.push_back(nc[sample]);
+		}
+	
+		float max_value;
+		float max_time;
+		parabolic_fitting(cc_points, time_points, max_value, max_time);	
+
+		//printf("cross correlation fatta %d \n",iter);
+
+		//combination
+		vector< complex<float> > combined_signal;
+		combination(s1_new, s2_new, w1, w2, combined_signal);
+
+		//printf(" combination fatta %d \n",iter);
+		
+		//phase and offset update 
+		double CC_phase =  atan2( imag(CC[ind_max]), real(CC[ind_max]));
+		phase_clock += atan2( imag(CC[ind_max]), real(CC[ind_max]));
+		tau_clock += (double) max_time/fc;
+	
+		//auto correlation coefficients
+		float ac1, ac2, ac_comb;
+		auto_correlation(s1_new, ac1);
+		auto_correlation(s2_new, ac2);
+		auto_correlation(combined_signal, ac_comb);
+
+
+		//calcolo dei pesi
+		double N1= (double) N01*fc;
+		double SNR1,SNR2,SNR_comb;
+		double P1 = ac1- N1;
+		double A1=sqrt(P1);
+		SNR1=P1/N1;
+		double aux=SNR1/(1+SNR1);
+		SNR2 = (pow(max_value,2))/(aux-(pow(max_value,2)));
+		double N2=ac2/(1+SNR2);
+		double P2=SNR2*N2;
+		double A2=sqrt(P2);
+		double Ncomb = (pow(w1,2))*N1 + (pow(w2,2))*N2;
+		double Pcomb = ac_comb - Ncomb;
+	        SNR_comb = Pcomb/Ncomb;	
+		//weigths
+		//w1=A1/norm(sigma_1);
+		//w2=A2/norm(sigma_2);
+		//gain
+		double Gain1 = SNR_comb/SNR1;
+		double Gain2 = SNR_comb/SNR2;
+
+		//output print 
+		if ( iter == (now*cps + cps -1)  )
+		{
+
+			//weigths
+			//w1=A1/norm(sigma_1);
+			//w2=A2/norm(sigma_2);
+
+			printf(" ----- OUTPUT INFO AT SECOND %d ----- \n", now);
+			printf("max_value of correlation function = %f \n", max_value);
+			printf("time at max of cc  = %e s \n", max_time/fc);
+			printf("tau_clock = %e s \n", tau_clock);
+			printf("phase_clock = %f rad \n", phase_clock);
+			printf("ac_1 = %f \n", ac1);
+			printf("ac_2 = %f \n", ac2);
+			printf("ac_comb = %f \n", ac_comb);
+			printf(" gain = %f \n", 10*log10(Gain1));
+		}	
+
+		//output files print
+		CC_file <<" " <<iter  <<"     " <<max_value <<"     " <<max_time <<"\n"; 
+		SNR_file <<" " <<iter <<"     " <<10*log10(SNR1) <<"     " <<10*log10(SNR2) <<"     " <<10*log10(SNR_comb) <<"\n"; 
+		gain_file <<" " <<iter <<"     " <<10*log10(Gain1) <<"     " <<10*log10(Gain2) <<"\n";
+		clock_file <<" " <<iter <<"     " <<tau_clock <<"     " <<max_time/fc <<"\n";
+		phase_file <<" " <<iter <<"     " <<phase_clock <<"     " <<CC_phase <<"\n";
+
+
+
+	}
+
+	
+	return 0;
+}
+
+
+
+
+
