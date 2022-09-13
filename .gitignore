@@ -7,3 +7,6 @@ TESTREALDATA2/
 TESTREALDATA_30SEC/
 TESTREALDATA_60SEC/
 openmp/*.txt
+openmp/help_file
+openmp/s2diff
+openmp/help_prove

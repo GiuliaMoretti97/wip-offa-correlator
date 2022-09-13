@@ -1,0 +1,24 @@
+
+ --- INFO GENERALI ---
+elaborazione di un secondo di dati  con CUDA --> polyphase filter + fringe rotation + combination 
+polyphase filter senza uso di shared memory (conv. semplice) 
+uso di array (non vectors) 
+uso di cudaMallocHost() e malloc()  
+ piccola ottimizzazione matematica per diminuire i tempi del kernel 
+ 
+fc = 40000000 
+sec = 1 
+num campioni usati = 39000000 
+correlation span = 39000000 
+ threads in a block  = 128 , blocks in a grid = 128 
+kernel 
+  INPUTS --> i1, i2, q1, q2, w1, w2 
+  OUTPUTS --> i_comb, q_comb, i_rot, q_roti, i_int, q_int, delta_phi 
+Inizio lettura input 
+file aperto
+file aperto
+Matrice del filtro polifase aperta 
+
+ dynamics file aperto 
+ file fasi e frequenze aperto
+file fasi e frequenze aperto
