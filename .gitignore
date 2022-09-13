@@ -1,0 +1,9 @@
+data/
+output_data/
+outcorr/
+output_correlator/
+TESTREALDATA/
+TESTREALDATA2/
+TESTREALDATA_30SEC/
+TESTREALDATA_60SEC/
+openmp/*.txt
