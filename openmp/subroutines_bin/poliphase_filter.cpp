@@ -79,7 +79,7 @@ int polyphase_filter(int num, double fc, int tot, vector<float> &Fvec, double ta
 
 // try  Filto polifase (interpolazione)
 // iter = intervallino corrente 
-int try_polyphase_filter(int now, int iter, double fc, int tot, vector<float> &Fvec, double tau_clock, vector<double> &dyn, vector< complex<float> > &s_ing, vector<  complex<float> > &s_out)
+int try_polyphase_filter(int cl, int now, int iter, double fc, int tot, vector<float> &Fvec, double tau_clock, vector<double> &dyn, vector< complex<float> > &s_ing, vector<  complex<float> > &s_out)
 {
 	//ofstream delay_file ("../output_correlator/delay_file.txt");
 	//delay_file.precision(16);
@@ -93,7 +93,7 @@ int try_polyphase_filter(int now, int iter, double fc, int tot, vector<float> &F
 	for (int ind=0; ind < tot; ind++)
 	{	
 		//printf("polifase ind = %d \n", ind);	
-		double t = (double)dt0 + (double) ind/fc + (double) (iter) * 50.0/1000.0 - (double)now;	
+		double t = (double)dt0 + (double) ind/fc + (double) (iter)*double(cl)/fc - (double)now;	
 		double delay = (double)da*(t-dt0)*(t-dt0) + (double)db*(t-dt0) + (double)dc;
 		double tau = (double)(delay + tau_clock);
 		int intsamp = floor((double)tau*fc);

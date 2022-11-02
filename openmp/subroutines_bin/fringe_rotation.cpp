@@ -129,7 +129,7 @@ int complete_fringe_rotation(int num, int iter, double fc, double phase_clock, v
 //now = secondo corrente 
 //iter = intervallino corrente 
 //fringe rotation try with 50ms
-int try_complete_fringe_rotation(int iter, int now, double fc, double phase_clock, vector<double> &dyn, vector<double> &f0_1, vector<double> &f0_2, vector<double> &f1_1, vector<double> &f1_2, vector<double> &f2_1, vector<double> &f2_2, vector<double> &f3_1, vector<double> &f3_2, vector<double> &ft_1, vector<double> &ft_2, vector< complex<float> > &s, vector< complex<float> > &s_rot)
+int try_complete_fringe_rotation(int cl, int iter, int now, double fc, double phase_clock, vector<double> &dyn, vector<double> &f0_1, vector<double> &f0_2, vector<double> &f1_1, vector<double> &f1_2, vector<double> &f2_1, vector<double> &f2_2, vector<double> &f3_1, vector<double> &f3_2, vector<double> &ft_1, vector<double> &ft_2, vector< complex<float> > &s, vector< complex<float> > &s_rot)
 {
 	
 	double da = dyn[0];
@@ -148,7 +148,7 @@ int try_complete_fringe_rotation(int iter, int now, double fc, double phase_cloc
        	for (int sample=0; sample<s.size(); sample ++)
 	{
 			
-		double t = (double)dt0 + (double) sample/fc + (double(iter)*50.0/1000.0) - (double)now;
+		double t = (double)dt0 + (double) sample/fc + (double(iter)*double(cl)/fc) - (double)now;
 		double delay = (double)da*(t-dt0)*(t-dt0) + (double)db*(t-dt0) + (double)dc;
 		double tau = (double)(delay);
 		int intsamp = floor((double)tau*fc);	

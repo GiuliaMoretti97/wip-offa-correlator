@@ -29,7 +29,7 @@ int cross_correlation(int nthreads, int &ampcorr, vector< complex<float> > &s1, 
 		}
 	
 		CC.push_back(c_sum/(dL*sigma1*conj(sigma2)));
-        	CCmodule.push_back(pow(norm(CC[j]),0.5));
+        	//CCmodule.push_back(pow(norm(CC[j]),0.5));
 		nc.push_back(-ampcorr+j);
 	}
 

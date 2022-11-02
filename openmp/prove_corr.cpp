@@ -10,6 +10,8 @@ const double pi = 3.141592653589793; //pi greco
 int main(int argc, char* argv[])
 {	
 	
+	nthreads = atoi(argv[1]);
+	omp_set_num_threads(nthreads);
 	
 	int sample; //iterator
 	int tot; //num of sample calculated each second
@@ -29,19 +31,16 @@ int main(int argc, char* argv[])
 	float w1 = 0.5;
 	float w2 = 0.5;
 	
+	//input
 	N01= pow(10, -65.71853736/10);
 	//N01= pow(10, -36.4288178/10);
 	fc = 8000000; //MHz
 	sec = 60;
-	cl = 50*fc/1000; //50ms
-	chunks = sec*fc/cl; //100
-	cps = chunks/sec; //20
+	cl = 50*fc/1000; //chunk ms
+	chunks = sec*fc/cl; //number of chunks
+	cps = chunks/sec; //chunks per second
 	int ampcorr = 15; //correlation input
-
-	nthreads = atoi(argv[1]);
-
-	omp_set_num_threads(nthreads);
-
+	
 	//read polyphase filter matrix
 	ifstream PF_data ("../data/Polyphase_Filter.txt");
 	vector<float> Fvec;
@@ -53,10 +52,10 @@ int main(int argc, char* argv[])
         vector<float> i1;
         vector<float> q2;
         vector<float> i2;
-        ifstream Q1_file ("../TESTREALDATA_60SEC/stationQ_1",ios::binary);
-        ifstream I1_file ("../TESTREALDATA_60SEC/stationI_1",ios::binary);
-        ifstream Q2_file ("../TESTREALDATA_60SEC/stationQ_2",ios::binary);
-        ifstream I2_file ("../TESTREALDATA_60SEC/stationI_2",ios::binary);
+        ifstream Q1_file ("../TESTREAL_INPUT/TESTREALDATA_60SEC/stationQ_1",ios::binary);
+        ifstream I1_file ("../TESTREAL_INPUT/TESTREALDATA_60SEC/stationI_1",ios::binary);
+        ifstream Q2_file ("../TESTREAL_INPUT/TESTREALDATA_60SEC/stationQ_2",ios::binary);
+        ifstream I2_file ("../TESTREAL_INPUT/TESTREALDATA_60SEC/stationI_2",ios::binary);
         read_2byte_vect(Q1_file, q1);
         read_2byte_vect(I1_file, i1);
         read_2byte_vect(Q2_file, q2);
@@ -65,21 +64,9 @@ int main(int argc, char* argv[])
 	int num;	
 	num = q1.size();
 	printf("controllo q1, i1, q2, i2 = %d, %d, %d, %d \n", q1.size(), i1.size(), q2.size(), i2.size());
-	/*
-	//complex signals creatiotern	
-	vector< complex<float> > complex_signal_1;
-	vector< complex<float> > complex_signal_2;
-	complex_signal(num,i1,q1,complex_signal_1);
-	i1.clear();
-	q1.clear();
-	complex_signal(num,i2,q2,complex_signal_2);
-	i2.clear();
-	q2.clear();
-	printf("complex signals ok");
-	*/
 
 	//read dynamics file
-        ifstream dyn_file("../TESTREALDATA_60SEC/dynamics");
+        ifstream dyn_file("../TESTREAL_INPUT/TESTREALDATA_60SEC/dynamics");
         vector<double> dt0;
         vector<double> d0;
         vector<double> d1;
@@ -89,8 +76,8 @@ int main(int argc, char* argv[])
 	printf("controllo dynamic syze = %d, %d, %d, %d \n", dt0.size(), d0.size(), d1.size(), d2.size());
 
 	//read phase file
-        ifstream phase1_file ("../TESTREALDATA_60SEC/phase_coeff1");
-        ifstream phase2_file ("../TESTREALDATA_60SEC/phase_coeff2");
+        ifstream phase1_file ("../TESTREAL_INPUT/TESTREALDATA_60SEC/phase_coeff1");
+        ifstream phase2_file ("../TESTREAL_INPUT/TESTREALDATA_60SEC/phase_coeff2");
         vector<double> ft0_1;
         vector<double> ft0_2;
         vector<double> f0_1;
@@ -157,7 +144,6 @@ int main(int argc, char* argv[])
 		vector< complex<float> > s1_new;
 		for (sample = first; sample < (first+tot); sample++)
 		{
-			//s1_new.push_back(complex_signal_1[sample]);
 			s1_new.push_back( complex<float> (i1[sample], q1[sample]));
 		}
 
@@ -190,7 +176,7 @@ int main(int argc, char* argv[])
 		
 		// filtro polifase 
 		vector< complex<float> > s2_out;
-		try_polyphase_filter(now, iter, fc, tot, Fvec, tau_clock, dyn, s2_buffer, s2_out);	
+		try_polyphase_filter(cl, now, iter, fc, tot, Fvec, tau_clock, dyn, s2_buffer, s2_out);	
 		//for (sample=0; sample<s2_out.size(); sample++)
 		//{
 		//	s2_int <<" " <<real(s2_out[sample]) <<"     " <<imag(s2_out[sample]) <<"\n";
@@ -200,7 +186,7 @@ int main(int argc, char* argv[])
 
 		//fringe rotation
 		vector< complex<float> > s2_new;
-		try_complete_fringe_rotation(iter, now, fc, phase_clock, dyn, f0_1, f0_2, f1_1, f1_2, f2_1, f2_2, f3_1, f3_2, ft0_1, ft0_2, s2_out, s2_new);
+		try_complete_fringe_rotation(cl, iter, now, fc, phase_clock, dyn, f0_1, f0_2, f1_1, f1_2, f2_1, f2_2, f3_1, f3_2, ft0_1, ft0_2, s2_out, s2_new);
 		
 		//printf("fringe rotation fatta %d \n",iter);
 
@@ -216,7 +202,7 @@ int main(int argc, char* argv[])
 		vector< complex<float> > CC;
 		vector<float> CCnorm;
 		vector<int> nc;
-		seq_cross_correlation(ampcorr, s1_new, s2_new, sigma_1, sigma_2, CC, nc);
+		cross_correlation(nthreads, ampcorr, s1_new, s2_new, sigma_1, sigma_2, CC, nc);
 
 		for (sample=0; sample < nc.size(); sample++)
 		{
@@ -294,9 +280,6 @@ int main(int argc, char* argv[])
 		if ( iter == (now*cps + cps -1)  )
 		{
 
-			//weigths
-			//w1=A1/norm(sigma_1);
-			//w2=A2/norm(sigma_2);
 
 			printf(" ----- OUTPUT INFO AT SECOND %d ----- \n", now);
 			printf("max_value of correlation function = %f \n", max_value);
