@@ -26,12 +26,12 @@ using namespace std;
 #define NA  39000000 //campioni che uso per il filtro 
 #define sec 1
 #define eps pow(10,-16) //eps
-int span = 1200000;; //da modificare per 3ms 
-int num = N; //num of samples 
+int num = N; //num of samples
+int span = 50*num/1000;; //da modificare per 3ms 
 int na = NA; //used num of sample 
 float N01= pow(10, -30.11298/10); //noise spectrum station1
 int block_dim = 128;
-int grid_dim = 1526;
+int grid_dim = 128;
 
 __constant__ double dyn_a[sec], dyn_b[sec], dyn_c[sec];
 __constant__ double PHI0_1[sec], FLO_1[sec], PHI0_2[sec], FLO_2[sec];

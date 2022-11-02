@@ -103,7 +103,7 @@ int main(int argc, char* argv[])
 
 	auto elapsed2 = std::chrono::duration_cast<std::chrono::microseconds>(end_4 - end_3).count();
 	
-	int span = 30*fc/1000;
+	int span = 50*fc/1000;
 	vector< complex<float> > s1_corr;
 	vector< complex<float> > s2_corr;
 	for (sample=0; sample<span; sample++)

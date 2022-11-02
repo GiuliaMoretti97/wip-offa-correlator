@@ -6,7 +6,14 @@ TESTREALDATA/
 TESTREALDATA2/
 TESTREALDATA_30SEC/
 TESTREALDATA_60SEC/
+TESTREAL_INPUT/
+FINAL_RESULTS/
+TESTSIM4MHz/
+TESTSIM8MHz/
+TESTSIM8MHz_2/
 openmp/*.txt
 openmp/help_file
 openmp/s2diff
 openmp/help_prove
+openmp/output_exomar
+openmp/output_exomars

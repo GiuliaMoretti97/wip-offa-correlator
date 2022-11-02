@@ -53,6 +53,7 @@ int parabolic_fitting(vector<float> &cc, vector<int> &t, float &max_value, float
 	float a = dA3/dA;
 	max_time = -b/(2*a);
 	max_value = a*pow((-b/(2*a)),2) + b*(-b/(2*a)) + c;
+	//printf(" coeff = %f \n", a );
 
 	return 0;
 }

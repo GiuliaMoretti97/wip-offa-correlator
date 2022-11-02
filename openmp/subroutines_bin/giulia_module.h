@@ -80,6 +80,7 @@ int parabolic_fitting(vector<float> &cc, vector<int> &t, float &max_value, float
 
 //combination
 int combination(vector< complex<float> > &s1, vector< complex<float> > &s2, float &w1, float &w2, vector< complex<float> > &combined_signal);
+int combination_2(int start, int end, vector< complex<float> > &s1, vector< complex<float> > &s2, float &w1, float &w2, vector< complex<float> > &combined_signal);
 
 //cross correlation
 int cross_correlation(int nthreads, int &ampcorr, vector< complex<float> > &s1, vector< complex<float> > &s2, complex<float> &sigma1, complex<float> &sigma2,  vector< complex<float> > &CC, vector<int> &nc);

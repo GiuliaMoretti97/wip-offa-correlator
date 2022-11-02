@@ -45,3 +45,7 @@ corr:
 
 corr_prova:
 	g++ -Ofast -w -I./subroutines_bin -I ../eigen-3.4.0 -o correlator_prove  prove_corr.cpp ${SOURCES_float_bin} -fopenmp
+
+
+plot_exo:
+	g++ -Ofast -w -I./subroutines_bin -I ../eigen-3.4.0 -o plot_exomars  plot_exomars.cpp ${SOURCES_float_bin} -fopenmp

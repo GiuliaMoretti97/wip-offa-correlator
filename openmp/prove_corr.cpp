@@ -1,5 +1,5 @@
 #include "giulia_module.h"
-
+#include <iomanip>
 using Eigen::MatrixXf;
 using Eigen::VectorXf;
 using namespace std;
@@ -19,7 +19,7 @@ int main(int argc, char* argv[])
 	int cps;//cunks per second
 	double N01; //noise spectrum of first station
       	double fc; //frequency hz (1sec=num of samples)
-	int plus = 150000; //addidion to the buffer
+	int plus = 50000; //addidion to the buffer
 			  
 	auto start=chrono::steady_clock::now();
 	
@@ -30,6 +30,7 @@ int main(int argc, char* argv[])
 	float w2 = 0.5;
 	
 	N01= pow(10, -65.71853736/10);
+	//N01= pow(10, -36.4288178/10);
 	fc = 8000000; //MHz
 	sec = 60;
 	cl = 50*fc/1000; //50ms
@@ -128,12 +129,13 @@ int main(int argc, char* argv[])
 	SNR_file.precision(10);
 	gain_file.precision(10);
 	//s2_int.precision(6);
+	
 
-	clock_file <<" " <<"iter" <<"     " <<"clock_offset" <<"error_on_clock_offset (time_cc_max)" <<"\n";
-	phase_file <<" " <<"iter" <<"     " <<"     " <<"phase_offset" <<"     " <<"CC_phase" <<"\n";
-	gain_file <<" " <<"iter" <<"     " <<"Gain_1" <<"     " <<"Gain_2" <<"\n";
-	CC_file <<" " <<"iter" <<"     " <<"max of cross correlation" <<"     " <<"offset time" <<"\n";
-	SNR_file <<" " <<"iter" <<"     "  <<"SNR_1" <<"     " <<"SNR_2" <<"     " <<"SNR_comb" <<"\n";
+	clock_file <<"iter" <<"          "  <<"clock_offset" <<"          " <<"error_on_clock_offset (time_cc_max)" <<"\n";
+	phase_file <<"iter" <<"          " <<"phase_offset" <<"          " <<"CC_phase" <<"\n";
+	gain_file <<"iter" <<"          " <<"Gain_1" <<"          " <<"Gain_2" <<"\n";
+	CC_file <<"iter" <<"          " <<"max of cross correlation" <<"          " <<"offset time" <<"\n";
+	SNR_file <<"iter" <<"          "  <<"SNR_1" <<"          " <<"SNR_2" <<"          " <<"SNR_comb" <<"\n";
 
 
 	//ITERATIONS ON CHUNKS
@@ -208,6 +210,9 @@ int main(int argc, char* argv[])
 		standard_deviation(s2_new, sigma_2);
 
 		//cross correlation 
+
+		//if (iter%20 == 0)
+		//{
 		vector< complex<float> > CC;
 		vector<float> CCnorm;
 		vector<int> nc;
@@ -243,6 +248,7 @@ int main(int argc, char* argv[])
 		parabolic_fitting(cc_points, time_points, max_value, max_time);	
 
 		//printf("cross correlation fatta %d \n",iter);
+		
 
 		//combination
 		vector< complex<float> > combined_signal;
@@ -256,6 +262,7 @@ int main(int argc, char* argv[])
 		tau_clock += (double) max_time/fc;
 	
 		//auto correlation coefficients
+		
 		float ac1, ac2, ac_comb;
 		auto_correlation(s1_new, ac1);
 		auto_correlation(s2_new, ac2);
@@ -277,8 +284,8 @@ int main(int argc, char* argv[])
 		double Pcomb = ac_comb - Ncomb;
 	        SNR_comb = Pcomb/Ncomb;	
 		//weigths
-		//w1=A1/norm(sigma_1);
-		//w2=A2/norm(sigma_2);
+		w1=(A1/(norm(sigma_1)))/(A1/(norm(sigma_1))+(A2/norm(sigma_2)));
+		w2=(A2/(norm(sigma_2)))/(A1/(norm(sigma_1))+(A2/norm(sigma_2)));
 		//gain
 		double Gain1 = SNR_comb/SNR1;
 		double Gain2 = SNR_comb/SNR2;
@@ -294,21 +301,22 @@ int main(int argc, char* argv[])
 			printf(" ----- OUTPUT INFO AT SECOND %d ----- \n", now);
 			printf("max_value of correlation function = %f \n", max_value);
 			printf("time at max of cc  = %e s \n", max_time/fc);
-			printf("tau_clock = %e s \n", tau_clock);
-			printf("phase_clock = %f rad \n", phase_clock);
+			printf("tau_clock = %.6e s \n", tau_clock);
+			printf("phase_clock = %.6f rad \n", phase_clock);
 			printf("ac_1 = %f \n", ac1);
 			printf("ac_2 = %f \n", ac2);
 			printf("ac_comb = %f \n", ac_comb);
 			printf(" gain = %f \n", 10*log10(Gain1));
+			printf(" w1 = %.6f, w2 = %.6f , w1+w2 = %f \n", w1, w2, w1+w2);
 		}	
 
 		//output files print
-		CC_file <<" " <<iter  <<"     " <<max_value <<"     " <<max_time <<"\n"; 
-		SNR_file <<" " <<iter <<"     " <<10*log10(SNR1) <<"     " <<10*log10(SNR2) <<"     " <<10*log10(SNR_comb) <<"\n"; 
-		gain_file <<" " <<iter <<"     " <<10*log10(Gain1) <<"     " <<10*log10(Gain2) <<"\n";
-		clock_file <<" " <<iter <<"     " <<tau_clock <<"     " <<max_time/fc <<"\n";
-		phase_file <<" " <<iter <<"     " <<phase_clock <<"     " <<CC_phase <<"\n";
-
+		CC_file <<iter  <<"          " <<max_value <<"           " <<max_time <<"\n"; 
+		SNR_file <<iter <<"          " <<10*log10(SNR1) <<"          " <<10*log10(SNR2) <<"          " <<10*log10(SNR_comb) <<"\n"; 
+		gain_file  <<iter <<"          " <<10*log10(Gain1) <<"          "  <<10*log10(Gain2) <<"\n";
+		clock_file <<iter <<"          " <<tau_clock <<"          " <<max_time/fc <<"\n";
+		phase_file <<iter <<"          " <<phase_clock <<"          " <<CC_phase <<"\n";
+		//}
 
 
 	}

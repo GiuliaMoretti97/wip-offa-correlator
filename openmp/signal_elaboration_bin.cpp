@@ -37,7 +37,7 @@ int main(int argc, char* argv[])
 	double *dyn_c = (double*) malloc( sizeof(double) );
 	vector<float> I1, I2, Q1, Q2;
 	vector<float> Fvec;
-	Fvec.resize(128*64);
+	Fvec.reserve(128*64);
 
 	ifstream station_data_1 ("../data/station1_new40.bin");
 	ifstream station_data_2 ("../data/station2_new40.bin");
@@ -79,8 +79,8 @@ int main(int argc, char* argv[])
 	complex_signal(num,I2,Q2,complex_signal_2);
 
 	
-	tot = 39000000 ;
-
+	//tot = 39000000 ;
+	tot = 10000000 ;
 	// buffer sig1
 	vector< complex<float> > s1_new;
 	s1_new.reserve(tot);
@@ -158,8 +158,20 @@ int main(int argc, char* argv[])
 	float w2=0.5;
 	vector< complex<float> > combined_signal;
 	//combined_signal.reserve(tot);
+	
+	combined_signal.resize(tot);
 	auto end_7=chrono::steady_clock::now();
+	
 	combination(s1_new, s2_new, w1, w2, combined_signal);
+ 	//#pragma omp parallel for  
+	/*
+	for (int i=0; i<10; i++)
+	{
+		int start = i*100000;
+		int end = start + 100000 -1;
+		combination_2(start, end, s1_new, s2_new, w1, w2, combined_signal);
+	}
+	*/
 	auto end_8=chrono::steady_clock::now();
 
 	auto elapsed4 = std::chrono::duration_cast<std::chrono::microseconds>(end_8 - end_7).count();

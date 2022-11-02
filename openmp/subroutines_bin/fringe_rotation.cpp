@@ -176,13 +176,10 @@ int try_complete_fringe_rotation(int iter, int now, double fc, double phase_cloc
 		//double time1=t-ft_1[now];
 		//double time2=t+tau-ft_2[index];
 
+		
 		double phi_1 = 8410655488.0*ft_1[now]+(double)(f0_1[now] + f1_1[now]*(t-ft_1[now]) + f2_1[now]*pow((t-ft_1[now]),2) + f3_1[now]*pow((t-ft_1[now]),3));
 			
 		double phi_2 = 8410395700.186916*ft_2[index]+(double)(f0_2[index] + f1_2[index]*(t+tau-ft_2[index]) + f2_2[index]*pow((t+tau-ft_2[index]),2) + f3_2[index]*pow((t+tau-ft_2[index]),3));
-		
-		//double phi_1 = 8410655488.0*ft_1[now]+(double)(f0_1[now] + f1_1[now]*(time1) + f2_1[now]*pow((time1),2) + f3_1[now]*pow((time1),3));
-			
-		//double phi_2 = 8410395700.186916*ft_2[index]+(double)(f0_2[index] + f1_2[index]*(time2) + f2_2[index]*pow((time2),2) + f3_2[index]*pow((time2),3));
 		//printf( " %f, %f %.9e \n", phi_1,  phi_2, t+tau-ft_2[index] );
 
 		double delta_phi = (double) 2.0*pi*(phi_2-phi_1) +  phase_clock;
