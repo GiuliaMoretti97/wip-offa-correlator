@@ -3,11 +3,13 @@ SRC_float=./subroutines_float
 SRC_float_bin=./subroutines_bin
 SRC_test=./subroutines_float
 SRC_work=./subroutines_work
+SRC_new=./subroutines_new
 SOURCES_double=$(shell find ${SRC_double} -maxdepth 1 -name '*.cpp')
 SOURCES_float=$(shell find ${SRC_float} -maxdepth 1 -name '*.cpp')
 SOURCES_float_bin=$(shell find ${SRC_float_bin} -maxdepth 1 -name '*.cpp')
 SOURCES_test=$(shell find ${SRC_test} -maxdepth 1 -name '*.cpp')
 SOURCES_work=$(shell find ${SRC_work} -maxdepth 1 -name '*.cpp')
+SOURCES_new=$(shell find ${SRC_new} -maxdepth 1 -name '*.cpp')
 
 float_prova:
 	g++ -Ofast -w -I./subroutines_float -I ../eigen-3.4.0 -o sig_corr sig_corr.cpp ${SOURCES_float} -fopenmp
@@ -47,5 +49,12 @@ corr_prova:
 	g++ -Ofast -w -I./subroutines_bin -I ../eigen-3.4.0 -o correlator_prove  prove_corr.cpp ${SOURCES_float_bin} -fopenmp
 
 
+corr_new:
+	g++ -Ofast -w -I./subroutines_new -I ../eigen-3.4.0 -o correlator_new  corr_new.cpp ${SOURCES_new} -fopenmp
+
 plot_exo:
 	g++ -Ofast -w -I./subroutines_bin -I ../eigen-3.4.0 -o plot_exomars  plot_exomars.cpp ${SOURCES_float_bin} -fopenmp
+
+
+corr_prova3:
+	g++ -Ofast -w -I./subroutines_bin -I ../eigen-3.4.0 -o correlator_prove3  prove_corr3.cpp ${SOURCES_float_bin} -fopenmp

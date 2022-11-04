@@ -2,6 +2,7 @@ data/
 output_data/
 outcorr/
 output_correlator/
+output_correlator_new/
 TESTREALDATA/
 TESTREALDATA2/
 TESTREALDATA_30SEC/
@@ -11,6 +12,7 @@ FINAL_RESULTS/
 TESTSIM4MHz/
 TESTSIM8MHz/
 TESTSIM8MHz_2/
+*.txt
 openmp/*.txt
 openmp/help_file
 openmp/s2diff

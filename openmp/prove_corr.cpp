@@ -61,6 +61,12 @@ int main(int argc, char* argv[])
         read_2byte_vect(Q2_file, q2);
         read_2byte_vect(I2_file, i2);
 
+	ofstream s1_read ("../s1_read.txt");
+	for (int i=0; i<q1.size(); i++)
+	{
+		s1_read << i1[i] <<"      " <<q1[i] <<"\n";
+	}	
+
 	int num;	
 	num = q1.size();
 	printf("controllo q1, i1, q2, i2 = %d, %d, %d, %d \n", q1.size(), i1.size(), q2.size(), i2.size());
@@ -126,7 +132,7 @@ int main(int argc, char* argv[])
 
 
 	//ITERATIONS ON CHUNKS
-	for (int iter=0; iter< chunks; iter++)
+	for (int iter=0; iter< 2; iter++)
 	{
 		if (iter == chunks-1)
 		{ 
@@ -275,7 +281,8 @@ int main(int argc, char* argv[])
 		//gain
 		double Gain1 = SNR_comb/SNR1;
 		double Gain2 = SNR_comb/SNR2;
-
+		
+		/*
 		//output print 
 		if ( iter == (now*cps + cps -1)  )
 		{
@@ -292,6 +299,7 @@ int main(int argc, char* argv[])
 			printf(" gain = %f \n", 10*log10(Gain1));
 			printf(" w1 = %.6f, w2 = %.6f , w1+w2 = %f \n", w1, w2, w1+w2);
 		}	
+		*/
 
 		//output files print
 		CC_file <<iter  <<"          " <<max_value <<"           " <<max_time <<"\n"; 

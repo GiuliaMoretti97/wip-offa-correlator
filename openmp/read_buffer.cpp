@@ -47,11 +47,12 @@ int read_2byte_vect(ifstream& input_file, int start, int end, vector<float> &v)
 
 int main()
 {
-	ifstream input_file ("../TESTREAL_INPUT/TESTREALDATA2/stationI_1");
-	int start=0;
-	int end=12;
+	ifstream input_file ("../TESTREAL_INPUT/TESTREALDATA_60SEC/stationI_1");
+	int start=15;
+	int end=20;
 	vector<float> v;
 	read_2byte_vect(input_file, start, end, v);
+	
 	
 	printf("v = \n");
 	for (int i=0; i< v.size(); i++)
