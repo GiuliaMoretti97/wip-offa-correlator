@@ -185,7 +185,7 @@ int try_complete_fringe_rotation(int cl, int iter, int now, double fc, double ph
 
 		double delta_phi = (double) 2.0*pi*(phi_2-phi_1) +  phase_clock;
 
-		printf("%.10f          %.10f \n", phi_1, phi_2);
+		//printf("%.10f          %.10f \n", phi_1, phi_2);
 
 
 		s_rot[sample] = s[sample]*complex<float>(exp(i*delta_phi));

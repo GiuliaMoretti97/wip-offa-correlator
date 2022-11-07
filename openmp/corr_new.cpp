@@ -61,16 +61,11 @@ int main(int argc, char* argv[])
         read_2byte_vect(Q2_file, q2);
         read_2byte_vect(I2_file, i2);
 
-	/*
-	ofstream s1_read ("../s1_read.txt");
+	ofstream sig_ok ("../sig_ok.txt");
 	for (int i=0; i<q1.size(); i++)
 	{
-		s1_read << i1[i] <<"      " <<q1[i] <<"\n";
-	}	
-
-	int num;	
-	num = q1.size();
-	*/
+		sig_ok <<i1[i] <<"   " <<q1[i] <<"   " <<i2[i] <<"   " <<q2[i] <<"\n";
+	}
 
 	//printf("controllo q1, i1, q2, i2 = %d, %d, %d, %d \n", q1.size(), i1.size(), q2.size(), i2.size());
 
@@ -105,20 +100,11 @@ int main(int argc, char* argv[])
 	//printf(" size of phase 1 : %d, %d, %d, %d, %d \n", ft0_1.size(), f0_1.size(), ff_1.size(), f1_1.size(), f2_1.size(), f3_1.size());
 
 	//printf(" size of phase 1 : %d, %d, %d, %d, %d \n", ft0_2.size(), f0_2.size(), ff_2.size(), f1_2.size(), f2_2.size(), f3_2.size());
-	/*
-	for (int i=0; i<ft0_1.size(); i++)
-	{
-		
-		printf(" phase 1 values : %.6f, %.6f, %.6f, %.6f, \n", f0_1[i], ff_1[i], f1_1[i], f2_1[i], f3_1[i]);
-	}	
-	*/
-
-
+	
 	printf(" ----- GENERAL INFO ----- \n"); 
 	printf("chunks = %d \n", chunks);
 	printf("chunk length = %d corresponding to %e s \n", cl, double(cl)/fc);
 	printf("chunks per seocond = %d \n", cps);
-	//printf("campioni num = %d \n", num);
 	printf("secondi = %d \n", sec);
 	printf(" fc = %f \n", fc); 
 	printf("-------------------------------\n");
@@ -147,7 +133,7 @@ int main(int argc, char* argv[])
 
 
 	//ITERATIONS ON CHUNKS
-	for (int iter=0; iter< 2; iter++)
+	for (int iter=0; iter<chunks; iter++)
 	{
 		if (iter == chunks-1)
 		{ 
@@ -296,7 +282,7 @@ int main(int argc, char* argv[])
 		//gain
 		double Gain1 = SNR_comb/SNR1;
 		double Gain2 = SNR_comb/SNR2;
-		/*
+		
 		//output print 
 		if ( iter == (now*cps + cps -1)  )
 		{
@@ -312,8 +298,8 @@ int main(int argc, char* argv[])
 			printf("ac_comb = %f \n", ac_comb);
 			printf(" gain = %f \n", 10*log10(Gain1));
 			printf(" w1 = %.6f, w2 = %.6f , w1+w2 = %f \n", w1, w2, w1+w2);
-		}	
-		*/
+		}		
+
 		//output files print
 		CC_file <<iter  <<"          " <<max_value <<"           " <<max_time <<"\n"; 
 		SNR_file <<iter <<"          " <<10*log10(SNR1) <<"          " <<10*log10(SNR2) <<"          " <<10*log10(SNR_comb) <<"\n"; 

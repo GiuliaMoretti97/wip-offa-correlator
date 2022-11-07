@@ -34,6 +34,8 @@ struct correlator_inputs{
 //--------------------------------------------------------------------------------------------------------------------------------------------------------
 //read 2byte file and store int a float vect
 int read_2byte_vect(ifstream& input_file, vector<float> &v);
+int read_2byte_buffer(ifstream& input_file, int &start, int &end,  vector<float> &v);
+
 int read_real_phase(ifstream& phase_file, vector<double> &ft0, vector<double> &f0, vector<double> &ff, vector<double> &f1, vector<double> &f2, vector<double> &f3);
 int read_real_dynamics(ifstream& dynamics_file, vector<double> &dt0, vector<double> &d0, vector<double> &d1, vector<double> &d2);
 //int dyn_fringe_rotation(int num, double tau_clock, vector<double> &dyn, vector<double> &ff_1, vector<double> &ff_2, vector< complex<float> > &s, vector< complex <float> > &s_rot);

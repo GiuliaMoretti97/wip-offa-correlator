@@ -6,6 +6,59 @@ using namespace std;
 // read_real_dynamics
 // read_real_phase
 
+
+// read_2byte_buffer
+// INPUT: input_file(bynary file to be read 2byte) 
+// OUTPUT: v(vector of float) 
+int read_2byte_buffer(ifstream& input_file, int &start, int &end,  vector<float> &v)
+{
+	
+	if (input_file.is_open())
+	{
+		//printf("Input file aperto \n");
+
+		short a;
+		float value;
+		int count;
+		int length = end-start +1;
+		int pos;
+		pos = start;
+		for (count=0; count<length; count++)
+			{
+				input_file.seekg(pos, ios::beg);
+				input_file.read(reinterpret_cast<char*>(&a), sizeof(a));
+				value = float(a);
+				v.push_back(value);
+				pos = input_file.tellg();
+			}
+		
+		/*
+		while (input_file.read(reinterpret_cast<char*>(&a), sizeof(a)))
+		{
+			if (count >= start && count<=end)
+			{
+				value = float(a);
+				v.push_back(value);
+			}
+
+			count++;
+		}
+		*/
+	}	
+	
+		else
+		{
+			printf("Input file non aperto \n");
+		}
+
+		input_file.close();
+	return 0;
+}
+//
+
+
+
+
 // read_2byte_vect
 // INPUT: input_file(bynary file to be read 2byte) 
 // OUTPUT: v(vector of float) 
@@ -18,6 +71,8 @@ int read_2byte_vect(ifstream& input_file, vector<float> &v)
 
 		short a;
 		float value;
+
+		
 		int count = 0;
 		while (input_file.read(reinterpret_cast<char*>(&a), sizeof(a)))
 		{
@@ -26,7 +81,8 @@ int read_2byte_vect(ifstream& input_file, vector<float> &v)
 
 			count++;
 		}
-	}
+	}	
+	
 		else
 		{
 			printf("Input file non aperto \n");

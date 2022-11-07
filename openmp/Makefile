@@ -52,9 +52,11 @@ corr_prova:
 corr_new:
 	g++ -Ofast -w -I./subroutines_new -I ../eigen-3.4.0 -o correlator_new  corr_new.cpp ${SOURCES_new} -fopenmp
 
+
+corr_new2:
+	g++ -Ofast -w -I./subroutines_new -I ../eigen-3.4.0 -o correlator_new2  corr_new2.cpp ${SOURCES_new} -fopenmp
+
 plot_exo:
 	g++ -Ofast -w -I./subroutines_bin -I ../eigen-3.4.0 -o plot_exomars  plot_exomars.cpp ${SOURCES_float_bin} -fopenmp
 
 
-corr_prova3:
-	g++ -Ofast -w -I./subroutines_bin -I ../eigen-3.4.0 -o correlator_prove3  prove_corr3.cpp ${SOURCES_float_bin} -fopenmp

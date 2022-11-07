@@ -5,38 +5,7 @@ using Eigen::VectorXf;
 using namespace std;
 
 int nthreads;
-const double pi = 3.141592653589793; //pi greco
-				    
-
-int read_2byte_buffer(int iter, ifstream& input_file, int start, int end, vector<float> &v)
-{
-	
-	if (input_file.is_open())
-	{
-		//printf("Input file aperto \n");
-
-		short a;
-		float value;
-		int count = 0;
-		while (input_file.read(reinterpret_cast<char*>(&a), sizeof(a)))
-		{
-			if (count >= start && count <= end)
-			{
-				printf(" count iter %d, ", iter);	
-				value = float(a);
-				v.push_back(value);
-			}
-
-			count++;
-		}
-	}
-		else
-		{
-			printf("Input file non aperto \n");
-		}
-	return 0;
-}
-
+const double pi = 3.141592653589793; //pi greco 
 		   
 int main(int argc, char* argv[])
 {	
@@ -67,7 +36,7 @@ int main(int argc, char* argv[])
 	//N01= pow(10, -36.4288178/10);
 	fc = 8000000; //MHz
 	sec = 60;
-	cl = 50*fc/1000; //chunk length
+	cl = 50*fc/1000; //chunk ms
 	chunks = sec*fc/cl; //number of chunks
 	cps = chunks/sec; //chunks per second
 	int ampcorr = 15; //correlation input
@@ -79,10 +48,18 @@ int main(int argc, char* argv[])
 	read_polyphase_filter_matrix(PF_data, Fvec);
 
 	//read signals files
-        ifstream Q1_file ("../TESTREAL_INPUT/TESTREALDATA_60SEC/stationQ_1",ios::binary);
-        ifstream I1_file ("../TESTREAL_INPUT/TESTREALDATA_60SEC/stationI_1",ios::binary);
-        ifstream Q2_file ("../TESTREAL_INPUT/TESTREALDATA_60SEC/stationQ_2",ios::binary);
-        ifstream I2_file ("../TESTREAL_INPUT/TESTREALDATA_60SEC/stationI_2",ios::binary);
+        //vector<float> q1;
+        //vector<float> i1;
+        //vector<float> q2;
+        //vector<float> i2;
+        //ifstream Q1_file ("../TESTREAL_INPUT/TESTREALDATA_60SEC/stationQ_1",ios::binary);
+        //ifstream I1_file ("../TESTREAL_INPUT/TESTREALDATA_60SEC/stationI_1",ios::binary);
+        //ifstream Q2_file ("../TESTREAL_INPUT/TESTREALDATA_60SEC/stationQ_2",ios::binary);
+        //ifstream I2_file ("../TESTREAL_INPUT/TESTREALDATA_60SEC/stationI_2",ios::binary);
+        //read_2byte_vect(Q1_file, q1);
+        //read_2byte_vect(I1_file, i1);
+        //read_2byte_vect(Q2_file, q2);
+        //read_2byte_vect(I2_file, i2);
 
 	//printf("controllo q1, i1, q2, i2 = %d, %d, %d, %d \n", q1.size(), i1.size(), q2.size(), i2.size());
 
@@ -94,43 +71,46 @@ int main(int argc, char* argv[])
         vector<double> d2;
         read_real_dynamics(dyn_file, dt0, d0, d1, d2);
 
-	printf("controllo dynamic syze = %d, %d, %d, %d \n", dt0.size(), d0.size(), d1.size(), d2.size());
+	//printf("controllo dynamic syze = %d, %d, %d, %d \n", dt0.size(), d0.size(), d1.size(), d2.size());
 
 	//read phase file
-        ifstream phase1_file ("../TESTREAL_INPUT/TESTREALDATA_60SEC/phase_coeff1");
-        ifstream phase2_file ("../TESTREAL_INPUT/TESTREALDATA_60SEC/phase_coeff2");
+        ifstream phase1_file ("../TESTREAL_INPUT/TESTREALDATA_60SEC/phase_coeff1_new");
+        ifstream phase2_file ("../TESTREAL_INPUT/TESTREALDATA_60SEC/phase_coeff2_new");
         vector<double> ft0_1;
         vector<double> ft0_2;
         vector<double> f0_1;
         vector<double> f0_2;
-        vector<double> f1_1;
+        vector<double> ff_1;
+        vector<double> ff_2;
+	vector<double> f1_1;
         vector<double> f1_2;
         vector<double> f2_1;
         vector<double> f2_2;
         vector<double> f3_1;
         vector<double> f3_2;
-        read_real_phase(phase1_file, ft0_1, f0_1, f1_1, f2_1, f3_1);
-        read_real_phase(phase2_file, ft0_2, f0_2, f1_2, f2_2, f3_2);
+        read_real_phase(phase1_file, ft0_1, f0_1, ff_1, f1_1, f2_1, f3_1);
+        read_real_phase(phase2_file, ft0_2, f0_2, ff_2, f1_2, f2_2, f3_2);
 
-		
+	//printf(" size of phase 1 : %d, %d, %d, %d, %d \n", ft0_1.size(), f0_1.size(), ff_1.size(), f1_1.size(), f2_1.size(), f3_1.size());
 
+	//printf(" size of phase 1 : %d, %d, %d, %d, %d \n", ft0_2.size(), f0_2.size(), ff_2.size(), f1_2.size(), f2_2.size(), f3_2.size());
+	
 	printf(" ----- GENERAL INFO ----- \n"); 
 	printf("chunks = %d \n", chunks);
 	printf("chunk length = %d corresponding to %e s \n", cl, double(cl)/fc);
 	printf("chunks per seocond = %d \n", cps);
 	printf("secondi = %d \n", sec);
 	printf(" fc = %f \n", fc); 
-	printf(" total samples = %d \n", int(fc)*sec);
 	printf("-------------------------------\n");
 	
 		
 	//output file creation
-	ofstream clock_file ("../output_correlator/clock_file.txt");
-	ofstream phase_file ("../output_correlator/phase_file.txt");
-	ofstream SNR_file ("../output_correlator/SNR_file.txt");
-	ofstream CC_file("../output_correlator/CC_file.txt");
-	ofstream gain_file("../output_correlator/gain_file.txt");
-	//ofstream s2_int ("../output_correlator/s2_int.txt");
+	ofstream clock_file ("../output_correlator_new/clock_file.txt");
+	ofstream phase_file ("../output_correlator_new/phase_file.txt");
+	ofstream SNR_file ("../output_correlator_new/SNR_file.txt");
+	ofstream CC_file("../output_correlator_new/CC_file.txt");
+	ofstream gain_file("../output_correlator_new/gain_file.txt");
+	//ofstream s2_int ("../output_correlator_new/s2_int.txt");
 	clock_file.precision(16);
 	phase_file.precision(16);
 	CC_file.precision(10);
@@ -147,8 +127,10 @@ int main(int argc, char* argv[])
 
 
 	//ITERATIONS ON CHUNKS
-	for (int iter=0; iter< chunks; iter++)
+	for (int iter=0; iter<21; iter++)
 	{
+		printf("iter = %d \n", iter);
+
 		if (iter == chunks-1)
 		{ 
 			tot = cl  - plus ;
@@ -159,52 +141,54 @@ int main(int argc, char* argv[])
 		}
 
 		int first = iter*cl; 
-		int last = first + tot + plus - 1;
-		int start, end;
+		int last = first + tot + plus  -1 ;
 
-		printf("iter = %d, first= %d, last = %d \n", iter, first, last);
-
-		//s1 buffer (1sec)
-		start = first;
-		end = first+tot-1;
 		vector<float> q1;
 		vector<float> i1;
-		read_2byte_buffer(iter, Q1_file, start, end, q1);
-		read_2byte_buffer(iter, I1_file, start, end, i1);
+		vector<float> q2;
+		vector<float> i2;
+
+        	ifstream Q1_file ("../TESTREAL_INPUT/TESTREALDATA_60SEC/stationQ_1",ios::binary);
+        	ifstream I1_file ("../TESTREAL_INPUT/TESTREALDATA_60SEC/stationI_1",ios::binary);
+        	ifstream Q2_file ("../TESTREAL_INPUT/TESTREALDATA_60SEC/stationQ_2",ios::binary);
+        	ifstream I2_file ("../TESTREAL_INPUT/TESTREALDATA_60SEC/stationI_2",ios::binary);
+		
+		int end1 = first+tot-1;
+		int end2 = last;
+		read_2byte_buffer(Q1_file, first, end1, q1);
+		read_2byte_buffer(I1_file, first, end1, i1);
+		read_2byte_buffer(Q2_file, first, end2, q2);
+		read_2byte_buffer(I2_file, first, end2, i2);
+		
+		ofstream Sig ("../sig.txt");
+		Sig.precision(6);
+		for (int i=0; i<q1.size(); i++)
+		{
+			Sig <<i1[i] <<"   " <<q1[i] <<"   " <<i2[i] <<"   " <<q2[i] <<"\n";
+		}
+
+		printf("controllo q1, i1, q2, i2 = %d, %d, %d, %d \n", q1.size(), i1.size(), q2.size(), i2.size());
+
+		//s1 buffer (1sec)
 		vector< complex<float> > s1_new;
 		for (sample = 0; sample < q1.size(); sample++)
 		{
-			if (iter==46)
-			{
-				printf("sample = %d \n", iter);
-			}
 			s1_new.push_back( complex<float> (i1[sample], q1[sample]));
 		}
+		
 
-		printf("s1_new size %d  at iter \n", s1_new.size(), iter);	
+		//printf("s1_new fatto %d, size = %d  \n", iter, s1_new.size());	
 
 		//s2 buffer (1sec)
-		start = first;
-		end = last;
-		vector<float> q2;
-		vector<float> i2;
-		read_2byte_buffer(iter, Q2_file, start, end, q2);
-		read_2byte_buffer(iter, I2_file, start, end, i2);
-		
-		printf("controllo q1, i1, q2, i2 = %d, %d, %d, %d \n", q1.size(), i1.size(), q2.size(), i2.size());
 		vector< complex<float> > s2_buffer;
 		for (sample = 0; sample < q2.size(); sample++)
 		{
-			if (iter==46)
-			{
-				printf("sample = %d \n", sample);
-			}
+			//s2_buffer.push_back(complex_signal_2[sample]);
 			s2_buffer.push_back(complex<float> (i2[sample], q2[sample]));
 		}
-		
-		printf("s2_buffer sieze is %d at iter  %d \n", s2_buffer.size(), iter);
-		
-		
+
+		//printf("s2_buffer fatto %d, size = %d  \n",iter, s2_buffer.size());
+
 		//current scond
 		int now;
 		now = floor(iter*sec/chunks);
@@ -218,24 +202,23 @@ int main(int argc, char* argv[])
 		dyn[2] = d0[now];
 		dyn[3] = dt0[now];
 
-		//printf("dynamic vector creato \n");
+		//printf("dynamic vector creato iter %d  \n", iter);
 		
 		// filtro polifase 
 		vector< complex<float> > s2_out;
-		try_polyphase_filter(cl, now, iter, fc, tot, Fvec, tau_clock, dyn, s2_buffer, s2_out);
-			
+		try_polyphase_filter(cl, now, iter, fc, tot, Fvec, tau_clock, dyn, s2_buffer, s2_out);	
 		//for (sample=0; sample<s2_out.size(); sample++)
 		//{
 		//	s2_int <<" " <<real(s2_out[sample]) <<"     " <<imag(s2_out[sample]) <<"\n";
 		//}
 		
-		printf("filtro polifase fatto %d \n",iter);
+		//printf("filtro polifase fatto %d size = %d \n",iter, s2_out.size());
 
 		//fringe rotation
 		vector< complex<float> > s2_new;
-		try_complete_fringe_rotation(cl, iter, now, fc, phase_clock, dyn, f0_1, f0_2, f1_1, f1_2, f2_1, f2_2, f3_1, f3_2, ft0_1, ft0_2, s2_out, s2_new);
+		try_complete_fringe_rotation(cl, iter, now, fc, phase_clock, dyn, f0_1, f0_2, ff_1, ff_2, f1_1, f1_2, f2_1, f2_2, f3_1, f3_2, ft0_1, ft0_2, s2_out, s2_new);
 		
-		printf("fringe rotation fatta %d \n",iter);
+		//printf("fringe rotation fatta %d, size = %d  \n",iter, s2_new.size());
 
 		//sigma 
 		complex<float> sigma_1, sigma_2;
@@ -280,14 +263,14 @@ int main(int argc, char* argv[])
 		float max_time;
 		parabolic_fitting(cc_points, time_points, max_value, max_time);	
 
-		printf("cross correlation fatta %d \n",iter);
+		//printf("cross correlation fatta %d, max = %f  \n",iter, max_value);
 		
 
 		//combination
 		vector< complex<float> > combined_signal;
 		combination(s1_new, s2_new, w1, w2, combined_signal);
 
-		printf(" combination fatta %d \n",iter);
+		//printf(" combination fatta %d \n",iter);
 		
 		//phase and offset update 
 		double CC_phase =  atan2( imag(CC[ind_max]), real(CC[ind_max]));
@@ -321,7 +304,7 @@ int main(int argc, char* argv[])
 		//gain
 		double Gain1 = SNR_comb/SNR1;
 		double Gain2 = SNR_comb/SNR2;
-
+		
 		//output print 
 		if ( iter == (now*cps + cps -1)  )
 		{
@@ -338,6 +321,7 @@ int main(int argc, char* argv[])
 			printf(" gain = %f \n", 10*log10(Gain1));
 			printf(" w1 = %.6f, w2 = %.6f , w1+w2 = %f \n", w1, w2, w1+w2);
 		}	
+		
 
 		//output files print
 		CC_file <<iter  <<"          " <<max_value <<"           " <<max_time <<"\n"; 
@@ -347,6 +331,7 @@ int main(int argc, char* argv[])
 		phase_file <<iter <<"          " <<phase_clock <<"          " <<CC_phase <<"\n";
 		//}
 
+		
 
 	}
 
