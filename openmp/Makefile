@@ -56,6 +56,9 @@ corr_new:
 corr_new2:
 	g++ -Ofast -w -I./subroutines_new -I ../eigen-3.4.0 -o correlator_new2  corr_new2.cpp ${SOURCES_new} -fopenmp
 
+corr_int:
+	g++ -Ofast -w -I./subroutines_new -I ../eigen-3.4.0 -o correlator_intelligente  corr_intelligente.cpp ${SOURCES_new} -fopenmp
+
 plot_exo:
 	g++ -Ofast -w -I./subroutines_bin -I ../eigen-3.4.0 -o plot_exomars  plot_exomars.cpp ${SOURCES_float_bin} -fopenmp
 

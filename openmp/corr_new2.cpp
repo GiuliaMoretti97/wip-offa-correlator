@@ -1,4 +1,4 @@
-#include "giulia_module.h"
+#include "module.h"
 #include <iomanip>
 using Eigen::MatrixXf;
 using Eigen::VectorXf;
@@ -48,18 +48,18 @@ int main(int argc, char* argv[])
 	read_polyphase_filter_matrix(PF_data, Fvec);
 
 	//read signals files
-        //vector<float> q1;
-        //vector<float> i1;
-        //vector<float> q2;
-        //vector<float> i2;
-        //ifstream Q1_file ("../TESTREAL_INPUT/TESTREALDATA_60SEC/stationQ_1",ios::binary);
-        //ifstream I1_file ("../TESTREAL_INPUT/TESTREALDATA_60SEC/stationI_1",ios::binary);
-        //ifstream Q2_file ("../TESTREAL_INPUT/TESTREALDATA_60SEC/stationQ_2",ios::binary);
-        //ifstream I2_file ("../TESTREAL_INPUT/TESTREALDATA_60SEC/stationI_2",ios::binary);
-        //read_2byte_vect(Q1_file, q1);
-        //read_2byte_vect(I1_file, i1);
-        //read_2byte_vect(Q2_file, q2);
-        //read_2byte_vect(I2_file, i2);
+        vector<char> q1;
+        vector<char> i1;
+        vector<char> q2;
+        vector<char> i2;
+        ifstream Q1_file ("../TESTREAL_INPUT/TESTREALDATA_60SEC/stationQ_1",ios::binary);
+        ifstream I1_file ("../TESTREAL_INPUT/TESTREALDATA_60SEC/stationI_1",ios::binary);
+        ifstream Q2_file ("../TESTREAL_INPUT/TESTREALDATA_60SEC/stationQ_2",ios::binary);
+        ifstream I2_file ("../TESTREAL_INPUT/TESTREALDATA_60SEC/stationI_2",ios::binary);
+        read_char_vect(Q1_file, q1);
+        read_char_vect(I1_file, i1);
+        read_char_vect(Q2_file, q2);
+        read_char_vect(I2_file, i2);
 
 	//printf("controllo q1, i1, q2, i2 = %d, %d, %d, %d \n", q1.size(), i1.size(), q2.size(), i2.size());
 
@@ -127,9 +127,9 @@ int main(int argc, char* argv[])
 
 
 	//ITERATIONS ON CHUNKS
-	for (int iter=0; iter<21; iter++)
+	for (int iter=0; iter<chunks; iter++)
 	{
-		printf("iter = %d \n", iter);
+		//printf("iter = %d \n", iter);
 
 		if (iter == chunks-1)
 		{ 
@@ -143,37 +143,12 @@ int main(int argc, char* argv[])
 		int first = iter*cl; 
 		int last = first + tot + plus  -1 ;
 
-		vector<float> q1;
-		vector<float> i1;
-		vector<float> q2;
-		vector<float> i2;
-
-        	ifstream Q1_file ("../TESTREAL_INPUT/TESTREALDATA_60SEC/stationQ_1",ios::binary);
-        	ifstream I1_file ("../TESTREAL_INPUT/TESTREALDATA_60SEC/stationI_1",ios::binary);
-        	ifstream Q2_file ("../TESTREAL_INPUT/TESTREALDATA_60SEC/stationQ_2",ios::binary);
-        	ifstream I2_file ("../TESTREAL_INPUT/TESTREALDATA_60SEC/stationI_2",ios::binary);
-		
-		int end1 = first+tot-1;
-		int end2 = last;
-		read_2byte_buffer(Q1_file, first, end1, q1);
-		read_2byte_buffer(I1_file, first, end1, i1);
-		read_2byte_buffer(Q2_file, first, end2, q2);
-		read_2byte_buffer(I2_file, first, end2, i2);
-		
-		ofstream Sig ("../sig.txt");
-		Sig.precision(6);
-		for (int i=0; i<q1.size(); i++)
-		{
-			Sig <<i1[i] <<"   " <<q1[i] <<"   " <<i2[i] <<"   " <<q2[i] <<"\n";
-		}
-
-		printf("controllo q1, i1, q2, i2 = %d, %d, %d, %d \n", q1.size(), i1.size(), q2.size(), i2.size());
 
 		//s1 buffer (1sec)
 		vector< complex<float> > s1_new;
-		for (sample = 0; sample < q1.size(); sample++)
+		for (sample = first ; sample < first+tot ; sample++)
 		{
-			s1_new.push_back( complex<float> (i1[sample], q1[sample]));
+			s1_new.push_back( complex<float> (float(i1[sample]), float(q1[sample])));
 		}
 		
 
@@ -181,10 +156,10 @@ int main(int argc, char* argv[])
 
 		//s2 buffer (1sec)
 		vector< complex<float> > s2_buffer;
-		for (sample = 0; sample < q2.size(); sample++)
+		for (sample = first; sample <= last; sample++)
 		{
 			//s2_buffer.push_back(complex_signal_2[sample]);
-			s2_buffer.push_back(complex<float> (i2[sample], q2[sample]));
+			s2_buffer.push_back(complex<float> (float(i2[sample]), float(q2[sample])));
 		}
 
 		//printf("s2_buffer fatto %d, size = %d  \n",iter, s2_buffer.size());
@@ -206,7 +181,7 @@ int main(int argc, char* argv[])
 		
 		// filtro polifase 
 		vector< complex<float> > s2_out;
-		try_polyphase_filter(cl, now, iter, fc, tot, Fvec, tau_clock, dyn, s2_buffer, s2_out);	
+		polyphase_filter(cl, now, iter, fc, tot, Fvec, tau_clock, dyn, s2_buffer, s2_out);	
 		//for (sample=0; sample<s2_out.size(); sample++)
 		//{
 		//	s2_int <<" " <<real(s2_out[sample]) <<"     " <<imag(s2_out[sample]) <<"\n";
@@ -216,7 +191,7 @@ int main(int argc, char* argv[])
 
 		//fringe rotation
 		vector< complex<float> > s2_new;
-		try_complete_fringe_rotation(cl, iter, now, fc, phase_clock, dyn, f0_1, f0_2, ff_1, ff_2, f1_1, f1_2, f2_1, f2_2, f3_1, f3_2, ft0_1, ft0_2, s2_out, s2_new);
+		fringe_rotation(cl, iter, now, fc, phase_clock, dyn, f0_1, f0_2, ff_1, ff_2, f1_1, f1_2, f2_1, f2_2, f3_1, f3_2, ft0_1, ft0_2, s2_out, s2_new);
 		
 		//printf("fringe rotation fatta %d, size = %d  \n",iter, s2_new.size());
 

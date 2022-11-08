@@ -1,4 +1,4 @@
-#include "giulia_module.h"
+#include "module.h"
 #include <iomanip>
 using Eigen::MatrixXf;
 using Eigen::VectorXf;
@@ -36,7 +36,7 @@ int main(int argc, char* argv[])
 	//N01= pow(10, -36.4288178/10);
 	fc = 8000000; //MHz
 	sec = 60;
-	cl = 50*fc/1000; //chunk ms
+	cl = 1000*fc/1000; //chunk ms
 	chunks = sec*fc/cl; //number of chunks
 	cps = chunks/sec; //chunks per second
 	int ampcorr = 15; //correlation input
@@ -60,14 +60,17 @@ int main(int argc, char* argv[])
         read_2byte_vect(I1_file, i1);
         read_2byte_vect(Q2_file, q2);
         read_2byte_vect(I2_file, i2);
-
+	
+	/*
 	ofstream sig_ok ("../sig_ok.txt");
 	for (int i=0; i<q1.size(); i++)
 	{
 		sig_ok <<i1[i] <<"   " <<q1[i] <<"   " <<i2[i] <<"   " <<q2[i] <<"\n";
 	}
 
-	//printf("controllo q1, i1, q2, i2 = %d, %d, %d, %d \n", q1.size(), i1.size(), q2.size(), i2.size());
+	*/
+
+	printf("controllo q1, i1, q2, i2 = %d, %d, %d, %d \n", q1.size(), i1.size(), q2.size(), i2.size());
 
 	//read dynamics file
         ifstream dyn_file("../TESTREAL_INPUT/TESTREALDATA_60SEC/dynamics");
@@ -77,7 +80,7 @@ int main(int argc, char* argv[])
         vector<double> d2;
         read_real_dynamics(dyn_file, dt0, d0, d1, d2);
 
-	//printf("controllo dynamic syze = %d, %d, %d, %d \n", dt0.size(), d0.size(), d1.size(), d2.size());
+	printf("controllo dynamic syze = %d, %d, %d, %d \n", dt0.size(), d0.size(), d1.size(), d2.size());
 
 	//read phase file
         ifstream phase1_file ("../TESTREAL_INPUT/TESTREALDATA_60SEC/phase_coeff1_new");
@@ -97,9 +100,9 @@ int main(int argc, char* argv[])
         read_real_phase(phase1_file, ft0_1, f0_1, ff_1, f1_1, f2_1, f3_1);
         read_real_phase(phase2_file, ft0_2, f0_2, ff_2, f1_2, f2_2, f3_2);
 
-	//printf(" size of phase 1 : %d, %d, %d, %d, %d \n", ft0_1.size(), f0_1.size(), ff_1.size(), f1_1.size(), f2_1.size(), f3_1.size());
+	printf(" size of phase 1 : %d, %d, %d, %d, %d \n", ft0_1.size(), f0_1.size(), ff_1.size(), f1_1.size(), f2_1.size(), f3_1.size());
 
-	//printf(" size of phase 1 : %d, %d, %d, %d, %d \n", ft0_2.size(), f0_2.size(), ff_2.size(), f1_2.size(), f2_2.size(), f3_2.size());
+	printf(" size of phase 1 : %d, %d, %d, %d, %d \n", ft0_2.size(), f0_2.size(), ff_2.size(), f1_2.size(), f2_2.size(), f3_2.size());
 	
 	printf(" ----- GENERAL INFO ----- \n"); 
 	printf("chunks = %d \n", chunks);
@@ -184,7 +187,7 @@ int main(int argc, char* argv[])
 		
 		// filtro polifase 
 		vector< complex<float> > s2_out;
-		try_polyphase_filter(cl, now, iter, fc, tot, Fvec, tau_clock, dyn, s2_buffer, s2_out);	
+		polyphase_filter(cl, now, iter, fc, tot, Fvec, tau_clock, dyn, s2_buffer, s2_out);	
 		//for (sample=0; sample<s2_out.size(); sample++)
 		//{
 		//	s2_int <<" " <<real(s2_out[sample]) <<"     " <<imag(s2_out[sample]) <<"\n";
@@ -194,7 +197,7 @@ int main(int argc, char* argv[])
 
 		//fringe rotation
 		vector< complex<float> > s2_new;
-		try_complete_fringe_rotation(cl, iter, now, fc, phase_clock, dyn, f0_1, f0_2, ff_1, ff_2, f1_1, f1_2, f2_1, f2_2, f3_1, f3_2, ft0_1, ft0_2, s2_out, s2_new);
+		fringe_rotation(cl, iter, now, fc, phase_clock, dyn, f0_1, f0_2, ff_1, ff_2, f1_1, f1_2, f2_1, f2_2, f3_1, f3_2, ft0_1, ft0_2, s2_out, s2_new);
 		
 		//printf("fringe rotation fatta %d, size = %d  \n",iter, s2_new.size());
 

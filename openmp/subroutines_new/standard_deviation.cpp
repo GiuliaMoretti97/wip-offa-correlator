@@ -1,4 +1,4 @@
-#include "giulia_module.h"
+#include "module.h"
 //standard deviation (assume mean = 0)
 int standard_deviation( vector< complex<float> >  &v, complex<float> &sigma)
 {

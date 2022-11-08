@@ -1,4 +1,4 @@
-#include "giulia_module.h"
+#include "module.h"
 
 //autocorrelation function
 int auto_correlation(vector< complex<float> > &s, float &ac)

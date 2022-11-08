@@ -1,4 +1,4 @@
-#include "giulia_module.h"
+#include "module.h"
 using namespace std;
 
 //contenuto:
@@ -6,7 +6,28 @@ using namespace std;
 // read_real_dynamics
 // read_real_phase
 
+int read_char_vect(ifstream& input_file, vector<char> &v)
+{
 
+        if (input_file.is_open())
+        {
+                printf("Input file aperto \n");
+
+                short a;
+
+                while (input_file.read(reinterpret_cast<char*>(&a), sizeof(a)))
+                {
+                        v.push_back(a);
+
+                }
+        }
+
+                else
+                {
+                        printf("Input file non aperto \n");
+                }
+        return 0;
+}
 // read_2byte_buffer
 // INPUT: input_file(bynary file to be read 2byte) 
 // OUTPUT: v(vector of float) 
