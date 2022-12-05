@@ -30,6 +30,10 @@ int read_real_dynamics(ifstream& dynamics_file, vector<double> &dt0, vector<doub
 //polyphase_filter
 int polyphase_filter(int cl, int now, int iter, double fc, int tot, vector<float> &Fvec, double tau_clock, vector<double> &dyn, vector< complex<float> > &s_ing, vector<  complex<float> > &s_out);
 
+
+int polyphase_filter_pro(int plus, int cl, int now, int iter, double fc, int tot, vector<float> &Fvec, double tau_clock, vector<double> &dyn, vector< complex<float> > &s_ing, vector<  complex<float> > &s_out);
+
+
 //fringe rotation
 int fringe_rotation(int cl, int iter, int now, double fc, double phase_clock, vector<double> &dyn, vector<double> &f0_1, vector<double> &f0_2, vector<double> &ff_1, vector<double> &ff_2,  vector<double> &f1_1, vector<double> &f1_2, vector<double> &f2_1, vector<double> &f2_2, vector<double> &f3_1, vector<double> &f3_2, vector<double> &ft_1, vector<double> &ft_2, vector< complex<float> > &s, vector< complex<float> > &s_rot);
 

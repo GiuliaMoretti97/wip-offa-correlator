@@ -50,7 +50,16 @@ int polyphase_filter(int cl, int now, int iter, double fc, int tot, vector<float
 		double delay = (double)da*(t-dt0)*(t-dt0) + (double)db*(t-dt0) + (double)dc;
 		double tau = (double)(delay + tau_clock);
 		int intsamp = floor((double)tau*fc);
-		double frac_delay = ( (double) tau*fc) - intsamp;
+		double frac_delay;
+		if (tau >= 0)
+		{
+			frac_delay = ( (double) tau*fc) - intsamp;
+		}
+		else
+		{
+			frac_delay = 1+ ( (double) tau*fc) - intsamp;
+		}
+
 		//printf("tempi nel filtro polifase calcolati iter %d, ind %d \n", iter, ind);	
 		//delay_file <<"    " <<t <<"     " <<delay <<"     "  <<intsamp << "    " <<frac_delay <<"\n";
 		if ( abs(frac_delay) >=  numeric_limits<double>::epsilon() )
@@ -82,6 +91,63 @@ int polyphase_filter(int cl, int now, int iter, double fc, int tot, vector<float
 
 
 
+int polyphase_filter_pro(int plus, int cl, int now, int iter, double fc, int tot, vector<float> &Fvec, double tau_clock, vector<double> &dyn, vector< complex<float> > &s_ing, vector<  complex<float> > &s_out)
+{
+	//ofstream delay_file ("../output_correlator/delay_file.txt");
+	//delay_file.precision(16);
+	s_out.resize(tot);
+	//s_out.reserve(tot);
+	double da = dyn[0];
+	double db = dyn[1];
+	double dc = dyn[2];
+	double dt0 = dyn[3];
+
+	#pragma omp parallel for 
+	for (int ind=0; ind < tot; ind++)
+	{	
+		//printf("polifase ind = %d at iter %d  \n", ind, iter);	
+		double t = (double)dt0 + (double) ind/fc + (double) (iter)*double(cl)/fc - (double)now;	
+		double delay = (double)da*(t-dt0)*(t-dt0) + (double)db*(t-dt0) + (double)dc;
+		double tau = (double)(delay + tau_clock);
+		int intsamp = floor((double)tau*fc);
+		double frac_delay;
+		if (tau >= 0)
+		{
+			frac_delay = ( (double) tau*fc) - intsamp;
+		}
+		else
+		{
+			frac_delay = 1 + ( (double) tau*fc) - intsamp;
+		}
+
+		//printf("tempi nel filtro polifase calcolati iter %d, ind %d, intsamp %d \n", iter, ind, intsamp);	
+		//delay_file <<"    " <<t <<"     " <<delay <<"     "  <<intsamp << "    " <<frac_delay <<"\n";
+		if ( abs(frac_delay) >=  numeric_limits<double>::epsilon() )
+		{
+			//if (ind==2)
+			//{printf(" siamo nel primo if ! %d, %d \n", iter, ind);}
+			int Row = round(frac_delay*128);
+			if ( Row == 128)
+			{
+				s_out[ind] = s_ing[plus+ind+intsamp+1];
+			}
+			else
+			{
+				complex<float> s_out_summ = 0; 
+				for (int sample=0; sample<64; sample++)
+				{
+					s_out_summ+= s_ing[plus+ind+intsamp-31+sample]*Fvec[Row*64+63-sample];
+				}
+				s_out[ind]=s_out_summ;
+			}
+		}
+		else
+		{	
+			s_out[ind]=s_ing[plus+ind+intsamp];
+		}
+	}
+	return 0;
+}
 
 
 

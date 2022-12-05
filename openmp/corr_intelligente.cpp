@@ -8,6 +8,7 @@ int nthreads;
 int print;
 const double pi = 3.141592653589793; //pi greco 
 
+
 int main(int argc, char* argv[])
 {	
 
@@ -21,7 +22,7 @@ int main(int argc, char* argv[])
 	int sec; //number of seconds
 	double N01; //noise spectrum of first station
       	double fc; //frequency hz (1sec=num of samples)
-	int plus = 50000; //addidion to the buffer
+	int plus = 60000; //addidion to the buffer
 			  
 	auto start=chrono::steady_clock::now();
 	
@@ -40,7 +41,7 @@ int main(int argc, char* argv[])
 	int cl;
 	int chunks;
 	int cps;
-	cl = 1000*fc/1000; //chunk ms
+	cl = 50*fc/1000; //chunk ms
 	chunks = sec*fc/cl; //number of chunks
 	cps = chunks/sec; //chunks per second
 	
@@ -133,6 +134,10 @@ int main(int argc, char* argv[])
 	//ITERATIONS ON SECONDS
 	for (int iter=0; iter < chunks; iter++)
 	{
+		// iter = chunk attuale
+		// now = secondo attuale corrispondente al chunk
+		// tot = lunghezza del chunk (a meno che non sto alla fine allora lo faccio più piccolo)
+		// first, last = seleziono buffer
 		int now;
 		now = floor(iter*sec/chunks); //current second
 
@@ -196,7 +201,7 @@ int main(int argc, char* argv[])
 		
 		//printf("fringe rotation fatta %d, size = %d  \n",iter, s2_new.size());
 		
-
+		/*
 		vector< complex<float> > s1_corr;
 		vector< complex<float> > s2_corr;
 		int Tcorr = 50*fc/1000; //50 ms
@@ -205,17 +210,17 @@ int main(int argc, char* argv[])
 			s1_corr.push_back(s1_new[sample]);
 			s2_corr.push_back(s2_new[sample]);
 		}
-
+		*/ 
 
 		//sigma 
 		complex<float> sigma_1, sigma_2;
-		standard_deviation(s1_corr, sigma_1);
-		standard_deviation(s2_corr, sigma_2);
+		standard_deviation(s1_new, sigma_1);
+		standard_deviation(s2_new, sigma_2);
 		//cross correlation 
 		vector< complex<float> > CC;
 		vector<float> CCnorm;
 		vector<int> nc;
-		cross_correlation(nthreads, ampcorr, s1_corr, s2_corr, sigma_1, sigma_2, CC, nc);
+		cross_correlation(nthreads, ampcorr, s1_new, s2_new, sigma_1, sigma_2, CC, nc);
 
 		for (sample=0; sample < nc.size(); sample++)
 		{
@@ -281,25 +286,26 @@ int main(int argc, char* argv[])
 		double Pcomb = ac_comb - Ncomb;
 	        SNR_comb = Pcomb/Ncomb;	
 		//weigths
-		w1=(A1/(norm(sigma_1)))/(A1/(norm(sigma_1))+(A2/norm(sigma_2)));
-		w2=(A2/(norm(sigma_2)))/(A1/(norm(sigma_1))+(A2/norm(sigma_2)));
+		w1=(A1/N1)/((A1/N1)+(A2/N2));
+		w2=(A2/N2)/((A1/N1)+(A2/N2));
 		//gain
 		double Gain1 = SNR_comb/SNR1;
 		double Gain2 = SNR_comb/SNR2;
 		
-		if (print == 1)
+		if (print == 1 && iter == (now*cps + cps -1))
 		{
-			printf(" ----- OUTPUT INFO AT SECOND %d ----- \n", iter);
-			printf("max_value of correlation function = %f \n", max_value);
-			printf("time at max of cc  = %e s \n", max_time/fc);
-			printf("tau_clock = %.6e s \n", tau_clock);
-			printf("phase_clock = %.6f rad \n", phase_clock);
-			printf("ac_1 = %f \n", ac1);
-			printf("ac_2 = %f \n", ac2);
-			printf("ac_comb = %f \n", ac_comb);
-			printf(" gain = %f \n", 10*log10(Gain1));
-			printf(" w1 = %.6f, w2 = %.6f , w1+w2 = %f \n", w1, w2, w1+w2);
+				printf(" ----- OUTPUT INFO AT SECOND %d ----- \n", now);
+				printf("max_value of correlation function = %f \n", max_value);
+				printf("time at max of cc  = %e s \n", max_time/fc);
+				printf("tau_clock = %.6e s \n", tau_clock);
+				printf("phase_clock = %.6f rad \n", phase_clock);
+				printf("ac_1 = %f \n", ac1);
+				printf("ac_2 = %f \n", ac2);
+				printf("ac_comb = %f \n", ac_comb);
+				printf(" gain = %f \n", 10*log10(Gain1));
+				printf(" w1 = %.6f, w2 = %.6f , w1+w2 = %f \n", w1, w2, w1+w2);
 		}
+
 
 		//output files print
 		CC_file <<iter  <<"          " <<max_value <<"           " <<max_time <<"\n"; 

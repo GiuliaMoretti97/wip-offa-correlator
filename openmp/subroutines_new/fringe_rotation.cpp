@@ -32,14 +32,19 @@ int fringe_rotation(int cl, int iter, int now, double fc, double phase_clock, ve
 		int index;
 
 
-		if ( (t+tau) < (dt0 + 1) )
+		if ( (t+tau) <= (dt0 + 1) && (t+tau) >= dt0 )
 		{	
 			index = now;
 		}
-		else 
+		if ( (t+tau) < dt0)
 		{
-			index = now +1;
+			index = now -1;
 		}
+		if ( (t+tau) > (dt0+1) )
+		{
+			index = now+1;
+		}
+
 			//printf("sample= %d, intsamp = %d \n",  sample, intsamp);
 			//printf("sample+intsamp = %d \n", sample+intsamp);
 			//printf( " %d, %d, %f \n", sample,  index, t+delay );

@@ -36,7 +36,7 @@ int main(int argc, char* argv[])
 	//N01= pow(10, -36.4288178/10);
 	fc = 8000000; //MHz
 	sec = 60;
-	cl = 1000*fc/1000; //chunk ms
+	cl = 50*fc/1000; //chunk ms
 	chunks = sec*fc/cl; //number of chunks
 	cps = chunks/sec; //chunks per second
 	int ampcorr = 15; //correlation input
@@ -200,51 +200,57 @@ int main(int argc, char* argv[])
 		fringe_rotation(cl, iter, now, fc, phase_clock, dyn, f0_1, f0_2, ff_1, ff_2, f1_1, f1_2, f2_1, f2_2, f3_1, f3_2, ft0_1, ft0_2, s2_out, s2_new);
 		
 		//printf("fringe rotation fatta %d, size = %d  \n",iter, s2_new.size());
+		
 
-		//sigma 
 		complex<float> sigma_1, sigma_2;
 		standard_deviation(s1_new, sigma_1);
 		standard_deviation(s2_new, sigma_2);
 
 		//cross correlation 
 
-		//if (iter%20 == 0)
+		//if (iter % cps == 0)
 		//{
-		vector< complex<float> > CC;
-		vector<float> CCnorm;
-		vector<int> nc;
-		cross_correlation(nthreads, ampcorr, s1_new, s2_new, sigma_1, sigma_2, CC, nc);
+			vector< complex<float> > CC;
+			vector<float> CCnorm;
+			vector<int> nc;
+			cross_correlation(nthreads, ampcorr, s1_new, s2_new, sigma_1, sigma_2, CC, nc);
 
-		for (sample=0; sample < nc.size(); sample++)
-		{
-			CCnorm.push_back(sqrt(norm(CC[sample])));
-		}
-		
-		//parabilic fitting del coefficiente di correlazione
-		float CC_max=  *max_element(CCnorm.begin(), CCnorm.end());
-		int ind_max = max_element(CCnorm.begin(), CCnorm.end()) - CCnorm.begin();
-
-		vector<float> cc_points;
-		vector<int> time_points;
-		vector<int> index;
-		for (sample=0; sample < CC.size(); sample++)
-		{
-			if (CCnorm[sample] >= (CC_max/2))
+			for (sample=0; sample < nc.size(); sample++)
 			{
-				index.push_back(sample); //indici che rispettano la condizione
+				CCnorm.push_back(sqrt(norm(CC[sample])));
 			}
-		}
-		for (sample=index[0]-1; sample <= index[index.size()-1]+1; sample++)
-		{
-			cc_points.push_back(CCnorm[sample]);
-			time_points.push_back(nc[sample]);
-		}
-	
-		float max_value;
-		float max_time;
-		parabolic_fitting(cc_points, time_points, max_value, max_time);	
+		
+			//parabilic fitting del coefficiente di correlazione
+			float CC_max=  *max_element(CCnorm.begin(), CCnorm.end());
+			int ind_max = max_element(CCnorm.begin(), CCnorm.end()) - CCnorm.begin();
 
-		//printf("cross correlation fatta %d, max = %f  \n",iter, max_value);
+			vector<float> cc_points;
+			vector<int> time_points;
+			vector<int> index;
+			for (sample=0; sample < CC.size(); sample++)
+			{	
+				if (CCnorm[sample] >= (CC_max/2))
+				{
+					index.push_back(sample); //indici che rispettano la condizione
+				}
+			}
+			for (sample=index[0]-1; sample <= index[index.size()-1]+1; sample++)
+			{
+				cc_points.push_back(CCnorm[sample]);
+				time_points.push_back(nc[sample]);
+			}
+	
+			float max_value;
+			float max_time;
+			parabolic_fitting(cc_points, time_points, max_value, max_time);
+
+				
+			//phase and offset update 
+			double CC_phase =  atan2( imag(CC[ind_max]), real(CC[ind_max]));
+			phase_clock += atan2( imag(CC[ind_max]), real(CC[ind_max]));
+			tau_clock += (double) max_time/fc;
+
+			//printf("cross correlation fatta %d, max = %f  \n",iter, max_value);	
 		
 
 		//combination
@@ -252,12 +258,7 @@ int main(int argc, char* argv[])
 		combination(s1_new, s2_new, w1, w2, combined_signal);
 
 		//printf(" combination fatta %d \n",iter);
-		
-		//phase and offset update 
-		double CC_phase =  atan2( imag(CC[ind_max]), real(CC[ind_max]));
-		phase_clock += atan2( imag(CC[ind_max]), real(CC[ind_max]));
-		tau_clock += (double) max_time/fc;
-	
+			
 		//auto correlation coefficients
 		float ac1, ac2, ac_comb;
 		auto_correlation(s1_new, ac1);
@@ -280,13 +281,12 @@ int main(int argc, char* argv[])
 		double Pcomb = ac_comb - Ncomb;
 	        SNR_comb = Pcomb/Ncomb;	
 		//weigths
-		w1=(A1/(norm(sigma_1)))/(A1/(norm(sigma_1))+(A2/norm(sigma_2)));
-		w2=(A2/(norm(sigma_2)))/(A1/(norm(sigma_1))+(A2/norm(sigma_2)));
+		w1=(A1/N1)/((A1/N1)+(A2/N2));
+		w2=(A2/N2)/((A1/N1)+(A2/N2));
 		//gain
 		double Gain1 = SNR_comb/SNR1;
 		double Gain2 = SNR_comb/SNR2;
 		
-		//output print 
 		if ( iter == (now*cps + cps -1)  )
 		{
 
@@ -302,6 +302,7 @@ int main(int argc, char* argv[])
 			printf(" gain = %f \n", 10*log10(Gain1));
 			printf(" w1 = %.6f, w2 = %.6f , w1+w2 = %f \n", w1, w2, w1+w2);
 		}		
+		
 
 		//output files print
 		CC_file <<iter  <<"          " <<max_value <<"           " <<max_time <<"\n"; 
@@ -309,8 +310,8 @@ int main(int argc, char* argv[])
 		gain_file  <<iter <<"          " <<10*log10(Gain1) <<"          "  <<10*log10(Gain2) <<"\n";
 		clock_file <<iter <<"          " <<tau_clock <<"          " <<max_time/fc <<"\n";
 		phase_file <<iter <<"          " <<phase_clock <<"          " <<CC_phase <<"\n";
-		//}
-
+		
+		
 		
 
 	}

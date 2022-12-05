@@ -40,6 +40,12 @@ int main(int argc, char* argv[])
 	chunks = sec*fc/cl; //number of chunks
 	cps = chunks/sec; //chunks per second
 	int ampcorr = 15; //correlation input
+			  //
+	if (cl <= plus)
+	{
+		printf("ERROR! chunk length 'cl' shoudl be grater than the additional buffer 'plus' \n");
+		abort();
+	}
 	
 	//read polyphase filter matrix
 	ifstream PF_data ("../data/Polyphase_Filter.txt");
@@ -127,34 +133,36 @@ int main(int argc, char* argv[])
 
 
 	//ITERATIONS ON CHUNKS
-	for (int iter=0; iter<chunks; iter++)
+	for (int iter=1; iter<chunks; iter++)  //iter=0 lo butto
 	{
 		//printf("iter = %d \n", iter);
 
 		if (iter == chunks-1)
 		{ 
-			tot = cl  - plus ;
+			tot = cl  - plus ; //mi perdo il pezzetto finale
 		}
 		else
 		{	
 			tot = cl ;
 		}
+		
+		//campioni totali da mandare dentro il filtro
+		int first = iter*cl - plus;  
+		int last = first + tot + plus + plus  -1 ;
+		printf("first = %d, last = %d \n", first, last);
 
-		int first = iter*cl; 
-		int last = first + tot + plus  -1 ;
 
-
-		//s1 buffer (1sec)
+		//s1 buffer (1chunk sicuro)
 		vector< complex<float> > s1_new;
-		for (sample = first ; sample < first+tot ; sample++)
+		for (sample = (iter*cl) ; sample < (iter*cl)+tot ; sample++)
 		{
 			s1_new.push_back( complex<float> (float(i1[sample]), float(q1[sample])));
 		}
 		
 
-		//printf("s1_new fatto %d, size = %d  \n", iter, s1_new.size());	
+		printf("s1_new fatto %d, size = %d  \n", iter, s1_new.size());	
 
-		//s2 buffer (1sec)
+		//s2 buffer per il filtro polifase
 		vector< complex<float> > s2_buffer;
 		for (sample = first; sample <= last; sample++)
 		{
@@ -162,7 +170,7 @@ int main(int argc, char* argv[])
 			s2_buffer.push_back(complex<float> (float(i2[sample]), float(q2[sample])));
 		}
 
-		//printf("s2_buffer fatto %d, size = %d  \n",iter, s2_buffer.size());
+		printf("s2_buffer fatto %d, size = %d  \n",iter, s2_buffer.size());
 
 		//current scond
 		int now;
@@ -177,37 +185,42 @@ int main(int argc, char* argv[])
 		dyn[2] = d0[now];
 		dyn[3] = dt0[now];
 
-		//printf("dynamic vector creato iter %d  \n", iter);
+		printf("dynamic vector creato iter %d  \n", iter);
 		
 		// filtro polifase 
 		vector< complex<float> > s2_out;
-		polyphase_filter(cl, now, iter, fc, tot, Fvec, tau_clock, dyn, s2_buffer, s2_out);	
+		polyphase_filter_pro(plus, cl, now, iter, fc, tot, Fvec, tau_clock, dyn, s2_buffer, s2_out);	
 		//for (sample=0; sample<s2_out.size(); sample++)
 		//{
 		//	s2_int <<" " <<real(s2_out[sample]) <<"     " <<imag(s2_out[sample]) <<"\n";
 		//}
 		
-		//printf("filtro polifase fatto %d size = %d \n",iter, s2_out.size());
+		printf("filtro polifase fatto %d size = %d \n",iter, s2_out.size());
 
 		//fringe rotation
 		vector< complex<float> > s2_new;
 		fringe_rotation(cl, iter, now, fc, phase_clock, dyn, f0_1, f0_2, ff_1, ff_2, f1_1, f1_2, f2_1, f2_2, f3_1, f3_2, ft0_1, ft0_2, s2_out, s2_new);
 		
 		//printf("fringe rotation fatta %d, size = %d  \n",iter, s2_new.size());
-
-		//sigma 
-		complex<float> sigma_1, sigma_2;
-		standard_deviation(s1_new, sigma_1);
-		standard_deviation(s2_new, sigma_2);
+		
 
 		//cross correlation 
-
-		//if (iter%20 == 0)
-		//{
+		int Tcorr = 50*fc/1000;
+		vector< complex<float> > s1_corr;
+		vector< complex<float> > s2_corr;
+		for (int i=0; i<Tcorr; i++)
+		{
+			s1_corr.push_back(s1_new[i]);
+			s2_corr.push_back(s2_new[i]);
+		}
+		//sigma 
+		complex<float> sigma_1, sigma_2;
+		standard_deviation(s1_corr, sigma_1);
+		standard_deviation(s2_corr, sigma_2);
 		vector< complex<float> > CC;
 		vector<float> CCnorm;
 		vector<int> nc;
-		cross_correlation(nthreads, ampcorr, s1_new, s2_new, sigma_1, sigma_2, CC, nc);
+		cross_correlation(nthreads, ampcorr, s1_corr, s2_corr, sigma_1, sigma_2, CC, nc);
 
 		for (sample=0; sample < nc.size(); sample++)
 		{
