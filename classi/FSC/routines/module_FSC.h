@@ -16,20 +16,35 @@
 #include <vector>
 #include <complex>
 #include <algorithm>
-#include <Eigen/Dense>
 #include <ctime>
 #include <omp.h>
 #include <chrono>
 
 using namespace std;
 
-//#include "FSC.h"
-//#include "settings.h"
-//#include "signal.h"
-//#include "subchunk.h"
+
+	class PATHS
+	{
+		public:
+		string path_to_i1_file;
+		string path_to_q1_file;
+		string path_to_i2_file;
+		string path_to_q2_file;
+		string path_to_dyn_file;
+		string path_to_phi1_file;
+		string path_to_phi2_file;
+		string path_to_pf_file;
+	};
+
+int read_input_path(ifstream& input_path_file, PATHS &paths);
+int read_2byte_vect(ifstream& input_file, vector<char> &v);
+int read_dynamics(ifstream& dynamics_file, vector<double> &dt0, vector<double> &d0, vector<double> &d1, vector<double> &d2);
+int read_phase(ifstream& phase_file, vector<double> &LOt0, vector< vector<double> > &PLO);
+int read_polyphase_filter_matrix(ifstream& PF_data, vector<float> &Fvec);
 
 // settings class
-struct Settings {
+class Settings {
+	public:
 	vector<float>  C_polyphase;
 	double t_corr;
 	double filter_bw;
@@ -60,14 +75,20 @@ class Signal{
 	public:
 	//input
 	char station_id;
-	enum station;
+	enum station
+       	{
+		Malargue, Cebreros, NewNorcia
+       	};
 	vector< complex<float> > samples;
 	double Fsampling;
 	double T0;
 	vector< vector<double> > phaseLO_polynomial;
 	vector<double> phaseLO_T0;
 	double nominal_frequency;
-	enum modulation_scheme;
+	enum modulation_scheme 
+	{
+		bho1, bho2
+	};
 	double modulation_index;
 	double subcarrier_frequency;
 	double symbol_rate;
@@ -147,18 +168,18 @@ class FSC {
 	Signal buffer_1;
 	Signal buffer_2;
 	FD  fd;
-	Settings settings;
+	Settings set;
 	double dt_reg;
 
 	Subchunk subchunk;
 	Signal signal_c;
 
 	//metodi (da controllare) 
-	void set_signals(); 
-	void merge_buffers();
+	int set_signals(Signal &new_signal_1, Signal &new_signal_2, FD &new_fd, int i); 
+	int merge_buffers();
 	int initSubChunks();
 	int processSubChunks();
-	int RunCorrelation();
+	int RunCorrelation(Signal &new_signal_1, Signal &new_signal_2, FD &new_fd, int ichunk);
 	int getCombinedSignal( ); //output: obj CombinedSignal --> che classe?
 	int getAncillaryData(vector<double> h_SNR1, vector<double> h_SNR2,  vector<double> h_SNRc,  vector<double> h_time_res,  vector<double> h_phase_res,  vector<double> h_maxcorr );
 

@@ -1,16 +1,16 @@
 #include "module_FSC.h"
 // merge signal_2 with the buffers (right and left wings)
 //
-void FSC::merge_buffer()
+int FSC::merge_buffers()
 {	
 	//stationID (keep the same)
 	//station (keep the same)	
 	
 	//samples
-	signal_2.samples.insert(signal_2.samples.begin(), buffer_1.samples.begin(), buffrer_1.samples.end());	
+	signal_2.samples.insert(signal_2.samples.begin(), buffer_1.samples.begin(), buffer_1.samples.end());	
 	signal_2.samples.insert(signal_2.samples.end(), buffer_2.samples.begin(), buffer_2.samples.end());
 	
-	//Fsampling 
+	//Fsampling (keep the same) 
 	
 	//T0 
 	
@@ -36,6 +36,9 @@ void FSC::merge_buffer()
 	//samples_rotated
 	//fft_filtered
 	//samples_stopped
+	//
+	
+	return 0;
 	
 	
 	
