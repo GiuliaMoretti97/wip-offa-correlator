@@ -1,10 +1,15 @@
 #include "module_FSC.h"
 
-int FSC::processSubChunks()
+int FSC::processSubChunks(int nthreads)
 {
-
-	Subchunk::SignalsAlignment();
-
+	
+	int buffer_offset = buffer_1.samples.size();
+	subchunk.signalsAlignment(buffer_offset);
+	
+	subchunk.tauphaseUpdate(nthreads); //temporaneo standard 
+		
+	//printf("Signals alignment done \n");
+	/*
 	Subchunk::combination();
 
 	if (FSCtype == filtered)
@@ -21,6 +26,7 @@ int FSC::processSubChunks()
 	Subchunk::computeSNRs();
 
 	Subchunk::weightsUpdate();
+	*/
 
 	return 0;
 

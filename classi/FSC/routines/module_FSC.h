@@ -19,11 +19,12 @@
 #include <ctime>
 #include <omp.h>
 #include <chrono>
-
+#include "TransferClasses.h"
 using namespace std;
 
-
-	class PATHS
+// ---------------------------------------------------- PATH to INPUTS files ------------------------------------------------------------------------
+	
+class PATHS
 	{
 		public:
 		string path_to_i1_file;
@@ -36,23 +37,26 @@ using namespace std;
 		string path_to_pf_file;
 	};
 
+//--------------------------------------------------------- FUNCTIONS DECLARATIONS -------------------------------------------------------------------
+
 int read_input_path(ifstream& input_path_file, PATHS &paths);
 int read_2byte_vect(ifstream& input_file, vector<char> &v);
 int read_dynamics(ifstream& dynamics_file, vector<double> &dt0, vector<double> &d0, vector<double> &d1, vector<double> &d2);
 int read_phase(ifstream& phase_file, vector<double> &LOt0, vector< vector<double> > &PLO);
 int read_polyphase_filter_matrix(ifstream& PF_data, vector<float> &Fvec);
 
+int standard_deviation( vector< complex<float> >  &v, int start, int end, complex<float> &sigma);
+int cross_correlation(int nthreads, int &ampcorr, vector< complex<float> > &s1, vector< complex<float> > &s2, complex<float> &sigma1, complex<float> &sigma2, int start, int end,  vector< complex<float> > &CC, vector<int> &nc);
+int parabolic_fitting(vector<float> &cc, vector<int> &t, float &max_value, float &max_time);
+int Det3x3 (vector<float> &A, float &Det);
+int max_element(vector<float> &v, float &max, int &max_ind);
+
+//---------------------------------------------------------- CLASSES ----------------------------------------------------------------------------------
+
 // settings class
 class Settings {
 	public:
 	vector<float>  C_polyphase;
-	double t_corr;
-	double filter_bw;
-	double pll_bw;
-	int correlation_shifts;
-	double weights_update_rate;
-	double correlation_update_rate;
-	double buffer_time;
 	double tau_pre;
 	double phi_pre;
 	double w1_pre;
@@ -92,7 +96,7 @@ class Signal{
 	double modulation_index;
 	double subcarrier_frequency;
 	double symbol_rate;
-	double N0;
+	double SN0;
 	
 	//input-output
 	double SNR;
@@ -110,12 +114,13 @@ class Signal{
 
 };
 
+
 //subchunk class
 class Subchunk {
 	public:
-	//input
 	Signal * signal_1;
        	Signal * signal_2;
+	InitObject * init;
 	Settings * set;
 	double dt_reg;
 	int start;
@@ -125,31 +130,28 @@ class Subchunk {
 	bool correlate_TF;
 	bool update_w_TF;
 
-	//input-outpu
 	double w1;
 	double w2;
 	double phase_res;
 	double delay_res;
 	
-	//output
 	vector<double> AP_delay;
 	Signal * signal_c;
-	double SNR1;
-	double SNR2;
-	double SNRc;
+	double SNR_1;
+	double SNR_2;
+	double SNR_c;
 	double amp1;
 	double amp2;
 	double N1;
 	double N2;
 	double maxcorr;
 
-	//methods
 	int compute_delay();
-	int timeInterpolation();
+	int timeInterpolation(int buffer_offset);
 	int fringeRotation();
-	int signalsAlignment();
+	void signalsAlignment(int buffer_offset);
 	int combination();
-	int tauphaseUpdate();
+	int tauphaseUpdate(int nthreads);
 	int computeSNRs();
 	int weightsUpdate();
 
@@ -168,6 +170,7 @@ class FSC {
 	Signal buffer_1;
 	Signal buffer_2;
 	FD  fd;
+	InitObject init;
 	Settings set;
 	double dt_reg;
 
@@ -177,11 +180,11 @@ class FSC {
 	//metodi (da controllare) 
 	int set_signals(Signal &new_signal_1, Signal &new_signal_2, FD &new_fd, int i); 
 	int merge_buffers();
-	int initSubChunks();
-	int processSubChunks();
-	int RunCorrelation(Signal &new_signal_1, Signal &new_signal_2, FD &new_fd, int ichunk);
-	int getCombinedSignal( ); //output: obj CombinedSignal --> che classe?
-	int getAncillaryData(vector<double> h_SNR1, vector<double> h_SNR2,  vector<double> h_SNRc,  vector<double> h_time_res,  vector<double> h_phase_res,  vector<double> h_maxcorr );
+	int initSubChunks(int subchunk_iterator);
+	int processSubChunks(int nthreads);
+	int RunCorrelation(int nthreads, InitObject &init, Signal &new_signal_1, Signal &new_signal_2, FD &new_fd, int i);
+	int getCombinedSignal(); //output: obj CombinedSignal --> che classe?
+	int getMonitor(vector<double> h_SNR1, vector<double> h_SNR2,  vector<double> h_SNRc,  vector<double> h_time_res,  vector<double> h_phase_res,  vector<double> h_maxcorr );
 
 
 };
