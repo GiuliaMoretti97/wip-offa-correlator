@@ -115,13 +115,13 @@ int main(int argc, char* argv[])
 	ofstream SNR_file ("../output_correlator_new/SNR_file.txt");
 	ofstream CC_file("../output_correlator_new/CC_file.txt");
 	ofstream gain_file("../output_correlator_new/gain_file.txt");
-	//ofstream s2_int ("../output_correlator_new/s2_int.txt");
+	ofstream s2_int ("../output_correlator_new/s2_int.txt");
 	clock_file.precision(16);
 	phase_file.precision(16);
 	CC_file.precision(10);
 	SNR_file.precision(10);
 	gain_file.precision(10);
-	//s2_int.precision(6);
+	s2_int.precision(6);
 	
 
 	clock_file <<"iter" <<"          "  <<"clock_offset" <<"          " <<"error_on_clock_offset (time_cc_max)" <<"\n";
@@ -188,10 +188,10 @@ int main(int argc, char* argv[])
 		// filtro polifase 
 		vector< complex<float> > s2_out;
 		polyphase_filter(cl, now, iter, fc, tot, Fvec, tau_clock, dyn, s2_buffer, s2_out);	
-		//for (sample=0; sample<s2_out.size(); sample++)
-		//{
-		//	s2_int <<" " <<real(s2_out[sample]) <<"     " <<imag(s2_out[sample]) <<"\n";
-		//}
+		for (sample=0; sample<s2_out.size(); sample++)
+		{
+			s2_int <<" " <<real(s2_out[sample]) <<"     " <<imag(s2_out[sample]) <<"\n";
+		}
 		
 		//printf("filtro polifase fatto %d size = %d \n",iter, s2_out.size());
 
@@ -216,6 +216,7 @@ int main(int argc, char* argv[])
 		complex<float> sigma_1, sigma_2;
 		standard_deviation(s1_new, sigma_1);
 		standard_deviation(s2_new, sigma_2);
+		
 		//cross correlation 
 		vector< complex<float> > CC;
 		vector<float> CCnorm;

@@ -15,17 +15,13 @@
 #include <ctime>
 #include <omp.h>
 #include <chrono>
+#include "TransferClasses.h"
 
 using namespace std;
 
 
 // settings class
 struct Settings {
-	double t_corr;
-	int correlation_shifts;
-	double weights_update_rate;
-	double correlation_update_rate;
-	double buffer_time;
 	double tau_pre;
 	double w1_pre;
 	double w2_pre;
@@ -41,20 +37,19 @@ class FD {
 }; 
 
 //signal class
-class Signal{
+class BitStream {
 	public:
-	//input
-	char station_id;
+	short int station_id;
 	enum station;
+	int nframes;
 	vector<float> samples;
 	double T0;
 	double symbol_rate;
-	double N0;
-	vector<int> dem_lock_status;
+	vector<short int> dem_lock_status;
 	
-	//input-output
-	double EsN0;
-	int bitsign;
+	vector<double> sigma;
+	vector<double> EsN0;
+	vector<short int> bitsig;
 	
 
 };
@@ -62,29 +57,27 @@ class Signal{
 //subchunk class
 class Subchunk {
 	public:
-	//input
+	int ichunk;
 	Signal * signal_1;
        	Signal * signal_2;
+	InitObject init;
 	Settings * set;
 	//double dt_reg;
 	int start;
 	int end;
-	int isubchunk;
 	FD * fd;
 	bool correlate_TF;
 	bool update_w_TF;
 
-	//input-outpu
 	double w1;
 	double w2;
 	double delay_res;
 	
-	//output
 	vector<double> AP_delay;
 	Signal * signal_c;
-	double EsN01;
-	double EsN02;
-	double EsN0c;
+	double EsN0_1;
+	double EsN0_2;
+	double EsN0_c;
 	double sigma1;
 	double sigma2;
 	double sigmaC;
@@ -119,7 +112,7 @@ class SSC {
 	int processSubChunks();
 	int RunCorrelation();
 	int getCombinedSignal(); //output: obj CombinedSignal --> che classe?
-	int getAncillaryData(vector<double> h_EsN01, vector<double> h_EsN02,  vector<double> h_EsN0c,  vector<double> h_time_res, /*vector<double> h_maxcorr*/ );
+	int getMonitor(vector<double> h_EsN01, vector<double> h_EsN02,  vector<double> h_EsN0c,  vector<double> h_time_res, /*vector<double> h_maxcorr*/ );
 
 
 };
