@@ -10,7 +10,7 @@ void  Subchunk::signalsAlignment(int buffer_offset)
 
 	timeInterpolation(buffer_offset);
 
-	fringeRotation();
+	//fringeRotation();
 
 	//return 0;
 }

@@ -6,21 +6,13 @@ int Subchunk::timeInterpolation(int buffer_offset)
 	
 	// s_out = signal_2->samples_interpolated;
 	double Fs = signal_1->Fsampling;
-	//printf("buffer_offset = %d \n", buffer_offset); 
 	
 	#pragma omp parallel for
 	for (int samp=start; samp<=end; samp++)
 	{
-		double tau = AP_delay[samp-start] + delay_res; //AP_delay cresce 
+		double tau = AP_delay[samp] + delay_res; //AP_delay cresce 
 		int intsamp = floor((double)tau*Fs); 
 		double frac_delay = (double)tau*Fs - intsamp;
-
-		if (samp == 39865141)
-		{
-			cout<<"campione maledetto ----> " <<signal_2->samples[buffer_offset+samp+intsamp] <<endl;
-		        cout<<"vado a pescare campione a indice  = " << buffer_offset+samp+intsamp <<endl;
-			printf("buffer_offset = %d, intsamp = %d  samp = %d \n", buffer_offset, intsamp, samp);	
-		}
 
 		if ( abs(frac_delay) >=  numeric_limits<double>::epsilon() )
 		{

@@ -10,20 +10,25 @@
 
 int nthreads;
 ofstream interpolated ("./interpolated.txt");
+ofstream delay_chunk ("delay_chunk.txt");
 
 int FSC::RunCorrelation(int nthreads, InitObject &init, Signal &new_signal_1, Signal &new_signal_2, FD &new_fd, int i)
 {	
 	interpolated.precision(12);
+	delay_chunk.precision(16);
+	
+	//set signals
 	set_signals(new_signal_1, new_signal_2, new_fd, i);
 	
 	//merge s2+buffers e aggiorna signal_2
 	merge_buffers();
 
 	printf("signal_1 size = %d \n", signal_1.samples.size());
+	printf("buffer_1 size = %d \n", buffer_1.samples.size());
+	printf("buffer_2 size = %d \n", buffer_2.samples.size());
 	printf(" signal 2 + buffer size = %d \n", signal_2.samples.size()); 
 	printf(" signal 2 phase LO  + buffer size = %d \n", signal_2.phaseLO_polynomial.size()); 
 	printf(" signal 2 phase LO T0 + buffer size = %d \n", signal_2.phaseLO_T0.size()); 
-	printf(" indirizzo s1 = %p \n", &signal_1);
 
 	//look for number of samples to set into a subchunk
 	int x = signal_1.samples.size(); //number of samples per chunk
@@ -36,16 +41,18 @@ int FSC::RunCorrelation(int nthreads, InitObject &init, Signal &new_signal_1, Si
 
 	int scl = y; //subchunk length
 	int subchunks = x/scl;
-	//printf("subchunk length = %d \n", scl);
-	//printf("subchunks = %d \n", subchunks);
-	//
+	
+	printf("subchunk length = %d \n", scl);
+	printf("subchunks = %d \n", subchunks);
+	
+	
 	
 	int start_k; //first subchunk to proces
 	int end_k; //last subchunk to process
 	if (i==0)
 	{
 		start_k = int(init.buffer_time/(scl/signal_1.Fsampling));
-		printf("i = %d, non ho buffer_1 e inizio a processare dal subchunk %d", i, start_k);
+		printf("i = %d, non ho buffer_1 e inizio a processare dal subchunk %d \n", i, start_k);
 	}
 	else 
 	{ 
@@ -54,7 +61,7 @@ int FSC::RunCorrelation(int nthreads, InitObject &init, Signal &new_signal_1, Si
 	if (i==11)
 	{
 		end_k = subchunks - int(init.buffer_time/(scl/signal_1.Fsampling));
-		printf("i = %d, non ho buffer_2 e finisco di  processare al subchunk %d", i, end_k);
+		printf("i = %d, non ho buffer_2 e finisco di  processare al subchunk %d \n", i, end_k);
 	}
 	else
 	{
@@ -71,10 +78,10 @@ int FSC::RunCorrelation(int nthreads, InitObject &init, Signal &new_signal_1, Si
 		initSubChunks(k);
 		//printf(" k = %d, subchunk start = %d, subchunk end = %d \n", k, subchunk.start, subchunk.end);
 		
+			
 		//processSubChunks
 		processSubChunks(nthreads);
-
-		//printf("samples_interpolated_size = %d \n", signal_2.samples_interpolated.size());
+		
 
 
 		//get outputs
@@ -83,6 +90,12 @@ int FSC::RunCorrelation(int nthreads, InitObject &init, Signal &new_signal_1, Si
 	}
 
 		
+   		for (int samp=0; samp<subchunk.AP_delay.size(); samp++)
+		{
+                	delay_chunk << subchunk.AP_delay[samp]  <<"          " <<subchunk.AP_delay[samp]*signal_1.Fsampling <<"\n";
+		}
+
+		/*
 		for (int index=0; index<signal_1.samples.size(); index++)
 		{	
 			interpolated  << signal_2.samples_interpolated[index] <<"          \n" ;
@@ -94,7 +107,10 @@ int FSC::RunCorrelation(int nthreads, InitObject &init, Signal &new_signal_1, Si
 			// << subchunk.AP_delay[index-subchunk.start] <<"          " <<subchunk.AP_delay[index-subchunk.start]*signal_1.Fsampling  <<"\n";
 
 		}
+		*/
 
+
+	
 
 	return 0;
 	
@@ -107,7 +123,8 @@ int main( int argc, char* argv[]  )
         omp_set_num_threads(nthreads);
 
 	
-	int fs = 8000000; //Hz
+	int fs = 8000000; //sampling frequency Hz
+	int bt = 1; //buffer time s
 	//------------------------------------------------ reading input files -------------------------------------------------------------- 
 	PATHS paths;
 	ifstream input_path_file ("./input_path.txt");	
@@ -135,8 +152,9 @@ int main( int argc, char* argv[]  )
 	int secpc = 5;
 	int chunks = seconds/secpc; //each chunk is of 5sec
 	int spc = secpc*fs; //samples per chunk
-	int bt = 1; //buffer time s
 
+	printf("sampling frequency = %d Hz \n", fs);
+	printf("buffer_time = %d s \n", bt);
 	printf("seconds = %d \n", seconds);
 	printf("secpc = %d \n", secpc);
 	printf("chunks = %d \n", chunks);
@@ -148,7 +166,7 @@ int main( int argc, char* argv[]  )
 	vector<double> LOt0_2;
 	read_phase(phi1_file, LOt0_1, PLO_1);
 	read_phase(phi2_file, LOt0_2, PLO_2);	
-	printf(" secondi tot = %d , coefficienti di fase  = %d \n", PLO_2.size(), PLO_2[0].size());
+	//printf(" secondi tot = %d , coefficienti di fase  = %d \n", PLO_2.size(), PLO_2[0].size());
 		
 	vector<float> Fvec;
 	read_polyphase_filter_matrix(pf_file, Fvec);
@@ -200,20 +218,20 @@ int main( int argc, char* argv[]  )
 
 		//chunk header 
 		ChunkHeader chunk_header_1, chunk_header_2;
-		chunk_header_1.nrecords = 5;
-		chunk_header_1.is_symbolstream = {};
-		chunk_header_1.istat = {};
-		chunk_header_1.sample_size = 2;
+		chunk_header_1.nrecords = 60;
+		chunk_header_1.is_symbolstream = 0;
+		chunk_header_1.istat = {}; ///
+		chunk_header_1.sample_size = 3;
 		chunk_header_1.sample_rate = fs; //8000000Hz
 		chunk_header_1.carrier_offset = {};
 		chunk_header_1.carrier_rate = {};
 		chunk_header_1.SN0 = {};
 		chunk_header_1.EsN0 = {};
 
-		chunk_header_2.nrecords = 5;
+		chunk_header_2.nrecords = 60;
 		chunk_header_2.is_symbolstream = {};
 		chunk_header_2.istat = {};
-		chunk_header_2.sample_size = 2;
+		chunk_header_2.sample_size = 3;
 		chunk_header_2.sample_rate = fs; //8000000Hz
 		chunk_header_2.carrier_offset = {};
 		chunk_header_2.carrier_rate = {};
@@ -223,46 +241,52 @@ int main( int argc, char* argv[]  )
 
 		//chunk creation
 		//per ora creo le classi signal, subchunk etc.. con quello che ho
+		
 		int start1 = i*spc;
 		int end1 = start1 + spc;
-		int sb, eb;
-		if (i==0)
-		{
-			sb = start1;
-		}
-		else
-		{
-			sb = start1 - bt*fs;
-		}
-		if (i==chunks-1)
-		{
-			eb = end1;
-		}
-		else
-		{
-			eb = end1 + bt*fs ;
-		}	
+		
+		int sb = start1 - bt*fs; //buffer dx
+		int eb = end1 + bt*fs; //buffer sx
+			
 		printf("i =%d, start1 = %d, sb = %d,  end1= %d, eb =%d \n",i, start1, sb, end1, eb);
 		vector< complex<float> >  s1_chunk, s2_chunk;
-		vector< complex<float> >  b_1, b_2; //buffers
+		vector< complex<float> >  b1_chunk, b2_chunk; //buffers
 		for (int ind=start1; ind< end1; ind++)
 		{
 			s1_chunk.push_back( complex(float(i1[ind]), float(q1[ind])));
 			s2_chunk.push_back( complex(float(i2[ind]), float(q2[ind])));
 		}
-		for (int ind=sb; ind<start1; ind++)
+
+		if (i==0)
 		{
-			b_1.push_back(complex( float(i2[ind]), float(q2[ind])) );
+			b1_chunk = {};
 		}
-		for (int ind=(end1); ind<eb; ind++)
+		else
 		{
-			b_2.push_back(complex( float(i2[ind]), float(q2[ind])) );
+			for (int ind=sb; ind<start1; ind++)
+			{
+
+				b1_chunk.push_back(complex( float(i2[ind]), float(q2[ind])) );
+			}
 		}
+		if (i==chunks)
+		{
+			b2_chunk = {};
+		}
+		else
+		{
+			for (int ind=(end1); ind<eb; ind++)
+			{
+				b2_chunk.push_back(complex( float(i2[ind]), float(q2[ind])) );
+			}
+		}
+
 		vector<double> dt0_chunk, d0_chunk, d1_chunk, d2_chunk;
 		vector< vector<double> > PLO_1_chunk(secpc);
 		vector< vector<double> > PLO_2_chunk(secpc);
 		vector<double> LOt0_1_chunk;
 		vector<double> LOt0_2_chunk;
+
 		for (int k=(i*secpc); k<(i*secpc+secpc); k++)
 		{
 			dt0_chunk.push_back(dt0[k]);
@@ -276,6 +300,28 @@ int main( int argc, char* argv[]  )
 				PLO_1_chunk[k-i*secpc].push_back(PLO_1[k][j]);
 				PLO_2_chunk[k-i*secpc].push_back(PLO_2[k][j]);
 			}
+		}
+		
+		//print chunk input files 
+		ofstream dynamics_chunk ("./dynamics_chunk.txt");
+		ofstream phase1_chunk ("./phase1_chunk.txt");
+		ofstream phase2_chunk ("./phase2_chunk.txt");
+		dynamics_chunk.precision(16);
+		phase1_chunk.precision(16);
+		phase2_chunk.precision(16);
+		for (int i=0; i<dt0_chunk.size(); i++)
+		{
+			dynamics_chunk <<dt0_chunk[i] <<"      " <<d0_chunk[i] <<"     " <<d1_chunk[i] <<"     " <<d2_chunk[i] <<"\n";
+			for (int j=0; j<PLO_1[0].size(); j++)
+			{
+				phase1_chunk <<LOt0_1_chunk[i] <<"      " <<PLO_1_chunk[i][j] <<endl;
+				phase2_chunk <<LOt0_2_chunk[i] <<"      " <<PLO_2_chunk[i][j] <<endl;
+				if (j==PLO_1[0].size()-1)
+				{
+					phase1_chunk<<"------------------------" <<endl;
+					phase2_chunk<<"------------------------" <<endl;
+				}
+			}	
 		}
 
 		//---------------------------------------------------------------------------------------------------------------
@@ -306,38 +352,32 @@ int main( int argc, char* argv[]  )
 	
 		//buffer_1	
 		Signal new_buffer_1;
-		if (i == 0)
-		{
+		if (i==0)
+		{	
 			new_buffer_1 = {};
 		}
 		else
 		{
-		
-			//buffer_1 //sto mettendo 1secondo di buffer -- questa cosa va controllata bene 
-			new_buffer_1.samples = b_1;
+			new_buffer_1.samples = b1_chunk;
                 	new_buffer_1.Fsampling = fs;
 			new_buffer_1.T0 = dt0[secpc*i -1];  
                 	new_buffer_1.phaseLO_T0.push_back(LOt0_2[secpc*i -1]);
 			new_buffer_1.phaseLO_polynomial.resize(1, vector<double>(PLO_2_chunk[0].size(),0));
-			
-                	for (int j=0; j<PLO_2_chunk[0].size(); j++)
+			for (int j=0; j<PLO_2_chunk[0].size(); j++)
 			{	
 				new_buffer_1.phaseLO_polynomial[0][j] = PLO_2[secpc*i -1][j];
 			}
 		}
-
-
-                //buffer_2
+		//buffer_2
 		Signal new_buffer_2;
-		if (i == chunks-1)
+		if (i==chunks)
 		{
 			new_buffer_2 = {};
 		}
 		else
 		{
-			new_buffer_2.samples = b_2;
-		
-                	new_buffer_2.Fsampling = fs;
+			new_buffer_2.samples = b2_chunk;
+			new_buffer_2.Fsampling = fs;
                 	new_buffer_2.T0 = dt0[secpc*i + secpc];
 			new_buffer_2.phaseLO_T0.push_back(LOt0_2[secpc*i+secpc]);
 			new_buffer_2.phaseLO_polynomial.resize(1, vector<double>(PLO_2_chunk[0].size(),0));
@@ -346,6 +386,25 @@ int main( int argc, char* argv[]  )
 				new_buffer_2.phaseLO_polynomial[0][j] = PLO_2[secpc*i+secpc][j];
 			}
 		}
+
+		//print buffer info	
+		if (new_buffer_1.samples.size()==0)
+		{
+			printf("buffer_1 non presente  \n");
+		}
+		else
+		{
+			printf("i = %d, info Buffer_1 \n Length = %d, T0 = %.9f \n phaseT0 = %.9f, phasePol = %.9f, %.9f, %.9f, %.9f, %.9f \n", i, new_buffer_1.samples.size(), new_buffer_1.T0, new_buffer_1.phaseLO_T0[0], new_buffer_1.phaseLO_polynomial[0][0], new_buffer_1.phaseLO_polynomial[0][1], new_buffer_1.phaseLO_polynomial[0][2], new_buffer_1.phaseLO_polynomial[0][3], new_buffer_1.phaseLO_polynomial[0][4]);
+		}
+		if (new_buffer_2.samples.size()==0)
+		{
+			printf("buffer_2 non presente \n");
+		}
+		else
+		{	
+			printf("i = %d, info Buffer_2 \n Length = %d, T0 = %.9f \n phaseT0 = %.9f, phasePol = %.9f, %.9f, %.9f, %.9f, %.9f \n", i, new_buffer_2.samples.size(), new_buffer_2.T0, new_buffer_2.phaseLO_T0[0], new_buffer_2.phaseLO_polynomial[0][0], new_buffer_2.phaseLO_polynomial[0][1], new_buffer_2.phaseLO_polynomial[0][2], new_buffer_2.phaseLO_polynomial[0][3], new_buffer_2.phaseLO_polynomial[0][4]);
+		}
+
 		
 		//FD
 		FD new_fd;
@@ -371,6 +430,7 @@ int main( int argc, char* argv[]  )
 		printf(" -- RUN CORRELATION %d -- \n ", i);
 		myFSC.RunCorrelation(nthreads, init, new_signal_1, new_signal_2, new_fd, i);	
 		
+	
 	}
 
 

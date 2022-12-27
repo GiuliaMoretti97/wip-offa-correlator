@@ -20,7 +20,6 @@ int FSC::initSubChunks(int subchunk_iterator)
 	subchunk.start = subchunk_iterator*scl; //first subchunk index
 	subchunk.end = subchunk_iterator*scl + scl - 1; //last subchunk index
 							//
-	subchunk.AP_delay = {};
 	
 	subchunk.correlate_TF = 1; //true (?)
 	subchunk.update_w_TF = 1; //true (to be verffied)

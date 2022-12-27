@@ -4,9 +4,12 @@ int FSC::processSubChunks(int nthreads)
 {
 	
 	int buffer_offset = buffer_1.samples.size();
+	
+	subchunk.AP_delay.resize(signal_1.samples.size());
+
 	subchunk.signalsAlignment(buffer_offset);
 	
-	subchunk.tauphaseUpdate(nthreads); //temporaneo standard 
+	//subchunk.tauphaseUpdate(nthreads); //temporaneo standard 
 		
 	//printf("Signals alignment done \n");
 	/*
