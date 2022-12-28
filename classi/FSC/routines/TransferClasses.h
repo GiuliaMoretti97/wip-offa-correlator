@@ -62,8 +62,8 @@ class RecordHeader {
 	long int timetag0_pico;
 	int nsamples;
 	double RFtoCHfreq;
-	double phase_polynomial[5];
-	double dynamics_polynomial[3];
+	double phase_polynomial[5] = {};
+	double dynamics_polynomial[3] = {};
 	short int demod_lock_status;
 };
 
@@ -92,6 +92,6 @@ class ChunkHeader {
 class DataFlow {
 	public:
 	ChunkHeader chunk_header;
-	Record records[]; //array of records 
+	Record * records; //array of records 
 };
 

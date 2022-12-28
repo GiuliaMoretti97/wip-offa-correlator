@@ -218,7 +218,7 @@ int main( int argc, char* argv[]  )
 
 		//chunk header 
 		ChunkHeader chunk_header_1, chunk_header_2;
-		chunk_header_1.nrecords = 60;
+		chunk_header_1.nrecords = 5;
 		chunk_header_1.is_symbolstream = 0;
 		chunk_header_1.istat = {}; ///
 		chunk_header_1.sample_size = 3;
@@ -228,8 +228,8 @@ int main( int argc, char* argv[]  )
 		chunk_header_1.SN0 = {};
 		chunk_header_1.EsN0 = {};
 
-		chunk_header_2.nrecords = 60;
-		chunk_header_2.is_symbolstream = {};
+		chunk_header_2.nrecords = 5;
+		chunk_header_2.is_symbolstream = 0;
 		chunk_header_2.istat = {};
 		chunk_header_2.sample_size = 3;
 		chunk_header_2.sample_rate = fs; //8000000Hz
