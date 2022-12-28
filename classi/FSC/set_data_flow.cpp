@@ -1,8 +1,6 @@
 #include "module_FSC.h"
 int nthreads;
 
-int sec_per_day = 3600*24; //(86400sec/day)
-
 int main( int argc, char* argv[]  )
 {	
 	//OpenMP
@@ -106,9 +104,9 @@ int main( int argc, char* argv[]  )
 		chunk_header_1.sample_rate = fs; //8000000Hz
 		chunk_header_1.carrier_offset = {};
 		chunk_header_1.carrier_rate = {};
-		chunk_header_1.SN0 = {};
+		chunk_header_1.s_n0 = {};
 		double N01= pow(10, -65.71853736/10);
-		chunk_header_1.EsN0 = {};
+		chunk_header_1.es_n0 = {};
 
 		ChunkHeader chunk_header_2;
 		chunk_header_2.nrecords = 5;
@@ -118,8 +116,8 @@ int main( int argc, char* argv[]  )
 		chunk_header_2.sample_rate = fs; //8000000Hz
 		chunk_header_2.carrier_offset = {};
 		chunk_header_2.carrier_rate = {};
-		chunk_header_2.SN0 = {};
-		chunk_header_2.EsN0 = {};
+		chunk_header_2.s_n0 = {};
+		chunk_header_2.es_n0 = {};
 		
 		//set number of records 
 		Record record_1[chunk_header_1.nrecords];
@@ -128,7 +126,7 @@ int main( int argc, char* argv[]  )
 		int record_start = i*chunk_header_1.nrecords;
 		int record_end = record_start + chunk_header_1.nrecords;
 		
-		//cycle on records 
+		//cycle on records ----------------------------------------------------------------------------------------------------------------------------------
 		for (int rec_iter = 0; rec_iter < chunk_header_1.nrecords; rec_iter++)
 		{
 			int current_record = record_start+rec_iter; //relative to dataset
@@ -146,9 +144,8 @@ int main( int argc, char* argv[]  )
 			record_header_1.phase_polynomial[3] = PLO_1[record_start+rec_iter][3]; //coefficient c2
 			record_header_1.phase_polynomial[4] = PLO_1[record_start+rec_iter][4]; //coefficient c3
 			//record_header_2.dynamics_polynomial = {0,0,0};
-
-											       
 			record_header_1.demod_lock_status = {};
+			
 			RecordHeader record_header_2;
 			record_header_2.timetag0_year = 2018;
 			record_header_2.timetag0_doy = 1;
@@ -180,7 +177,8 @@ int main( int argc, char* argv[]  )
 				record_data_2.samples.push_back(i2[current_record*fs + ind]);
 				record_data_2.samples.push_back(q2[current_record*fs + ind]);
 				*/
-
+				
+				// sample = (i&q) 
 				 record_1[rec_iter].data.samples.push_back(i1[current_record*fs + ind]);
 				 record_1[rec_iter].data.samples.push_back(q1[current_record*fs + ind]);
 
@@ -197,18 +195,39 @@ int main( int argc, char* argv[]  )
 			//record_2[rec_iter].data = record_data_2;
 			
 			//printf("Record riempiti con header e data \n");
+			//
+
+			FD fd;
+			fd.T0.push_back(dt0[current_record]);
+			//fd.polynomial.push_back(  )
 
 			//time_tag_1 << record_header_1.timetag0_year <<"    " <<record_header_1.timetag0_doy <<"    " <<record_header_1.timetag0_sod <<"     " <<record_header_1.timetag0_pico << "\n";
 		}
-		
+		//-------------------------------------------------------------------------------------------------------------------------------------
+		//creato un data_flow per ognuno dei due segnali di un numero di records definito
+
 		DataFlow data_flow_1;
 		DataFlow data_flow_2;
 		data_flow_1.records = record_1;	
 		data_flow_2.records = record_2;	
 		data_flow_1.chunk_header = chunk_header_1;
 		data_flow_2.chunk_header = chunk_header_2;
+		
+		//FSC class
+		FSC myFSC;
+		myFSC.type = standard; 
+		myFSC.ichunk = i;
+		myFSC.init = init;
+		myFSC.set = settings;
 
-		printf("chunk = %d, Data flow riempiti, prova dimensione = %d", i, data_flow_1.records[0].data.samples.size());
+
+
+		myFSC.RUN(data_flow_1, data_flow_2);	
+
+
+
+		//printf("chunk = %d, Data flow riempiti, prova dimensione = %d", i, data_flow_1.records[0].data.samples.size());
+
 	}	
 
 	

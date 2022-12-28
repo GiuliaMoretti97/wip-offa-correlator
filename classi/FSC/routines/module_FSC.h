@@ -157,13 +157,14 @@ class Subchunk {
 
 };
 
+enum FSCtype {
+	standard, filtered
+};
+
 //FSC class
 class FSC {
 	public:
-	enum FSCtype
-	{	
-		standard, filtered
-	};
+	FSCtype type;
 	int ichunk;
 	Signal signal_1;
 	Signal signal_2;
@@ -178,6 +179,7 @@ class FSC {
 	Signal signal_c;
 
 	//metodi (da controllare) 
+	int RUN(DataFlow data_flow_1, DataFlow data_flow_2);
 	int set_signals(Signal &new_signal_1, Signal &new_signal_2, FD &new_fd, int i); 
 	int merge_buffers();
 	int initSubChunks(int subchunk_iterator);
