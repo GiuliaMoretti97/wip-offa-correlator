@@ -19,9 +19,11 @@
 #include <ctime>
 #include <omp.h>
 #include <chrono>
+#include <stdlib.h> 
 #include "TransferClasses.h"
 using namespace std;
 const int sec_per_day = 24*60*60;
+const double day_per_year = 365.25;
 // ---------------------------------------------------- PATH to INPUTS files ------------------------------------------------------------------------
 	
 class PATHS
@@ -119,7 +121,7 @@ class Subchunk {
 	double dt_reg;
 	int start;
 	int end;
-	int isubchunk;
+	int ichunk;
 	FD * fd;
 	bool correlate_TF;
 	bool update_w_TF;
@@ -141,9 +143,9 @@ class Subchunk {
 	double maxcorr;
 
 	int compute_delay();
-	int timeInterpolation(int buffer_offset);
+	int timeInterpolation();
 	int fringeRotation();
-	void signalsAlignment(int buffer_offset);
+	void signalsAlignment();
 	int combination();
 	int tauphaseUpdate(int nthreads);
 	int computeSNRs();
@@ -164,18 +166,19 @@ class FSC {
 	Signal signal_2;
 	Signal buffer_1;
 	Signal buffer_2;
-	FD  fd;
+	FD fd;
+	FD fd_buffer;
 	InitObject init;
 	Settings set;
 
-	Subchunk subchunk;
+	Subchunk * subchunk;
 	Signal signal_c;
 
 	//metodi (da controllare) 
 	int RUN(DataFlow data_flow_1, DataFlow data_flow_2);
 	int set_signals(DataFlow data_flow_1, DataFlow data_flow_2); 
 	int merge_buffers();
-	int initSubChunks(int subchunk_iterator);
+	int initSubChunks();
 	int processSubChunks(int nthreads);
 	int RunCorrelation(int nthreads, InitObject &init, Signal &new_signal_1, Signal &new_signal_2, FD &new_fd, int i);
 	int getCombinedSignal(); //output: obj CombinedSignal --> che classe?

@@ -35,6 +35,7 @@ int main( int argc, char* argv[]  )
 	vector<double> dt0, d0, d1, d2;
 	read_dynamics(dyn_file, dt0, d0, d1, d2);
 	int seconds = dt0.size(); //s
+	double master_time = dt0[0]; //ora lo definisco qui poi vediamo dove metterlo
 	//read phase poly
 	vector< vector<double> > PLO_1(seconds);
 	vector< vector<double> > PLO_2(seconds);
@@ -87,12 +88,27 @@ int main( int argc, char* argv[]  )
 	init.coding_scheme = {};
 	init.n_iterations = {};		
 	
+	//init FSC
+	FSC myFSC;
+	myFSC.type = standard;
+       	myFSC.ichunk = {};
+	myFSC.signal_1 = {};	
+	myFSC.signal_2 = {};
+	myFSC.buffer_1 = {};
+	myFSC.buffer_2 = {};
+	myFSC.fd = {};
+	myFSC.fd_buffer = {};	
+	myFSC.init = init;
+	myFSC.set = settings;
+	
+	
+	
 	ofstream time_tag_1 ("./time_tag_1.txt");
 	time_tag_1.precision(12);
 
 	
 	//-------------------------------------- cycle con chunks -------------------------------------------------------------------------------
-	for (int i=0; i<chunks; i++)
+	for (int i=0; i<3; i++)
 	{
 		
 		//chunk header 
@@ -197,8 +213,8 @@ int main( int argc, char* argv[]  )
 			//printf("Record riempiti con header e data \n");
 			//
 
-			FD fd;
-			fd.T0.push_back(dt0[current_record]);
+			//FD fd;
+			//fd.T0.push_back(dt0[current_record]);
 			//fd.polynomial.push_back(  )
 
 			//time_tag_1 << record_header_1.timetag0_year <<"    " <<record_header_1.timetag0_doy <<"    " <<record_header_1.timetag0_sod <<"     " <<record_header_1.timetag0_pico << "\n";
@@ -213,15 +229,12 @@ int main( int argc, char* argv[]  )
 		data_flow_1.chunk_header = chunk_header_1;
 		data_flow_2.chunk_header = chunk_header_2;
 		
-		//FSC class
-		FSC myFSC;
-		myFSC.type = standard; 
+		//FSC class update
 		myFSC.ichunk = i;
-		myFSC.init = init;
 		myFSC.set = settings;
 
 
-
+		printf("	- RUN CHUNK %d - 	\n", i);
 		myFSC.RUN(data_flow_1, data_flow_2);	
 
 
