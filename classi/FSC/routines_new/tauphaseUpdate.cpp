@@ -1,0 +1,72 @@
+#include "module_FSC.h"
+
+int Subchunk::tauphaseUpdate()
+{
+	double Fs = signal_1->Fsampling;
+	//cross correlation
+	//time and phase residuals update
+	
+	//standard_deviation
+	complex<float> sigma_1;
+	complex<float> sigma_2;
+	standard_deviation(signal_1->samples, start, end, sigma_1);	
+	standard_deviation(signal_2->samples_rotated, start, end, sigma_2);
+	//printf("sigma_1 = %f, sigma_2 = %f \n", sigma_1, sigma_2);
+
+		
+	//cross_correlation
+	int ampcorr = init->corr_shift;
+	int nt = init->nthreads;
+	vector< complex<float> > CC;
+	vector<int> nc;
+	cross_correlation(nt, ampcorr, signal_1->samples, signal_2->samples_rotated, sigma_1, sigma_2, start, end, CC, nc);
+	
+	vector<float> CCnorm;
+	CCnorm.resize(CC.size());
+	for (int i=0; i<CC.size(); i++)
+	{
+		CCnorm[i] =  sqrt(norm(CC[i]));
+	}
+	
+	
+	 //parabilic fitting del coefficiente di correlazione
+        int ind_max = max_element(CCnorm.begin(), CCnorm.end()) - CCnorm.begin();
+	float CC_max = CCnorm[ind_max];
+	printf("non interpolati -> ind_max = %d, CC_max = %f \n", ind_max, CC_max);
+
+         vector<float> cc_points;
+         vector<int> time_points;
+         vector<int> index;
+         for (int sample=0; sample < CC.size(); sample++)
+         {
+         	if (CCnorm[sample] >= (CC_max/2))
+                {
+                	index.push_back(sample); //indici che rispettano la condizione
+                }
+         }
+         for (int sample=index[0]-1; sample <= index[index.size()-1]+1; sample++)
+         {
+         	cc_points.push_back(CCnorm[sample]);
+                time_points.push_back(nc[sample]);
+         }
+
+	float max_CC;
+	float max_offset;
+	parabolic_fitting(cc_points, time_points, max_CC, max_offset);
+
+	phase_res = atan2( imag(CC[ind_max]), real(CC[ind_max]));
+	delay_res = (double)max_offset/Fs; 
+	
+	set->tau_pre += delay_res;	
+	set->phi_pre += phase_res;	
+
+	printf("max_corr = %f \n", max_CC);
+	printf("delay_res= %e \n", delay_res);
+	printf("phase_res= %e \n", phase_res);
+	printf("delay_res updated= %e \n", set->tau_pre);
+	printf("phase_res updated= %e \n", set->phi_pre);
+		
+		
+	return 0;
+
+}
