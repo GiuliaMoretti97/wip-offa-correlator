@@ -65,13 +65,13 @@ int FSC::merge_buffers()
 	//samples	
 	for (int k=0; k<buffer_length; k++)
 	{
-		buffer_1.samples[k] = signal_1.samples[ signal_1.samples.size() - buffer_length - k ];
+		buffer_1.samples[k] = signal_1.samples[ signal_1.samples.size() - buffer_length + k ];
 	}
 	//printf("buffer 1 sample creato \n");
 
 	for (int k=0; k<(2*buffer_length); k++)
 	{
-		buffer_2.samples[k] = signal_2.samples[ signal_2.samples.size() - (2*buffer_length) - k ];
+		buffer_2.samples[k] = signal_2.samples[ signal_2.samples.size() - (2*buffer_length) + k ];
 	}		
 	
 	//printf("buffer 2 sample creato \n");
@@ -82,7 +82,7 @@ int FSC::merge_buffers()
 		fd_buffer.T0[k] = fd.T0[ fd.T0.size() - buffer_records - k ];
 		for (int j=0; j<3; j++)	
 		{	
-			fd_buffer.polynomial[k][j] = fd.polynomial[ fd.T0.size() - buffer_records - k ][j];
+			fd_buffer.polynomial[k][j] = fd.polynomial[ fd.T0.size() - buffer_records + k ][j];
 
 		}
 	}
@@ -91,18 +91,18 @@ int FSC::merge_buffers()
 	//phase
         for (int k=0; k<buffer_records; k++)
         {
-                buffer_1.phaseLO_T0[k] = signal_1.phaseLO_T0[ signal_1.phaseLO_T0.size() - buffer_records - k ];
+                buffer_1.phaseLO_T0[k] = signal_1.phaseLO_T0[ signal_1.phaseLO_T0.size() - buffer_records + k ];
                 for (int j=0; j<5; j++)
                 {
-                        buffer_1.phaseLO_polynomial[k][j] = signal_1.phaseLO_polynomial[ signal_1.phaseLO_T0.size() - buffer_records - k ][j];
+                        buffer_1.phaseLO_polynomial[k][j] = signal_1.phaseLO_polynomial[ signal_1.phaseLO_T0.size() - buffer_records + k ][j];
                 }
         }       
        	for (int k=0; k<(2*buffer_records); k++)
         {
-                buffer_2.phaseLO_T0[k] = signal_2.phaseLO_T0[ signal_2.phaseLO_T0.size() - (2*buffer_records) - k ];
+                buffer_2.phaseLO_T0[k] = signal_2.phaseLO_T0[ signal_2.phaseLO_T0.size() - (2*buffer_records) + k ];
                 for (int j=0; j<5; j++)
                 {
-                        buffer_2.phaseLO_polynomial[k][j] = signal_2.phaseLO_polynomial[ signal_2.phaseLO_T0.size() - (2*buffer_records) - k ][j];
+                        buffer_2.phaseLO_polynomial[k][j] = signal_2.phaseLO_polynomial[ signal_2.phaseLO_T0.size() - (2*buffer_records) + k ][j];
                 }
 	
         }

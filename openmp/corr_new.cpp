@@ -56,19 +56,19 @@ int main(int argc, char* argv[])
         ifstream I1_file ("../TESTREAL_INPUT/TESTREALDATA_60SEC/stationI_1",ios::binary);
         ifstream Q2_file ("../TESTREAL_INPUT/TESTREALDATA_60SEC/stationQ_2",ios::binary);
         ifstream I2_file ("../TESTREAL_INPUT/TESTREALDATA_60SEC/stationI_2",ios::binary);
-        read_2byte_vect(Q1_file, q1);
+	read_2byte_vect(Q1_file, q1);
         read_2byte_vect(I1_file, i1);
         read_2byte_vect(Q2_file, q2);
         read_2byte_vect(I2_file, i2);
 	
-	/*
+	
 	ofstream sig_ok ("../sig_ok.txt");
-	for (int i=0; i<q1.size(); i++)
+		for (int i=0; i<40000000; i++)
 	{
 		sig_ok <<i1[i] <<"   " <<q1[i] <<"   " <<i2[i] <<"   " <<q2[i] <<"\n";
 	}
 
-	*/
+	
 
 	printf("controllo q1, i1, q2, i2 = %d, %d, %d, %d \n", q1.size(), i1.size(), q2.size(), i2.size());
 
@@ -119,13 +119,13 @@ int main(int argc, char* argv[])
 	ofstream SNR_file ("../output_correlator_new/SNR_file.txt");
 	ofstream CC_file("../output_correlator_new/CC_file.txt");
 	ofstream gain_file("../output_correlator_new/gain_file.txt");
-	//ofstream s2_int ("../output_correlator_new/s2_int.txt");
+	ofstream s2_int ("../output_correlator_new/s2_int.txt");
 	clock_file.precision(16);
 	phase_file.precision(16);
 	CC_file.precision(10);
 	SNR_file.precision(10);
 	gain_file.precision(10);
-	//s2_int.precision(6);
+	s2_int.precision(6);
 	
 
 	clock_file <<"iter" <<"          "  <<"clock_offset" <<"          " <<"error_on_clock_offset (time_cc_max)" <<"\n";
@@ -188,10 +188,10 @@ int main(int argc, char* argv[])
 		// filtro polifase 
 		vector< complex<float> > s2_out;
 		polyphase_filter(cl, now, iter, fc, tot, Fvec, tau_clock, dyn, s2_buffer, s2_out);	
-		//for (sample=0; sample<s2_out.size(); sample++)
-		//{
-		//	s2_int <<" " <<real(s2_out[sample]) <<"     " <<imag(s2_out[sample]) <<"\n";
-		//}
+		for (sample=0; sample<s2_out.size(); sample++)
+		{
+			s2_int <<s2_out[sample] <<"\n";
+		}
 		
 		//printf("filtro polifase fatto %d size = %d \n",iter, s2_out.size());
 

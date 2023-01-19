@@ -1,13 +1,16 @@
 #include "module_FSC.h"
-
+//da controllare
+//
 int Subchunk::computeSNRs()
 {	
-	double fs = signal_1->Fsampling; 
+	double Fs = signal_1->Fsampling;  //Hz
+	double SN0_1 = pow(10, (signal_1->SN0)/10); //Hz
+
 	float P1, P2, Pcomb;	
 	
-	//signal_1.SN0 da capire bene come introdurre questo perche mi manca il giusto input
-	double N01= pow(10, -65.71853736/10); 
-	N1= (double) N01*fs;
+	// *****
+	//double N01= pow(10, -65.71853736/10); 
+	//N1= (double) N01*Fs;
 
 	//autocorrelate samples of the signals corresponding to the subchunk
 	//from start to end
@@ -16,10 +19,16 @@ int Subchunk::computeSNRs()
 	signal_2->autocorrelate(start, end, ac_2);
 	signal_c->autocorrelate(start, end, ac_c);
 
-        //SNR_1        
+	//SNR_1
+	SNR_1 = SN0_1/Fs;
+	N1 = ac_1/(1+SNR_1);
 	P1 = ac_1- N1;
-        amp1=sqrt(P1);
-        SNR_1=P1/N1;
+	amp1 = sqrt(P1);
+        
+	//SNR_1 *****        
+	//P1 = ac_1- N1;
+        //amp1=sqrt(P1);
+        //SNR_1=P1/N1;
                
        	//SNR_2	
 	double aux=SNR_1/(1+SNR_1);
@@ -33,7 +42,6 @@ int Subchunk::computeSNRs()
         Pcomb = ac_c - Ncomb;
         SNR_c = Pcomb/Ncomb;
 	
-
 	printf("*********** info computeSNRs ********** \n");
 	printf("w1 = %f, w2 = %f \n", w1, w2);
 	printf("max_corr = %f \n", maxcorr);

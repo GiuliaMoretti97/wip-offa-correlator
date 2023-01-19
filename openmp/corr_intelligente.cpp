@@ -108,7 +108,31 @@ int main(int argc, char* argv[])
 	printf(" fc = %f \n", fc); 
 	printf("-------------------------------\n");
 	
-		
+	ofstream max_corr ("../output_correlator_new/max_corr.txt"); //max_corr
+	max_corr.precision(8);
+	ofstream delay_res_updated ("../output_correlator_new/delay_res_updated.txt"); //delay_res
+	ofstream phase_res_updated ("../output_correlator_new/phase_res_updated.txt"); //phase_res
+	delay_res_updated.precision(16); 
+	phase_res_updated.precision(16);
+	ofstream snr_1 ("../output_correlator_new/snr_1.txt"); //snrs
+	ofstream snr_2 ("../output_correlator_new/snr_2.txt");
+	ofstream snr_c ("../output_correlator_new/snr_c.txt");
+	ofstream gain_1 ("../output_correlator_new/gain_1.txt"); //gains
+	ofstream gain_2 ("../output_correlator_new/gain_2.txt");
+	snr_1.precision(8);
+	snr_2.precision(8);
+	snr_c.precision(8);
+	gain_1.precision(8);
+	gain_2.precision(8);
+	ofstream clock_offset ("../output_correlator_new/clock_offset.txt"); //offsets
+	ofstream phase_offset ("../output_correlator_new/phase_offset.txt");
+	clock_offset.precision(16);
+	phase_offset.precision(16);
+	ofstream w1_file ("../output_correlator_new/w1_file.txt"); //w
+	ofstream w2_file ("../output_correlator_new/w2_file.txt");
+	w1_file.precision(8);	
+	w2_file.precision(8);	
+
 	//output file creation
 	ofstream clock_file ("../output_correlator_new/clock_file.txt");
 	ofstream phase_file ("../output_correlator_new/phase_file.txt");
@@ -123,13 +147,14 @@ int main(int argc, char* argv[])
 	gain_file.precision(10);
 	s2_int.precision(6);
 	
+	
 
 	clock_file <<"iter" <<"          "  <<"clock_offset" <<"          " <<"error_on_clock_offset (time_cc_max)" <<"\n";
 	phase_file <<"iter" <<"          " <<"phase_offset" <<"          " <<"CC_phase" <<"\n";
 	gain_file <<"iter" <<"          " <<"Gain_1" <<"          " <<"Gain_2" <<"\n";
 	CC_file <<"iter" <<"          " <<"max of cross correlation" <<"          " <<"offset time" <<"\n";
 	SNR_file <<"iter" <<"          "  <<"SNR_1" <<"          " <<"SNR_2" <<"          " <<"SNR_comb" <<"\n";
-
+	
 
 	//ITERATIONS ON SECONDS
 	for (int iter=0; iter < chunks; iter++)
@@ -188,18 +213,19 @@ int main(int argc, char* argv[])
 		// filtro polifase 
 		vector< complex<float> > s2_out;
 		polyphase_filter(cl, now, iter, fc, tot, Fvec, tau_clock, dyn, s2_buffer, s2_out);	
+		
 		for (sample=0; sample<s2_out.size(); sample++)
 		{
 			s2_int <<" " <<real(s2_out[sample]) <<"     " <<imag(s2_out[sample]) <<"\n";
 		}
 		
-		//printf("filtro polifase fatto %d size = %d \n",iter, s2_out.size());
+		printf("filtro polifase fatto %d size = %d \n",iter, s2_out.size());
 
 		//fringe rotation
 		vector< complex<float> > s2_new;
 		fringe_rotation(cl, iter, now, fc, phase_clock, dyn, f0_1, f0_2, ff_1, ff_2, f1_1, f1_2, f2_1, f2_2, f3_1, f3_2, ft0_1, ft0_2, s2_out, s2_new);
 		
-		//printf("fringe rotation fatta %d, size = %d  \n",iter, s2_new.size());
+		printf("fringe rotation fatta %d, size = %d  \n",iter, s2_new.size());
 		
 		/*
 		vector< complex<float> > s1_corr;
@@ -216,7 +242,8 @@ int main(int argc, char* argv[])
 		complex<float> sigma_1, sigma_2;
 		standard_deviation(s1_new, sigma_1);
 		standard_deviation(s2_new, sigma_2);
-		
+		printf("sigma_1 = %f, sigma_2 = %f", sigma_1, sigma_2);
+
 		//cross correlation 
 		vector< complex<float> > CC;
 		vector<float> CCnorm;
@@ -229,12 +256,12 @@ int main(int argc, char* argv[])
 		}
 		
 		//parabilic fitting del coefficiente di correlazione
-		float CC_max=  *max_element(CCnorm.begin(), CCnorm.end());
-		int ind_max = max_element(CCnorm.begin(), CCnorm.end()) - CCnorm.begin();
+		float CC_max=  *max_element(CCnorm.begin(), CCnorm.end());			//max element into the vector
+		int ind_max = max_element(CCnorm.begin(), CCnorm.end()) - CCnorm.begin();	//index corresponding to max element 
 
-		vector<float> cc_points;
-		vector<int> time_points;
-		vector<int> index;
+		vector<float> cc_points;	//points of CC to interpolate 
+		vector<int> time_points;	//corresponding times
+		vector<int> index;		//corresponding index
 		for (sample=0; sample < CC.size(); sample++)
 		{
 			if (CCnorm[sample] >= (CC_max/2))
@@ -248,8 +275,8 @@ int main(int argc, char* argv[])
 			time_points.push_back(nc[sample]);
 		}
 	
-		float max_value;
-		float max_time;
+		float max_value;	//interpolated value
+		float max_time;		//corresponding time in samples unit
 		parabolic_fitting(cc_points, time_points, max_value, max_time);	
 
 		//printf("cross correlation fatta %d, max = %f  \n",iter, max_value);
@@ -286,9 +313,13 @@ int main(int argc, char* argv[])
 		double Ncomb = (pow(w1,2))*N1 + (pow(w2,2))*N2;
 		double Pcomb = ac_comb - Ncomb;
 	        SNR_comb = Pcomb/Ncomb;	
-		//weigths
-		w1=(A1/N1)/((A1/N1)+(A2/N2));
-		w2=(A2/N2)/((A1/N1)+(A2/N2));
+		//weigths update
+		if (iter == 0 || iter == (now*cps + cps -1))
+		{
+			w1=(A1/N1)/((A1/N1)+(A2/N2));
+			w2=(A2/N2)/((A1/N1)+(A2/N2));
+		}
+
 		//gain
 		double Gain1 = SNR_comb/SNR1;
 		double Gain2 = SNR_comb/SNR2;
@@ -307,7 +338,22 @@ int main(int argc, char* argv[])
 				printf(" w1 = %.6f, w2 = %.6f , w1+w2 = %f \n", w1, w2, w1+w2);
 		}
 
+		
+		max_corr <<max_value <<"\n";
+		delay_res_updated <<tau_clock <<"\n";
+		phase_res_updated <<phase_clock <<"\n";
+		snr_1 <<10*log10(SNR1) <<"\n";
+		snr_2 <<10*log10(SNR2) <<"\n";
+		snr_c <<10*log10(SNR_comb) <<"\n";
+		gain_1 <<10*log10(Gain1) <<"\n";
+		gain_2 <<10*log10(Gain2) <<"\n";
+		clock_offset <<max_time/fc <<"\n";
+		phase_offset <<CC_phase <<"\n";
+		w1_file <<w1 <<"\n";
+		w2_file <<w2 <<"\n";
 
+		
+		/*
 		//output files print
 		CC_file <<iter  <<"          " <<max_value <<"           " <<max_time <<"\n"; 
 		SNR_file <<iter <<"          " <<10*log10(SNR1) <<"          " <<10*log10(SNR2) <<"          " <<10*log10(SNR_comb) <<"\n"; 
@@ -315,10 +361,14 @@ int main(int argc, char* argv[])
 		clock_file <<iter <<"          " <<tau_clock <<"          " <<max_time/fc <<"\n";
 		phase_file <<iter <<"          " <<phase_clock <<"          " <<CC_phase <<"\n";
 		//}
+		*/
 
 		
 
 	}
+	
+	ofstream for_next_operation ("../for_next_operation.txt");
+	for_next_operation <<tau_clock <<"\n" <<phase_clock <<"\n" <<w1;
 
 	
 	return 0;

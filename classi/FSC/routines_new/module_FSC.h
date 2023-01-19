@@ -24,6 +24,7 @@
 using namespace std;
 const int sec_per_day = 24*60*60;
 const double day_per_year = 365.25;
+
 // ---------------------------------------------------- PATH to INPUTS files ------------------------------------------------------------------------
 	
 class PATHS
@@ -39,6 +40,21 @@ class PATHS
 		string path_to_pf_file;
 	};
 
+// -------------------------------------------------------- OUTPUT struct (check) -------------------------------------------------------------------
+
+struct outputFSC 
+	{	
+		vector< complex<float> > combined_signal;
+		vector<double> timetag;
+		vector<double> maxCorr;
+		vector<double> PhiRes;
+		vector<double> TauRes;
+		vector<double> SNR_1;
+		vector<double> SNR_2;
+		vector<double> SNR_C;
+
+	};
+
 //--------------------------------------------------------- FUNCTIONS DECLARATIONS -------------------------------------------------------------------
 
 int read_input_path(ifstream& input_path_file, PATHS &paths);
@@ -52,6 +68,7 @@ int cross_correlation(int nthreads, int &ampcorr, vector< complex<float> > &s1, 
 int parabolic_fitting(vector<float> &cc, vector<int> &t, float &max_value, float &max_time);
 int Det3x3 (vector<float> &A, float &Det);
 int max_element(vector<float> &v, float &max, int &max_ind);
+
 
 //---------------------------------------------------------- CLASSES ----------------------------------------------------------------------------------
 
@@ -101,9 +118,10 @@ class Signal{
 	vector< complex<float> > samples_rotated;
 	vector< complex<float> > fft_filtered;
 	vector< complex<float> > samples_stopped;
+	vector<double> Phi;
 	
 	//methods
-	int autocorrelate(vector <complex<float> > &s, double &ac);
+	int autocorrelate(int start, int end, float &ac);
 	int pll();
 	int filter();
 	
@@ -114,15 +132,15 @@ class Signal{
 //subchunk class
 class Subchunk {
 	public:
-	Signal * signal_1;
-       	Signal * signal_2;
-	InitObject * init;
-	Settings * set;
-	double dt_reg;
+	Signal * signal_1;	//ptr
+       	Signal * signal_2; 	//ptr
+	InitObject * init; 	//ptr
+	Settings * set;		//ptr
+	FD * fd;                //ptr
+	double dt_reg; //?
 	int start;
 	int end;
 	int ichunk;
-	FD * fd;
 	bool correlate_TF;
 	bool update_w_TF;
 
@@ -132,7 +150,7 @@ class Subchunk {
 	double delay_res;
 	
 	vector<double> AP_delay;
-	Signal * signal_c;
+	Signal * signal_c;	//ptr 
 	double SNR_1;
 	double SNR_2;
 	double SNR_c;
@@ -145,9 +163,9 @@ class Subchunk {
 	int compute_delay();
 	int timeInterpolation();
 	int fringeRotation();
-	void signalsAlignment();
+	int signalsAlignment();
 	int combination();
-	int tauphaseUpdate(int nthreads);
+	int tauphaseUpdate();
 	int computeSNRs();
 	int weightsUpdate();
 
@@ -171,19 +189,18 @@ class FSC {
 	InitObject init;
 	Settings set;
 
-	Subchunk * subchunk;
+	Subchunk * subchunk; //array of objects Subchunks
 	Signal signal_c;
 
 	//metodi (da controllare) 
-	int RUN(DataFlow data_flow_1, DataFlow data_flow_2);
+	int RUN(DataFlow data_flow_1, DataFlow data_flow_2, DataFlow data_flow_c, vector<MonitorObject> &monitoring);
 	int set_signals(DataFlow data_flow_1, DataFlow data_flow_2); 
 	int merge_buffers();
 	int initSubChunks();
-	int processSubChunks(int nthreads);
+	int processSubChunks();
 	int RunCorrelation(int nthreads, InitObject &init, Signal &new_signal_1, Signal &new_signal_2, FD &new_fd, int i);
-	int getCombinedSignal(); //output: obj CombinedSignal --> che classe?
-	int getMonitor(vector<double> h_SNR1, vector<double> h_SNR2,  vector<double> h_SNRc,  vector<double> h_time_res,  vector<double> h_phase_res,  vector<double> h_maxcorr );
-
+	int getCombinedSignal(DataFlow data_flow_c);
+	int getMonitor(vector<MonitorObject> &monitoring);
 
 };
 

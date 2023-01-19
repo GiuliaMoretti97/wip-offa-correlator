@@ -144,7 +144,7 @@ int main(int argc, char* argv[])
 	printf("-------------------------------\n");
 	
 	//ITERATIONS ON SECONDS
-	for (int iter=0; iter < 120; iter++)
+	for (int iter=0; iter < 100; iter++)
 	{
 		// iter = chunk attuale
 		// now = secondo attuale corrispondente al chunk
@@ -220,7 +220,7 @@ int main(int argc, char* argv[])
 			s2_rot <<s2_new[sample] <<"\n";
 		}
 		
-		
+		/*	
 		//sigma 
 		complex<float> sigma_1, sigma_2;
 		standard_deviation(s1_new, sigma_1);
@@ -331,8 +331,8 @@ int main(int argc, char* argv[])
 		clock_file <<iter <<"          " <<tau_clock <<"          " <<max_time/fc <<"\n";
 		phase_file <<iter <<"          " <<phase_clock <<"          " <<CC_phase <<"\n";
 		//}
-
 		
+		*/
 
 	}
 

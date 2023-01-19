@@ -9,16 +9,22 @@ int Subchunk::combination()
 	
 	//OpenMP use
         omp_set_num_threads(init->nthreads);
-
-	#pragma omp parallel for
-	for (int samp=start; samp<end; samp++)
+	
+	#pragma omp parallel
 	{
-		complex<float> s1 = signal_1->samples[samp];
-		complex<float> s2 = signal_2->samples_rotated[samp];
-		float w1 = float(w1);
-		float w2 = float(w2);
 		
+		//float w1a = float(set->w1_pre);
+		//float w2a = float(set->w2_pre);
+		
+		float w1a = float(w1);
+		float w2a = float(w2);
+	
+		#pragma omp parallel for
+		for (int samp=start; samp<end; samp++)
+		{
 
+			signal_c->samples[samp] = w1a*(signal_1->samples[samp])  + w2a*(signal_2->samples_rotated[samp]);	
+		}	
 	}
 	
 	

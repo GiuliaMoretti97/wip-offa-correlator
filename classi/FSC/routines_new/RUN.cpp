@@ -1,7 +1,23 @@
 #include "module_FSC.h"
 
-int FSC::RUN(DataFlow data_flow_1, DataFlow data_flow_2)
+int FSC::RUN(DataFlow data_flow_1, DataFlow data_flow_2, DataFlow data_flow_c, vector<MonitorObject> &monitoring)
 {	
+	//inizialize output files 
+	ofstream s_interpolated ("./s_interpolated.txt");
+	ofstream s_rotated ("./s_rotated.txt");
+	ofstream s_combined ("./s_combined.txt");
+	ofstream chunk_d ("./chunk_delay.txt");
+	ofstream phi_check ("./phi_check.txt");
+	ofstream monitor ("./monitor.txt");
+	ofstream weights ("./weights.txt");
+	s_interpolated.precision(10);
+	s_rotated.precision(10);
+	s_combined.precision(10);
+	chunk_d.precision(16);
+	phi_check.precision(16);
+	monitor.precision(16);
+	weights.precision(8);
+	
 	//set signals according to chunks
 	set_signals(data_flow_1, data_flow_2);
 	printf("--- set signals done ---\n");
@@ -9,14 +25,18 @@ int FSC::RUN(DataFlow data_flow_1, DataFlow data_flow_2)
 	printf("signal 1 T0 = %.10f, signal 2 T0 = %.10f \n", signal_1.T0, signal_2.T0);
 	
 	//merge buffers and update buffers for next step
-	merge_buffers(); //merge and update
+	merge_buffers();
 	printf("--- merge buffer done ---\n");
 	printf("signal_1 + buffer sample size = %d, signal 2 + buffer  sample size = %d \n", signal_1.samples.size(), signal_2.samples.size());
 	printf("fd records + buffer size = %d \n", fd.T0.size());
 	printf("phase records + buffer size = %d , %d \n", signal_1.phaseLO_T0.size(), signal_2.phaseLO_T0.size());
         printf("corr_time = %f s \n", init.corr_time);
 	
-	//--------------------------------- non necessario qui ------------------------------------------------------	
+	//----------------------------------------------------------------------------------------------------------------------
+	//	Subchunk logic ////////////////////////////////////////////////////////////
+		
+	double Fs = signal_1.Fsampling;
+
 	//set START and END of the entire process (on the chunk)
 	int START, STOP;
 	STOP = signal_1.samples.size() - int(init.buffer_time*signal_1.Fsampling);
@@ -42,7 +62,7 @@ int FSC::RUN(DataFlow data_flow_1, DataFlow data_flow_2)
 		minimum_subchunk = process_length;
 	}
 	int num_subchunks = process_length/minimum_subchunk;
-	printf("new subchunk length = %d\n", minimum_subchunk);
+	printf("new computed subchunk length = %d\n", minimum_subchunk);
 
 	//-------------------------------------------------------------------------------------------------------------------------
 	
@@ -51,8 +71,69 @@ int FSC::RUN(DataFlow data_flow_1, DataFlow data_flow_2)
 	printf("--- init Sub Chunks done ---\n");
 	printf("list of %d subchunks of %d length inizialized into FSC class\n", num_subchunks, minimum_subchunk);
 	
-	//process sub chunks
-	processSubChunks(1);
+	//inizialize processSuchunk outputs
+	signal_2.samples_interpolated.resize(signal_1.samples.size());	//dove non processa mette zeri
+	signal_2.samples_rotated.resize(signal_1.samples.size());	//dove non processa mette zeri
+	signal_1.Phi.resize(signal_1.samples.size());			//dove non processa mette zeri
+	signal_2.Phi.resize(signal_1.samples.size());			//dove non processa mette zeri
+	signal_c.samples.resize(signal_1.samples.size());		//dove non processa mette zeri
+	
+	//processSubChunks
+	processSubChunks();
+	printf("--- process sub chunks done ---\n");
+
+	//getCombinedSignal
+	getCombinedSignal(data_flow_c);
+	printf("--- get Combined signal done ---\n");
+	
+	//getMonitor
+	monitoring.resize(num_subchunks);
+	getMonitor(monitoring);
+	cout <<"prova in RUN --> " <<monitoring[1].maxcorr <<endl; //legge bene
+	printf("--- get Monitor done ---\n");
+	
+	//	 Check files and variables  //////////////////////////////////////////////////////////////////////////////
+	//not processed samples are set to zero
+	
+	/*	
+	if (ichunk == 0) //check the chunk you want 
+	{
+		vector<double> chunk_delay;
+		vector<int> int_delay;
+		vector<double> frac_delay;
+		chunk_delay.resize(signal_1.samples.size());			
+		int_delay.resize(signal_1.samples.size());			
+		frac_delay.resize(signal_1.samples.size());			
+	
+		for (int sub_iter = 0; sub_iter<num_subchunks; sub_iter++)
+		{
+			//monitor file
+			//monitor << monitoring[sub_iter].maxcorr <<"          " <<monitoring[sub_iter].res_delay <<"          " <<monitoring[sub_iter].res_phase  <<"          " <<10*log10(monitoring[sub_iter].SNR_1) <<"          " <<10*log10(monitoring[sub_iter].SNR_2) <<"          " <<10*log10(monitoring[sub_iter].SNR_c)   <<endl;
+			
+			//weights file
+			//weights <<subchunk[sub_iter].w1 <<"          " <<subchunk[sub_iter].w2 <<endl;
+
+			//usefull arrays
+			for (int ind= subchunk[sub_iter].start; ind<subchunk[sub_iter].end; ind++)
+			{
+				chunk_delay[ind] = subchunk[sub_iter].AP_delay[ind-subchunk[sub_iter].start];
+				int_delay[ind] = floor((double)chunk_delay[ind]*Fs);
+				frac_delay[ind] = (double)chunk_delay[ind]*Fs - double(int_delay[ind]);
+			}
+		}
+
+		for (int ind=0; ind<signal_1.samples.size(); ind++)
+
+		{
+			s_interpolated<<signal_2.samples[ind+8000000] <<"          " <<signal_2.samples_interpolated[ind] <<endl;
+			//chunk_d <<floor(double(ind)/Fs)+ fd.T0[0]  <<"     "   <<chunk_delay[ind] <<"          " <<int_delay[ind] <<"          " <<frac_delay[ind] <<"          " <<frac_delay[ind]*128 <<endl;
+			s_rotated <<signal_2.samples_rotated[ind]  <<endl;
+			//s_combined <<signal_c.samples[ind]  <<endl;
+			
+			phi_check<<signal_1.Phi[ind] <<"          " <<signal_2.Phi[ind] <<"          "  <<(signal_2.Phi[ind]-signal_1.Phi[ind]) <<endl;
+		}
+	}
+	*/
 
 	return 0;
 

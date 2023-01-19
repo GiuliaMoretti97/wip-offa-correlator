@@ -50,21 +50,23 @@ int fringe_rotation(int cl, int iter, int now, double fc, double phase_clock, ve
 			//printf( " %d, %d, %f \n", sample,  index, t+delay );
 			//printf(" coeff = %f, %f, %f, %f, %f \n", f0_2[index], f1_2[index], f2_2[index], f3_2[index], ft_2[index]);
 			//printf(" f1_1 = %f \n", f1_1[now]);
-			//printf(" t-ft1 = %e \n", t-ft_1[now]);
+			printf(" t-ft1 = %e \n", t-ft_1[now]);
 
 		//double time1=t-ft_1[now];
 		//double time2=t+tau-ft_2[index];
 
 		//printf(" iter = %d, ff_1 = %f , ff_2 = %f \n", iter, ff_1[now], ff_2[index]);
-		double phi_1 = (double)(ff_1[now]*t) + (double)(f0_1[now] + f1_1[now]*(t-ft_1[now]) + f2_1[now]*pow((t-ft_1[now]),2) + f3_1[now]*pow((t-ft_1[now]),3));
+		long double phi_1 = (long double)(ff_1[now]*t) + (double)(f0_1[now] + f1_1[now]*(t-ft_1[now]) + f2_1[now]*pow((t-ft_1[now]),2) + f3_1[now]*pow((t-ft_1[now]),3));
 			
-		double phi_2 = (double)(ff_2[index]*(t+tau))  + (double)(f0_2[index] + f1_2[index]*(t+tau-ft_2[index]) + f2_2[index]*pow((t+tau-ft_2[index]),2) + f3_2[index]*pow((t+tau-ft_2[index]),3));
+		long double phi_2 = (long double)(ff_2[index]*(t+tau))  + (double)(f0_2[index] + f1_2[index]*(t+tau-ft_2[index]) + f2_2[index]*pow((t+tau-ft_2[index]),2) + f3_2[index]*pow((t+tau-ft_2[index]),3));
 		//printf( " %f, %f %.9e \n", phi_1,  phi_2, t+tau-ft_2[index] );
 
-		double delta_phi = (double) 2.0*pi*(phi_2-phi_1) +  phase_clock;
-
-		//printf("%.10f          %.10f \n", phi_1, phi_2);
-
+		long double delta_phi = (long double) 2.0*pi*(phi_2-phi_1) +  (double)phase_clock;
+		
+		if (sample == 8000000)
+		{
+			printf("%.10f          %.10f \n", phi_1, phi_2);
+		}
 
 		s_rot[sample] = s[sample]*complex<float>(exp(i*delta_phi));
 			

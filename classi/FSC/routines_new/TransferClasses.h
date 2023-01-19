@@ -25,7 +25,7 @@ class InitObject {
 	double tracking_bw;
 	short int coding_scheme; //
 	int n_iterations;	
-
+	int nthreads; //OpenMp
 };
 
 //MonitorObject
@@ -53,7 +53,7 @@ class MonitorObject {
 //Record Data
 class RecordData {
 	public:
-	vector<int> samples;
+	vector<float> samples;
 };
 
 //RecordHeader

@@ -1,8 +1,8 @@
 #include "module_FSC.h"
 
-int FSC::processSubChunks(int nthreads)
+int FSC::processSubChunks()
 {
-	
+	// ---- initial usefull variables ----------------------------------------------------------------------
 	int START, STOP;
         STOP = signal_1.samples.size() - int(init.buffer_time*signal_1.Fsampling);
         if (ichunk == 0)
@@ -16,13 +16,23 @@ int FSC::processSubChunks(int nthreads)
         int process_length = STOP - START;
 	int subchunk_length = subchunk[0].end - subchunk[0].start; //the difference is always the same
 	int num_subchunks = process_length/subchunk_length; 
-	//cout << "......" <<subchunk_length <<endl;
+
+
+
+	//-------------------------------------------------------------------------------------------------------
+	//cycle on subchunks ------------------------------------------------------------------------------
 	
 	for (int sub_iter=0; sub_iter<num_subchunks; sub_iter++)
 	{	
+		
+		printf(" >>>>>>>>>>>>>>>>>>>>>>>>>> processig subchunk %d \n", sub_iter);	
+		//printf(" start = %d end = %d \n", subchunk[sub_iter].start, subchunk[sub_iter].end);
+		
 		// time alignment
 		subchunk[sub_iter].signalsAlignment();
-		
+		printf("... signals alignemnt with AP_delay done \n");
+
+		/*	
 		//filtered type
 		if (type = filtered)
 		{	
@@ -37,26 +47,49 @@ int FSC::processSubChunks(int nthreads)
                 	}
 			
 		}
-
+		*/
+		
+			
 		//standard type
-		if (type = standard)
+		if (type == standard)
 		{
-			//subchunk[sub_iter].tauphaseUpdate(nthreads);
+			//tau and phase update (cross correlation)
+			if (subchunk[sub_iter].correlate_TF)
+			{	
+				subchunk[sub_iter].tauphaseUpdate();
+				printf("... tau and phase update done \n");
+			}
+
+			if (sub_iter < num_subchunks -1)
+			{
+				subchunk[sub_iter+1].delay_res = subchunk[sub_iter].delay_res;	
+				subchunk[sub_iter+1].phase_res = subchunk[sub_iter].phase_res;	
+			}
 		}
 
 
                 //combine
-                //subchunk[sub_iter].combination();
-
+                subchunk[sub_iter].combination();
+		printf("... combination done \n");
+		
 		
 		//compute SNR
-		//subchunk[sub_iter].computeSNRs();
+		subchunk[sub_iter].computeSNRs();
+		printf("... compute SNRs done \n");
 		
-		//is it time to update weights?
+		//update weights
 		if (subchunk[sub_iter].update_w_TF)
 		{
-			//subchunk[sub_iter].weightsUpdate();
+			subchunk[sub_iter].weightsUpdate();
+			printf("... weights updated \n");
 		}
+		if (sub_iter < num_subchunks -1)
+		{
+			subchunk[sub_iter+1].w1 = subchunk[sub_iter].w1;
+			subchunk[sub_iter+1].w2 = subchunk[sub_iter].w2;
+		}
+
+				
 
 
 	}

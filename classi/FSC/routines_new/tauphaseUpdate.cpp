@@ -54,17 +54,20 @@ int Subchunk::tauphaseUpdate()
 	float max_offset;
 	parabolic_fitting(cc_points, time_points, max_CC, max_offset);
 
-	phase_res = atan2( imag(CC[ind_max]), real(CC[ind_max]));
-	delay_res = (double)max_offset/Fs; 
-	
-	set->tau_pre += delay_res;	
-	set->phi_pre += phase_res;	
+	phase_res += atan2( imag(CC[ind_max]), real(CC[ind_max]));
+	delay_res += (double)max_offset/Fs; 
+	maxcorr = max_CC;
+
+	set->tau_pre = delay_res;	
+	set->phi_pre = phase_res;	
+	//set->tau_pre += atan2( imag(CC[ind_max]), real(CC[ind_max]));
+	//set->phi_pre += (double)max_offset/Fs;
 
 	printf("max_corr = %f \n", max_CC);
 	printf("delay_res= %e \n", delay_res);
 	printf("phase_res= %e \n", phase_res);
-	printf("delay_res updated= %e \n", set->tau_pre);
-	printf("phase_res updated= %e \n", set->phi_pre);
+	printf("delay_res updated into set = %e \n", set->tau_pre);
+	printf("phase_res updated into set = %e \n", set->phi_pre);
 		
 		
 	return 0;

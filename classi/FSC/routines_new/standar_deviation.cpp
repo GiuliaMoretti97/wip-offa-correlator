@@ -4,15 +4,15 @@ int standard_deviation( vector< complex<float> >  &v, int start, int end, comple
 {
         float real_sos = 0;
         float imag_sos = 0;
-	int L = end-start+1;
+	int L = end-start;
         #pragma omp parallel for reduction(+:real_sos, imag_sos)
-        for (int sample=start; sample<=end; sample++)
+        for (int sample=start; sample<end; sample++)
         {
                  real_sos+= pow(real(v[sample]),2);
                  imag_sos+= pow(imag(v[sample]),2);
         }
-        float real_sigma = sqrt(real_sos/L);
-        float imag_sigma = sqrt(imag_sos/L);
+        float real_sigma = sqrt(real_sos/double(L));
+        float imag_sigma = sqrt(imag_sos/double(L));
         sigma = complex<float>(real_sigma, imag_sigma);
 
 

@@ -147,7 +147,7 @@ int main(int argc, char* argv[])
 		}
 		
 		//campioni totali da mandare dentro il filtro
-		int first = iter*cl - plus;  
+		int first = fc;  
 		int last = first + tot + plus + plus  -1 ;
 		printf("first = %d, last = %d \n", first, last);
 

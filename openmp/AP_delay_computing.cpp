@@ -62,7 +62,7 @@ int main()
 	}
 
 
-	int tot_sec = 5;
+	int tot_sec = 10;
 	double fs = 8000000;
 	int tot_samples = tot_sec*fs;
 	double t0 = dt0[0];
@@ -95,6 +95,7 @@ int main()
 
 
 	omp_set_num_threads(16);
+	
 
 	#pragma omp parallel for 
 	for (int ind = 0; ind<tot_samples; ind++)
@@ -118,7 +119,7 @@ int main()
 	vector< complex<float> > s2_int;
 	s2_int.resize(tot_samples);
 	//polyphase filter on 3seconds of data
-	for (int ind = 8000000; ind<(tot_samples-8000000); ind++)
+	for (int ind = 32000000; ind<(tot_samples-8000000); ind++)
 	{
                 if ( abs(frac_delay[ind]) >=  numeric_limits<double>::epsilon() )
                 {
@@ -184,11 +185,11 @@ int main()
 	{ 
 		 check_delay_file <<now[ind] <<"   "<<delay[ind] <<"          " <<int_delay[ind] <<"          " <<frac_delay[ind] <<"          " <<frac_delay[ind]*128 <<endl;
 	
-		s2_int_check <<s2_int[ind] <<endl;
+		s2_int_check<<s2[ind] <<"      " <<s2_int[ind] <<endl;
 
-		phi_check <<phi_1[ind] <<"          " <<phi_2[ind] <<"          " <<(phi_2[ind] - phi_1[ind])  <<endl;
+		//phi_check <<phi_1[ind] <<"          " <<phi_2[ind] <<"          " <<(phi_2[ind] - phi_1[ind])  <<endl;
 
-		s2_rot_check <<s2_rot[ind] <<endl;
+		//s2_rot_check <<s2_rot[ind] <<endl;
 	
 	}	
 	check_delay_file.close();

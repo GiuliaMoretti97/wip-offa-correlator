@@ -19,3 +19,9 @@ openmp/s2diff
 openmp/help_prove
 openmp/output_exomar
 openmp/output_exomars
+openmp/check_delay_file
+openmp/correlator_for_testing
+openmp/phi_check_file
+openmp/s2_int_check_file
+openmp/s2_rot_check_file
+openmp/subroutines_for_testing
