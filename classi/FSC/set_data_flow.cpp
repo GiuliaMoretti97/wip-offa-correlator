@@ -251,7 +251,8 @@ int main( int argc, char* argv[]  )
 		DataFlow data_flow_1;
 		DataFlow data_flow_2;
 		DataFlow data_flow_c;
-		vector<MonitorObject> monitoring;
+		//vector<MonitorObject> monitoring;
+		MonitorObject * monitoring;
 
 		data_flow_1.records = record_1;	
 		data_flow_2.records = record_2;	

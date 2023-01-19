@@ -193,14 +193,14 @@ class FSC {
 	Signal signal_c;
 
 	//metodi (da controllare) 
-	int RUN(DataFlow data_flow_1, DataFlow data_flow_2, DataFlow data_flow_c, vector<MonitorObject> &monitoring);
+	int RUN(DataFlow data_flow_1, DataFlow data_flow_2, DataFlow data_flow_c, MonitorObject *&monitoring);
 	int set_signals(DataFlow data_flow_1, DataFlow data_flow_2); 
 	int merge_buffers();
 	int initSubChunks();
 	int processSubChunks();
 	int RunCorrelation(int nthreads, InitObject &init, Signal &new_signal_1, Signal &new_signal_2, FD &new_fd, int i);
 	int getCombinedSignal(DataFlow data_flow_c);
-	int getMonitor(vector<MonitorObject> &monitoring);
+	int getMonitor(MonitorObject *monitoring);
 
 };
 

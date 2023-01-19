@@ -1,6 +1,6 @@
 #include "module_FSC.h"
 
-int FSC::getMonitor(vector<MonitorObject> &monitoring)
+int FSC::getMonitor(MonitorObject * monitoring)
 {
 	// ---- initial usefull variables ----------------------------------------------------------------------
 	int START, STOP;

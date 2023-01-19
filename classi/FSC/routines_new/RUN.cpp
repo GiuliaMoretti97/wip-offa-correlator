@@ -1,6 +1,6 @@
 #include "module_FSC.h"
 
-int FSC::RUN(DataFlow data_flow_1, DataFlow data_flow_2, DataFlow data_flow_c, vector<MonitorObject> &monitoring)
+int FSC::RUN(DataFlow data_flow_1, DataFlow data_flow_2, DataFlow data_flow_c, MonitorObject *&monitoring)
 {	
 	//inizialize output files 
 	ofstream s_interpolated ("./s_interpolated.txt");
@@ -87,11 +87,14 @@ int FSC::RUN(DataFlow data_flow_1, DataFlow data_flow_2, DataFlow data_flow_c, v
 	printf("--- get Combined signal done ---\n");
 	
 	//getMonitor
-	monitoring.resize(num_subchunks);
-	getMonitor(monitoring);
-	cout <<"prova in RUN --> " <<monitoring[1].maxcorr <<endl; //legge bene
-	printf("--- get Monitor done ---\n");
+	//monitoring.resize(num_subchunks);
+	MonitorObject *tm = new MonitorObject[num_subchunks];
 	
+	getMonitor(tm);
+	cout <<"prova in RUN --> " <<tm[1].maxcorr <<endl; //legge bene
+	printf("--- get Monitor done ---\n");
+	monitoring = tm;
+
 	//	 Check files and variables  //////////////////////////////////////////////////////////////////////////////
 	//not processed samples are set to zero
 	
