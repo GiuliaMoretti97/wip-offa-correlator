@@ -22,6 +22,9 @@ int read_polyphase_filter_matrix(ifstream& PF_data, vector<float> &Fvec)
                         ss_line.clear();
                 }
         }
+
+	PF_data.close();
+
 return 0;
 }
 

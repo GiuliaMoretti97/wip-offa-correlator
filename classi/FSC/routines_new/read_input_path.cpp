@@ -32,6 +32,8 @@ int read_input_path (ifstream& input_paths, PATHS &paths)
 		
 	}
 
+	input_paths.close();
+
 	return 0;
 
 

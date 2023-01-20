@@ -21,6 +21,9 @@ int read_2byte_vect(ifstream& input_file, vector<int> &v)
                 {
                         printf("Input file non aperto \n");
                 }
+
+	input_file.close();
+
         return 0;
 }
 

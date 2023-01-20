@@ -35,6 +35,8 @@ int read_dynamics(ifstream& dynamics_file, vector<double> &dt0, vector<double> &
         {
                 printf("dynamics file NON aperto \n");
         }
+
+	dynamics_file.close();
 	
 	return 0;
 }

@@ -37,5 +37,8 @@ int read_phase(ifstream& phase_file, vector<double> &LOt0, vector< vector<double
 		else
 			printf("phase file not open \n");
 	
+	
+	phase_file.close();	
+		
 	return 0;
 }
