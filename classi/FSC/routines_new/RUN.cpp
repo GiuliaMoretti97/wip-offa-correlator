@@ -50,8 +50,6 @@ int FSC::RUN(DataFlow data_flow_1, DataFlow data_flow_2, DataFlow data_flow_c, M
 	}
 	int process_length = STOP - START;
 	int minimum_subchunk = ceil(init.corr_time*signal_1.Fsampling);
-	printf("START = %d, STOP = %d, process length = %d \n", START, STOP, process_length);
-	printf("minimum subchunk length = %d \n", minimum_subchunk);
 	//algoritmo da controllare
 	while ((double(process_length)/double(minimum_subchunk)) - floor(double(process_length)/double(minimum_subchunk)) != 0)
 	{
@@ -62,7 +60,6 @@ int FSC::RUN(DataFlow data_flow_1, DataFlow data_flow_2, DataFlow data_flow_c, M
 		minimum_subchunk = process_length;
 	}
 	int num_subchunks = process_length/minimum_subchunk;
-	printf("new computed subchunk length = %d\n", minimum_subchunk);
 
 	//-------------------------------------------------------------------------------------------------------------------------
 	
@@ -85,15 +82,18 @@ int FSC::RUN(DataFlow data_flow_1, DataFlow data_flow_2, DataFlow data_flow_c, M
 	//getCombinedSignal
 	getCombinedSignal(data_flow_c);
 	printf("--- get Combined signal done ---\n");
-	
+
+
 	//getMonitor
 	//monitoring.resize(num_subchunks);
-	MonitorObject *tm = new MonitorObject[num_subchunks];
-	
+	//MonitorObject *tm = new MonitorObject[num_subchunks];
+	MonitorObject *tm = (MonitorObject*) malloc(sizeof(MonitorObject)*num_subchunks);
 	getMonitor(tm);
 	cout <<"prova in RUN --> " <<tm[1].maxcorr <<endl; //legge bene
+	//update time_tag of monitoring	
 	printf("--- get Monitor done ---\n");
 	monitoring = tm;
+	free(tm);
 
 	//	 Check files and variables  //////////////////////////////////////////////////////////////////////////////
 	//not processed samples are set to zero

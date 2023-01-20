@@ -8,7 +8,7 @@ int Subchunk::fringeRotation()
 	double Fs = signal_1->Fsampling;
 	
 	//OpenMP use
-	omp_set_num_threads(init->nthreads);
+	omp_set_num_threads(nthreads);
 		
 	int buffer_offset; 
 	if (ichunk == 0)

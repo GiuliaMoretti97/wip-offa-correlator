@@ -85,9 +85,10 @@ int FSC::initSubChunks()
 	
 
 		//delay and phase res
-		subchunk[0].delay_res = set.tau_pre; 	//zero		
-		subchunk[0].phase_res = set.phi_pre;	//zero
-		subchunk[0].w1 = set.w1_pre;
+		//allocated only for first subchunk and then updated
+		subchunk[0].delay_res = set.tau_pre; 			
+		subchunk[0].phase_res = set.phi_pre;	
+		subchunk[0].w1 = set.w1_pre;		
 		subchunk[0].w2 = set.w2_pre;
 
 	return 0;

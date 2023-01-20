@@ -22,7 +22,7 @@ int Subchunk::timeInterpolation()
 	//polyphase filter	
 	
 	//OpenMP use
-        omp_set_num_threads(init->nthreads);
+        omp_set_num_threads(nthreads);
 	#pragma omp parallel for
 	for (int samp=start; samp<end; samp++)
 	{

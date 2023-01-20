@@ -25,7 +25,6 @@ class InitObject {
 	double tracking_bw;
 	short int coding_scheme; //
 	int n_iterations;	
-	int nthreads; //OpenMp
 };
 
 //MonitorObject
@@ -34,7 +33,7 @@ class MonitorObject {
 	short int timetag_year;
 	short int timetag_doy;
 	int timetag_sod;
-	long int timetag_pico;
+	double timetag_pico;
 	double maxcorr;
 	double res_phase;
 	double res_delay;

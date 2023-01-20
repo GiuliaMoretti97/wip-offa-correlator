@@ -1,12 +1,6 @@
 // i nomi delle classi iniziano con la maiuscola
 //
-// da definire: 
-// 	enum station (SIgnal)
-//	enum modulation_scheme (Signal)
-//	enum FSCtyppe (FSC)
-//	class fd (?)
-//
-//
+
 #include <iostream>
 #include <cmath>
 #include <fstream>
@@ -22,8 +16,10 @@
 #include <stdlib.h> 
 #include "TransferClasses.h"
 using namespace std;
+
 const int sec_per_day = 24*60*60;
 const double day_per_year = 365.25;
+const int nthreads = 16;
 
 // ---------------------------------------------------- PATH to INPUTS files ------------------------------------------------------------------------
 	

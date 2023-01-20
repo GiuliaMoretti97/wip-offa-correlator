@@ -15,6 +15,7 @@ int FSC::getCombinedSignal(DataFlow data_flow_c)
         {
                 START = 0;
         }
+	int process_length = STOP - START;
 
 	//-----------------------------------------------------------------------------------------------------
 	

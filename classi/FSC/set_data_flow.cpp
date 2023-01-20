@@ -1,15 +1,11 @@
 #include "module_FSC.h" 
 
-int nt;			//number of threads for OpenMP 
 int fs = 8000000;       //sampling frequency Hz
 int secpc = 5;          //seconds per chunk
 
-// Main Input Arg: nt
 
-int main( int argc, char* argv[]  )
+int main( )
 {	
-	//OpenMP
-	nt = atoi(argv[1]);
 		
 	//------------------------------------------------ reading input files -------------------------------------------------------------- 
 	
@@ -95,7 +91,6 @@ int main( int argc, char* argv[]  )
 	init.tracking_bw = {};
 	init.coding_scheme = {};
 	init.n_iterations = {};	
-	init.nthreads = nt;	
 	
 	//init FSC
 	FSC myFSC;
@@ -247,11 +242,44 @@ int main( int argc, char* argv[]  )
 		}
 		//-------------------------------------------------------------------------------------------------------------------------------------
 		//creato un data_flow per ognuno dei due segnali di un numero di records definito
+	
+		//START and END in the chunk
+        	int START, STOP;
+		int process_length;
+        	if (i == 0)
+        	{
+                	START = int(init.buffer_time*fs); //can not process first part
+			process_length = spc - 2*int(init.buffer_time*fs);
+        	}
+        	else
+        	{
+                	START = 0;
+			process_length = spc - int(init.buffer_time*fs);
+        	}
+		STOP = START + process_length;
+		//combute subchunk length starting from the correlation time
+		int minimum_subchunk = ceil(init.corr_time*fs);
+		printf("START = %d, STOP = %d, process length = %d \n", START, STOP, process_length);
+		printf("minimum subchunk length = %d \n", minimum_subchunk);
+		//algoritmo da controllare
+		while ((double(process_length)/double(minimum_subchunk)) - floor(double(process_length)/double(minimum_subchunk)) != 0)
+		{
+			minimum_subchunk++;
+		}
+		if (minimum_subchunk > process_length)
+		{
+			minimum_subchunk = process_length;
+		}
+        	int subchunk_length =  minimum_subchunk;
+		int num_subchunks = process_length/subchunk_length;
+		
+		//-----------------------------------------------------------------------------------------------------------------------------------
 
 		DataFlow data_flow_1;
 		DataFlow data_flow_2;
 		DataFlow data_flow_c;
 		//vector<MonitorObject> monitoring;
+		//MonitorObject monitoring[num_subchunks];
 		MonitorObject * monitoring;
 
 		data_flow_1.records = record_1;	
@@ -265,24 +293,12 @@ int main( int argc, char* argv[]  )
 		myFSC.ichunk = i;
 		
 		// ---------------------------------------------------- FSC RUN --------------------------------------------------------------------------
+	
 		printf("	- RUN CHUNK %d - 	\n", i);
 		myFSC.RUN(data_flow_1, data_flow_2, data_flow_c, monitoring);
-		
+
 		// --------------------------------------------- update total output variable -----------------------------------------------------------
 
-		//START and END
-        	int START, STOP;
-        	STOP = myFSC.signal_1.samples.size() - int(init.buffer_time*myFSC.signal_1.Fsampling);
-        	if (myFSC.ichunk == 0)
-        	{
-                	START = int(init.buffer_time*myFSC.signal_1.Fsampling); //can not process first part
-        	}
-        	else
-        	{
-                	START = 0;
-        	}
-		int subchunk_length = myFSC.subchunk[0].end - myFSC.subchunk[0].start; //the difference is always the same
-        	int num_subchunks = (STOP-START)/subchunk_length;
 		//fill the combined signal
 		for (int samp=START; samp<STOP; samp++)
 		{
@@ -290,14 +306,15 @@ int main( int argc, char* argv[]  )
 		}
 		printf("global combined signal filled \n");
 		
-		cout<< "prova sui subchunk fuori --> " <<myFSC.subchunk[1].maxcorr <<endl; //legge bene
 
-		cout<<"provaaa fouri -> " << monitoring[1].maxcorr <<endl; //segmentation fault???
+		cout<<"provaaa fouri -> " << monitoring[1].timetag_pico  <<endl; 
 
 		
 		//fill the subchunk level output (from monitoring)
 		for (int sub_iter=0; sub_iter<num_subchunks; sub_iter++)
 		{
+
+			myOutFSC.timetag.push_back(myFSC.fd.T0[0] + double(START)/fs + (double(sub_iter)*double(subchunk_length)/fs));
 			myOutFSC.maxCorr.push_back(monitoring[sub_iter].maxcorr);
 			myOutFSC.PhiRes.push_back(monitoring[sub_iter].res_phase);
 			myOutFSC.TauRes.push_back(monitoring[sub_iter].res_delay);
@@ -311,7 +328,26 @@ int main( int argc, char* argv[]  )
 		printf("................ END \n");
 
 	}	
-
+	
+	//output files.bin	
+	fstream timetag_file ("./output_files/timetag_file.bin", ios::out | ios::binary);	//s
+	fstream maxcorr_file ("./output_files/maxcorr_file.bin",ios::out | ios::binary);	//
+	fstream PhiRes_file ("./output_files/PhiRes_file.bin",ios::out | ios::binary);		//rad
+	fstream TauRes_file ("./output_files/TauRes_file.bin",ios::out | ios::binary);		//s
+	fstream SNR1_file ("./output_files/SNR1_file.bin",ios::out | ios::binary);		//dB
+	fstream SNR2_file ("./output_files/SNR2_file.bin",ios::out | ios::binary);		//dB
+	fstream SNRC_file ("./output_files/SNRC_file.bin",ios::out | ios::binary);		//dB
+	
+	timetag_file.write((char*)&myOutFSC.timetag[0], myOutFSC.timetag.size()*sizeof(myOutFSC.timetag) );
+	maxcorr_file.write((char*)&myOutFSC.maxCorr[0], myOutFSC.maxCorr.size()*sizeof(myOutFSC.maxCorr) );
+	PhiRes_file.write((char*)&myOutFSC.PhiRes[0], myOutFSC.PhiRes.size()*sizeof(myOutFSC.PhiRes) );
+	TauRes_file.write((char*)&myOutFSC.TauRes[0], myOutFSC.TauRes.size()*sizeof(myOutFSC.TauRes) );
+	SNR1_file.write((char*)&myOutFSC.SNR_1[0], myOutFSC.SNR_1.size()*sizeof(myOutFSC.SNR_1) );
+	SNR2_file.write((char*)&myOutFSC.SNR_2[0], myOutFSC.SNR_2.size()*sizeof(myOutFSC.SNR_2) );
+	SNR2_file.write((char*)&myOutFSC.SNR_C[0], myOutFSC.SNR_C.size()*sizeof(myOutFSC.SNR_C) );
+	
+	
+	
 	printf("Check outputs lenghts on all processed chunsk \n");
 	printf("tot samples combined = %d \n", myOutFSC.combined_signal.size());
 	printf("tot subchunks processed = %d \n", myOutFSC.maxCorr.size());

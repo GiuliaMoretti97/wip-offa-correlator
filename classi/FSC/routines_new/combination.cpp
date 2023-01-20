@@ -8,7 +8,7 @@ int Subchunk::combination()
 {
 	
 	//OpenMP use
-        omp_set_num_threads(init->nthreads);
+        omp_set_num_threads(nthreads);
 	
 	#pragma omp parallel
 	{

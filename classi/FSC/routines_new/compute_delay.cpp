@@ -11,7 +11,7 @@ int Subchunk::compute_delay()
 	AP_delay.resize(end-start);
 	
 	
-	omp_set_num_threads(init->nthreads);
+	omp_set_num_threads(nthreads);
 	#pragma omp parallel for 	
 	for (int samp=start; samp<end; samp++)
 	{	

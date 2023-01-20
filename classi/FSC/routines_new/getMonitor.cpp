@@ -2,6 +2,8 @@
 
 int FSC::getMonitor(MonitorObject * monitoring)
 {
+	
+	double Fs = signal_1.Fsampling;
 	// ---- initial usefull variables ----------------------------------------------------------------------
 	int START, STOP;
         STOP = signal_1.samples.size() - int(init.buffer_time*signal_1.Fsampling);
@@ -23,30 +25,25 @@ int FSC::getMonitor(MonitorObject * monitoring)
 
 	for (int sub_iter=0; sub_iter<num_subchunks; sub_iter++)
 	{
-		
-		monitoring[sub_iter].maxcorr = subchunk[sub_iter].maxcorr;	
-		monitoring[sub_iter].res_phase = subchunk[sub_iter].phase_res;	
-		monitoring[sub_iter].res_delay = subchunk[sub_iter].delay_res;
-		monitoring[sub_iter].SNR_1 = subchunk[sub_iter].SNR_1;
-		monitoring[sub_iter].SNR_2 = subchunk[sub_iter].SNR_2;
-		monitoring[sub_iter].SNR_c = subchunk[sub_iter].SNR_c;
+	
+		double delta_t = double(fd.T0[0]) +  double(START)/Fs + (double(sub_iter)*double(subchunk_length)/Fs); //with respect to signal_1.T0	
+
+		//monitoring[sub_iter].timetag_year = floor(delta_t/(sec_per_day*day_per_year)); 
+		//monitoring[sub_iter].timetag_doy = floor((delta_t - monitoring[sub_iter].timetag_year*day_per_year*sec_per_day)/sec_per_day); 
+		//monitoring[sub_iter].timetag_sod = floor(delta_t - floor(monitoring[sub_iter].timetag_doy*sec_per_day));
+		monitoring[sub_iter].timetag_pico = delta_t;				//s
+
+		monitoring[sub_iter].maxcorr = subchunk[sub_iter].maxcorr;		//	
+		monitoring[sub_iter].res_phase = subchunk[sub_iter].phase_res;		//rad	
+		monitoring[sub_iter].res_delay = subchunk[sub_iter].delay_res;		//s
+		monitoring[sub_iter].SNR_1 = 10*log10(subchunk[sub_iter].SNR_1);	//dB
+		monitoring[sub_iter].SNR_2 = 10*log10(subchunk[sub_iter].SNR_2);	//dB
+		monitoring[sub_iter].SNR_c = 10*log10(subchunk[sub_iter].SNR_c);	//dB
 		
 	}
 
 	cout<<"provaaa dentro -> " << monitoring[1].maxcorr <<endl; //legge bene
 	
-	/*
-	if (ichunk == 1)
-	{
-		printf("********** Get Monitor Info for 1st subchunk ********* \n");
-		printf("maxcorr = %f \n", subchunk[0].maxcorr);
-		printf("phase res = %f rad \n", subchunk[0].phase_res);
-		printf("delay res = %e s \n", subchunk[0].delay_res);
-		printf("SNR_1 = %f dB \n", 10*log10(subchunk[0].SNR_1));
-		printf("SNR_2 = %f dB \n", 10*log10(subchunk[0].SNR_2));
-		printf("SNR_c = %f dB \n", 10*log10(subchunk[0].SNR_c));
-	}
-	*/
 
 	return 0;
 }
