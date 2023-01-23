@@ -109,7 +109,7 @@ int main( )
 	time_tag_1.precision(12);
 
 	// check output temporaneo (totale)
-	outputFSC myOutFSC;
+	outputFSC myOutFSC = {};
 
 	//-------------------------------------- cycle con chunks -------------------------------------------------------------------------------
 	for (int i=0; i<chunks; i++)
@@ -307,7 +307,7 @@ int main( )
 		printf("global combined signal filled \n");
 		
 
-		cout<<"provaaa fouri -> " << monitoring[1].timetag_pico  <<endl; 
+		cout<<"provaaa fouri -> " << monitoring[1].maxcorr  <<endl; 
 
 		
 		//fill the subchunk level output (from monitoring)
@@ -344,7 +344,7 @@ int main( )
 	TauRes_file.write((char*)&myOutFSC.TauRes[0], myOutFSC.TauRes.size()*sizeof(myOutFSC.TauRes) );
 	SNR1_file.write((char*)&myOutFSC.SNR_1[0], myOutFSC.SNR_1.size()*sizeof(myOutFSC.SNR_1) );
 	SNR2_file.write((char*)&myOutFSC.SNR_2[0], myOutFSC.SNR_2.size()*sizeof(myOutFSC.SNR_2) );
-	SNR2_file.write((char*)&myOutFSC.SNR_C[0], myOutFSC.SNR_C.size()*sizeof(myOutFSC.SNR_C) );
+	SNRC_file.write((char*)&myOutFSC.SNR_C[0], myOutFSC.SNR_C.size()*sizeof(myOutFSC.SNR_C) );
 	
 	
 	

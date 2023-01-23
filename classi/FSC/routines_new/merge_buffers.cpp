@@ -59,9 +59,9 @@ int FSC::merge_buffers()
 	fd_buffer.T0.resize(buffer_records);
 	fd_buffer.polynomial.resize(buffer_records, vector<double>(3));
 	buffer_1.phaseLO_T0.resize(buffer_records);
-	buffer_1.phaseLO_polynomial.resize(buffer_records, vector<double>(5));
+	buffer_1.phaseLO_polynomial.resize(buffer_records, vector<double>(6));
 	buffer_2.phaseLO_T0.resize(2*buffer_records);
-	buffer_2.phaseLO_polynomial.resize(2*buffer_records, vector<double>(5));
+	buffer_2.phaseLO_polynomial.resize(2*buffer_records, vector<double>(6));
 	//samples	
 	for (int k=0; k<buffer_length; k++)
 	{
@@ -79,7 +79,7 @@ int FSC::merge_buffers()
 	//fd
 	for (int k=0; k<buffer_records; k++)
 	{
-		fd_buffer.T0[k] = fd.T0[ fd.T0.size() - buffer_records - k ];
+		fd_buffer.T0[k] = fd.T0[ fd.T0.size() - buffer_records + k ];
 		for (int j=0; j<3; j++)	
 		{	
 			fd_buffer.polynomial[k][j] = fd.polynomial[ fd.T0.size() - buffer_records + k ][j];
@@ -92,7 +92,7 @@ int FSC::merge_buffers()
         for (int k=0; k<buffer_records; k++)
         {
                 buffer_1.phaseLO_T0[k] = signal_1.phaseLO_T0[ signal_1.phaseLO_T0.size() - buffer_records + k ];
-                for (int j=0; j<5; j++)
+                for (int j=0; j<6; j++)
                 {
                         buffer_1.phaseLO_polynomial[k][j] = signal_1.phaseLO_polynomial[ signal_1.phaseLO_T0.size() - buffer_records + k ][j];
                 }
@@ -100,7 +100,7 @@ int FSC::merge_buffers()
        	for (int k=0; k<(2*buffer_records); k++)
         {
                 buffer_2.phaseLO_T0[k] = signal_2.phaseLO_T0[ signal_2.phaseLO_T0.size() - (2*buffer_records) + k ];
-                for (int j=0; j<5; j++)
+                for (int j=0; j<6; j++)
                 {
                         buffer_2.phaseLO_polynomial[k][j] = signal_2.phaseLO_polynomial[ signal_2.phaseLO_T0.size() - (2*buffer_records) + k ][j];
                 }
