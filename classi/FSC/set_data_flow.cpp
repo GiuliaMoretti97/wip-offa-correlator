@@ -112,7 +112,7 @@ int main( )
 	outputFSC myOutFSC;
 
 	//-------------------------------------- cycle con chunks -------------------------------------------------------------------------------
-	for (int i=0; i<2; i++)
+	for (int i=0; i<chunks; i++)
 	{
 		
 		//chunk header 
