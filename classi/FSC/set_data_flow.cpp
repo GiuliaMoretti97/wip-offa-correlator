@@ -291,7 +291,9 @@ int main( )
 		
 		//FSC class update
 		myFSC.ichunk = i;
-		
+		myFSC.signal_1.T0 = dt0[0] - master_time; //zero
+		myFSC.signal_2.T0 = dt0[0] - master_time; //zero
+			
 		// ---------------------------------------------------- FSC RUN --------------------------------------------------------------------------
 	
 		printf("	- RUN CHUNK %d - 	\n", i);

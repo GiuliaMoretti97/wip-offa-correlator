@@ -30,13 +30,8 @@ int FSC::set_signals(DataFlow data_flow_1, DataFlow data_flow_2)
                 double pico_02 = double(data_flow_2.records[0].header.timetag0_pico*pow(10,-12));
 		double t02 = day_02 + sod_02 + pico_02 + aux_year; //seconds from year_1
 
-		//T0
-		signal_1.T0 = t01 - master_time;
-		signal_2.T0 = t02 - master_time;
 
 	}
-	signal_1 = {};	
-	signal_2 = {};	
 		
 	int records = data_flow_1.chunk_header.nrecords;
 	int tot_samp = data_flow_1.records[0].data.samples.size();
@@ -47,6 +42,9 @@ int FSC::set_signals(DataFlow data_flow_1, DataFlow data_flow_2)
 	//station name
 	signal_1.station = Cebreros;
 	signal_2.station = Malargue;
+
+	signal_1.samples = {};
+	signal_2.samples = {};
 	
 	signal_1.phaseLO_polynomial.resize( records, vector<double>(6) );
 	signal_2.phaseLO_polynomial.resize( records, vector<double>(6) );
