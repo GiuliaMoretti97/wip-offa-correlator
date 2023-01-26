@@ -1,7 +1,7 @@
 #include "module_FSC.h" 
 
 int fs = 8000000;       //sampling frequency Hz
-int secpc = 10;          //seconds per chunk
+int secpc = 5;          //seconds per chunk
 
 
 int main( )

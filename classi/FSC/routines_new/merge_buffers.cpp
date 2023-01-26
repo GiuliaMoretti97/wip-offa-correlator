@@ -54,24 +54,30 @@ int FSC::merge_buffers()
 	printf("buffer time = %f \n", init.buffer_time);
 	printf("buffer length = %d \n", buffer_length);
 	printf("buffer records = %d \n", buffer_records);
-	buffer_1.samples.resize(buffer_length);
-	buffer_2.samples.resize(2*buffer_length);
-	fd_buffer.T0.resize(buffer_records);
-	fd_buffer.polynomial.resize(buffer_records, vector<double>(3));
-	buffer_1.phaseLO_T0.resize(buffer_records);
-	buffer_1.phaseLO_polynomial.resize(buffer_records, vector<double>(6));
-	buffer_2.phaseLO_T0.resize(2*buffer_records);
-	buffer_2.phaseLO_polynomial.resize(2*buffer_records, vector<double>(6));
+	
+	buffer_1.samples = {};
+	buffer_2.samples = {};
+	
+	if (fd_buffer.T0.size() != buffer_records)
+	{	
+		fd_buffer.T0.resize(buffer_records);
+		fd_buffer.polynomial.resize(buffer_records, vector<double>(3));
+		buffer_1.phaseLO_T0.resize(buffer_records);
+		buffer_1.phaseLO_polynomial.resize(buffer_records, vector<double>(6));
+		buffer_2.phaseLO_T0.resize(2*buffer_records);
+		buffer_2.phaseLO_polynomial.resize(2*buffer_records, vector<double>(6));
+	}
+
 	//samples	
 	for (int k=0; k<buffer_length; k++)
 	{
-		buffer_1.samples[k] = signal_1.samples[ signal_1.samples.size() - buffer_length + k ];
+		buffer_1.samples.push_back(signal_1.samples[ signal_1.samples.size() - buffer_length + k ]);
 	}
 	//printf("buffer 1 sample creato \n");
 
 	for (int k=0; k<(2*buffer_length); k++)
 	{
-		buffer_2.samples[k] = signal_2.samples[ signal_2.samples.size() - (2*buffer_length) + k ];
+		buffer_2.samples.push_back(signal_2.samples[ signal_2.samples.size() - (2*buffer_length) + k ]);
 	}		
 	
 	//printf("buffer 2 sample creato \n");

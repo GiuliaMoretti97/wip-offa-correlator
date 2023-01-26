@@ -47,12 +47,15 @@ int FSC::set_signals(DataFlow data_flow_1, DataFlow data_flow_2)
 	signal_1.samples = {};
 	signal_2.samples = {};
 	
-	signal_1.phaseLO_polynomial.resize( records, vector<double>(6) );
-	signal_2.phaseLO_polynomial.resize( records, vector<double>(6) );
-	signal_1.phaseLO_T0.resize(records);
-	signal_2.phaseLO_T0.resize(records);
-	fd.T0.resize(records);
-	fd.polynomial.resize(records, vector<double>(3));
+	if ( fd.T0.size() != records)
+	{
+		signal_1.phaseLO_polynomial.resize( records, vector<double>(6) );
+		signal_2.phaseLO_polynomial.resize( records, vector<double>(6) );
+		signal_1.phaseLO_T0.resize(records);
+		signal_2.phaseLO_T0.resize(records);
+		fd.T0.resize(records);
+		fd.polynomial.resize(records, vector<double>(3));
+	}
 
 	//from records
 	for (int rec_ind = 0;  rec_ind < records; rec_ind++) 
