@@ -30,7 +30,6 @@ int FSC::RUN(DataFlow data_flow_1, DataFlow data_flow_2, DataFlow data_flow_c, M
 	printf("signal_1 + buffer sample size = %d, signal 2 + buffer  sample size = %d \n", signal_1.samples.size(), signal_2.samples.size());
 	printf("fd records + buffer size = %d \n", fd.T0.size());
 	printf("phase records + buffer size = %d , %d \n", signal_1.phaseLO_T0.size(), signal_2.phaseLO_T0.size());
-        printf("corr_time = %f s \n", init.corr_time);
 	
 	//----------------------------------------------------------------------------------------------------------------------
 	//	Subchunk logic ////////////////////////////////////////////////////////////
@@ -86,14 +85,13 @@ int FSC::RUN(DataFlow data_flow_1, DataFlow data_flow_2, DataFlow data_flow_c, M
 
 	//getMonitor
 	//monitoring.resize(num_subchunks);
-	//MonitorObject *tm = new MonitorObject[num_subchunks];
-	MonitorObject *tm = (MonitorObject*) malloc(sizeof(MonitorObject)*num_subchunks);
+	MonitorObject *tm = new MonitorObject[num_subchunks];
+	//MonitorObject *tm = (MonitorObject*) malloc(sizeof(MonitorObject)*num_subchunks);
 	getMonitor(tm);
-	cout <<"prova in RUN --> " <<tm[1].maxcorr <<endl; //legge bene
+	
 	//update time_tag of monitoring	
 	printf("--- get Monitor done ---\n");
 	monitoring = tm;
-	free(tm);
 
 	//	 Check files and variables  //////////////////////////////////////////////////////////////////////////////
 	//not processed samples are set to zero

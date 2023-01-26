@@ -15,7 +15,7 @@ int FSC::initSubChunks()
                 START = 0;
         }
         int process_length = STOP - START;				//process chunk from START to END
-        int subchunk_length = ceil(init.corr_time*signal_1.Fsampling);	//(to update) 
+        int subchunk_length = int(init.corr_time*signal_1.Fsampling);	//(to update) 
         
 	//algoritmo da controllare
 	//calcola la lunghezza del subchunk tale che sia maggiore o uguale al correlation time e sottomultiplo del chunk da processare (from START to END)
@@ -49,27 +49,33 @@ int FSC::initSubChunks()
 		
 		//correlation update rate
 		//weights update rate 									     
-		int near_corr = init.corr_update_rate/(subchunk_length/signal_1.Fsampling);
-		int near_weight = init.weight_update_rate/(subchunk_length/signal_1.Fsampling);
+		int near_corr = int(init.corr_update_rate/(subchunk_length/signal_1.Fsampling));
+		int near_weight = int(init.weight_update_rate/(subchunk_length/signal_1.Fsampling));
+
+
 
 		if ( sub_iter % near_corr == 0)
 		{
 			subchunk[sub_iter].correlate_TF = true;
+			subchunk[sub_iter].save_monitor[1] = true; //save maxcorr
 		}
 		else
 		{
 			subchunk[sub_iter].correlate_TF = false;
+			subchunk[sub_iter].save_monitor[1] = false ;
 		}
 
 		if (sub_iter % near_weight == 0)
 		{
 			subchunk[sub_iter].update_w_TF = true;
+			subchunk[sub_iter].save_monitor[2] = true; //save snr
 		}
 		else
 		{
 			subchunk[sub_iter].update_w_TF = false;
+			subchunk[sub_iter].save_monitor[2] = false;
 		}
-	
+
 		//delay and phase res
 		//subchunk[sub_iter].delay_res = subchunk[sub_iter].set->tau_pre; 	//zero		
 		//subchunk[sub_iter].phase_res = subchunk[sub_iter].set->phi_pre;	//zero

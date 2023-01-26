@@ -139,6 +139,7 @@ class Subchunk {
 	int ichunk;
 	bool correlate_TF;
 	bool update_w_TF;
+	bool save_monitor[6]; //[save_timetag, save_corr_info, save_snr, save_decframes, save_intdoppler, save_demlockstatus]
 
 	double w1;
 	double w2;

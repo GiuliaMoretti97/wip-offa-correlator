@@ -30,7 +30,7 @@ int FSC::processSubChunks()
 		
 		// time alignment
 		subchunk[sub_iter].signalsAlignment();
-		printf("... signals alignemnt with AP_delay done \n");
+		//printf("... signals alignemnt with AP_delay done \n");
 
 		/*	
 		//filtered type
@@ -57,7 +57,7 @@ int FSC::processSubChunks()
 			if (subchunk[sub_iter].correlate_TF)
 			{	
 				subchunk[sub_iter].tauphaseUpdate();
-				printf("... tau and phase update done \n");
+				//printf("... tau and phase update done \n");
 			}
 
 			if (sub_iter < num_subchunks -1)
@@ -70,18 +70,18 @@ int FSC::processSubChunks()
 
                 //combine
                 subchunk[sub_iter].combination();
-		printf("... combination done \n");
+		//printf("... combination done \n");
 		
 		
 		//compute SNR
 		subchunk[sub_iter].computeSNRs();
-		printf("... compute SNRs done \n");
+		//printf("... compute SNRs done \n");
 		
 		//update weights
 		if (subchunk[sub_iter].update_w_TF)
 		{
 			subchunk[sub_iter].weightsUpdate();
-			printf("... weights updated \n");
+			//printf("... weights updated \n");
 		}
 		if (sub_iter < num_subchunks -1)
 		{

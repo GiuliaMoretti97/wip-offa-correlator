@@ -2,7 +2,7 @@
 
 int FSC::set_signals(DataFlow data_flow_1, DataFlow data_flow_2)
 {
-
+	/*
 	double master_time;
 	if (ichunk == 0 )
 	{	
@@ -32,7 +32,8 @@ int FSC::set_signals(DataFlow data_flow_1, DataFlow data_flow_2)
 
 
 	}
-		
+	*/
+
 	int records = data_flow_1.chunk_header.nrecords;
 	int tot_samp = data_flow_1.records[0].data.samples.size();
 

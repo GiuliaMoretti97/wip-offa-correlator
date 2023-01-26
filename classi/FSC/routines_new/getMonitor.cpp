@@ -27,18 +27,44 @@ int FSC::getMonitor(MonitorObject * monitoring)
 	{
 	
 		double delta_t = double(fd.T0[0]) +  double(START)/Fs + (double(sub_iter)*double(subchunk_length)/Fs); //with respect to signal_1.T0	
+		
+		//save timetag into monitor object
+		if (subchunk[sub_iter].save_monitor[0])
+		{
+			//monitoring[sub_iter].timetag_year = floor(delta_t/(sec_per_day*day_per_year)); 
+			//monitoring[sub_iter].timetag_doy = floor((delta_t - monitoring[sub_iter].timetag_year*day_per_year*sec_per_day)/sec_per_day); 
+			//monitoring[sub_iter].timetag_sod = floor(delta_t - floor(monitoring[sub_iter].timetag_doy*sec_per_day));
+			monitoring[sub_iter].timetag_pico = delta_t;				//s
+		}
+		
+		//save correlation info (maxcorr, res_phase, res_delay) into monitor object
+		if (subchunk[sub_iter].save_monitor[1])
+		{	
+			monitoring[sub_iter].maxcorr = subchunk[sub_iter].maxcorr;
+			monitoring[sub_iter].res_phase = subchunk[sub_iter].phase_res;
+			monitoring[sub_iter].res_delay = subchunk[sub_iter].delay_res;
+		}
+		else
+		{
+			monitoring[sub_iter].maxcorr = NULL;
+			monitoring[sub_iter].res_phase = NULL;
+			monitoring[sub_iter].res_delay = NULL;	
+		}
+		
+		//save SNR into monitor object
+		if (subchunk[sub_iter].save_monitor[2])
+		{
+			monitoring[sub_iter].SNR_1 = 10*log10(subchunk[sub_iter].SNR_1);	//dB
+			monitoring[sub_iter].SNR_2 = 10*log10(subchunk[sub_iter].SNR_2);	//dB
+			monitoring[sub_iter].SNR_c = 10*log10(subchunk[sub_iter].SNR_c);	//dB										// 
+		}
+		else
+		{
+			monitoring[sub_iter].SNR_1 = NULL;
+			monitoring[sub_iter].SNR_2 = NULL;
+			monitoring[sub_iter].SNR_c = NULL;
+		}
 
-		//monitoring[sub_iter].timetag_year = floor(delta_t/(sec_per_day*day_per_year)); 
-		//monitoring[sub_iter].timetag_doy = floor((delta_t - monitoring[sub_iter].timetag_year*day_per_year*sec_per_day)/sec_per_day); 
-		//monitoring[sub_iter].timetag_sod = floor(delta_t - floor(monitoring[sub_iter].timetag_doy*sec_per_day));
-		monitoring[sub_iter].timetag_pico = delta_t;				//s
-
-		monitoring[sub_iter].maxcorr = subchunk[sub_iter].maxcorr;		//	
-		monitoring[sub_iter].res_phase = subchunk[sub_iter].phase_res;		//rad	
-		monitoring[sub_iter].res_delay = subchunk[sub_iter].delay_res;		//s
-		monitoring[sub_iter].SNR_1 = 10*log10(subchunk[sub_iter].SNR_1);	//dB
-		monitoring[sub_iter].SNR_2 = 10*log10(subchunk[sub_iter].SNR_2);	//dB
-		monitoring[sub_iter].SNR_c = 10*log10(subchunk[sub_iter].SNR_c);	//dB
 		
 	}
 
