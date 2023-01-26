@@ -47,6 +47,7 @@ int FSC::set_signals(DataFlow data_flow_1, DataFlow data_flow_2)
 	signal_1.samples = {};
 	signal_2.samples = {};
 	
+	//resize if num of records is changed 	
 	if ( fd.T0.size() != records)
 	{
 		signal_1.phaseLO_polynomial.resize( records, vector<double>(6) );
@@ -62,25 +63,25 @@ int FSC::set_signals(DataFlow data_flow_1, DataFlow data_flow_2)
 	{	
 		
 		int abs_rec = records*ichunk + rec_ind; //record index with respect to first chunk 
+		
 		//FD
 		fd.T0[rec_ind] = signal_1.T0 + abs_rec;
-		//printf("ichunk = %d, rec_ind = %d, t0 = %.10f \n", ichunk, rec_ind,  fd.T0[rec_ind]);
 			for (int k=0; k<3; k++) 		
 			{	
 				fd.polynomial[rec_ind][k] = data_flow_2.records[rec_ind].header.dynamics_polynomial[k];
-				//printf("dyn pol coef + %.10f \n", data_flow_2.records[rec_ind].header.dynamics_polynomial[k]);
 			}
+
 		//phaseLO
 		signal_1.phaseLO_T0[rec_ind] = fd.T0[rec_ind]; 
 		signal_2.phaseLO_T0[rec_ind] = fd.T0[rec_ind]; 
 		signal_1.phaseLO_polynomial[rec_ind][0] = data_flow_1.records[rec_ind].header.RFtoCHfreq;
 		signal_2.phaseLO_polynomial[rec_ind][0] = data_flow_2.records[rec_ind].header.RFtoCHfreq;
 
-			for (int k=1; k<6; k++)
-			{
-				signal_1.phaseLO_polynomial[rec_ind][k] = data_flow_1.records[rec_ind].header.phase_polynomial[k-1];
-				signal_2.phaseLO_polynomial[rec_ind][k] = data_flow_2.records[rec_ind].header.phase_polynomial[k-1];
-			}
+		for (int k=1; k<6; k++)
+		{
+			signal_1.phaseLO_polynomial[rec_ind][k] = data_flow_1.records[rec_ind].header.phase_polynomial[k-1];
+			signal_2.phaseLO_polynomial[rec_ind][k] = data_flow_2.records[rec_ind].header.phase_polynomial[k-1];
+		}
 	
 		for (int samp_ind = 0; samp_ind<tot_samp; samp_ind += 2) 
 		{	
@@ -91,6 +92,7 @@ int FSC::set_signals(DataFlow data_flow_1, DataFlow data_flow_2)
 			signal_2.samples.push_back(complex_sample_2);
 		}
 	}
+
 	//Fsampling
 	signal_1.Fsampling = data_flow_1.chunk_header.sample_rate;
 	signal_2.Fsampling = data_flow_2.chunk_header.sample_rate;

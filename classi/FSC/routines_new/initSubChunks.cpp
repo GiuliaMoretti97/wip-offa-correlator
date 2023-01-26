@@ -84,8 +84,6 @@ int FSC::initSubChunks()
 		//subchunk[sub_iter].w1 = subchunk[sub_iter].set->w1_pre;		//0.5
 		//subchunk[sub_iter].w2 = subchunk[sub_iter].set->w2_pre;		//0.5
 		
-		//printf("delay_res = %e, phase_res = %e \n", subchunk[sub_iter].delay_res, subchunk[sub_iter].phase_res);
-		//printf("w1 = %f, w2 = %f \n", subchunk[sub_iter].w1, subchunk[sub_iter].w2);
 	
 	}	
 	

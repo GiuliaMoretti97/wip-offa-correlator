@@ -34,12 +34,6 @@ int FSC::getCombinedSignal(DataFlow data_flow_c)
 		//i&q order
 		data_flow_c.records[rec_iter].data.samples.push_back(ic);	
 		data_flow_c.records[rec_iter].data.samples.push_back(qc);	
-		if (samp == 0)
-		{
-			printf("float ic = %f, qc = %f \n", ic, qc);
-			printf(" int() ic = %d, qc = %d \n", int(ic), int(qc));
-
-		}
 
 
 	}	
