@@ -7,7 +7,7 @@ int FSC::RUN(DataFlow data_flow_1, DataFlow data_flow_2, DataFlow data_flow_c, M
 	ofstream s_rotated ("./s_rotated.txt");
 	ofstream s_combined ("./s_combined.txt");
 	ofstream chunk_d ("./chunk_delay.txt");
-	ofstream phi_check ("./phi_check.txt");
+	ofstream phi_check ("./phi_check");
 	ofstream monitor ("./monitor.txt");
 	ofstream weights ("./weights.txt");
 	s_interpolated.precision(10);
@@ -96,9 +96,10 @@ int FSC::RUN(DataFlow data_flow_1, DataFlow data_flow_2, DataFlow data_flow_c, M
 	//	 Check files and variables  //////////////////////////////////////////////////////////////////////////////
 	//not processed samples are set to zero
 	
-	/*	
+		
 	if (ichunk == 0) //check the chunk you want 
 	{
+		/*
 		vector<double> chunk_delay;
 		vector<int> int_delay;
 		vector<double> frac_delay;
@@ -122,19 +123,20 @@ int FSC::RUN(DataFlow data_flow_1, DataFlow data_flow_2, DataFlow data_flow_c, M
 				frac_delay[ind] = (double)chunk_delay[ind]*Fs - double(int_delay[ind]);
 			}
 		}
-
+		
 		for (int ind=0; ind<signal_1.samples.size(); ind++)
 
 		{
-			s_interpolated<<signal_2.samples[ind+8000000] <<"          " <<signal_2.samples_interpolated[ind] <<endl;
+			//s_interpolated<<signal_2.samples[ind+8000000] <<"          " <<signal_2.samples_interpolated[ind] <<endl;
 			//chunk_d <<floor(double(ind)/Fs)+ fd.T0[0]  <<"     "   <<chunk_delay[ind] <<"          " <<int_delay[ind] <<"          " <<frac_delay[ind] <<"          " <<frac_delay[ind]*128 <<endl;
-			s_rotated <<signal_2.samples_rotated[ind]  <<endl;
+			//s_rotated <<signal_2.samples_rotated[ind]  <<endl;
 			//s_combined <<signal_c.samples[ind]  <<endl;
 			
 			phi_check<<signal_1.Phi[ind] <<"          " <<signal_2.Phi[ind] <<"          "  <<(signal_2.Phi[ind]-signal_1.Phi[ind]) <<endl;
 		}
+		*/
 	}
-	*/
+	
 
 	return 0;
 

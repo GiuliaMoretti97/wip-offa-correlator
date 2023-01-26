@@ -66,15 +66,6 @@ int Subchunk::fringeRotation()
 		signal_2->samples_rotated[samp] = signal_2->samples_interpolated[samp]*complex<float>(exp(img*delta_phi));
 
 		
-		if (samp == start)
-		{
-			printf("phase_res at samp %d = %.10f rad \n", samp,  phase_res);
-			/*
-			printf("coefficienti phase_1 = %.10f, %.10f, %.10f, %.10f, %.10f, %.10f, %.10f \n", RFtoCH_1, acc_1, f0_1, f1_1, f2_1, f3_1, ft0_1);
-			printf("coefficienti phase_2 = %.10f, %.10f, %.10f, %.10f, %.10f, %.10f, %.10f \n", RFtoCH_2, acc_2, f0_2, f1_2, f2_2, f3_2, ft0_2);
-			printf("t = %.10f,   t+tau = %.10f \n", t1, t2);
-			*/
-		}
 
 
 	}

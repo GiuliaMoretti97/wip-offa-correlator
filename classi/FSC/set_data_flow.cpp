@@ -1,7 +1,7 @@
 #include "module_FSC.h" 
 
 int fs = 8000000;       //sampling frequency Hz
-int secpc = 5;          //seconds per chunk
+int secpc = 10;          //seconds per chunk
 
 
 int main( )
@@ -119,7 +119,7 @@ int main( )
 		
 		//chunk header 
 		ChunkHeader chunk_header_1;
-		chunk_header_1.nrecords = 5;
+		chunk_header_1.nrecords = secpc;
 		chunk_header_1.is_symbolstream = 0; //false
 		chunk_header_1.istat = {}; ///
 		chunk_header_1.sample_size = 3;
@@ -130,7 +130,7 @@ int main( )
 		chunk_header_1.es_n0 = {};
 
 		ChunkHeader chunk_header_2;
-		chunk_header_2.nrecords = 5;
+		chunk_header_2.nrecords = secpc;
 		chunk_header_2.is_symbolstream = 0; //false
 		chunk_header_2.istat = {}; ///
 		chunk_header_2.sample_size = 3;
@@ -141,7 +141,7 @@ int main( )
 		chunk_header_2.es_n0 = {};
 
 		ChunkHeader chunk_header_c;
-		chunk_header_c.nrecords = 5;
+		chunk_header_c.nrecords = secpc;
 		chunk_header_c.is_symbolstream = 0; //false
 		chunk_header_c.istat = {}; ///
 		chunk_header_c.sample_size = 3;
@@ -303,6 +303,7 @@ int main( )
 		int num_subchunks = process_length/subchunk_length;
 		printf("subchunk_length = %d \n", subchunk_length);	
 		printf("num_subchunks = %d \n", num_subchunks);	
+		
 		//fill the combined signal
 		for (int samp=START; samp<STOP; samp++)
 		{
@@ -310,7 +311,6 @@ int main( )
 		}
 		
 
-		cout<<"prova fuori tutto subchunk 1  -> " << monitoring[0].SNR_1  <<endl; 
 
 		
 		//fill the subchunk level output (from monitoring)

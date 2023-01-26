@@ -32,15 +32,6 @@ int Subchunk::timeInterpolation()
 		int intsamp = floor((double)tau*Fs);		 	//positive or negative           
 		double frac_delay = (double)tau*Fs - double(intsamp);	//positive (distance from point of  intsamp and point of tau)
 								
-			/*	
-			if (samp == start)
-			{
-				//printf("delay_res at samp %d  = %e \n", samp, delay_res);
-				printf("ind2 at  samp %d  = %d \n", samp, ind2);
-				printf("int_samp at  samp %d  = %d \n", samp, intsamp);
-				cout <<"s2 preso = " <<signal_2->samples[ind2] <<endl;
-			}
-			*/
 
 		if ( abs(frac_delay) >=  numeric_limits<double>::epsilon() )
 		{
