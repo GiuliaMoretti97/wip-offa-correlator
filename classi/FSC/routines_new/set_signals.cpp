@@ -1,6 +1,6 @@
 #include "module_FSC.h"
 
-int FSC::set_signals(DataFlow data_flow_1, DataFlow data_flow_2)
+int FSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 {
 	/*
 	double master_time;
@@ -50,8 +50,8 @@ int FSC::set_signals(DataFlow data_flow_1, DataFlow data_flow_2)
 	//resize if num of records is changed 	
 	if ( fd.T0.size() != records)
 	{
-		signal_1.phaseLO_polynomial.resize( records, vector<double>(6) );
-		signal_2.phaseLO_polynomial.resize( records, vector<double>(6) );
+		signal_1.phaseLO_polynomial.resize( records, vector<double>(5) );
+		signal_2.phaseLO_polynomial.resize( records, vector<double>(5) );
 		signal_1.phaseLO_T0.resize(records);
 		signal_2.phaseLO_T0.resize(records);
 		fd.T0.resize(records);
@@ -77,7 +77,7 @@ int FSC::set_signals(DataFlow data_flow_1, DataFlow data_flow_2)
 		signal_1.phaseLO_polynomial[rec_ind][0] = data_flow_1.records[rec_ind].header.RFtoCHfreq;
 		signal_2.phaseLO_polynomial[rec_ind][0] = data_flow_2.records[rec_ind].header.RFtoCHfreq;
 
-		for (int k=1; k<6; k++)
+		for (int k=1; k<5; k++)
 		{
 			signal_1.phaseLO_polynomial[rec_ind][k] = data_flow_1.records[rec_ind].header.phase_polynomial[k-1];
 			signal_2.phaseLO_polynomial[rec_ind][k] = data_flow_2.records[rec_ind].header.phase_polynomial[k-1];

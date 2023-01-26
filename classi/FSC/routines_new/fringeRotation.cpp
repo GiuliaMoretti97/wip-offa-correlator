@@ -38,24 +38,24 @@ int Subchunk::fringeRotation()
 		int now_2 = floor((double)(t2 - t02));			//index of the record into the chunk_2
 
 		double RFtoCH_1 = signal_1->phaseLO_polynomial[now_1][0];
-		double acc_1 = signal_1->phaseLO_polynomial[now_1][1];
-		double f0_1 = signal_1->phaseLO_polynomial[now_1][2];
-		double f1_1 = signal_1->phaseLO_polynomial[now_1][3];
-		double f2_1 = signal_1->phaseLO_polynomial[now_1][4];
-		double f3_1 = signal_1->phaseLO_polynomial[now_1][5];
+		//double acc_1 = signal_1->phaseLO_polynomial[now_1][1];
+		double f0_1 = signal_1->phaseLO_polynomial[now_1][1];
+		double f1_1 = signal_1->phaseLO_polynomial[now_1][2];
+		double f2_1 = signal_1->phaseLO_polynomial[now_1][3];
+		double f3_1 = signal_1->phaseLO_polynomial[now_1][4];
 		double ft0_1 = signal_1->phaseLO_T0[now_1];
 		
 		double RFtoCH_2 = signal_2->phaseLO_polynomial[now_2][0];
-		double acc_2 = signal_2->phaseLO_polynomial[now_2][1];
-		double f0_2 = signal_2->phaseLO_polynomial[now_2][2];
-		double f1_2 = signal_2->phaseLO_polynomial[now_2][3];
-		double f2_2 = signal_2->phaseLO_polynomial[now_2][4];
-		double f3_2 = signal_2->phaseLO_polynomial[now_2][5];
+		//double acc_2 = signal_2->phaseLO_polynomial[now_2][1];
+		double f0_2 = signal_2->phaseLO_polynomial[now_2][1];
+		double f1_2 = signal_2->phaseLO_polynomial[now_2][2];
+		double f2_2 = signal_2->phaseLO_polynomial[now_2][3];
+		double f3_2 = signal_2->phaseLO_polynomial[now_2][4];
 		double ft0_2 = signal_2->phaseLO_T0[now_2];
 
 
-		double phi_1 = (double)(RFtoCH_1*t1) + (double)(acc_1 + f0_1 + f1_1*(t1-ft0_1) + f2_1*pow((t1-ft0_1),2) + f3_1*pow((t1-ft0_1),3));
-		double phi_2 = (double)(RFtoCH_2*t2) + (double)(acc_2 + f0_2 + f1_2*(t2 - ft0_2) + f2_2*pow((t2 - ft0_2),2) + f3_2*pow((t2 - ft0_2),3));
+		double phi_1 = (double)(RFtoCH_1*t1) + (double)(f0_1 + f1_1*(t1-ft0_1) + f2_1*pow((t1-ft0_1),2) + f3_1*pow((t1-ft0_1),3));
+		double phi_2 = (double)(RFtoCH_2*t2) + (double)(f0_2 + f1_2*(t2 - ft0_2) + f2_2*pow((t2 - ft0_2),2) + f3_2*pow((t2 - ft0_2),3));
 		double delta_phi = 2.0*pi*(phi_2 - phi_1) + (set->phi_pre);
 		
 		//save phase (to delete)

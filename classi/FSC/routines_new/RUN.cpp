@@ -1,6 +1,6 @@
 #include "module_FSC.h"
 
-int FSC::RUN(DataFlow data_flow_1, DataFlow data_flow_2, DataFlow data_flow_c, MonitorObject *&monitoring)
+int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c, MonitorObject *&monitoring)
 {	
 	//inizialize output files 
 	ofstream s_interpolated ("./s_interpolated.txt");
@@ -74,32 +74,34 @@ int FSC::RUN(DataFlow data_flow_1, DataFlow data_flow_2, DataFlow data_flow_c, M
 	signal_2.Phi.resize(signal_1.samples.size());			//dove non processa mette zeri
 	signal_c.samples.resize(signal_1.samples.size());		//dove non processa mette zeri
 	
+	
 	//processSubChunks
 	processSubChunks();
 	printf("--- process sub chunks done ---\n");
 
-	//getCombinedSignal
-	getCombinedSignal(data_flow_c);
-	printf("--- get Combined signal done ---\n");
-
 
 	//getMonitor
-	//monitoring.resize(num_subchunks);
-	MonitorObject *tm = new MonitorObject[num_subchunks];
-	//MonitorObject *tm = (MonitorObject*) malloc(sizeof(MonitorObject)*num_subchunks);
-	getMonitor(tm);
-	
-	//update time_tag of monitoring	
-	printf("--- get Monitor done ---\n");
-	monitoring = tm;
+        //monitoring.resize(num_subchunks);
+        MonitorObject *tm = new MonitorObject[num_subchunks];
+        //MonitorObject *tm = (MonitorObject*) malloc(sizeof(MonitorObject)*num_subchunks);
+        getMonitor(tm);
+        printf("--- get Monitor done ---\n");
+        monitoring = tm;
 
+	
+	//getCombinedSignal
+	//getCombinedSignal();
+	//printf("--- get Combined signal done ---\n");
+	
+	
+	/*
 	//	 Check files and variables  //////////////////////////////////////////////////////////////////////////////
 	//not processed samples are set to zero
 	
 		
 	if (ichunk == 0) //check the chunk you want 
 	{
-		/*
+		
 		vector<double> chunk_delay;
 		vector<int> int_delay;
 		vector<double> frac_delay;
@@ -134,9 +136,10 @@ int FSC::RUN(DataFlow data_flow_1, DataFlow data_flow_2, DataFlow data_flow_c, M
 			
 			phi_check<<signal_1.Phi[ind] <<"          " <<signal_2.Phi[ind] <<"          "  <<(signal_2.Phi[ind]-signal_1.Phi[ind]) <<endl;
 		}
-		*/
-	}
-	
+		
+		
+	}	
+	*/
 
 	return 0;
 

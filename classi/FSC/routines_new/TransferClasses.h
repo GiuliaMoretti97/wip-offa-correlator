@@ -64,7 +64,7 @@ class RecordHeader {
 	long int timetag0_pico;
 	int nsamples;
 	double RFtoCHfreq;
-	double phase_polynomial[5] = {};
+	double phase_polynomial[4] = {};
 	double dynamics_polynomial[3] = {};
 	short int demod_lock_status;
 };

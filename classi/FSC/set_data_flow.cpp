@@ -40,7 +40,7 @@ int main( )
 	vector< vector<double> > PLO_2(seconds);
 	vector<double> LOt0_1;
 	vector<double> LOt0_2;
-	read_phase(phi1_file, LOt0_1, PLO_1);
+	read_phase(phi1_file, LOt0_1, PLO_1); //PLO = {c0, RFtoCH, c1, c2, c3}
 	read_phase(phi2_file, LOt0_2, PLO_2);
 	
 	//read polyphase filter matrix
@@ -109,7 +109,15 @@ int main( )
 	ofstream monitor_file ("./monitor_file.txt");
 	time_tag_1.precision(12);
 	monitor_file.precision(12);
+	
 
+	DataFlow data_flow_1;
+	DataFlow data_flow_2;
+	MonitorObject * monitoring;
+
+	//data_flow_c inizialization
+	DataFlow data_flow_c;
+	
 	// check output temporaneo (totale)
 	outputFSC myOutFSC = {};
 
@@ -139,23 +147,22 @@ int main( )
 		chunk_header_2.carrier_rate = {};
 		chunk_header_2.s_n0 = 70; //dBHz
 		chunk_header_2.es_n0 = {};
-
-		ChunkHeader chunk_header_c;
-		chunk_header_c.nrecords = secpc;
-		chunk_header_c.is_symbolstream = 0; //false
-		chunk_header_c.istat = {}; ///
-		chunk_header_c.sample_size = 3;
-		chunk_header_c.sample_rate = fs; //8000000Hz
-		chunk_header_c.carrier_offset = {};
-		chunk_header_c.carrier_rate = {};
-		chunk_header_c.s_n0 = {}; //dBHz
-		chunk_header_2.es_n0 = {};
-
 		
+			
+		// data_flow_c.chunk_header
+		data_flow_c.chunk_header.nrecords = secpc;
+		data_flow_c.chunk_header.is_symbolstream = 0; //false
+		data_flow_c.chunk_header.istat = {}; ///
+		data_flow_c.chunk_header.sample_size = 3;
+		data_flow_c.chunk_header.sample_rate = fs; //8000000Hz
+		data_flow_c.chunk_header.carrier_offset = {};
+		data_flow_c.chunk_header.carrier_rate = {};
+		data_flow_c.chunk_header.s_n0 = {}; //dBHz
+		data_flow_c.chunk_header.es_n0 = {};
+
 		//set number of records 
 		Record record_1[chunk_header_1.nrecords];
 		Record record_2[chunk_header_2.nrecords];
-		Record record_c[chunk_header_c.nrecords];
 
 		
 		int record_start = i*chunk_header_1.nrecords;
@@ -173,11 +180,10 @@ int main( )
 			record_header_1.timetag0_pico = ((double) dt0[record_start+rec_iter] - record_header_1.timetag0_sod )/(pow(10,-12)); //picoseconds
 			record_header_1.nsamples = fs;
 			record_header_1.RFtoCHfreq = PLO_1[record_start+rec_iter][1];		//RF to CH dwc
-			record_header_1.phase_polynomial[0] = 0;				//accumulated phase
-			record_header_1.phase_polynomial[1] = PLO_1[record_start+rec_iter][0];	//coefficient c0
-			record_header_1.phase_polynomial[2] = PLO_1[record_start+rec_iter][2];	//coefficient c1
-			record_header_1.phase_polynomial[3] = PLO_1[record_start+rec_iter][3];	//coefficient c2
-			record_header_1.phase_polynomial[4] = PLO_1[record_start+rec_iter][4];	//coefficient c3
+			record_header_1.phase_polynomial[0] = PLO_1[record_start+rec_iter][0];	//coefficient c0
+			record_header_1.phase_polynomial[1] = PLO_1[record_start+rec_iter][2];	//coefficient c1
+			record_header_1.phase_polynomial[2] = PLO_1[record_start+rec_iter][3];	//coefficient c2
+			record_header_1.phase_polynomial[3] = PLO_1[record_start+rec_iter][4];	//coefficient c3
 			//record_header_1.dynamics_polynomial = {};
 			record_header_1.demod_lock_status = {};
 			
@@ -188,28 +194,20 @@ int main( )
 			record_header_2.timetag0_pico = record_header_1.timetag0_pico;
 			record_header_2.nsamples = fs;						
 			record_header_2.RFtoCHfreq = PLO_2[record_start+rec_iter][1]; 		//RF to CH dwc
-			record_header_2.phase_polynomial[0] = 0;				//accumulated phase
-			record_header_2.phase_polynomial[1] = PLO_2[record_start+rec_iter][0];	//coefficient c0
-			record_header_2.phase_polynomial[2] = PLO_2[record_start+rec_iter][2]; 	//coefficient c1
-			record_header_2.phase_polynomial[3] = PLO_2[record_start+rec_iter][3]; 	//coefficient c2
-			record_header_2.phase_polynomial[4] = PLO_2[record_start+rec_iter][4]; 	//coefficient c3
+			record_header_2.phase_polynomial[0] = PLO_2[record_start+rec_iter][0];	//coefficient c0
+			record_header_2.phase_polynomial[1] = PLO_2[record_start+rec_iter][2]; 	//coefficient c1
+			record_header_2.phase_polynomial[2] = PLO_2[record_start+rec_iter][3]; 	//coefficient c2
+			record_header_2.phase_polynomial[3] = PLO_2[record_start+rec_iter][4]; 	//coefficient c3
 			record_header_2.dynamics_polynomial[0] = d0[record_start+rec_iter];
 			record_header_2.dynamics_polynomial[1] = d1[record_start+rec_iter];
 			record_header_2.dynamics_polynomial[2] = d2[record_start+rec_iter];
 			record_header_2.demod_lock_status = {};
-
-			RecordHeader record_header_c;
-			record_header_c.timetag0_year = 2018;
-                        record_header_c.timetag0_doy = 1;
-                        record_header_c.timetag0_sod = record_header_1.timetag0_sod;
-                        record_header_c.timetag0_pico = record_header_1.timetag0_pico;
-                        record_header_c.nsamples = fs;
-
+			
 			//printf("Record header fatti \n");
 
 			record_1[rec_iter].data.samples = {};
 			record_2[rec_iter].data.samples = {};
-			record_c[rec_iter].data.samples = {};
+			
 			//RecordData record_data_1;
 			//RecordData record_data_2;
 			for (int ind = 0; ind<fs; ind++)
@@ -227,6 +225,7 @@ int main( )
 
 				record_2[rec_iter].data.samples.push_back(float(i2[current_record*fs + ind]));
 				record_2[rec_iter].data.samples.push_back(float(q2[current_record*fs + ind]));
+				
 
 			}
 
@@ -234,9 +233,8 @@ int main( )
 
 			record_1[rec_iter].header = record_header_1;
 			record_2[rec_iter].header = record_header_2;
-			record_c[rec_iter].header = record_header_c;
-			//record_1[rec_iter].data = record_data_1;
-			//record_2[rec_iter].data = record_data_2;
+			
+		
 			
 			//printf("Record riempiti con header e data \n");
 			
@@ -247,19 +245,12 @@ int main( )
 	
 		//-----------------------------------------------------------------------------------------------------------------------------------
 
-		DataFlow data_flow_1;
-		DataFlow data_flow_2;
-		DataFlow data_flow_c;
-		//vector<MonitorObject> monitoring;
-		//MonitorObject monitoring[num_subchunks];
-		MonitorObject * monitoring;
 
 		data_flow_1.records = record_1;	
 		data_flow_2.records = record_2;	
-		data_flow_c.records = record_c;
+		
 		data_flow_1.chunk_header = chunk_header_1;
 		data_flow_2.chunk_header = chunk_header_2;
-		data_flow_c.chunk_header = chunk_header_c;
 		
 		//FSC class update
 		myFSC.ichunk = i;
@@ -304,13 +295,14 @@ int main( )
 		printf("subchunk_length = %d \n", subchunk_length);	
 		printf("num_subchunks = %d \n", num_subchunks);	
 		
+		
 		//fill the combined signal
 		for (int samp=START; samp<STOP; samp++)
 		{
 			myOutFSC.combined_signal.push_back(myFSC.signal_c.samples[samp]);
 		}
 		
-
+		
 
 		
 		//fill the subchunk level output (from monitoring)
