@@ -116,13 +116,13 @@ int main( )
 	MonitorObject * monitoring;
 
 	//data_flow_c inizialization
-	DataFlow data_flow_c;
+	DataFlow * data_flow_c;
 	
 	// check output temporaneo (totale)
 	outputFSC myOutFSC = {};
 
 	//-------------------------------------- cycle con chunks -------------------------------------------------------------------------------
-	for (int i=0; i<chunks; i++)
+	for (int i=0; i<2; i++)
 	{
 		
 		//chunk header 
@@ -148,7 +148,7 @@ int main( )
 		chunk_header_2.s_n0 = 70; //dBHz
 		chunk_header_2.es_n0 = {};
 		
-			
+		/*	
 		// data_flow_c.chunk_header
 		data_flow_c.chunk_header.nrecords = secpc;
 		data_flow_c.chunk_header.is_symbolstream = 0; //false
@@ -159,6 +159,7 @@ int main( )
 		data_flow_c.chunk_header.carrier_rate = {};
 		data_flow_c.chunk_header.s_n0 = {}; //dBHz
 		data_flow_c.chunk_header.es_n0 = {};
+		*/
 
 		//set number of records 
 		Record record_1[chunk_header_1.nrecords];
@@ -260,10 +261,14 @@ int main( )
 		// ---------------------------------------------------- FSC RUN --------------------------------------------------------------------------
 	
 		printf("	- RUN CHUNK %d - 	\n", i);
+		
 		myFSC.RUN(data_flow_1, data_flow_2, data_flow_c, monitoring);
 
 		// --------------------------------------------- update total output variable -----------------------------------------------------------
 		
+
+		cout<< "check data_flow_c out of RUN --> " << data_flow_c->records[0].data.samples[0] <<endl;
+			
 		//START and END in the chunk
         	int START, STOP;
 		int process_length;
