@@ -263,9 +263,11 @@ int main( )
 	
 		printf("	- RUN CHUNK %d - 	\n", i);
 		
-		myFSC.RUN(data_flow_1, data_flow_2, ptr_data_flow_c, monitoring);
+		//myFSC.RUN(data_flow_1, data_flow_2, ptr_data_flow_c, monitoring);
+		myFSC.RUN(data_flow_1, data_flow_2, data_flow_c, monitoring);
 		
-		data_flow_c = *ptr_data_flow_c;	
+		//data_flow_c = *ptr_data_flow_c;	
+		
 		// data_flow_c.chunk_header
 		data_flow_c.chunk_header.nrecords = secpc;
 		data_flow_c.chunk_header.is_symbolstream = 0; //false
@@ -277,7 +279,8 @@ int main( )
 		data_flow_c.chunk_header.s_n0 = {}; //dBHz
 		data_flow_c.chunk_header.es_n0 = {};
 		
-
+		cout << "check in set data flow -> " << data_flow_c.records[0].data.samples[0] <<endl;
+			
 		// --------------------------------------------- update total output variable -----------------------------------------------------------
 		
 			

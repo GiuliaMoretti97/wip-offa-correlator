@@ -68,7 +68,6 @@ int FSC::getMonitor(MonitorObject * monitoring)
 		
 	}
 
-	cout<<"provaaa dentro -> " << monitoring[1].maxcorr <<endl; //legge bene
 	
 
 	return 0;

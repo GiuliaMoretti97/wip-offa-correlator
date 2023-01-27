@@ -1,6 +1,6 @@
 #include "module_FSC.h"
 
-int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow *&data_flow_c, MonitorObject *&monitoring)
+int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c, MonitorObject *&monitoring)
 {	
 	//inizialize output files 
 	ofstream s_interpolated ("./s_interpolated.txt");
@@ -98,7 +98,7 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow *&data_flow_
 
 	printf("--- get Combined signal done ---\n");
 
-	data_flow_c = dfc;
+	data_flow_c = *dfc;
 
 
 	
