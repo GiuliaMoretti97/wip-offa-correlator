@@ -1,13 +1,16 @@
-#include <vector>
+
+#include "correlator_utils.h"
+
+//?
 enum Modulation_Scheme { 
 	op1, op2, op3};
 
-using namespace std;
+
 //InitObject
 class InitObject {
 	public:
 	short int sample_size_out;
-	Modulation_Scheme  mod_scheme; //
+	Modulation_Scheme  mod_scheme; //?
 	double mod_idx;
 	double nominal_freq;
 	double sc_freq;
@@ -23,7 +26,7 @@ class InitObject {
 	double initial_offset;
 	double acquisition_bw;
 	double tracking_bw;
-	short int coding_scheme; //
+	short int coding_scheme; //?
 	int n_iterations;	
 };
 
@@ -94,6 +97,6 @@ class ChunkHeader {
 class DataFlow {
 	public:
 	ChunkHeader chunk_header;
-	Record * records; //array of records 
+	Record * records; //array of Object Records 
 };
 

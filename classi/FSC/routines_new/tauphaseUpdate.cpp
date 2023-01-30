@@ -11,6 +11,7 @@ int Subchunk::tauphaseUpdate()
 	complex<float> sigma_2;
 	standard_deviation(signal_1->samples, start, end, sigma_1);	
 	standard_deviation(signal_2->samples_rotated, start, end, sigma_2);
+	
 	//printf("sigma_1 = %f, sigma_2 = %f \n", sigma_1, sigma_2);
 
 		
@@ -28,11 +29,12 @@ int Subchunk::tauphaseUpdate()
 	}
 	
 	
-	 //parabilic fitting del coefficiente di correlazione
+	//parabilic fitting del coefficiente di correlazione
         int ind_max = max_element(CCnorm.begin(), CCnorm.end()) - CCnorm.begin();
 	float CC_max = CCnorm[ind_max];
-	printf("non interpolati -> ind_max = %d, CC_max = %f \n", ind_max, CC_max);
-
+	
+	//printf("non interpolati -> ind_max = %d, CC_max = %f \n", ind_max, CC_max);
+	
          vector<float> cc_points;
          vector<int> time_points;
          vector<int> index;
@@ -61,13 +63,14 @@ int Subchunk::tauphaseUpdate()
 	set->phi_pre = phase_res;	
 	//set->tau_pre += atan2( imag(CC[ind_max]), real(CC[ind_max]));
 	//set->phi_pre += (double)max_offset/Fs;
-
+	
+	/*
 	printf("max_corr = %f \n", max_CC);
 	printf("delay_res= %e \n", delay_res);
 	printf("phase_res= %e \n", phase_res);
 	printf("delay_res updated into set = %e \n", set->tau_pre);
 	printf("phase_res updated into set = %e \n", set->phi_pre);
-		
+	*/	
 		
 	return 0;
 

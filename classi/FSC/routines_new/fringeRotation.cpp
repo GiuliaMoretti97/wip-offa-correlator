@@ -59,8 +59,8 @@ int Subchunk::fringeRotation()
 		double delta_phi = 2.0*pi*(phi_2 - phi_1) + (set->phi_pre);
 		
 		//save phase (to delete)
-		signal_1->Phi[samp] = phi_1;
-		signal_2->Phi[samp] = phi_2;
+		//signal_1->Phi[samp] = phi_1;
+		//signal_2->Phi[samp] = phi_2;
 		
 		//samples rotated 
 		signal_2->samples_rotated[samp] = signal_2->samples_interpolated[samp]*complex<float>(exp(img*delta_phi));

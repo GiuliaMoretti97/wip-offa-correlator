@@ -117,7 +117,6 @@ int main( )
 
 	//data_flow_c inizialization
 	DataFlow data_flow_c;
-	DataFlow * ptr_data_flow_c;
 	
 	// check output temporaneo (totale)
 	outputFSC myOutFSC = {};
@@ -149,19 +148,6 @@ int main( )
 		chunk_header_2.s_n0 = 70; //dBHz
 		chunk_header_2.es_n0 = {};
 		
-		/*	
-		// data_flow_c.chunk_header
-		data_flow_c.chunk_header.nrecords = secpc;
-		data_flow_c.chunk_header.is_symbolstream = 0; //false
-		data_flow_c.chunk_header.istat = {}; ///
-		data_flow_c.chunk_header.sample_size = 3;
-		data_flow_c.chunk_header.sample_rate = fs; //8000000Hz
-		data_flow_c.chunk_header.carrier_offset = {};
-		data_flow_c.chunk_header.carrier_rate = {};
-		data_flow_c.chunk_header.s_n0 = {}; //dBHz
-		data_flow_c.chunk_header.es_n0 = {};
-		*/
-
 		//set number of records 
 		Record record_1[chunk_header_1.nrecords];
 		Record record_2[chunk_header_2.nrecords];
@@ -263,11 +249,10 @@ int main( )
 	
 		printf("	- RUN CHUNK %d - 	\n", i);
 		
-		//myFSC.RUN(data_flow_1, data_flow_2, ptr_data_flow_c, monitoring);
 		myFSC.RUN(data_flow_1, data_flow_2, data_flow_c, monitoring);
 		
-		//data_flow_c = *ptr_data_flow_c;	
-		
+		// ---------------------------------------------------------------------------------------------------------------------------------------
+
 		// data_flow_c.chunk_header
 		data_flow_c.chunk_header.nrecords = secpc;
 		data_flow_c.chunk_header.is_symbolstream = 0; //false
@@ -278,8 +263,6 @@ int main( )
 		data_flow_c.chunk_header.carrier_rate = {};
 		data_flow_c.chunk_header.s_n0 = {}; //dBHz
 		data_flow_c.chunk_header.es_n0 = {};
-		
-		cout << "check in set data flow -> " << data_flow_c.records[0].data.samples[0] <<endl;
 			
 		// --------------------------------------------- update total output variable -----------------------------------------------------------
 		

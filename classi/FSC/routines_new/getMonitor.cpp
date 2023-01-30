@@ -1,6 +1,6 @@
 #include "module_FSC.h"
 
-int FSC::getMonitor(MonitorObject * monitoring)
+int FSC::getMonitor(MonitorObject * monitoring, TimeTag &TimeTag0)
 {
 	
 	double Fs = signal_1.Fsampling;
@@ -18,23 +18,34 @@ int FSC::getMonitor(MonitorObject * monitoring)
         int process_length = STOP - START;
 	int subchunk_length = subchunk[0].end - subchunk[0].start; //the difference is always the same
 	int num_subchunks = process_length/subchunk_length; 
+
+        double bt = init.buffer_time;  //effective buffer time
+        int br = ceil(bt);              //number of entire records (seconds)  in a buffer
 	
 	//-------------------------------------------------------------------------------------------------------
 	//cycle on subchunks ------------------------------------------------------------------------------
 	
-
+	TimeTag aux_time_tag;
+	
 	for (int sub_iter=0; sub_iter<num_subchunks; sub_iter++)
 	{
 	
-		double delta_t = double(fd.T0[0]) +  double(START)/Fs + (double(sub_iter)*double(subchunk_length)/Fs); //with respect to signal_1.T0	
+		// delta_t with respect to signal_1.T0=0
+		double delta_t = double(fd.T0[0]) + double(( double(br)-bt)) + double(START)/Fs + (double(sub_iter)*double(subchunk_length)/Fs); //s	
 		
 		//save timetag into monitor object
 		if (subchunk[sub_iter].save_monitor[0])
 		{
-			//monitoring[sub_iter].timetag_year = floor(delta_t/(sec_per_day*day_per_year)); 
-			//monitoring[sub_iter].timetag_doy = floor((delta_t - monitoring[sub_iter].timetag_year*day_per_year*sec_per_day)/sec_per_day); 
-			//monitoring[sub_iter].timetag_sod = floor(delta_t - floor(monitoring[sub_iter].timetag_doy*sec_per_day));
-			monitoring[sub_iter].timetag_pico = delta_t;				//s
+			aux_time_tag = TimeTag0;
+			//sum with detla_t
+			aux_time_tag.sum_seconds(delta_t);
+
+			//update time_tag
+			monitoring[sub_iter].timetag_year = aux_time_tag.year;
+			monitoring[sub_iter].timetag_doy = aux_time_tag.doy;
+			monitoring[sub_iter].timetag_sod = aux_time_tag.sod;
+			monitoring[sub_iter].timetag_pico = aux_time_tag.pico;
+					
 		}
 		
 		//save correlation info (maxcorr, res_phase, res_delay) into monitor object

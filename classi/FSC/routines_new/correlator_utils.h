@@ -1,0 +1,61 @@
+
+// ---------- Includes ---------- 
+
+#include <iostream>
+#include <cmath>
+#include <fstream>
+#include <string>
+#include <cstring>
+#include <sstream>
+#include <vector>
+#include <complex>
+#include <algorithm>
+#include <ctime>
+#include <omp.h>
+#include <chrono>
+#include <stdlib.h> 
+
+
+using namespace std;
+
+
+const int nthreads = 16;
+
+
+// ---------------------------------------------------- PATH to INPUTS files ------------------------------------------------------------------------
+	
+class PATHS
+	{
+		public:
+		string path_to_i1_file;
+		string path_to_q1_file;
+		string path_to_i2_file;
+		string path_to_q2_file;
+		string path_to_dyn_file;
+		string path_to_phi1_file;
+		string path_to_phi2_file;
+		string path_to_pf_file;
+	};
+
+//--------------------------------------------------------- FUNCTIONS DECLARATIONS -------------------------------------------------------------------
+
+// ---------- Read Functions 
+
+int read_input_path(ifstream& input_path_file, PATHS &paths);
+int read_2byte_vect(ifstream& input_file, vector<int> &v);
+int read_dynamics(ifstream& dynamics_file, vector<double> &dt0, vector<double> &d0, vector<double> &d1, vector<double> &d2);
+int read_phase(ifstream& phase_file, vector<double> &LOt0, vector< vector<double> > &PLO);
+int read_polyphase_filter_matrix(ifstream& PF_data, vector<float> &Fvec);
+
+// ---------- Cross correlation Functions 
+
+int standard_deviation( vector< complex<float> >  &v, int start, int end, complex<float> &sigma);
+
+int cross_correlation(int nthreads, int &ampcorr, vector< complex<float> > &s1, vector< complex<float> > &s2, complex<float> &sigma1, complex<float> &sigma2, int start, int end,  vector< complex<float> > &CC, vector<int> &nc);
+
+int parabolic_fitting(vector<float> &cc, vector<int> &t, float &max_value, float &max_time);
+
+int Det3x3 (vector<float> &A, float &Det);
+
+int max_element(vector<float> &v, float &max, int &max_ind);
+

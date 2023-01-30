@@ -2,37 +2,6 @@
 
 int FSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 {
-	/*
-	double master_time;
-	if (ichunk == 0 )
-	{	
-
-		//da controllare questo modo un po assurdo di calcolare i time tag
-		int delta_year_21 = data_flow_2.records[0].header.timetag0_year - data_flow_1.records[0].header.timetag0_year;
-		double aux_year = delta_year_21*day_per_year*sec_per_day;
-		if (delta_year_21 != 0 )
-		{
-			printf("I due chunk iniziano in due anni diversi, delta =  %d \n", delta_year_21);
-		}
-		//master time (in this case t0 at chunk0 at record0)
-        	double master_day = double((data_flow_1.records[0].header.timetag0_doy - 1)*sec_per_day);
-        	double master_sod = double(data_flow_1.records[0].header.timetag0_sod);
-        	double master_pico = double(data_flow_1.records[0].header.timetag0_pico*pow(10,-12));
-		master_time = double(master_day + master_sod + master_pico);
-		//t01
-		double day_01 = double((data_flow_1.records[0].header.timetag0_doy -1)*sec_per_day);
-                double sod_01 = double(data_flow_1.records[0].header.timetag0_sod);
-                double pico_01 = double(data_flow_1.records[0].header.timetag0_pico*pow(10,-12));
-		double t01 = day_01 + sod_01 + pico_01; //seconds from year_1
-		//t02
-		double day_02 = double(data_flow_2.records[0].header.timetag0_doy*sec_per_day);
-                double sod_02 = double(data_flow_2.records[0].header.timetag0_sod);
-                double pico_02 = double(data_flow_2.records[0].header.timetag0_pico*pow(10,-12));
-		double t02 = day_02 + sod_02 + pico_02 + aux_year; //seconds from year_1
-
-
-	}
-	*/
 
 	int records = data_flow_1.chunk_header.nrecords;
 	int tot_samp = data_flow_1.records[0].data.samples.size();
@@ -40,6 +9,7 @@ int FSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 	//station id
 	signal_1.station_id = {};
 	signal_2.station_id = {};
+	
 	//station name
 	signal_1.station = Cebreros;
 	signal_2.station = Malargue;

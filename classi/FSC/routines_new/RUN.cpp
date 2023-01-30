@@ -70,40 +70,43 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 	//inizialize processSuchunk outputs
 	signal_2.samples_interpolated.resize(signal_1.samples.size());	//dove non processa mette zeri
 	signal_2.samples_rotated.resize(signal_1.samples.size());	//dove non processa mette zeri
-	signal_1.Phi.resize(signal_1.samples.size());			//dove non processa mette zeri
-	signal_2.Phi.resize(signal_1.samples.size());			//dove non processa mette zeri
+	//signal_1.Phi.resize(signal_1.samples.size());			//dove non processa mette zeri
+	//signal_2.Phi.resize(signal_1.samples.size());			//dove non processa mette zeri
 	signal_c.samples.resize(signal_1.samples.size());		//dove non processa mette zeri
-	
-	
+		
 	//processSubChunks
 	processSubChunks();
 	printf("--- process sub chunks done ---\n");
 
 
+	//Save Reference time = time0 of first record of first chunk  
+	TimeTag TimeTag0;
+	if (ichunk == 0)
+	{
+		TimeTag0.year = data_flow_1.records[0].header.timetag0_year;
+		TimeTag0.doy = data_flow_1.records[0].header.timetag0_doy;
+		TimeTag0.sod = data_flow_1.records[0].header.timetag0_sod;
+		TimeTag0.pico = data_flow_1.records[0].header.timetag0_pico;
+	
+	}
+	       
 	//getMonitor
-        //monitoring.resize(num_subchunks);
         MonitorObject *tm = new MonitorObject[num_subchunks];
-        //MonitorObject *tm = (MonitorObject*) malloc(sizeof(MonitorObject)*num_subchunks);
-        getMonitor(tm);
-        printf("--- get Monitor done ---\n");
+       	getMonitor(tm, TimeTag0);
         monitoring = tm;
+	printf("--- get Monitor done ---\n");
 
 
 	//getCombinedSignal
 	DataFlow * dfc = new DataFlow;
-	getCombinedSignal(dfc);
-	
-	cout <<"ooooooooooo -> " << dfc->records[0].data.samples[0] <<endl;
-
-
+	getCombinedSignal(dfc, TimeTag0);
+	data_flow_c = *dfc;
 	printf("--- get Combined signal done ---\n");
 
-	data_flow_c = *dfc;
-
-
+	
+	//	 Check files and variables  //////////////////////////////////////////////////////////////////////////////
 	
 	/*
-	//	 Check files and variables  //////////////////////////////////////////////////////////////////////////////
 	//not processed samples are set to zero
 	
 		
