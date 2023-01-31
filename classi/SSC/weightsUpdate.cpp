@@ -2,10 +2,6 @@
 
 int Subchunk::weightsUpdate()
 {
- 	if (update_w_TF)
-	{
-		//weigths
-	}
-
+	//update w
 	return 0;
 }

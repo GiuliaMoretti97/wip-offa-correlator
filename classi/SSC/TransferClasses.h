@@ -1,8 +1,21 @@
+#include "correlator_utils.h"
+
+//------------------------------------------------------------------------------------------------------------------------------
+
+enum Modulation_Scheme 
+{ 
+	op1, op2, op3
+};
+
+//-----------------------------------------------------------------------------------------------------------------------------
+
 //InitObject
-class InitObject {
-	pulblic:
+
+class InitObject 
+{
+	public:
 	short int sample_size_out;
-	short int  mod_scheme; //
+	Modulation_Scheme  mod_scheme; //?
 	double mod_idx;
 	double nominal_freq;
 	double sc_freq;
@@ -18,18 +31,21 @@ class InitObject {
 	double initial_offset;
 	double acquisition_bw;
 	double tracking_bw;
-	short int coding_scheme; //
+	short int coding_scheme; //?
 	int n_iterations;	
-
 };
 
+//-------------------------------------------------------------------------------------------------------------------------------
+
 //MonitorObject
-class MonitorObject {
+
+class MonitorObject 
+{
 	public:
 	short int timetag_year;
 	short int timetag_doy;
 	int timetag_sod;
-	long int timetag_pico;
+	double timetag_pico;
 	double maxcorr;
 	double res_phase;
 	double res_delay;
@@ -45,14 +61,22 @@ class MonitorObject {
 		
 };
 
+//-------------------------------------------------------------------------------------------------------------------------------
+
 //Record Data
-class RecordData {
+
+class RecordData 
+{
 	public:
-	vector<int> samples;
+	vector<float> samples;
 };
 
+
+
 //RecordHeader
-class RecordHeader {
+
+class RecordHeader 
+{
 	public:
 	short int timetag0_year;
 	short int timetag0_doy;
@@ -60,20 +84,26 @@ class RecordHeader {
 	long int timetag0_pico;
 	int nsamples;
 	double RFtoCHfreq;
-	double phase_polynomial[5];
-	double dynamics_polynomial[3];
+	double phase_polynomial[4] = {};
+	double dynamics_polynomial[3] = {};
 	short int demod_lock_status;
 };
 
 //Record
-class Record { 
+
+class Record 
+{ 
 	public:
 	RecordHeader header;
 	RecordData data;
 };
 
+//----------------------------------------------------------------------------------------------------------------------------
+
 //ChunkHeader
-class ChunkHeader {
+
+class ChunkHeader 
+{
 	public:
 	short int nrecords;
 	short int is_symbolstream;
@@ -82,14 +112,19 @@ class ChunkHeader {
 	int sample_rate;
 	double carrier_offset;
 	double carrier_rate;
-	double SN0;
-	double EsN0;
+	double s_n0;
+	double es_n0;
 };
+
+//--------------------------------------------------------------------------------------------------------------------------
 
 //DataFlow
-class DataFlow {
+
+class DataFlow 
+{
 	public:
 	ChunkHeader chunk_header;
-	Records records;
+	Record * records; 		//array of Object Records 
 };
 
+//---------------------------------------------------------------------------------------------------------------------------

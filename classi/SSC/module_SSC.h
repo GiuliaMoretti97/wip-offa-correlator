@@ -1,43 +1,45 @@
-// i nomi delle classi iniziano con la maiuscola
-//
-//
-//
-#include <iostream>
-#include <cmath>
-#include <fstream>
-#include <string>
-#include <cstring>
-#include <sstream>
-#include <vector>
-#include <complex>
-#include <algorithm>
-#include <Eigen/Dense>
-#include <ctime>
-#include <omp.h>
-#include <chrono>
+// SSC_module
 #include "TransferClasses.h"
+#include "TimeTag_module.h"
 
 using namespace std;
 
+ 
+// ---------- SSC classes ------------------------
+// class Settings
+// class FD
+// enum Station
+// class BitStream
+// class Subchunk
+// class SSC
+// ----------------------------------------------
+
 
 // settings class
-struct Settings {
+struct Settings
+{	
 	double tau_pre;
 	double w1_pre;
 	double w2_pre;
 
 };
 
-class FD {
+class FD 
+{
 	public:
-	vector<double> t0;
-	vector<double> d0;
-	vector<double> d1;
-	vector<double> d2;
+	vector<double> T0;
+	vector< vector<double> >  polynomial;
 }; 
 
+// Station
+enum Station
+{
+        Malargue, Cebreros, NewNorcia
+};
+
 //signal class
-class BitStream {
+class BitStream 
+{
 	public:
 	short int station_id;
 	enum station;
@@ -45,7 +47,7 @@ class BitStream {
 	vector<float> samples;
 	double T0;
 	double symbol_rate;
-	vector<short int> dem_lock_status;
+	vector< vector<short int> > dem_lock_status;
 	
 	vector<double> sigma;
 	vector<double> EsN0;
@@ -55,14 +57,14 @@ class BitStream {
 };
 
 //subchunk class
-class Subchunk {
+class Subchunk 
+{
 	public:
 	int ichunk;
 	Signal * signal_1;
        	Signal * signal_2;
-	InitObject init;
+	InitObject * init;
 	Settings * set;
-	//double dt_reg;
 	int start;
 	int end;
 	FD * fd;
@@ -92,7 +94,8 @@ class Subchunk {
 };
 
 //SSC class
-class SSC {
+class SSC 
+{
 	public:
 	int ichunk;
 	Signal signal_1;
@@ -100,19 +103,19 @@ class SSC {
 	Signal buffer_1;
 	Signal buffer_2;
 	FD fd;
-	Settings settings;
+	FD fd_buffer;
+	Settings set;
 
-	Subchunk subchunk;
+	Subchunk * subchunk;
 	Signal signal_c;
 
-	//metodi (da controllare) 
-	void set_signals(); 
-	void merge_buffers();
+	int RunCorrelation(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c, MonitorObject *&monitoring);
+	int set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2); 
+	int merge_buffers();
 	int initSubChunks();
 	int processSubChunks();
-	int RunCorrelation();
-	int getCombinedSignal(); //output: obj CombinedSignal --> che classe?
-	int getMonitor(vector<double> h_EsN01, vector<double> h_EsN02,  vector<double> h_EsN0c,  vector<double> h_time_res, /*vector<double> h_maxcorr*/ );
+	int getCombinedSignal(DataFlow * data_flow_c, TimeTag &TimeTag0); 
+	int getMonitor(MonitorObject * monitoring, TimeTag &TimeTag0);
 
 
 };

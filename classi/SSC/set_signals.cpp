@@ -1,6 +1,7 @@
 #include "module_SSC.h"
 
-void SSC::set_signals()
+int SSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 {
 	//set signals info
+	return 0;
 }

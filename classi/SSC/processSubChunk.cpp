@@ -2,15 +2,24 @@
 
 int SSC::processSubChunks()
 {
+	//calculate num_subchunks
 
-	Subchunk::SignalsAlignment();
+	//-------------------------------------------------------------------------------------------------
+        //cycle on subchunks ------------------------------------------------------------------------------
 
-	Subchunk::combination();
+	/*
+	for (int sub_iter=0; sub_iter<num_subchunks; sub_iter++)
+	{
+		subchunk[sub_iter].signalsAlignment();
 
-	Subchunk::computeSNRs();
+		subchunk[sub_iter].combination();
 
-	Subchunk::weightsUpdate();
+		subchunk[sub_iter].computeSNRs();
 
-	return 0;
+		subchunk[sub_iter].weightsUpdate();
+	}
+
+	*/
+		return 0;
 
 }
