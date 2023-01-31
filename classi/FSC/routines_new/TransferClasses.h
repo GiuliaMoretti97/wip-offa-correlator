@@ -1,13 +1,18 @@
-
 #include "correlator_utils.h"
 
-//?
-enum Modulation_Scheme { 
-	op1, op2, op3};
+//------------------------------------------------------------------------------------------------------------------------------
 
+enum Modulation_Scheme 
+{ 
+	op1, op2, op3
+};
+
+//-----------------------------------------------------------------------------------------------------------------------------
 
 //InitObject
-class InitObject {
+
+class InitObject 
+{
 	public:
 	short int sample_size_out;
 	Modulation_Scheme  mod_scheme; //?
@@ -30,8 +35,12 @@ class InitObject {
 	int n_iterations;	
 };
 
+//-------------------------------------------------------------------------------------------------------------------------------
+
 //MonitorObject
-class MonitorObject {
+
+class MonitorObject 
+{
 	public:
 	short int timetag_year;
 	short int timetag_doy;
@@ -52,14 +61,22 @@ class MonitorObject {
 		
 };
 
+//-------------------------------------------------------------------------------------------------------------------------------
+
 //Record Data
-class RecordData {
+
+class RecordData 
+{
 	public:
 	vector<float> samples;
 };
 
+
+
 //RecordHeader
-class RecordHeader {
+
+class RecordHeader 
+{
 	public:
 	short int timetag0_year;
 	short int timetag0_doy;
@@ -73,14 +90,20 @@ class RecordHeader {
 };
 
 //Record
-class Record { 
+
+class Record 
+{ 
 	public:
 	RecordHeader header;
 	RecordData data;
 };
 
+//----------------------------------------------------------------------------------------------------------------------------
+
 //ChunkHeader
-class ChunkHeader {
+
+class ChunkHeader 
+{
 	public:
 	short int nrecords;
 	short int is_symbolstream;
@@ -93,10 +116,15 @@ class ChunkHeader {
 	double es_n0;
 };
 
+//--------------------------------------------------------------------------------------------------------------------------
+
 //DataFlow
-class DataFlow {
+
+class DataFlow 
+{
 	public:
 	ChunkHeader chunk_header;
-	Record * records; //array of Object Records 
+	Record * records; 		//array of Object Records 
 };
 
+//---------------------------------------------------------------------------------------------------------------------------

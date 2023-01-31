@@ -6,7 +6,7 @@ int Subchunk::computeSNRs()
 	double Fs = signal_1->Fsampling;  //Hz
 	double SN0_1 = pow(10, (signal_1->SN0)/10); //Hz
 
-	float P1, P2, Pcomb;	
+	double P1, P2, Pcomb;	
 	
 	// *****
 	//double N01= pow(10, -65.71853736/10); 

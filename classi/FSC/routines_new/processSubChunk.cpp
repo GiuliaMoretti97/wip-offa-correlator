@@ -1,5 +1,8 @@
 #include "module_FSC.h"
 
+// Method of FSC class
+// Process the list of SubChunks obj(:) 
+
 int FSC::processSubChunks()
 {
 	// ---- initial usefull variables ----------------------------------------------------------------------

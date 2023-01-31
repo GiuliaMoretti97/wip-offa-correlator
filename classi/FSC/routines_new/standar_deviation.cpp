@@ -1,5 +1,16 @@
 #include "module_FSC.h"
-//standard deviation (assume mean = 0)
+
+//standard_deviation 
+//It assumes mean = 0
+//
+//INPUT:
+// vector< complex<float> >  &v		reference to the vector of signal samples
+// int start				starting index (from start...)
+// int end				final index (... to end)
+// OUTPUT:
+// complex<float> &sigma		computed standard deviation  
+
+
 int standard_deviation( vector< complex<float> >  &v, int start, int end, complex<float> &sigma)
 {
         float real_sos = 0;

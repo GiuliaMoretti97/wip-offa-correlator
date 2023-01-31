@@ -2,8 +2,19 @@
 #include "TimeTag_module.h"
 #include "outFSC_module.h"
 
+// ---------- FSC classes ------------------------
+// class Settings
+// class FD
+// enum Station
+// class Signal
+// class Subchunk
+// enum FSCtype
+// class FSC
+// ----------------------------------------------
+
 // settings class
-class Settings {
+class Settings 
+{
 	public:
 	vector<float>  C_polyphase;
 	double tau_pre;
@@ -14,18 +25,22 @@ class Settings {
 };
 
 //FD class
-class FD {
+class FD 
+{
 	public:
 	vector<double> T0;
 	vector< vector<double> > polynomial;
 };
 
-
-enum Station {
-	Malargue, Cebreros, NewNorcia };
+// Station 
+enum Station 
+{
+	Malargue, Cebreros, NewNorcia 
+};
 
 //signal class
-class Signal{
+class Signal
+{
 	public:
 	//input
 	char station_id;
@@ -61,7 +76,8 @@ class Signal{
 
 
 //subchunk class
-class Subchunk {
+class Subchunk 
+{
 	public:
 	Signal * signal_1;	//ptr
        	Signal * signal_2; 	//ptr
@@ -102,12 +118,15 @@ class Subchunk {
 
 };
 
-enum FSCtype {
+// FSC type
+enum FSCtype 
+{
 	standard, filtered
 };
 
 //FSC class
-class FSC {
+class FSC 
+{
 	public:
 	FSCtype type;
 	int ichunk;
@@ -123,7 +142,6 @@ class FSC {
 	Subchunk * subchunk; //array of objects Subchunks
 	Signal signal_c;
 
-	//metodi (da controllare) 
 	int RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c, MonitorObject *&monitoring);
 	int set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2); 
 	int merge_buffers();

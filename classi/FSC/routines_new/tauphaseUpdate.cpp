@@ -1,10 +1,23 @@
 #include "module_FSC.h"
 
+//Method of Subchunk class
+//
+// It calls the following functions:
+// 	standard_deviation(...)
+// 	cross_correlation(...)
+// 	max_element(...)
+// 	parabolic_fitting(...)
+//
+// It calculates: 
+// 	delay_res 	[s]
+// 	phase_res 	[rad]
+// 	maxcorr		[-]
+//
+// It updates 'set.tau_pre' and 'set.phi_pre' for next operation
+
 int Subchunk::tauphaseUpdate()
 {
 	double Fs = signal_1->Fsampling;
-	//cross correlation
-	//time and phase residuals update
 	
 	//standard_deviation
 	complex<float> sigma_1;

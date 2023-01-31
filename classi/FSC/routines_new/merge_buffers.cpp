@@ -1,5 +1,14 @@
 #include "module_FSC.h"
+
+//Method of FSC class
 //
+//It concatenates buffer_1 with signal_1 and buffer_2 with signal_2
+//It concatenates: samples, phaseLO_polynomial, phaseLO_T0, fd.T0, fd.polynomial 
+//Buffers are created during ichunk-1 RUN
+//For ichunk = 0 buffers are empty
+//It creates buffers for next operation
+
+
 int FSC::merge_buffers()
 {	
 	//----------------------- merge old buffer with current signal
@@ -37,7 +46,7 @@ int FSC::merge_buffers()
 	//symbol_rate
 	//N0
 	
-	//---------------------
+	//
 	//SNR
 	//pll_phase
 	//samples_interpolated
@@ -49,8 +58,9 @@ int FSC::merge_buffers()
 	
 	//------------------------------------ update buffer for next operation
 	
-	int buffer_length = int(init.buffer_time*signal_1.Fsampling); //sample per buffer
-	int buffer_records = ceil(init.buffer_time); //records in a buffer 
+	int buffer_length = int(init.buffer_time*signal_1.Fsampling); 	//sample per buffer
+	int buffer_records = ceil(init.buffer_time);			//entire records in a buffer 
+	
 	printf("buffer time = %f \n", init.buffer_time);
 	printf("buffer length = %d \n", buffer_length);
 	printf("buffer records = %d \n", buffer_records);

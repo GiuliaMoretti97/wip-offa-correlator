@@ -163,12 +163,12 @@ int main( )
 			int current_record = record_start+rec_iter; //relative to dataset
 			//record header
 			RecordHeader record_header_1;
-			record_header_1.timetag0_year = 2018; //year
-			record_header_1.timetag0_doy = 1; //day of the year
-			record_header_1.timetag0_sod = floor( dt0[record_start+rec_iter]- ((record_header_1.timetag0_doy-1)*24*3600)) ; //second of the day
-			record_header_1.timetag0_pico = ((double) dt0[record_start+rec_iter] - record_header_1.timetag0_sod )/(pow(10,-12)); //picoseconds
+			record_header_1.timetag0_year = 2018; 
+			record_header_1.timetag0_doy = 1; 
+			record_header_1.timetag0_sod = floor( dt0[record_start+rec_iter]- ((record_header_1.timetag0_doy-1)*24*3600)) ;
+			record_header_1.timetag0_pico = ((double) dt0[record_start+rec_iter] - record_header_1.timetag0_sod )/(pow(10,-12)); 
 			record_header_1.nsamples = fs;
-			record_header_1.RFtoCHfreq = PLO_1[record_start+rec_iter][1];		//RF to CH dwc
+			record_header_1.RFtoCHfreq = PLO_1[record_start+rec_iter][1];		//RF to CH
 			record_header_1.phase_polynomial[0] = PLO_1[record_start+rec_iter][0];	//coefficient c0
 			record_header_1.phase_polynomial[1] = PLO_1[record_start+rec_iter][2];	//coefficient c1
 			record_header_1.phase_polynomial[2] = PLO_1[record_start+rec_iter][3];	//coefficient c2
@@ -182,7 +182,7 @@ int main( )
 			record_header_2.timetag0_sod = record_header_1.timetag0_sod;
 			record_header_2.timetag0_pico = record_header_1.timetag0_pico;
 			record_header_2.nsamples = fs;						
-			record_header_2.RFtoCHfreq = PLO_2[record_start+rec_iter][1]; 		//RF to CH dwc
+			record_header_2.RFtoCHfreq = PLO_2[record_start+rec_iter][1]; 		//RF to CH
 			record_header_2.phase_polynomial[0] = PLO_2[record_start+rec_iter][0];	//coefficient c0
 			record_header_2.phase_polynomial[1] = PLO_2[record_start+rec_iter][2]; 	//coefficient c1
 			record_header_2.phase_polynomial[2] = PLO_2[record_start+rec_iter][3]; 	//coefficient c2
@@ -248,7 +248,7 @@ int main( )
 			
 		// ---------------------------------------------------- FSC RUN --------------------------------------------------------------------------
 	
-		printf("	- RUN CHUNK %d - 	\n", i);
+		printf(" *************** RUN CHUNK %d *************** \n", i);
 		
 		myFSC.RUN(data_flow_1, data_flow_2, data_flow_c, monitoring);
 		
@@ -308,24 +308,31 @@ int main( )
 			myOutFSC.SNR_2.push_back(monitoring[sub_iter].SNR_2);
 			myOutFSC.SNR_C.push_back(monitoring[sub_iter].SNR_c);
 			
-		monitor_timetag <<sub_iter <<"          " <<monitoring[sub_iter].timetag_year <<"          " <<monitoring[sub_iter].timetag_doy <<"            " <<monitoring[sub_iter].timetag_sod <<"          " <<monitoring[sub_iter].timetag_pico <<endl;
-
-		monitor_file<<sub_iter <<"          " << monitoring[sub_iter].maxcorr <<"          " << monitoring[sub_iter].res_phase <<"          " <<monitoring[sub_iter].res_delay <<"          " <<monitoring[sub_iter].SNR_1 <<"          " <<monitoring[sub_iter].SNR_2 <<"          " <<monitoring[sub_iter].SNR_c <<"\n";
+			//monitor timetag file
+			monitor_timetag <<sub_iter <<"          " <<monitoring[sub_iter].timetag_year <<"          " <<monitoring[sub_iter].timetag_doy <<"            " <<monitoring[sub_iter].timetag_sod <<"          " <<monitoring[sub_iter].timetag_pico <<endl;
+			
+			//monitor file
+			monitor_file<<sub_iter <<"          " << monitoring[sub_iter].maxcorr <<"          " << monitoring[sub_iter].res_phase <<"          " <<monitoring[sub_iter].res_delay <<"          " <<monitoring[sub_iter].SNR_1 <<"          " <<monitoring[sub_iter].SNR_2 <<"          " <<monitoring[sub_iter].SNR_c <<"\n";
 
 		}
 		
 		
-		printf("................ END \n");
 
 
 		
 
-	}	
+	}
+
+		
+	printf(" ..... END ..... \n");	
+	printf("Check output lenght for  all processed chunsk \n");
+	printf("tot samples combined = %d \n", myOutFSC.combined_signal.size());
+	printf("tot subchunks processed = %d \n", myOutFSC.maxCorr.size());
 	
 	
 	//output files.bin	
 	fstream timetag_file ("./output_files/timetag_file.bin", ios::out | ios::binary);	//s
-	fstream maxcorr_file ("./output_files/maxcorr_file.bin",ios::out | ios::binary);	//
+	fstream maxcorr_file ("./output_files/maxcorr_file.bin",ios::out | ios::binary);	//[-]
 	fstream PhiRes_file ("./output_files/PhiRes_file.bin",ios::out | ios::binary);		//rad
 	fstream TauRes_file ("./output_files/TauRes_file.bin",ios::out | ios::binary);		//s
 	fstream SNR1_file ("./output_files/SNR1_file.bin",ios::out | ios::binary);		//dB
@@ -339,17 +346,17 @@ int main( )
 	SNR1_file.write((char*)&myOutFSC.SNR_1[0], myOutFSC.SNR_1.size()*sizeof(myOutFSC.SNR_1) );
 	SNR2_file.write((char*)&myOutFSC.SNR_2[0], myOutFSC.SNR_2.size()*sizeof(myOutFSC.SNR_2) );
 	SNRC_file.write((char*)&myOutFSC.SNR_C[0], myOutFSC.SNR_C.size()*sizeof(myOutFSC.SNR_C) );
-	
-	
-	
-	printf("Check outputs lenghts on all processed chunsk \n");
-	printf("tot samples combined = %d \n", myOutFSC.combined_signal.size());
-	printf("tot subchunks processed = %d \n", myOutFSC.maxCorr.size());
-	
-
-
+		
 	monitor_file.close();
 	monitor_timetag.close();
+
+	timetag_file.close();
+	maxcorr_file.close();
+	PhiRes_file.close();
+	TauRes_file.close();
+	SNR1_file.close();
+	SNR2_file.close();
+	SNRC_file.close();
 
 	return 0;
 

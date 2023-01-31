@@ -1,9 +1,19 @@
 #include "module_FSC.h"
 
+// Method of FSC class
+// 
+// INPUT
+// TimeTag &TimeTag0		reference to TimeTag class, time zero of the first record of the first chunk
+//
+// INPUT/OUTPUT
+// MonitorObject * monitoring	pointer to a list of monitor obj / one for each subchunk		
+//
+
 int FSC::getMonitor(MonitorObject * monitoring, TimeTag &TimeTag0)
 {
 	
 	double Fs = signal_1.Fsampling;
+	
 	// ---- initial usefull variables ----------------------------------------------------------------------
 	int START, STOP;
         STOP = signal_1.samples.size() - int(init.buffer_time*signal_1.Fsampling);
@@ -20,7 +30,7 @@ int FSC::getMonitor(MonitorObject * monitoring, TimeTag &TimeTag0)
 	int num_subchunks = process_length/subchunk_length; 
 
         double bt = init.buffer_time;  //effective buffer time
-        int br = ceil(bt);              //number of entire records (seconds)  in a buffer
+        int br = ceil(bt);             //number of entire records (seconds)  in a buffer
 	
 	//-------------------------------------------------------------------------------------------------------
 	//cycle on subchunks ------------------------------------------------------------------------------
@@ -78,6 +88,7 @@ int FSC::getMonitor(MonitorObject * monitoring, TimeTag &TimeTag0)
 
 		
 	}
+
 
 	
 

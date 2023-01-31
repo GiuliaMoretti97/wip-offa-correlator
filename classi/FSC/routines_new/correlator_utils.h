@@ -19,6 +19,8 @@
 using namespace std;
 
 
+// ---------- Number of Threads for OpenMP --------------------------------------------------------------------------------------------------------
+
 const int nthreads = 16;
 
 
@@ -58,4 +60,5 @@ int parabolic_fitting(vector<float> &cc, vector<int> &t, float &max_value, float
 int Det3x3 (vector<float> &A, float &Det);
 
 int max_element(vector<float> &v, float &max, int &max_ind);
+
 

@@ -1,6 +1,9 @@
 #include "module_FSC.h"
 
-// sample_interpolated is inside signal_2
+// Method of Subchunk class
+//
+// It time aligns signal_2.samples with signal_1.samples
+// It calculates 'signal_2.sample_interpolated'
 // sample_interpolated has signal_1 size with zero for not processed samples 
 
 int Subchunk::timeInterpolation()

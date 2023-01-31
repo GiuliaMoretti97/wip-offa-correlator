@@ -1,5 +1,12 @@
 #include "module_FSC.h"
 
+//Method of Signal class
+//Autocorrelate a given number of samples (from start to end)  of the signal
+//	INPUT: 
+//	start, end  
+//	OUTPUT:
+//	ac
+
 int Signal::autocorrelate(int start, int end, float &ac)
 {	
 	//autocorrelation function

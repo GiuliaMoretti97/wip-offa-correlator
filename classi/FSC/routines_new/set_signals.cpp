@@ -1,5 +1,12 @@
 #include "module_FSC.h"
 
+//Method of FSC class
+//Inizialize signal_1 and signal_2 obj
+//
+//INPUT:
+//DataFlow &data_flow_1		reference to DataFlow obj of S1
+//DataFlow &data_flow_2		reference to DataFlow obj of S2
+
 int FSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 {
 

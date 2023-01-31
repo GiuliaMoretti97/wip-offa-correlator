@@ -1,7 +1,11 @@
 #include "module_FSC.h"
+
 // read_2byte_vect
-// INPUT: input_file(bynary file to be read 2byte)
-// OUTPUT: v(vector of float)
+// INPUT
+// ifstream& input_file		input_file(bynary file to be read 2byte)
+// OUTPUT
+// vector<int> &v		vector of 2byte values 
+
 int read_2byte_vect(ifstream& input_file, vector<int> &v)
 {
 

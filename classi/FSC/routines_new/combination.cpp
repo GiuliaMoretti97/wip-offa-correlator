@@ -1,7 +1,9 @@
 #include "module_FSC.h"
 
-//combines s1 with the aligned s2
-//it combines only the processed samples
+//Method of Subchunk class
+//
+//It combines samples of s1 with the aligned samples of s2
+//it combines only samples from 'start' to 'end' (processed)
 //where samples are not processed it puts zero
 
 int Subchunk::combination()

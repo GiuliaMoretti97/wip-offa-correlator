@@ -1,5 +1,8 @@
 #include "module_FSC.h"
 
+//Method of FSC class
+//Inizialize a list of objects 'SubChunk'
+
 int FSC::initSubChunks()
 {	
 			
@@ -14,8 +17,8 @@ int FSC::initSubChunks()
         {
                 START = 0;
         }
-        int process_length = STOP - START;				//process chunk from START to END
-        int subchunk_length = int(init.corr_time*signal_1.Fsampling);	//(to update) 
+  	int process_length = STOP - START;				//process chunk from START to END
+        int subchunk_length = int(init.corr_time*signal_1.Fsampling);	//(first guess) 
         
 	//algoritmo da controllare
 	//calcola la lunghezza del subchunk tale che sia maggiore o uguale al correlation time e sottomultiplo del chunk da processare (from START to END)
@@ -31,10 +34,13 @@ int FSC::initSubChunks()
 	//number of subchunks to process
         int num_subchunks = process_length/subchunk_length;  
 
+	//-------------------------------------------------------------------------------------------------------------------------------------------------------
+	
 	//inizialize new subchunks list (evry time for each chunk) 	
 	subchunk = new Subchunk[num_subchunks];
 
 	//--------------------------------------------------------------------------------------------------------------------------------------------------------
+	
 	for (int sub_iter=0; sub_iter<num_subchunks; sub_iter++)
 	{	
 		subchunk[sub_iter].ichunk = ichunk;		//absolute chunk index

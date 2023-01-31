@@ -1,6 +1,15 @@
-#include "TimeTag_module.h"
+#include "TimeTag_module.h" //TimeTag class
 #include <cmath>
 const double sec_per_day = 24.0*3600.00;
+
+//Method of TimeTag class
+//
+//INPUT:
+//double seconds	amout of seconds to add to TimeTag
+//
+//It sums an input number of seconds 'seconds' to the given TimeTag reference and converts to the TimeTag convention
+//TimeTag_new = seconds + TimeTag_old
+//TimeTag = { year, day_of_the_year, second_of_the_day, fractional_picoseconds }
 
 int TimeTag::sum_seconds(double seconds)
 {

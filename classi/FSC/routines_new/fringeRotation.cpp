@@ -1,5 +1,11 @@
 #include "module_FSC.h"
 
+//Method of Subchunk class
+//phase adjust 'signal_2.samples_interpolated' with respect to 'signal_1.samples'
+//Calculate 'signal_2.samples_rotated' from 'start' to 'end'
+//Not processed samples are set to zero
+
+
 const double pi = 3.141592653589793;	//pi 
 const complex<double> img (0,1);	//complex unit
 
@@ -36,17 +42,17 @@ int Subchunk::fringeRotation()
 		int now_1 = floor((double)(t1 - t01));			//index of the record into the chunk_1
 		double t2 = t1 + AP_delay[samp-start];			// t+tau
 		int now_2 = floor((double)(t2 - t02));			//index of the record into the chunk_2
-
+		
+		// phaseLO polynomial coefficients of signal_1
 		double RFtoCH_1 = signal_1->phaseLO_polynomial[now_1][0];
-		//double acc_1 = signal_1->phaseLO_polynomial[now_1][1];
 		double f0_1 = signal_1->phaseLO_polynomial[now_1][1];
 		double f1_1 = signal_1->phaseLO_polynomial[now_1][2];
 		double f2_1 = signal_1->phaseLO_polynomial[now_1][3];
 		double f3_1 = signal_1->phaseLO_polynomial[now_1][4];
 		double ft0_1 = signal_1->phaseLO_T0[now_1];
 		
+		// phaseLO polynomial coefficients of signal_2
 		double RFtoCH_2 = signal_2->phaseLO_polynomial[now_2][0];
-		//double acc_2 = signal_2->phaseLO_polynomial[now_2][1];
 		double f0_2 = signal_2->phaseLO_polynomial[now_2][1];
 		double f1_2 = signal_2->phaseLO_polynomial[now_2][2];
 		double f2_2 = signal_2->phaseLO_polynomial[now_2][3];
@@ -54,8 +60,9 @@ int Subchunk::fringeRotation()
 		double ft0_2 = signal_2->phaseLO_T0[now_2];
 
 
-		double phi_1 = (double)(RFtoCH_1*t1) + (double)(f0_1 + f1_1*(t1-ft0_1) + f2_1*pow((t1-ft0_1),2) + f3_1*pow((t1-ft0_1),3));
+		double phi_1 = (double)(RFtoCH_1*t1) + (double)(f0_1 + f1_1*(t1 - ft0_1) + f2_1*pow((t1 - ft0_1),2) + f3_1*pow((t1 - ft0_1),3));
 		double phi_2 = (double)(RFtoCH_2*t2) + (double)(f0_2 + f1_2*(t2 - ft0_2) + f2_2*pow((t2 - ft0_2),2) + f3_2*pow((t2 - ft0_2),3));
+		
 		double delta_phi = 2.0*pi*(phi_2 - phi_1) + (set->phi_pre);
 		
 		//save phase (to delete)

@@ -1,5 +1,10 @@
 #include "module_FSC.h"
 
+// Method of Subchunk class
+//
+// It calculates 'w1' and 'w2'
+// It updates 'set.w1_pre' and 'set.w2_pre' for next operation
+
 int Subchunk :: weightsUpdate()
 {
 	//weigths

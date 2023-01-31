@@ -1,5 +1,17 @@
 #include "module_FSC.h"
 
+//Parabolic fitting 
+//y = ax^2 + bx +c
+//
+//INPUT:
+// vector<float> &cc	reference to the vector of value to be fitted (y)
+// vector<int> &t	reference to a vector of int time indeces (x)
+//OUTPUT:
+// float &max_value	value of the y coordinate of the vertex of the parabola
+// float &max_time	value of the x coordinate of the vertex of the parabola
+
+
+
 int parabolic_fitting(vector<float> &cc, vector<int> &t, float &max_value, float &max_time)
 {
         vector<float> A;
@@ -62,6 +74,7 @@ int parabolic_fitting(vector<float> &cc, vector<int> &t, float &max_value, float
         float b = dA2/dA;
         float a = dA3/dA;
 
+	//parabola vertex
         max_time = -b/(2*a);
         max_value = a*max_time*max_time + b*max_time + c;
 

@@ -1,23 +1,26 @@
 #include "module_FSC.h"
 
+//Method of FSC class
+//
+//INPUT:
+// DataFlow &data_flow_1		reference to DataFlow obj of S1
+// DataFlow &data_flow_2		reference to DataFlow obj of S2
+//OUTPUT:
+// DataFlow &data_flow_2		reference to DataFlow obj of the combined signal
+// MonitorObject *&monitoring		reference to a list of MonitorObject [] / one for each processed subchunk
+//
+//It calls the following functions:
+//	set_signals(...)
+//	merge_buffers()
+//	nitSubChunks()
+//	processSubChunks()
+//	getMonitor(...)
+//	getCombinedSignal(...)
+
+
 int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c, MonitorObject *&monitoring)
 {	
-	//inizialize output files 
-	ofstream s_interpolated ("./s_interpolated.txt");
-	ofstream s_rotated ("./s_rotated.txt");
-	ofstream s_combined ("./s_combined.txt");
-	ofstream chunk_d ("./chunk_delay.txt");
-	ofstream phi_check ("./phi_check");
-	ofstream monitor ("./monitor.txt");
-	ofstream weights ("./weights.txt");
-	s_interpolated.precision(10);
-	s_rotated.precision(10);
-	s_combined.precision(10);
-	chunk_d.precision(16);
-	phi_check.precision(16);
-	monitor.precision(16);
-	weights.precision(8);
-	
+
 	//set signals according to chunks
 	set_signals(data_flow_1, data_flow_2);
 	printf("--- set signals done ---\n");
@@ -32,7 +35,7 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 	printf("phase records + buffer size = %d , %d \n", signal_1.phaseLO_T0.size(), signal_2.phaseLO_T0.size());
 	
 	//----------------------------------------------------------------------------------------------------------------------
-	//	Subchunk logic ////////////////////////////////////////////////////////////
+	//	Subchunk logic
 		
 	double Fs = signal_1.Fsampling;
 
@@ -91,7 +94,7 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 	}
 	       
 	//getMonitor
-        MonitorObject *tm = new MonitorObject[num_subchunks];
+        MonitorObject * tm = new MonitorObject[num_subchunks];
        	getMonitor(tm, TimeTag0);
         monitoring = tm;
 	printf("--- get Monitor done ---\n");
@@ -107,6 +110,22 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 	//	 Check files and variables  //////////////////////////////////////////////////////////////////////////////
 	
 	/*
+
+	//inizialize output files 
+	ofstream s_interpolated ("./s_interpolated.txt");
+	ofstream s_rotated ("./s_rotated.txt");
+	ofstream s_combined ("./s_combined.txt");
+	ofstream chunk_d ("./chunk_delay.txt");
+	ofstream phi_check ("./phi_check");
+	ofstream monitor ("./monitor.txt");
+	ofstream weights ("./weights.txt");
+	s_interpolated.precision(10);
+	s_rotated.precision(10);
+	s_combined.precision(10);
+	chunk_d.precision(16);
+	phi_check.precision(16);
+	monitor.precision(16);
+	weights.precision(8);
 	//not processed samples are set to zero
 	
 		
