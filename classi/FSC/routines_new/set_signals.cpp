@@ -14,8 +14,8 @@ int FSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 	int tot_samp = data_flow_1.records[0].data.samples.size();
 
 	//station id
-	signal_1.station_id = {};
-	signal_2.station_id = {};
+	signal_1.station_id = data_flow_1.chunk_header.istat;
+	signal_2.station_id = data_flow_2.chunk_header.istat;
 	
 	//station name
 	signal_1.station = Cebreros;
@@ -81,6 +81,10 @@ int FSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 	//modulation_scheme
 	signal_1.modulation_scheme = init.mod_scheme;
 	signal_2.modulation_scheme = init.mod_scheme;
+
+	//modulation index
+	signal_1.modulation_index = init.mod_idx;
+	signal_2.modulation_index = init.mod_idx;
 	
 	//subcarrier frequency
 	signal_1.subcarrier_frequency = init.sc_freq;

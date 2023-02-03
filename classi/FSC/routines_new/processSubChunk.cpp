@@ -34,22 +34,27 @@ int FSC::processSubChunks()
 		subchunk[sub_iter].signalsAlignment();
 		//printf("... signals alignemnt with AP_delay done \n");
 
-		/*	
+	
 		//filtered type
 		if (type = filtered)
 		{	
-			//Signal::pll();
-			//Signal::filter();
+			// calculate signal.samples_stopped
+			//
+			//	signal_1.pll();
+			//	signal_2.pll();
+			//
+			//calculate signal.fft_filtered
+			//	signal_1.filter();
 			//
 			
 			// is it time to correlate?	
                 	if (subchunk[sub_iter].correlate_TF)
                 	{
-                        	//subchunk[sub_iter].tauphaseUpdate(nthreads);
+                        	//subchunk[sub_iter].filtered_tauphaseUpdate();
                 	}
 			
 		}
-		*/
+		
 		
 			
 		//standard type

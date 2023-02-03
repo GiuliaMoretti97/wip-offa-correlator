@@ -113,6 +113,7 @@ class Subchunk
 	int signalsAlignment();
 	int combination();
 	int tauphaseUpdate();
+	int filtered_tauphaseUpdate();
 	int computeSNRs();
 	int weightsUpdate();
 

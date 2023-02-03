@@ -49,7 +49,7 @@ int read_dynamics(ifstream& dynamics_file, vector<double> &dt0, vector<double> &
 int read_phase(ifstream& phase_file, vector<double> &LOt0, vector< vector<double> > &PLO);
 int read_polyphase_filter_matrix(ifstream& PF_data, vector<float> &Fvec);
 
-// ---------- Cross correlation Functions 
+// ---------- Cross correlation use Functions 
 
 int standard_deviation( vector< complex<float> >  &v, int start, int end, complex<float> &sigma);
 
@@ -61,4 +61,11 @@ int Det3x3 (vector<float> &A, float &Det);
 
 int max_element(vector<float> &v, float &max, int &max_ind);
 
+// ---------- FFT use functions 
+
+int closestPow2(int N_in, int &N_out);
+
+int fft_rec(vector< complex<float> > &v, int N);
+
+int fft(vector< complex<float> > v, int N, vector< complex<float> > &v_out);
 

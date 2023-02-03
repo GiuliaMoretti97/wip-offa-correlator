@@ -35,7 +35,7 @@ int FSC::merge_buffers()
 		signal_1.phaseLO_T0.insert(signal_1.phaseLO_T0.begin(), buffer_1.phaseLO_T0.begin(), buffer_1.phaseLO_T0.end());
 		signal_2.phaseLO_T0.insert(signal_2.phaseLO_T0.begin(), buffer_2.phaseLO_T0.begin(), buffer_2.phaseLO_T0.end());
 
-		//fd merge
+		//fd 
 		fd.T0.insert(fd.T0.begin(), fd_buffer.T0.begin(), fd_buffer.T0.end());
 		fd.polynomial.insert(fd.polynomial.begin(), fd_buffer.polynomial.begin(), fd_buffer.polynomial.end());
 
@@ -44,7 +44,7 @@ int FSC::merge_buffers()
 	//modulation_index
 	//subcarrier_frequency
 	//symbol_rate
-	//N0
+	//SN0
 	
 	//
 	//SNR

@@ -86,7 +86,9 @@ class RecordHeader
 	double RFtoCHfreq;
 	double phase_polynomial[4] = {};
 	double dynamics_polynomial[3] = {};
-	short int demod_lock_status;
+	short int demod_lock_status[3] = {};
+	short int carrier_level;
+	float quantization_factor;
 };
 
 //Record

@@ -4,7 +4,7 @@ int fs = 8000000;       //sampling frequency Hz
 int secpc = 5;          //seconds per chunk
 
 
-int main( )
+int main()
 {	
 		
 	//------------------------------------------------ reading input files -------------------------------------------------------------- 
@@ -113,6 +113,8 @@ int main( )
 	// check output temporaneo (totale)
 	outputFSC myOutFSC = {};
 
+	double Elapsed_time[chunks] = {};
+
 	//-------------------------------------- cycle con chunks -------------------------------------------------------------------------------
 	for (int i=0; i<chunks; i++)
 	{	
@@ -161,7 +163,8 @@ int main( )
 		for (int rec_iter = 0; rec_iter < chunk_header_1.nrecords; rec_iter++)
 		{
 			int current_record = record_start+rec_iter; //relative to dataset
-			//record header
+			
+			//record header_1
 			RecordHeader record_header_1;
 			record_header_1.timetag0_year = 2018; 
 			record_header_1.timetag0_doy = 1; 
@@ -173,9 +176,8 @@ int main( )
 			record_header_1.phase_polynomial[1] = PLO_1[record_start+rec_iter][2];	//coefficient c1
 			record_header_1.phase_polynomial[2] = PLO_1[record_start+rec_iter][3];	//coefficient c2
 			record_header_1.phase_polynomial[3] = PLO_1[record_start+rec_iter][4];	//coefficient c3
-			//record_header_1.dynamics_polynomial = {};
-			record_header_1.demod_lock_status = {};
 			
+			//record header_1
 			RecordHeader record_header_2;
 			record_header_2.timetag0_year = 2018;
 			record_header_2.timetag0_doy = 1;
@@ -190,25 +192,17 @@ int main( )
 			record_header_2.dynamics_polynomial[0] = d0[record_start+rec_iter];
 			record_header_2.dynamics_polynomial[1] = d1[record_start+rec_iter];
 			record_header_2.dynamics_polynomial[2] = d2[record_start+rec_iter];
-			record_header_2.demod_lock_status = {};
 			
 			//printf("Record header fatti \n");
-
+			
 			record_1[rec_iter].data.samples = {};
 			record_2[rec_iter].data.samples = {};
 			
-			//RecordData record_data_1;
-			//RecordData record_data_2;
 			for (int ind = 0; ind<fs; ind++)
 			{	
-				/*
-				record_data_1.samples.push_back(i1[current_record*fs + ind]);
-				record_data_1.samples.push_back(q1[current_record*fs + ind]);
-				record_data_2.samples.push_back(i2[current_record*fs + ind]);
-				record_data_2.samples.push_back(q2[current_record*fs + ind]);
-				*/
 				
 				// sample = (i&q) 
+				
 				record_1[rec_iter].data.samples.push_back(float(i1[current_record*fs + ind]));
 				record_1[rec_iter].data.samples.push_back(float(q1[current_record*fs + ind]));
 
@@ -230,10 +224,6 @@ int main( )
 		}
 
 		//-------------------------------------------------------------------------------------------------------------------------------------
-		//creato un data_flow per ognuno dei due segnali di un numero di records definito
-	
-		//-----------------------------------------------------------------------------------------------------------------------------------
-
 
 		data_flow_1.records = record_1;	
 		data_flow_2.records = record_2;	
@@ -249,9 +239,18 @@ int main( )
 		// ---------------------------------------------------- FSC RUN --------------------------------------------------------------------------
 	
 		printf(" *************** RUN CHUNK %d *************** \n", i);
+	
+	  	auto T1 = chrono::steady_clock::now(); 
 		
 		myFSC.RUN(data_flow_1, data_flow_2, data_flow_c, monitoring);
 		
+		auto T2 = chrono::steady_clock::now();
+		
+		auto elapsed_21 = std::chrono::duration_cast<std::chrono::microseconds>(T2- T1).count();
+		
+		Elapsed_time[i] = elapsed_21;
+
+		printf("EAPSED TIME = %e microseconds \n", double(elapsed_21));
 
 		// --------------------------------------------- update total output variable -----------------------------------------------------------
 		
@@ -274,6 +273,7 @@ int main( )
 		int minimum_subchunk = int(init.corr_time*fs);
 		printf("START = %d, STOP = %d, process length = %d \n", START, STOP, process_length);
 		printf("minimum subchunk length = %d \n", minimum_subchunk);
+		
 		//algoritmo da controllare
 		while ((double(process_length)/double(minimum_subchunk)) - floor(double(process_length)/double(minimum_subchunk)) != 0)
 		{
@@ -317,10 +317,6 @@ int main( )
 		}
 		
 		
-
-
-		
-
 	}
 
 		
@@ -339,6 +335,15 @@ int main( )
 	fstream SNR2_file ("./output_files/SNR2_file.bin",ios::out | ios::binary);		//dB
 	fstream SNRC_file ("./output_files/SNRC_file.bin",ios::out | ios::binary);		//dB
 	
+	
+	ofstream elapsed_microseconds_file("./output_files/elapsed_time_file");
+	elapsed_microseconds_file.precision(6);
+	for (int i=0; i<chunks; i++)
+	{
+		elapsed_microseconds_file << Elapsed_time[i] <<endl;
+	}	
+	
+
 	timetag_file.write((char*)&myOutFSC.timetag[0], myOutFSC.timetag.size()*sizeof(myOutFSC.timetag) );
 	maxcorr_file.write((char*)&myOutFSC.maxCorr[0], myOutFSC.maxCorr.size()*sizeof(myOutFSC.maxCorr) );
 	PhiRes_file.write((char*)&myOutFSC.PhiRes[0], myOutFSC.PhiRes.size()*sizeof(myOutFSC.PhiRes) );
