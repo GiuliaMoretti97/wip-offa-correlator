@@ -42,7 +42,7 @@ class BitStream
 {
 	public:
 	short int station_id;
-	enum station;
+	Station station_name;
 	int nframes;
 	vector<float> samples;
 	double T0;
@@ -50,7 +50,7 @@ class BitStream
 	vector< vector<short int> > dem_lock_status;
 	
 	vector<double> sigma;
-	vector<double> EsN0;
+	double  EsN0;
 	vector<short int> bitsig;
 	
 
@@ -61,8 +61,8 @@ class Subchunk
 {
 	public:
 	int ichunk;
-	Signal * signal_1;
-       	Signal * signal_2;
+	BitStream * signal_1;
+       	BitStream * signal_2;
 	InitObject * init;
 	Settings * set;
 	int start;
@@ -76,7 +76,7 @@ class Subchunk
 	double delay_res;
 	
 	vector<double> AP_delay;
-	Signal * signal_c;
+	BitStream * signal_c;
 	double EsN0_1;
 	double EsN0_2;
 	double EsN0_c;
@@ -98,16 +98,17 @@ class SSC
 {
 	public:
 	int ichunk;
-	Signal signal_1;
-	Signal signal_2;
-	Signal buffer_1;
-	Signal buffer_2;
+	BitStream signal_1;
+	BitStream signal_2;
+	BitStream buffer_1;
+	BitStream buffer_2;
 	FD fd;
 	FD fd_buffer;
 	Settings set;
+	InitObject init;
 
 	Subchunk * subchunk;
-	Signal signal_c;
+	BitStream signal_c;
 
 	int RunCorrelation(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c, MonitorObject *&monitoring);
 	int set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2); 

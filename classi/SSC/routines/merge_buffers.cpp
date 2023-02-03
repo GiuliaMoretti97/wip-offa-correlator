@@ -1,0 +1,72 @@
+#include "module_SSC.h"
+
+int SSC::merge_buffers()
+{	
+	//----------------------- merge old buffer with current signal
+
+        //stationID (keep the same)
+        //station (keep the same)
+
+        printf(" buffer 1 size = %d \n", buffer_1.samples.size());
+        printf(" buffer 2 size = %d \n", buffer_2.samples.size());
+	
+	//samples
+        signal_1.samples.insert(signal_1.samples.begin(), buffer_1.samples.begin(), buffer_1.samples.end());
+        signal_2.samples.insert(signal_2.samples.begin(), buffer_2.samples.begin(), buffer_2.samples.end());
+	
+	//dem_lock_status
+	signal_1.dem_lock_status.insert(signal_1.dem_lock_status.begin(), buffer_1.dem_lock_status.begin(), buffer_1.dem_lock_status.end());
+	signal_2.dem_lock_status.insert(signal_2.dem_lock_status.begin(), buffer_2.dem_lock_status.begin(), buffer_2.dem_lock_status.end());
+
+	//sigma
+	//
+	//EsN0
+	//
+	//bitsign
+
+	//fd merge
+        fd.T0.insert(fd.T0.begin(), fd_buffer.T0.begin(), fd_buffer.T0.end());
+        fd.polynomial.insert(fd.polynomial.begin(), fd_buffer.polynomial.begin(), fd_buffer.polynomial.end());
+	
+
+
+
+	// ---------- update buffer for next operation -----------------------------------------------------------
+	
+       	int buffer_length = int(init.buffer_time*signal_1.symbol_rate);   	//sample per buffer
+        int buffer_records = ceil(init.buffer_time);                    //entire records in a buffer
+	
+
+	buffer_1.samples = {};
+	buffer_2.samples = {};
+
+	fd_buffer.T0.resize(buffer_records);
+        fd_buffer.polynomial.resize(buffer_records, vector<double>(3));
+
+	//samples
+        for (int k=0; k<buffer_length; k++)
+        {
+                buffer_1.samples.push_back(signal_1.samples[ signal_1.samples.size() - buffer_length + k ]);
+        }
+	for (int k=0; k<(2*buffer_length); k++)
+        {
+                buffer_2.samples.push_back(signal_2.samples[ signal_2.samples.size() - (2*buffer_length) + k ]);
+        }
+
+	//fd
+        for (int k=0; k<buffer_records; k++)
+        {
+                fd_buffer.T0[k] = fd.T0[ fd.T0.size() - buffer_records + k ];
+                for (int j=0; j<3; j++)
+                {
+                        fd_buffer.polynomial[k][j] = fd.polynomial[ fd.T0.size() - buffer_records + k ][j];
+
+                }
+        }
+
+
+
+
+	
+	return 0;
+}

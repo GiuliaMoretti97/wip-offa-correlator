@@ -7,7 +7,8 @@
 #include <vector>
 #include <complex>
 #include <algorithm>
-#include <Eigen/Dense>
 #include <ctime>
 #include <omp.h>
 #include <chrono>
+
+using namespace std;

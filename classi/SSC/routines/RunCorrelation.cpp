@@ -19,9 +19,20 @@
 
 int SSC::RunCorrelation(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c, MonitorObject *&monitoring)
 {
-	//set_signals(data_flow_1, data_flow_2);
+	
+	cout << "dentro run correlation " <<endl;
 
-	//merge_buffers();
+	// set signals according to chunks
+	set_signals(data_flow_1, data_flow_2);
+	printf("--- set signals done ---\n");
+	printf("signal_1 sample size = %d, signal 2 sample size = %d \n", signal_1.samples.size(), signal_2.samples.size());
+        printf("signal 1 T0 = %.10f, signal 2 T0 = %.10f \n", signal_1.T0, signal_2.T0);
+	
+	// merge buffers and update buffers for next step
+	merge_buffers();
+	printf("--- merge buffer done ---\n");
+        printf("signal_1 + buffer sample size = %d, signal 2 + buffer  sample size = %d \n", signal_1.samples.size(), signal_2.samples.size());
+        printf("fd records + buffer size = %d \n", fd.T0.size());
 
 	//calculate num_subchunks
 
