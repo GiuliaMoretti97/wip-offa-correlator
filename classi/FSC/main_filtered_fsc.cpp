@@ -105,10 +105,6 @@ int main()
 	myFSC.init = init;
 	myFSC.set = settings;
 		
-	ofstream monitor_file ("./monitor_file.txt");
-	ofstream monitor_timetag ("./monitor_timetag.txt");
-	monitor_timetag.precision(12);
-	monitor_file.precision(12);
 		
 	// check output temporaneo (totale)
 	outputFSC myOutFSC = {};
@@ -116,7 +112,7 @@ int main()
 	double Elapsed_time[chunks] = {};
 
 	//-------------------------------------- cycle con chunks -------------------------------------------------------------------------------
-	for (int i=0; i<chunks; i++)
+	for (int i=0; i<2; i++)
 	{	
 
 
@@ -309,11 +305,7 @@ int main()
 			myOutFSC.SNR_2.push_back(monitoring[sub_iter].SNR_2);
 			myOutFSC.SNR_C.push_back(monitoring[sub_iter].SNR_c);
 			
-			//monitor timetag file
-			monitor_timetag <<sub_iter <<"          " <<monitoring[sub_iter].timetag_year <<"          " <<monitoring[sub_iter].timetag_doy <<"            " <<monitoring[sub_iter].timetag_sod <<"          " <<monitoring[sub_iter].timetag_pico <<endl;
 			
-			//monitor file
-			monitor_file<<sub_iter <<"          " << monitoring[sub_iter].maxcorr <<"          " << monitoring[sub_iter].res_phase <<"          " <<monitoring[sub_iter].res_delay <<"          " <<monitoring[sub_iter].SNR_1 <<"          " <<monitoring[sub_iter].SNR_2 <<"          " <<monitoring[sub_iter].SNR_c <<"\n";
 
 		}
 		*/
@@ -354,8 +346,6 @@ int main()
 	SNR2_file.write((char*)&myOutFSC.SNR_2[0], myOutFSC.SNR_2.size()*sizeof(myOutFSC.SNR_2) );
 	SNRC_file.write((char*)&myOutFSC.SNR_C[0], myOutFSC.SNR_C.size()*sizeof(myOutFSC.SNR_C) );
 		
-	monitor_file.close();
-	monitor_timetag.close();
 
 	timetag_file.close();
 	maxcorr_file.close();

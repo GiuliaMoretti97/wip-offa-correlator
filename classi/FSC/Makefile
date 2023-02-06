@@ -7,3 +7,5 @@ rc_0:
 	g++ -Ofast -w -I./routines  -o rc0 RunCorrelation.cpp ${SOURCES_routines} -fopenmp
 fsc:
 	g++ -Ofast -w -I./routines_new  -o main_fsc main_fsc.cpp ${SOURCES_routines_new} -fopenmp
+filtered_fsc:
+	g++ -Ofast -w -I./routines_new  -o main_filtered_fsc main_filtered_fsc.cpp ${SOURCES_routines_new} -fopenmp

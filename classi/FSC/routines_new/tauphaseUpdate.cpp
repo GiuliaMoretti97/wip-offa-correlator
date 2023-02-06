@@ -77,13 +77,13 @@ int Subchunk::tauphaseUpdate()
 	//set->tau_pre += atan2( imag(CC[ind_max]), real(CC[ind_max]));
 	//set->phi_pre += (double)max_offset/Fs;
 	
-	/*
+	
 	printf("max_corr = %f \n", max_CC);
 	printf("delay_res= %e \n", delay_res);
 	printf("phase_res= %e \n", phase_res);
 	printf("delay_res updated into set = %e \n", set->tau_pre);
 	printf("phase_res updated into set = %e \n", set->phi_pre);
-	*/	
+		
 		
 	return 0;
 

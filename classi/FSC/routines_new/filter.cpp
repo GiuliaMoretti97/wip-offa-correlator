@@ -1,0 +1,75 @@
+#include "module_FSC.h"
+
+// method of Signal class
+// INPUT
+// 	int start
+// 	int end
+// 	int band (filter bandwidth)
+//
+// it fills signal.fft_filtered 
+
+int Signal::filter(int start, int end, double band)
+{
+	
+	// subchunk length
+	int L = end - start;
+	
+	// closest number of samples to L s.t. N=powof2
+	int N;
+	closestPow2(L, N);
+	fft_filtered.resize(N);
+	
+	// allocate vector to be FFT
+	// subchunk samples idx =0,1,..L-1
+	// zero idx=L,L+1,... N-1
+	
+	vector< complex<float> > v;
+	v.resize(N);
+	for (int ind=start; ind<end; ind++)
+	{
+		v[ind-start] = samples_stopped[ind]; //from pll
+		//v[ind-start] = samples[ind];
+
+
+	}
+	
+	
+	// -------------------- FFT of v --------------------
+	vector< complex<float> > vFFT;
+	fft(v, N, vFFT);
+
+	// -------------------- band pass filter -------------------
+
+	double nLf = - subcarrier_frequency - band/2.0; //negative low
+	double nUf = - subcarrier_frequency + band/2.0;	//negative up 
+	double pLf =  subcarrier_frequency - band/2.0;	//positive low
+	double pUf =  subcarrier_frequency + band/2.0;	//positive up 
+
+	int nLfbin = int(nLf*double(N)/Fsampling) + N;
+	int nUfbin = int(nUf*double(N)/Fsampling) + N;
+	int pLfbin = int(pLf*double(N)/Fsampling);
+	int pUfbin = int(pUf*double(N)/Fsampling);
+
+	for (int ind=0; ind<pLfbin; ind++)
+	{
+		vFFT[ind] = 0;
+	}
+	for (int ind=pUfbin; ind<nLfbin; ind++)
+	{
+		vFFT[ind] = 0;
+	}
+	for (int ind=nUfbin; ind<N; ind++)
+	{
+		vFFT[ind] = 0;
+	}
+
+	// -------------------------------------------------------
+	
+	// update fft_filtered
+	for (int ind=0; ind<N; ind++)
+	{
+		fft_filtered[ind] = vFFT[ind];
+	}
+
+	return 0;
+}

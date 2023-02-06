@@ -69,7 +69,7 @@ class Signal
 	//methods
 	int autocorrelate(int start, int end, float &ac);
 	int pll();
-	int filter();
+	int filter(int start, int end, double band);
 	
 
 };
@@ -115,7 +115,10 @@ class Subchunk
 	int tauphaseUpdate();
 	int filtered_tauphaseUpdate();
 	int computeSNRs();
+	int filtered_computeSNRs();
 	int weightsUpdate();
+	int stopSignals();
+	int bandPassFilter();
 
 };
 

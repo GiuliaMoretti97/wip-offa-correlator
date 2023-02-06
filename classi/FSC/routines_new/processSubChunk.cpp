@@ -36,7 +36,7 @@ int FSC::processSubChunks()
 
 	
 		//filtered type
-		if (type = filtered)
+		if (type == filtered)
 		{	
 			// calculate signal.samples_stopped
 			//

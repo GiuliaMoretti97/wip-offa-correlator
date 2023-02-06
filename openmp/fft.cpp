@@ -112,7 +112,7 @@ int main()
 	}
 	int N;
 	closestPow2(length, N);
-	cout<<"..." << N <<endl;
+	cout<<"... N prima FFT ..." << N <<endl;
 	
 	// estendo il vettore in modo che abbia N elementi 
 	v.resize(N);
@@ -126,8 +126,8 @@ int main()
 	vector< complex<float> > V; //FFT of V
 	
 	fft(v, 0, N, N, V);
-	
-
+		
+	printf("N dopo fft = %d ", N);	
 	printf("FFT finita, V.size() = %ld \n", V.size());
 	
 	ofstream out_fft ("./out_fft.txt");
