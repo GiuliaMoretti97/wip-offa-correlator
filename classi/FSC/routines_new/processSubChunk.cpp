@@ -6,6 +6,7 @@
 int FSC::processSubChunks()
 {
 	// ---- initial usefull variables ----------------------------------------------------------------------
+	
 	int START, STOP;
         STOP = signal_1.samples.size() - int(init.buffer_time*signal_1.Fsampling);
         if (ichunk == 0)
@@ -19,8 +20,6 @@ int FSC::processSubChunks()
         int process_length = STOP - START;
 	int subchunk_length = subchunk[0].end - subchunk[0].start; //the difference is always the same
 	int num_subchunks = process_length/subchunk_length; 
-
-
 
 	//-------------------------------------------------------------------------------------------------------
 	//cycle on subchunks ------------------------------------------------------------------------------

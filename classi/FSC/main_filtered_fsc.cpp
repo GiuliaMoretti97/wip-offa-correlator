@@ -75,7 +75,7 @@ int main()
 	InitObject init;
 	init.sample_size_out = {}; //
 	init.mod_scheme = {};
-	init.mod_idx = {};
+	init.mod_idx = {};	//DEFINIRE
 	init.nominal_freq = {};	//DEFINIRE
 	init.sc_freq = {};	//DEFINIRE
 	init.sym_rate = {};
