@@ -33,25 +33,45 @@ int FSC::processSubChunks()
 		// time alignment
 		subchunk[sub_iter].signalsAlignment();
 		//printf("... signals alignemnt with AP_delay done \n");
+		
+
+                //combine
+                subchunk[sub_iter].combination();
+		//printf("... combination done \n");
 
 	
 		//filtered type
 		if (type == filtered)
 		{	
 			// calculate signal.samples_stopped
-			//
-			//	signal_1.pll();
-			//	signal_2.pll();
-			//
+			// PLL
+			subchunk[sub_iter].stopSignals();
+			printf("... stop signals done\n");
+			
 			//calculate signal.fft_filtered
-			//	signal_1.filter();
-			//
+			// FFT + band pass filter
+			subchunk[sub_iter].bandPassFilter();
+			printf(" ... FFT pass band done \n");
 			
 			// is it time to correlate?	
                 	if (subchunk[sub_iter].correlate_TF)
                 	{
-                        	//subchunk[sub_iter].filtered_tauphaseUpdate();
+                        	subchunk[sub_iter].filtered_tauphaseUpdate();
                 	}
+
+   			if (sub_iter < num_subchunks -1)
+                        {
+                                subchunk[sub_iter+1].delay_res = subchunk[sub_iter].delay_res;
+                                subchunk[sub_iter+1].phase_res = subchunk[sub_iter].phase_res;
+                        }
+
+
+			//compute SNR
+                        subchunk[sub_iter].filtered_computeSNRs();
+                        signal_c.SNR =  subchunk[sub_iter].SNR_c;
+                        //printf("... compute SNRs done \n");
+
+
 			
 		}
 		
@@ -72,19 +92,15 @@ int FSC::processSubChunks()
 				subchunk[sub_iter+1].delay_res = subchunk[sub_iter].delay_res;	
 				subchunk[sub_iter+1].phase_res = subchunk[sub_iter].phase_res;	
 			}
-		}
+
+			//compute SNR
+                	subchunk[sub_iter].computeSNRs();
+                	signal_c.SNR =  subchunk[sub_iter].SNR_c;
+                	//printf("... compute SNRs done \n");
+		}                       
 
 
-                //combine
-                subchunk[sub_iter].combination();
-		//printf("... combination done \n");
-		
-		
-		//compute SNR
-		subchunk[sub_iter].computeSNRs();
-		signal_c.SNR =  subchunk[sub_iter].SNR_c;
-		//printf("... compute SNRs done \n");
-		
+	
 		//update weights
 		if (subchunk[sub_iter].update_w_TF)
 		{

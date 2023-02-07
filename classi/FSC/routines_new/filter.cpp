@@ -17,6 +17,7 @@ int Signal::filter(int start, int end, double band)
 	// closest number of samples to L s.t. N=powof2
 	int N;
 	closestPow2(L, N);
+	
 	fft_filtered.resize(N);
 	
 	// allocate vector to be FFT
