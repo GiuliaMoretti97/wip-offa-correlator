@@ -85,7 +85,7 @@ int main()
 	init.corr_shift = 15;
 	init.weight_update_rate = 1; //1sec
 	init.ASM_correlation = {};
-	init.filter_bandwidth = {}; //DEFINIRE
+	init.filter_bandwidth = 2; //DEFINIRE
 	init.initial_offset = {};
 	init.acquisition_bw = {}; //???
 	init.tracking_bw = {};	  //???

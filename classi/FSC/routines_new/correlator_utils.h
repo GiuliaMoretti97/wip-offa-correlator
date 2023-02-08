@@ -53,13 +53,15 @@ int read_polyphase_filter_matrix(ifstream& PF_data, vector<float> &Fvec);
 
 int standard_deviation( vector< complex<float> >  &v, int start, int end, complex<float> &sigma);
 
-int cross_correlation(int nthreads, int &ampcorr, vector< complex<float> > &s1, vector< complex<float> > &s2, complex<float> &sigma1, complex<float> &sigma2, int start, int end,  vector< complex<float> > &CC, vector<int> &nc);
+int cross_correlation(int nthreads, int &ampcorr, vector< complex<float> > &s1, vector< complex<float> > &s2, int start, int end,  vector< complex<float> > &CC, vector<int> &nc);
 
 int parabolic_fitting(vector<float> &cc, vector<int> &t, float &max_value, float &max_time);
 
 int Det3x3 (vector<float> &A, float &Det);
 
 int max_element(vector<float> &v, float &max, int &max_ind);
+
+int autocorrelation(vector< complex<float> > &v, int start, int end, float &ac);
 
 // ---------- FFT use functions 
 

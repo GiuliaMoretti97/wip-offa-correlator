@@ -32,13 +32,14 @@ int Subchunk::tauphaseUpdate()
 	int ampcorr = init->corr_shift;
 	vector< complex<float> > CC;
 	vector<int> nc;
-	cross_correlation(nthreads, ampcorr, signal_1->samples, signal_2->samples_rotated, sigma_1, sigma_2, start, end, CC, nc);
+	cross_correlation(nthreads, ampcorr, signal_1->samples, signal_2->samples_rotated, start, end, CC, nc);
 	
 	vector<float> CCnorm;
 	CCnorm.resize(CC.size());
 	for (int i=0; i<CC.size(); i++)
 	{
-		CCnorm[i] =  sqrt(norm(CC[i]));
+		CC[i] = CC[i]/(sigma_1*conj(sigma_2)); 	//normalize
+		CCnorm[i] =  sqrt(norm(CC[i]));		//module
 	}
 	
 	

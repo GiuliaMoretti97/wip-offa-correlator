@@ -22,7 +22,7 @@ int FSC::processSubChunks()
 	int num_subchunks = process_length/subchunk_length; 
 
 	//-------------------------------------------------------------------------------------------------------
-	//cycle on subchunks ------------------------------------------------------------------------------
+	// ----- cycle on subchunks ------------------------------------------------------------------------------
 	
 	for (int sub_iter=0; sub_iter<num_subchunks; sub_iter++)
 	{	
@@ -45,12 +45,10 @@ int FSC::processSubChunks()
 			// calculate signal.samples_stopped
 			// PLL
 			subchunk[sub_iter].stopSignals();
-			printf("... stop signals done\n");
 			
 			//calculate signal.fft_filtered
 			// FFT + band pass filter
 			subchunk[sub_iter].bandPassFilter();
-			printf(" ... FFT pass band done \n");
 			
 			// is it time to correlate?	
                 	if (subchunk[sub_iter].correlate_TF)
@@ -68,7 +66,6 @@ int FSC::processSubChunks()
 			//compute SNR
                         subchunk[sub_iter].filtered_computeSNRs();
                         signal_c.SNR =  subchunk[sub_iter].SNR_c;
-                        //printf("... compute SNRs done \n");
 
 
 			

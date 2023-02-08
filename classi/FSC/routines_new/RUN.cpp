@@ -109,27 +109,27 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 	
 	//	 Check files and variables  //////////////////////////////////////////////////////////////////////////////
 	
-	/*
+	
 
 	//inizialize output files 
-	ofstream s_interpolated ("./s_interpolated.txt");
-	ofstream s_rotated ("./s_rotated.txt");
-	ofstream s_combined ("./s_combined.txt");
-	ofstream chunk_d ("./chunk_delay.txt");
-	ofstream phi_check ("./phi_check");
-	ofstream monitor ("./monitor.txt");
-	ofstream weights ("./weights.txt");
-	s_interpolated.precision(10);
-	s_rotated.precision(10);
-	s_combined.precision(10);
-	chunk_d.precision(16);
-	phi_check.precision(16);
-	monitor.precision(16);
-	weights.precision(8);
-	//not processed samples are set to zero
+	//ofstream s_interpolated ("./s_interpolated.txt");
+	//ofstream s_rotated ("./s_rotated.txt");
+	//ofstream s_combined ("./s_combined.txt");
+	//ofstream chunk_d ("./chunk_delay.txt");
+	//ofstream phi_check ("./phi_check");
+	//ofstream weights ("./weights.txt");
+	ofstream fft_filtered ("./output_txt/fft_filtered.txt");
+	//s_interpolated.precision(10);
+	//s_rotated.precision(10);
+	//s_combined.precision(10);
+	//chunk_d.precision(16);
+	//phi_check.precision(16);
+	//weights.precision(8);
+	fft_filtered.precision(6);
 	
+	//not processed samples are set to zero
 		
-	if (ichunk == 0) //check the chunk you want 
+	if (ichunk == 1) //check the chunk you want 
 	{
 		
 		vector<double> chunk_delay;
@@ -138,11 +138,14 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 		chunk_delay.resize(signal_1.samples.size());			
 		int_delay.resize(signal_1.samples.size());			
 		frac_delay.resize(signal_1.samples.size());			
+
+		for (int ind=0; ind<signal_1.fft_filtered.size(); ind++)
+		{
+			fft_filtered << signal_1.fft_filtered[ind] <<endl;
+		}
 	
 		for (int sub_iter = 0; sub_iter<num_subchunks; sub_iter++)
 		{
-			//monitor file
-			//monitor << monitoring[sub_iter].maxcorr <<"          " <<monitoring[sub_iter].res_delay <<"          " <<monitoring[sub_iter].res_phase  <<"          " <<10*log10(monitoring[sub_iter].SNR_1) <<"          " <<10*log10(monitoring[sub_iter].SNR_2) <<"          " <<10*log10(monitoring[sub_iter].SNR_c)   <<endl;
 			
 			//weights file
 			//weights <<subchunk[sub_iter].w1 <<"          " <<subchunk[sub_iter].w2 <<endl;
@@ -164,12 +167,12 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 			//s_rotated <<signal_2.samples_rotated[ind]  <<endl;
 			//s_combined <<signal_c.samples[ind]  <<endl;
 			
-			phi_check<<signal_1.Phi[ind] <<"          " <<signal_2.Phi[ind] <<"          "  <<(signal_2.Phi[ind]-signal_1.Phi[ind]) <<endl;
+			//phi_check<<signal_1.Phi[ind] <<"          " <<signal_2.Phi[ind] <<"          "  <<(signal_2.Phi[ind]-signal_1.Phi[ind]) <<endl;
 		}
 		
 		
 	}	
-	*/
+	
 
 	return 0;
 

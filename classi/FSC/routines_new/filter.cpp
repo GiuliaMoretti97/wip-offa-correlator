@@ -30,8 +30,6 @@ int Signal::filter(int start, int end, double band)
 	{
 		v[ind-start] = samples_stopped[ind]; //from pll
 		//v[ind-start] = samples[ind];
-
-
 	}
 	
 	
@@ -71,6 +69,13 @@ int Signal::filter(int start, int end, double band)
 	{
 		fft_filtered[ind] = vFFT[ind];
 	}
+	
+	printf(" ***** FFT filtered info ***** \n");
+	printf("BP = %f, Fsc = %f \n", band, subcarrier_frequency);
+	printf("nLf = %f , nLfbin = %d \n", nLf, nLfbin);
+	printf("nUf = %f , nUfbin = %d \n", nUf, nUfbin);
+	printf("pUf = %f , pUfbin = %d \n", pUf, pUfbin);
+	printf("pLf = %f , pLfbin = %d \n", pLf, pLfbin);
 
 	return 0;
 }

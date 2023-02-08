@@ -11,6 +11,9 @@ int Subchunk::filtered_tauphaseUpdate()
 	int N = signal_1->fft_filtered.size();
 	int ampcorr = init->corr_shift;
 	
+	//-------------------------------------------------------------------------------------------------------------------------
+	//update phi_res and delay_res
+	
 	//lower indeces
 	int start_U = 0;
 	int end_U = N/2;
@@ -32,11 +35,11 @@ int Subchunk::filtered_tauphaseUpdate()
 	//cross correlation Lower
 	vector< complex<float> > CC_L;
 	vector<int> nc_L;
-	cross_correlation(nthreads, ampcorr, signal_1->fft_filtered, signal_2->fft_filtered, sigma1_L, sigma2_L, start_L, end_L, CC_L, nc_L);	
+	cross_correlation(nthreads, ampcorr, signal_1->fft_filtered, signal_2->fft_filtered, start_L, end_L, CC_L, nc_L);	
 	//cross correlation Upper
 	vector< complex<float> > CC_U;
 	vector<int> nc_U;
-	cross_correlation(nthreads, ampcorr, signal_1->fft_filtered, signal_2->fft_filtered, sigma1_U, sigma2_U, start_U, end_U, CC_U, nc_U);
+	cross_correlation(nthreads, ampcorr, signal_1->fft_filtered, signal_2->fft_filtered, start_U, end_U, CC_U, nc_U);
 	
 	// CCnorm Lower and Upper
 	vector<float> CCnorm_L;
@@ -45,6 +48,9 @@ int Subchunk::filtered_tauphaseUpdate()
 	CCnorm_U.resize(CC_U.size());
 	for (int i=0; i<CC_L.size(); i++)
 	{
+		CC_L[i] = CC_L[i]/(sigma1_L*conj(sigma2_L));
+		CC_U[i] = CC_U[i]/(sigma1_U*conj(sigma2_U));
+		
 		CCnorm_L[i] =  sqrt(norm(CC_L[i]));
 		CCnorm_U[i] =  sqrt(norm(CC_U[i]));
 	}
@@ -56,47 +62,7 @@ int Subchunk::filtered_tauphaseUpdate()
         int ind_max_U = max_element(CCnorm_U.begin(), CCnorm_U.end()) - CCnorm_U.begin();
 	float CC_max_U = CCnorm_U[ind_max_U];
 	
-         vector<float> cc_points_L;
-         vector<float> cc_points_U;
-         vector<int> time_points_L;
-         vector<int> time_points_U;
-         vector<int> index_L;
-         vector<int> index_U;
-         for (int sample=0; sample < CC_L.size(); sample++)
-         {
-		//Lower
-         	if (CCnorm_L[sample] >= (CC_max_L/2))
-                {
-                	index_L.push_back(sample); //indici che rispettano la condizione
-                }
-		
-		//Upper
-         	if (CCnorm_U[sample] >= (CC_max_U/2))
-                {
-                	index_U.push_back(sample); //indici che rispettano la condizione
-                }
-
-         }
-	 //Lower
-         for (int sample=index_L[0]-1; sample <= index_L[index_L.size()-1]+1; sample++)
-         {
-         	cc_points_L.push_back(CCnorm_L[sample]);
-                time_points_L.push_back(nc_L[sample]);
-         }
-	 //Upper
-         for (int sample=index_U[0]-1; sample <= index_U[index_U.size()-1]+1; sample++)
-         {
-         	cc_points_U.push_back(CCnorm_U[sample]);
-                time_points_U.push_back(nc_U[sample]);
-         }
-	
-	// parabolic fitting Lower and Upper
-	float max_CC_L;
-	float max_CC_U;
-	float max_offset_L;
-	float max_offset_U;
-	parabolic_fitting(cc_points_L, time_points_L, max_CC_L, max_offset_L);
-	parabolic_fitting(cc_points_U, time_points_U, max_CC_U, max_offset_U);
+	// do not need to interpolate 
 
 	// phase_L and phase_U
 	double phase_U = atan2( imag(CC_U[ind_max_U]), real(CC_U[ind_max_U]));
@@ -110,11 +76,12 @@ int Subchunk::filtered_tauphaseUpdate()
 	phase_res += phase_offset;
 	delay_res += tau_offset;
 
-		
+	/*
 	printf(" ***** info filtered tau and phase update ***** \n");
 	printf(" phase_L = %f, phase_U = %f \n", phase_L, phase_U);
 	printf(" local phase offset = %e , phase_res = %e rad \n ", phase_offset, phase_res);
 	printf(" local tau offset = %e , delay_res = %e s \n ", tau_offset, delay_res);
+	*/
 
 	// per ora per non far rompere tutto
 	delay_res = 0.0001;
@@ -122,8 +89,60 @@ int Subchunk::filtered_tauphaseUpdate()
 
 	// update into set
 	set->tau_pre = delay_res;	
-	set->phi_pre = phase_res;	
+	set->phi_pre = phase_res;
+
+	// -----------------------------------------------------------------------------------------------------------------
+	// update maxcorr	
 	
+	//cross_correlation
+	int ind0 = 0;
+	int indN = signal_1->fft_filtered.size();
+
+	complex<float> sigma_1;
+	complex<float> sigma_2;
+	standard_deviation(signal_1->fft_filtered, ind0, indN, sigma_1);
+	standard_deviation(signal_2->fft_filtered, ind0, indN, sigma_2);
+
+	vector< complex<float> > CC;
+	vector<int> nc;
+	cross_correlation(nthreads, ampcorr, signal_1->fft_filtered, signal_2->fft_filtered, ind0, indN, CC, nc);
+	
+	vector<float> CCnorm;
+	CCnorm.resize(CC.size());
+	for (int i=0; i<CC.size(); i++)
+	{
+		CC[i] = CC[i]/(sigma_1*conj(sigma_2)); 	//normalize
+		CCnorm[i] =  sqrt(norm(CC[i]));		//module
+	}
+	
+	
+	//parabilic fitting
+        int ind_max = max_element(CCnorm.begin(), CCnorm.end()) - CCnorm.begin();
+	float CC_max = CCnorm[ind_max];
+	
+	
+         vector<float> cc_points;
+         vector<int> time_points;
+         vector<int> index;
+         for (int sample=0; sample < CC.size(); sample++)
+         {
+         	if (CCnorm[sample] >= (CC_max/2))
+                {
+                	index.push_back(sample); //indici che rispettano la condizione
+                }
+         }
+         for (int sample=index[0]-1; sample <= index[index.size()-1]+1; sample++)
+         {
+         	cc_points.push_back(CCnorm[sample]);
+                time_points.push_back(nc[sample]);
+         }
+
+	float max_CC;
+	float max_offset;
+	parabolic_fitting(cc_points, time_points, max_CC, max_offset);
+	maxcorr = max_CC;
+
+	//printf("maxcorr = %f \n", maxcorr);
 
 	return 0;
 }
