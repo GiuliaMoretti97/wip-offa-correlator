@@ -41,7 +41,7 @@ int Subchunk::filtered_computeSNRs()
 	double SN01_tot = pow(10, (signal_1->SN0)/10);
 	double snr1_tot = SN01_tot/(2*band);
 	double snr1_fil = (Km/Kb)*snr1_tot;
-	N1 = ac_1/( (snr1_tot/(2*Kb)) - 1);
+	N1 = ac_1/(snr1_fil + 1);
 	double x1 = sqrt(snr1_tot*N1/2/Kb);
       	amp1 = sqrt(2.0*Km)*x1;
 	double x2 = corr/x1;
@@ -49,32 +49,6 @@ int Subchunk::filtered_computeSNRs()
 	amp2 =  sqrt(2.0*Km)*x2;
 	double snr2_tot = 2*Kb*pow(x2,2)/N2;
 	double snr2_fil = amp2*amp2/N2;
-
-	/*	
-	double SN0_1 = pow(10, (signal_1->SN0)/10);
-	SNR_1 = SN0_1/(2*band);
-        N1 = ac_1/(1+SNR_1);
-	double X1 = sqrt(ac_1- N1);
-	
-	//double X2 = corr/X1;
-	double X2 = sqrt(ac_1*ac_2*corr*corr/X1/X1);
-
-	N2 = ac_2 - pow(X2,2);
-	
-	X1 = X1/sqrt(2.0*Km);
-	X2 = X2/sqrt(2.0*Km);
-
-	amp1 = sqrt(2.0*Km)*X1;
-	amp2 = sqrt(2.0*Km)*X2;
-	double P1 = amp1*amp1;
-	double P2 = amp2*amp2;
-	N1 = ac_1 - P1;	
-	N2 = ac_2 - P2;
-	double snr1_filtered = P1/N1;		//linear	
-	double snr2_filtered = P2/N2;		//
-	double snr1_tot = 2.0*Kb*X1/N1;		//
-	double snr2_tot = 2.0*Kb*X2/N2;		//
-	*/
 
 	// combined
 	vector< complex<float> > fft_combined_samples;

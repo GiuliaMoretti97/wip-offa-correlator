@@ -52,7 +52,7 @@ int Signal::filter(int start, int end, double band)
 	int pLfbin = int(pLf*double(N)/Fsampling);
 	int pUfbin = int(pUf*double(N)/Fsampling);
 
-	/*
+	
 	for (int ind=0; ind<pLfbin; ind++)
 	{
 		vFFT[ind] = 0;
@@ -65,7 +65,7 @@ int Signal::filter(int start, int end, double band)
 	{
 		vFFT[ind] = 0;
 	}
-	*/
+	
 
 	// -------------------------------------------------------
 	
