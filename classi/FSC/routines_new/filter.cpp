@@ -17,6 +17,8 @@ int Signal::filter(int start, int end, double band)
 	// closest number of samples to L s.t. N=powof2
 	int N;
 	closestPow2(L, N);
+
+	printf("\n N closest pow2 of %d = %d \n", L, N);
 	
 	fft_filtered.resize(N);
 	
@@ -39,6 +41,7 @@ int Signal::filter(int start, int end, double band)
 
 	// -------------------- band pass filter -------------------
 
+	
 	double nLf = - subcarrier_frequency - band/2.0; //negative low
 	double nUf = - subcarrier_frequency + band/2.0;	//negative up 
 	double pLf =  subcarrier_frequency - band/2.0;	//positive low
@@ -49,6 +52,7 @@ int Signal::filter(int start, int end, double band)
 	int pLfbin = int(pLf*double(N)/Fsampling);
 	int pUfbin = int(pUf*double(N)/Fsampling);
 
+	/*
 	for (int ind=0; ind<pLfbin; ind++)
 	{
 		vFFT[ind] = 0;
@@ -61,6 +65,7 @@ int Signal::filter(int start, int end, double band)
 	{
 		vFFT[ind] = 0;
 	}
+	*/
 
 	// -------------------------------------------------------
 	
@@ -70,7 +75,7 @@ int Signal::filter(int start, int end, double band)
 		fft_filtered[ind] = vFFT[ind];
 	}
 	
-	printf(" ***** FFT filtered info ***** \n");
+	printf(" \n ***** FFT filtered info ***** \n");
 	printf("BP = %f, Fsc = %f \n", band, subcarrier_frequency);
 	printf("nLf = %f , nLfbin = %d \n", nLf, nLfbin);
 	printf("nUf = %f , nUfbin = %d \n", nUf, nUfbin);
@@ -78,4 +83,5 @@ int Signal::filter(int start, int end, double band)
 	printf("pLf = %f , pLfbin = %d \n", pLf, pLfbin);
 
 	return 0;
+
 }

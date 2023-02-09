@@ -52,6 +52,13 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 	}
 	int process_length = STOP - START;
 	int minimum_subchunk = ceil(init.corr_time*signal_1.Fsampling);
+	printf("Initial allcoated corr time = %d \n", minimum_subchunk);
+	if (minimum_subchunk > process_length)
+	{
+		minimum_subchunk = process_length;
+	}
+	else
+	{
 	//algoritmo da controllare
 	while ((double(process_length)/double(minimum_subchunk)) - floor(double(process_length)/double(minimum_subchunk)) != 0)
 	{
@@ -61,7 +68,13 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 	{
 		minimum_subchunk = process_length;
 	}
+	}
 	int num_subchunks = process_length/minimum_subchunk;
+	
+	printf("calculated subchunk length = %d \n", minimum_subchunk);
+	printf("START = %d, STOP = %d \n", START, STOP);
+	printf(" num_subchunks = %d \n", num_subchunks);
+
 
 	//-------------------------------------------------------------------------------------------------------------------------
 	
@@ -129,7 +142,7 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 	
 	//not processed samples are set to zero
 		
-	if (ichunk == 1) //check the chunk you want 
+	if (ichunk == 0) //check the chunk you want 
 	{
 		
 		vector<double> chunk_delay;

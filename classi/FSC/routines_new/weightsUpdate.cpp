@@ -8,11 +8,21 @@
 int Subchunk :: weightsUpdate()
 {
 	//weigths
-	w1=(amp1/N1)/((amp1/N1)+(amp2/N2));
- 	w2=(amp2/N2)/((amp1/N1)+(amp2/N2));
 	
+	// norm[w1,w2] = 1
+	double normW = sqrt( pow((amp1/N1),2) + pow((amp2/N2),2));  
+	
+	// w1 + w2 = 1
+	//double normW = (amp1/N1)+(amp2/N2);
+
+	w1=(amp1/N1)/normW;
+ 	w2=(amp2/N2)/normW;
+
 	set->w1_pre = w1;
 	set->w2_pre = w2;	
+
+	printf("\n ***** compute weights info ***** \n");
+	printf("w1 = %f, w2 = %f \n", w1, w2);
 
 	return 0;
 }

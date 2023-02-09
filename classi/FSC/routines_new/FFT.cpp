@@ -17,7 +17,12 @@ int fft(vector< complex<float> > v, int N, vector< complex<float> > &v_out)
 	
 	fft_rec(v, N);
 	
-	v_out = v;
+	v_out.resize(v.size());
+	for (int ind=0; ind<v.size(); ind++)
+	{	
+
+		v_out[ind] = v[ind];
+	}
 
 	return 0;
 }

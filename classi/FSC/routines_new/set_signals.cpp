@@ -87,10 +87,8 @@ int FSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 	signal_2.modulation_index = init.mod_idx;
 	
 	//subcarrier frequency
-	//signal_1.subcarrier_frequency = init.sc_freq;
-	//signal_1.subcarrier_frequency = init.sc_freq;
-	signal_2.subcarrier_frequency = 40;
-	signal_2.subcarrier_frequency = 40;
+	signal_1.subcarrier_frequency = init.sc_freq;
+	signal_2.subcarrier_frequency = init.sc_freq;
 
 	//symbol rate
 	signal_1.symbol_rate = init.sym_rate;

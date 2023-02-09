@@ -13,7 +13,7 @@ int Subchunk::filtered_tauphaseUpdate()
 	
 	//-------------------------------------------------------------------------------------------------------------------------
 	//update phi_res and delay_res
-	
+		
 	//lower indeces
 	int start_U = 0;
 	int end_U = N/2;
@@ -21,25 +21,54 @@ int Subchunk::filtered_tauphaseUpdate()
 	int start_L = N/2;
 	int end_L = N;
 
+	/*
+	vector< complex<float> > fftU_1;
+	vector< complex<float> > fftL_1;
+	vector< complex<float> > fftU_2;
+	vector< complex<float> > fftL_2;
+	fftU_1.resize(N);
+	fftL_1.resize(N);
+	fftU_2.resize(N);
+	fftL_2.resize(N);
+	for (int ind=0; ind<N/2; ind++)
+	{
+		fftU_1[ind] = signal_1->fft_filtered[ind];
+		fftU_2[ind] = signal_2->fft_filtered[ind];
+	}
+	for (int ind=N/2; ind<N; ind++)
+	{
+		fftL_1[ind] = signal_1->fft_filtered[ind];
+		fftL_2[ind] = signal_2->fft_filtered[ind];
+	}
+	*/
+
 	//standard devaiation Lower
 	complex<float> sigma1_L;
 	complex<float> sigma2_L;
 	standard_deviation(signal_1->fft_filtered, start_L, end_L, sigma1_L); 
 	standard_deviation(signal_2->fft_filtered, start_L, end_L, sigma2_L); 
+	//standard_deviation(fftL_1, 0, N, sigma1_L); 
+	//standard_deviation(fftL_2, 0, N, sigma2_L); 
+	
 	//standard devaiation Upper
 	complex<float> sigma1_U;
 	complex<float> sigma2_U;
 	standard_deviation(signal_1->fft_filtered, start_U, end_U, sigma1_U); 
 	standard_deviation(signal_2->fft_filtered, start_U, end_U, sigma2_U); 
-
+	//standard_deviation(fftU_1, 0, N, sigma1_U); 
+	//standard_deviation(fftU_2, 0, N, sigma2_U); 
+	
 	//cross correlation Lower
 	vector< complex<float> > CC_L;
 	vector<int> nc_L;
 	cross_correlation(nthreads, ampcorr, signal_1->fft_filtered, signal_2->fft_filtered, start_L, end_L, CC_L, nc_L);	
+	//cross_correlation(nthreads, ampcorr, fftL_1, fftL_2, 0, N, CC_L, nc_L);	
+	
 	//cross correlation Upper
 	vector< complex<float> > CC_U;
 	vector<int> nc_U;
 	cross_correlation(nthreads, ampcorr, signal_1->fft_filtered, signal_2->fft_filtered, start_U, end_U, CC_U, nc_U);
+	//cross_correlation(nthreads, ampcorr, fftU_1, fftU_2, 0, N, CC_U, nc_U);
 	
 	// CCnorm Lower and Upper
 	vector<float> CCnorm_L;
@@ -76,16 +105,21 @@ int Subchunk::filtered_tauphaseUpdate()
 	phase_res += phase_offset;
 	delay_res += tau_offset;
 
-	/*
-	printf(" ***** info filtered tau and phase update ***** \n");
+	
+	printf("\n ***** info filtered tau and phase update ***** \n");
+	printf(" ind_max_L = %d , corresponding CC_L = (%f,%f) \n", ind_max_L, real(CC_L[ind_max_L]), imag(CC_L[ind_max_L]));
+	printf(" ind_max_U = %d , corresponding CC_U = (%f,%f) \n", ind_max_U, real(CC_U[ind_max_U]), imag(CC_U[ind_max_U]));
 	printf(" phase_L = %f, phase_U = %f \n", phase_L, phase_U);
 	printf(" local phase offset = %e , phase_res = %e rad \n ", phase_offset, phase_res);
 	printf(" local tau offset = %e , delay_res = %e s \n ", tau_offset, delay_res);
-	*/
+
+	printf("\n CC_L 		CC_U \n");
+	for (int i=0; i<CC_L.size(); i++)
+	{
+		cout<<CC_L[i] <<"		" <<CC_U[i] <<endl;
+	}	
 
 	// per ora per non far rompere tutto
-	delay_res = 0.0001;
-	phase_res = 1;
 
 	// update into set
 	set->tau_pre = delay_res;	
@@ -116,11 +150,15 @@ int Subchunk::filtered_tauphaseUpdate()
 	}
 	
 	
+
 	//parabilic fitting
         int ind_max = max_element(CCnorm.begin(), CCnorm.end()) - CCnorm.begin();
 	float CC_max = CCnorm[ind_max];
 	
-	
+
+	printf("\nmax of correlation function not interpolated = \n");
+	printf("ind_max = %d , CC_max = %f \n", ind_max, CC_max); 
+
          vector<float> cc_points;
          vector<int> time_points;
          vector<int> index;
@@ -142,7 +180,7 @@ int Subchunk::filtered_tauphaseUpdate()
 	parabolic_fitting(cc_points, time_points, max_CC, max_offset);
 	maxcorr = max_CC;
 
-	//printf("maxcorr = %f \n", maxcorr);
+	printf("maxcorr interpolated= %f \n", maxcorr);
 
 	return 0;
 }

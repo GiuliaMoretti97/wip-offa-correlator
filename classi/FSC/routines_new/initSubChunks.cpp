@@ -19,7 +19,13 @@ int FSC::initSubChunks()
         }
   	int process_length = STOP - START;				//process chunk from START to END
         int subchunk_length = int(init.corr_time*signal_1.Fsampling);	//(first guess) 
-        
+        if (subchunk_length > process_length)
+	{
+		subchunk_length = process_length;
+	}
+	else
+	{
+
 	//algoritmo da controllare
 	//calcola la lunghezza del subchunk tale che sia maggiore o uguale al correlation time e sottomultiplo del chunk da processare (from START to END)
         while ((double(process_length)/double(subchunk_length)) - floor(double(process_length)/double(subchunk_length)) != 0)
@@ -30,7 +36,7 @@ int FSC::initSubChunks()
         {
                 subchunk_length = process_length;
         }
-	
+	}
 	//number of subchunks to process
         int num_subchunks = process_length/subchunk_length;  
 

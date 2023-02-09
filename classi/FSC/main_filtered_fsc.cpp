@@ -1,16 +1,21 @@
 #include "module_FSC.h" 
 
-int fs = 8000000;       //	MODIFICARE
-int secpc = 5;          //	MODIFICARE
+int fs = 50000;      //Hz
+int secpc = 60;      //60sec
 
 
 int main()
 {	
+	
+	fstream I1 ("./output_files/i1.bin", ios::out | ios::binary);	
+	fstream I2 ("./output_files/i2.bin", ios::out | ios::binary);	
+	fstream Q1 ("./output_files/q1.bin", ios::out | ios::binary);	
+	fstream Q2 ("./output_files/q2.bin", ios::out | ios::binary);
 		
 	//------------------------------------------------ reading input files -------------------------------------------------------------- 
 	
 	PATHS paths;
-	ifstream input_path_file ("./input_path.txt");	//MODIFICARE INPUT PATH	
+	ifstream input_path_file ("./input_path_filtered.txt");		
 	read_input_path(input_path_file, paths);
 	
 	ifstream i1_file (paths.path_to_i1_file);
@@ -28,13 +33,14 @@ int main()
 	read_2byte_vect(i2_file, i2);	
 	read_2byte_vect(q1_file, q1);	
 	read_2byte_vect(q2_file, q2);
-	
-	//read dynamics poly
-	vector<double> dt0, d0, d1, d2;
-	read_dynamics(dyn_file, dt0, d0, d1, d2);
-	int seconds = dt0.size();	//s
-	double master_time = dt0[0];	//ora lo definisco qui poi vediamo dove metterlo
-	
+
+	I1.write((char*)&i1[0], i1.size()*sizeof(i1) );
+	Q1.write((char*)&q1[0], q1.size()*sizeof(q1) );
+	I2.write((char*)&i2[0], i2.size()*sizeof(i2) );
+	Q2.write((char*)&q2[0], q2.size()*sizeof(q2) );
+
+		
+	int seconds = 60;
 	//read phase poly
 	vector< vector<double> > PLO_1(seconds);
 	vector< vector<double> > PLO_2(seconds);
@@ -42,6 +48,10 @@ int main()
 	vector<double> LOt0_2;
 	read_phase(phi1_file, LOt0_1, PLO_1); //PLO = {c0, RFtoCH, c1, c2, c3}
 	read_phase(phi2_file, LOt0_2, PLO_2);
+	
+	vector<double> dt0;
+	dt0 = LOt0_1;
+	double master_time = dt0[0];
 	
 	//read polyphase filter matrix
 	vector<float> Fvec;
@@ -67,25 +77,25 @@ int main()
 	settings.C_polyphase = Fvec;
 	settings.tau_pre = 0;
 	settings.phi_pre = 0;		
-	settings.w1_pre = 0.5;
-	settings.w2_pre = 0.5;
+	settings.w1_pre = sqrt(2.0)/2.0;
+	settings.w2_pre = sqrt(2.0)/2.0;
 
 
 	//InitObject
 	InitObject init;
 	init.sample_size_out = {}; //
 	init.mod_scheme = {};
-	init.mod_idx = {};	//DEFINIRE
-	init.nominal_freq = {};	//DEFINIRE
-	init.sc_freq = {};	//DEFINIRE
-	init.sym_rate = {};
-	init.buffer_time = 1; //1sec
-	init.corr_update_rate = 0.05; //50ms
-	init.corr_time = 0.05; //50ms
-	init.corr_shift = 15;
-	init.weight_update_rate = 1; //1sec
+	init.mod_idx = 1;	//rad-pk
+	init.nominal_freq = 0;	//Hz
+	init.sc_freq = 8190;	//Hz
+	init.sym_rate = 1000;	//sps
+	init.buffer_time = 1; 	//1sec
+	init.corr_update_rate = 60; //60sec
+	init.corr_time = 60; //60sec
+	init.corr_shift = 20;
+	init.weight_update_rate = 120; //60sec
 	init.ASM_correlation = {};
-	init.filter_bandwidth = 2; //DEFINIRE
+	init.filter_bandwidth = 25000; //25kHz
 	init.initial_offset = {};
 	init.acquisition_bw = {}; //???
 	init.tracking_bw = {};	  //???
@@ -112,7 +122,7 @@ int main()
 	double Elapsed_time[chunks] = {};
 
 	//-------------------------------------- cycle con chunks -------------------------------------------------------------------------------
-	for (int i=0; i<2; i++)
+	for (int i=0; i<chunks; i++)
 	{	
 
 
@@ -133,7 +143,7 @@ int main()
 		chunk_header_1.sample_rate = fs; //8000000Hz
 		chunk_header_1.carrier_offset = {};
 		chunk_header_1.carrier_rate = {};
-		chunk_header_1.s_n0 = 72; //dBHz
+		chunk_header_1.s_n0 = 40; //dBHz
 		chunk_header_1.es_n0 = {};
 
 		ChunkHeader chunk_header_2;
@@ -144,7 +154,7 @@ int main()
 		chunk_header_2.sample_rate = fs; //8000000Hz
 		chunk_header_2.carrier_offset = {};
 		chunk_header_2.carrier_rate = {};
-		chunk_header_2.s_n0 = 70; //dBHz
+		chunk_header_2.s_n0 = {}; //dBHz
 		chunk_header_2.es_n0 = {};
 		
 		//set number of records 
@@ -186,9 +196,9 @@ int main()
 			record_header_2.phase_polynomial[1] = PLO_2[record_start+rec_iter][2]; 	//coefficient c1
 			record_header_2.phase_polynomial[2] = PLO_2[record_start+rec_iter][3]; 	//coefficient c2
 			record_header_2.phase_polynomial[3] = PLO_2[record_start+rec_iter][4]; 	//coefficient c3
-			record_header_2.dynamics_polynomial[0] = d0[record_start+rec_iter];
-			record_header_2.dynamics_polynomial[1] = d1[record_start+rec_iter];
-			record_header_2.dynamics_polynomial[2] = d2[record_start+rec_iter];
+			record_header_2.dynamics_polynomial[0] = 0.0;
+			record_header_2.dynamics_polynomial[1] = 0.0;
+			record_header_2.dynamics_polynomial[2] = 0.0;
 			
 			//printf("Record header fatti \n");
 			

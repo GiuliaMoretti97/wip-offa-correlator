@@ -42,14 +42,14 @@ int Subchunk::computeSNRs()
         Pcomb = ac_c - Ncomb;
         SNR_c = Pcomb/Ncomb;
 	
-/*	
+	
 	printf("*********** info computeSNRs ********** \n");
 	printf("w1 = %f, w2 = %f \n", w1, w2);
 	printf("max_corr = %f \n", maxcorr);
 	printf("SNR1 = %f, SNR2 = %f, SNR_comb = %f \n", 10*log10(SNR_1), 10*log10(SNR_2), 10*log10(SNR_c));
 	printf("amp1 = %f, amp2 = %f \n", amp1, amp2);
 	printf("ac_1 = %f, ac_2 = %f, ac_comb = %f \n", ac_1, ac_2, ac_c);
-*/	
+	
 
 	return 0;
 }
