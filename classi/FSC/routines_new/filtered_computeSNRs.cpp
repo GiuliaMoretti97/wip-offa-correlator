@@ -27,28 +27,37 @@ int Subchunk::filtered_computeSNRs()
         standard_deviation(signal_1->fft_filtered, ind0, indN, sigma_1);
         standard_deviation(signal_2->fft_filtered, ind0, indN, sigma_2);
 
-	//autocorrelation
+	//autocorrelation (non normalizzata)
 	float ac_1, ac_2;
 	autocorrelation(signal_1->fft_filtered, ind0, indN, ac_1); 
 	autocorrelation(signal_2->fft_filtered, ind0, indN, ac_2);
 	ac_1 = ac_1/float(corrL);
 	ac_2 = ac_2/float(corrL);
 		
+	// max corr e nromalizzato e devo denormalizzarlo
 	float norm_corr = sqrt(norm(sigma_1*conj(sigma_2)));
-	float corr = maxcorr*norm_corr/float(corrL);
-	//float corr = maxcorr*(float(corrL)/float(indN))*norm_corr;
+	//float corr = maxcorr*norm_corr/float(corrL);
+	float corr = maxcorr/float(corrL);
 	
 	double SN01_tot = pow(10, (signal_1->SN0)/10);
 	double snr1_tot = SN01_tot/(2*band);
 	double snr1_fil = (Km/Kb)*snr1_tot;
+
 	N1 = ac_1/(snr1_fil + 1);
-	double x1 = sqrt(snr1_tot*N1/2/Kb);
-      	amp1 = sqrt(2.0*Km)*x1;
-	double x2 = corr/x1;
-	N2 = pow(x2,2) - ac_2;
-	amp2 =  sqrt(2.0*Km)*x2;
-	double snr2_tot = 2*Kb*pow(x2,2)/N2;
-	double snr2_fil = amp2*amp2/N2;
+	amp1 = sqrt(snr1_fil*N1);
+	
+	double x1 = amp1/sqrt(2*Km);
+	//double x2 = corr/x1i;
+	double B = snr1_fil/(1+snr1_fil);
+	double snr2_fil = pow(maxcorr,2)/(B - pow(maxcorr,2));
+	
+	//amp2 = x2*sqrt(2*Km);
+	//N2 = ac_2 - pow(amp2,2);
+	N2 = ac_2/(1+snr2_fil);
+	amp2 = sqrt(snr2_fil*N2);
+	double x2 = amp2/sqrt(2*Km);
+	//double snr2_fil = amp2*amp2/N2;
+	double snr2_tot = (Kb/Km)*snr2_fil;
 
 	// combined
 	vector< complex<float> > fft_combined_samples;
@@ -68,7 +77,8 @@ int Subchunk::filtered_computeSNRs()
 	double Pc = (ac_c - Ncomb);
 	
 	double snrc_fil = Pc/Ncomb;
-
+	
+	// mistica provenienza 
 	double snrc = (snrc_fil/snr1_fil)*snr1_tot*Fs;
 
 	SNR_1 = snr1_tot;
