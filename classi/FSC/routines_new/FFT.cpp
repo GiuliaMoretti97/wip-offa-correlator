@@ -4,6 +4,7 @@ const complex<double> img (0,1);
 const double pi = 3.141592653589793;
 
 // fft Function
+// recursive algorithm 
 // INPUT
 // 	vector< complex<float> > v : vector of complex 
 // 	int N : number of samples 

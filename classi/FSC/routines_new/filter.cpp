@@ -47,10 +47,16 @@ int Signal::filter(int start, int end, double band)
 	double pLf =  subcarrier_frequency - band/2.0;	//positive low
 	double pUf =  subcarrier_frequency + band/2.0;	//positive up 
 
-	int nLfbin = int(nLf*double(N)/Fsampling) + N;
-	int nUfbin = int(nUf*double(N)/Fsampling) + N;
-	int pLfbin = int(pLf*double(N)/Fsampling);
-	int pUfbin = int(pUf*double(N)/Fsampling);
+	int nLfbin = round(nLf*double(N)/Fsampling) + N;
+	int nUfbin = round(nUf*double(N)/Fsampling) + N;
+	int pLfbin = round(pLf*double(N)/Fsampling);
+	int pUfbin = round(pUf*double(N)/Fsampling);
+
+	if (pLf<0 || pUf> Fsampling/2)
+	{
+		printf("\n ERROR! Input Input quantities do not define a PB filter \n");
+		exit(0);
+	}
 
 	
 	for (int ind=0; ind<pLfbin; ind++)

@@ -88,14 +88,15 @@ int Subchunk::filtered_tauphaseUpdate()
 	//Max CC Lower and Upper
         int ind_max_L = max_element(CCnorm_L.begin(), CCnorm_L.end()) - CCnorm_L.begin();
 	float CC_max_L = CCnorm_L[ind_max_L];
-        int ind_max_U = max_element(CCnorm_U.begin(), CCnorm_U.end()) - CCnorm_U.begin();
+        
+	int ind_max_U = max_element(CCnorm_U.begin(), CCnorm_U.end()) - CCnorm_U.begin();
 	float CC_max_U = CCnorm_U[ind_max_U];
 	
 	// do not need to interpolate 
 
 	// phase_L and phase_U
 	double phase_U = atan2( imag(CC_U[ind_max_U]), real(CC_U[ind_max_U]));
-	double phase_L = atan2( imag(CC_U[ind_max_L]), real(CC_U[ind_max_L]));
+	double phase_L = atan2( imag(CC_L[ind_max_L]), real(CC_L[ind_max_L]));
 
 	// local offset
 	double phase_offset = (phase_U + phase_L)/2.0;
@@ -109,7 +110,7 @@ int Subchunk::filtered_tauphaseUpdate()
 	printf("\n ***** info filtered tau and phase update ***** \n");
 	printf(" ind_max_L = %d , corresponding CC_L = (%f,%f) \n", ind_max_L, real(CC_L[ind_max_L]), imag(CC_L[ind_max_L]));
 	printf(" ind_max_U = %d , corresponding CC_U = (%f,%f) \n", ind_max_U, real(CC_U[ind_max_U]), imag(CC_U[ind_max_U]));
-	printf(" phase_L = %f, phase_U = %f \n", phase_L, phase_U);
+	printf(" phase_L = %e, phase_U = %e \n", phase_L, phase_U);
 	printf(" local phase offset = %e , phase_res = %e rad \n ", phase_offset, phase_res);
 	printf(" local tau offset = %e , delay_res = %e s \n ", tau_offset, delay_res);
 
@@ -119,7 +120,6 @@ int Subchunk::filtered_tauphaseUpdate()
 		cout<<CC_L[i] <<"		" <<CC_U[i] <<endl;
 	}	
 
-	// per ora per non far rompere tutto
 
 	// update into set
 	set->tau_pre = delay_res;	
@@ -180,7 +180,7 @@ int Subchunk::filtered_tauphaseUpdate()
 	parabolic_fitting(cc_points, time_points, max_CC, max_offset);
 	maxcorr = max_CC;
 
-	printf("maxcorr interpolated= %f \n", maxcorr);
+	printf("maxcorr interpolated = %f \n", maxcorr);
 
 	return 0;
 }

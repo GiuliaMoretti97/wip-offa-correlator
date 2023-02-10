@@ -131,14 +131,16 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 	//ofstream chunk_d ("./chunk_delay.txt");
 	//ofstream phi_check ("./phi_check");
 	//ofstream weights ("./weights.txt");
-	ofstream fft_filtered ("./output_txt/fft_filtered.txt");
+	ofstream fft_1_filtered ("./output_txt/fft_1_filtered");
+	ofstream fft_2_filtered ("./output_txt/fft_2_filtered");
 	//s_interpolated.precision(10);
 	//s_rotated.precision(10);
 	//s_combined.precision(10);
 	//chunk_d.precision(16);
 	//phi_check.precision(16);
 	//weights.precision(8);
-	fft_filtered.precision(6);
+	fft_1_filtered.precision(6);
+	fft_2_filtered.precision(6);
 	
 	//not processed samples are set to zero
 		
@@ -151,12 +153,14 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 		chunk_delay.resize(signal_1.samples.size());			
 		int_delay.resize(signal_1.samples.size());			
 		frac_delay.resize(signal_1.samples.size());			
-
+		
 		for (int ind=0; ind<signal_1.fft_filtered.size(); ind++)
 		{
-			fft_filtered << signal_1.fft_filtered[ind] <<endl;
+			fft_1_filtered << real(signal_1.fft_filtered[ind]) <<"," <<imag(signal_1.fft_filtered[ind]) <<endl;
+			fft_2_filtered << real(signal_2.fft_filtered[ind]) <<"," <<imag(signal_2.fft_filtered[ind]) <<endl;
+			
 		}
-	
+		
 		for (int sub_iter = 0; sub_iter<num_subchunks; sub_iter++)
 		{
 			

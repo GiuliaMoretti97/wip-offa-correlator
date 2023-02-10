@@ -88,14 +88,14 @@ int main()
 	init.mod_idx = 1;	//rad-pk
 	init.nominal_freq = 0;	//Hz
 	init.sc_freq = 8190;	//Hz
-	init.sym_rate = 1000;	//sps
-	init.buffer_time = 1; 	//1sec
+	init.sym_rate = 1000;	//sym/s
+	init.buffer_time = 0; 	//no need buffer
 	init.corr_update_rate = 60; //60sec
 	init.corr_time = 60; //60sec
 	init.corr_shift = 20;
-	init.weight_update_rate = 120; //60sec
+	init.weight_update_rate = 120; //120sec
 	init.ASM_correlation = {};
-	init.filter_bandwidth = 1000 ; //25kHz
+	init.filter_bandwidth = 2000; //Hz
 	init.initial_offset = {};
 	init.acquisition_bw = {}; //???
 	init.tracking_bw = {};	  //???
@@ -261,7 +261,7 @@ int main()
 
 		// --------------------------------------------- update total output variable -----------------------------------------------------------
 		
-		/*	
+			
 		//START and END in the chunk
         	int START, STOP;
 		int process_length;
@@ -280,7 +280,12 @@ int main()
 		int minimum_subchunk = int(init.corr_time*fs);
 		printf("START = %d, STOP = %d, process length = %d \n", START, STOP, process_length);
 		printf("minimum subchunk length = %d \n", minimum_subchunk);
-		
+		if (minimum_subchunk > process_length)
+		{
+			minimum_subchunk = process_length;
+		} 	
+		else
+		{
 		//algoritmo da controllare
 		while ((double(process_length)/double(minimum_subchunk)) - floor(double(process_length)/double(minimum_subchunk)) != 0)
 		{
@@ -290,7 +295,8 @@ int main()
 		{
 			minimum_subchunk = process_length;
 		}
-        	int subchunk_length =  minimum_subchunk;
+		}
+		int subchunk_length =  minimum_subchunk;
 		int num_subchunks = process_length/subchunk_length;
 		printf("subchunk_length = %d \n", subchunk_length);	
 		printf("num_subchunks = %d \n", num_subchunks);	
@@ -318,12 +324,12 @@ int main()
 			
 
 		}
-		*/
+		
 		
 	}
 
 		
-	/*
+	
 	printf(" ..... END ..... \n");	
 	printf("Check output lenght for  all processed chunsk \n");
 	printf("tot samples combined = %d \n", myOutFSC.combined_signal.size());
@@ -338,7 +344,6 @@ int main()
 	fstream SNR1_file ("./output_files/SNR1_file.bin",ios::out | ios::binary);		//dB
 	fstream SNR2_file ("./output_files/SNR2_file.bin",ios::out | ios::binary);		//dB
 	fstream SNRC_file ("./output_files/SNRC_file.bin",ios::out | ios::binary);		//dB
-	
 	
 	ofstream elapsed_microseconds_file("./output_files/elapsed_time_file");
 	elapsed_microseconds_file.precision(6);
@@ -355,7 +360,6 @@ int main()
 	SNR1_file.write((char*)&myOutFSC.SNR_1[0], myOutFSC.SNR_1.size()*sizeof(myOutFSC.SNR_1) );
 	SNR2_file.write((char*)&myOutFSC.SNR_2[0], myOutFSC.SNR_2.size()*sizeof(myOutFSC.SNR_2) );
 	SNRC_file.write((char*)&myOutFSC.SNR_C[0], myOutFSC.SNR_C.size()*sizeof(myOutFSC.SNR_C) );
-		
 
 	timetag_file.close();
 	maxcorr_file.close();
@@ -364,7 +368,7 @@ int main()
 	SNR1_file.close();
 	SNR2_file.close();
 	SNRC_file.close();
-	*/
+	
 
 	return 0;
 
