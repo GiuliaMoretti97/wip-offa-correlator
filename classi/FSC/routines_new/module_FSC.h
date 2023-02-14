@@ -106,6 +106,7 @@ class Subchunk
 	double N1;
 	double N2;
 	double maxcorr;
+	complex<double> maxcorr_complex;
 
 	int compute_delay();
 	int timeInterpolation();
