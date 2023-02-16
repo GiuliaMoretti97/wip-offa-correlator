@@ -91,7 +91,8 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 	signal_c.samples.resize(signal_1.samples.size());		//dove non processa mette zeri
 		
 	//processSubChunks
-	processSubChunks();
+	//processSubChunks();
+	processSubChunks_alternative();
 	printf("--- process sub chunks done ---\n");
 
 

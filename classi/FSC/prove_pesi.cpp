@@ -14,7 +14,9 @@ int main()
 	//------------------------------------------------ reading input files -------------------------------------------------------------- 
 	
 	PATHS paths;
-	ifstream input_path_file ("./input_path_filtered.txt");		
+	//ifstream input_path_file ("./input_path_filtered.txt");		
+	//ifstream input_path_file ("./input_offa_2.txt");		
+	ifstream input_path_file ("./input_offa_3.txt");		
 	read_input_path(input_path_file, paths);
 	
 	ifstream i1_file (paths.path_to_i1_file);
@@ -52,18 +54,21 @@ int main()
 	complex<float> sigma_2;
 	standard_deviation(s1, start, end, sigma_1);
 	standard_deviation(s2, start, end, sigma_2);
+	printf(" sigma_1 = (%f, %f)     sigma_2 = (%f, %f) \n", real(sigma_1), imag(sigma_1), real(sigma_2), imag(sigma_2));
 	
 	// autocorrelation
 	float ac_1, ac_2;
 	autocorrelation(s1, start, end, ac_1);
 	autocorrelation(s2, start, end, ac_2);
+	printf(" ac_1 = %f , ac_2 = %f \n", ac_1, ac_2);
 
 		
 	// cross correlation (non normalizzata)
-	int ampcorr = 16;
+	int ampcorr = 0;
 	vector< complex<float> > CC;
 	vector<int> nc;
 	cross_correlation(nthreads, ampcorr, s1, s2, start, end, CC, nc);
+
 		
         vector<float> CCnorm;
         CCnorm.resize(CC.size());
@@ -72,36 +77,60 @@ int main()
 		//CC[i] = CC[i]/(sigma_1*conj(sigma_2));
 		CCnorm[i] =  sqrt(norm(CC[i]));         //module
         }
-
         int ind_max = max_element(CCnorm.begin(), CCnorm.end()) - CCnorm.begin();
         float CC_max = CCnorm[ind_max];
 	float phi = atan2( imag(CC[ind_max]), real(CC[ind_max]));
 	double C12 = double(CC_max);
+
+	printf("ind_max = %d \n", ind_max);
+	printf("CC_max_complex = (%f,%f), CC_max_norm  = %f \n", real(CC[ind_max]), imag(CC[ind_max]), CC_max);
+        printf("phase of CC_max  = %f rad \n ", phi);
 
 	// r12
 	complex<float> r12;
 	complex<float> r21;
 	r12 = 0.0;
 	r21 = 0.0;
+	
 	for (int ind=0; ind<s1.size(); ind++)
 	{
 		r12 += (s1[ind]/s2[ind]);
 		r21 += (s2[ind]/s1[ind]);
 	}
+
 	r12 = r12/float(s1.size());
 	r21 = r21/float(s1.size());
 	
+	/*
+	complex<float> mean_1;
+	complex<float> mean_2;
+	for (int ind=0; ind<s1.size(); ind++)
+	{
+		mean_1 += (s1[ind]/float(s1.size()));
+		mean_2 += (s2[ind]/float(s2.size()));
+	}
+	r12 = mean_1/mean_2;
+	r21 = mean_2/mean_1;
+	*/
+
+	printf(" r12  = (%e, %e), r12_norm = %e \n ", real(r12), imag(r12), sqrt(norm(r12)));
+        printf(" r21  = (%e, %e), r21_norm = %e \n ", real(r21), imag(r21), sqrt(norm(r21)));
+
+
+
 	// ---------- LOW SNR -------------------------------------------------------------------------
 	double N2;
 	double c1 = sqrt(norm(r12)/norm(C12));
 	double c2 = sqrt(norm(r21)*norm(C12));
 	double x;
-	double iniziale = 0.8*ac_2;
+	double iniziale = 0.9*ac_2;
 	double x0 = iniziale; //valore iniziale
 	
 	vector<double> XN2;
 	
 	double err = 1;
+	int iter = 1;
+	int maxiter = 1000;
 	while ( err > pow(10,-12) ) 
 	{
 		double f3 = 1 - exp((x0 - ac_2)/x0) - c1*(ac_2 - x0);
@@ -115,6 +144,13 @@ int main()
 		err = abs(x-x0);
 
 		x0 = x;
+
+		iter++;
+
+		if (iter>maxiter)
+		{
+			break;
+		}
 	}	
 	
 	N2 = x;
@@ -123,7 +159,7 @@ int main()
 	XN2_file.precision(12);
 	for (int ind=0; ind<XN2.size(); ind++)
 	{
-		XN2_file << XN2[ind] <<endl;
+		//XN2_file << XN2[ind] <<endl;
 	}
 	
 	double P2;
@@ -195,8 +231,9 @@ int main()
 
 	// teorici per SN01 = 40 dB
 	
-	double SN01 = pow(10, 40/10); //dB
-	double SNR_1 = SN01/fs;
+	//double SN01 = pow(10, 40/10); //dB
+	//double SNR_1 = SN01/fs;
+	double SNR_1 = pow(10, 3/10);
 	double n1 = ac_1/(1+SNR_1);
 	double p1 = ac_1 - n1;
 	double maxcorr = sqrt(norm(CC[ind_max]))/(sqrt(norm(sigma_1*conj(sigma_2))));
@@ -218,6 +255,8 @@ int main()
 	printf("N2 = %e \n", N2);
 	printf("P1 = %e \n", P1);
 	printf("P2 = %e \n", P2);
+	printf("SNR_1 = %f dB\n", 10*log10(P1/N1));
+	printf("SNR_2 = %f dB\n", 10*log10(P2/N2));
 	printf("R1c = (%e, %e) , modulo = %.6f \n", real(R1c), imag(R1c), sqrt(norm(R1c)));	
 	printf(" w1 = (%f, %f)   w2 = (%f, %f) \n", real(w1), imag(w1), real(w2), imag(w2));	
 
@@ -226,10 +265,13 @@ int main()
 	printf("N2 = %e \n", Hn2);
 	printf("P1 = %e \n", Hp1);
 	printf("P2 = %e \n", Hp2);
+	printf("SNR_1 = %f dB\n", 10*log10(Hp1/Hn1));
+	printf("SNR_2 = %f dB\n", 10*log10(Hp2/Hn2));
 	printf("R1c = (%e, %e) , modulo = %.6f \n", real(H_R1c), imag(H_R1c), sqrt(norm(H_R1c)));
 	printf(" w1 = (%f, %f)   w2 = (%f, %f) \n", real(Hw1), imag(Hw1), real(Hw2), imag(Hw2));
 
-	printf("\n Valori con SN01 = 40 dB \n");
+	//printf("\n Valori con SN01 = 40 dB \n");
+	printf("\n Valori con SNR_1 = 3 dB \n");
 	printf("N1 = %e \n", n1);
 	printf("N2 = %e \n", n2);
 	printf("P1 = %e \n", p1);
@@ -238,6 +280,10 @@ int main()
 	ofstream NP_file ("./output_txt/NP_file");
 	NP_file.precision(12);	
 	NP_file <<iniziale <<"\n" <<N1 <<"\n" <<N2 <<"\n" <<P1 <<"\n" <<P2 <<"\n" <<err <<endl;
+	NP_file <<"\n" <<endl;
+	NP_file <<"iter " 	<<iter <<endl;
+       	NP_file <<"r1c Low "	<<sqrt(norm(R1c))  <<endl;	
+       	NP_file <<"r1c High "	<<sqrt(norm(H_R1c)) <<endl;	
 
 
 

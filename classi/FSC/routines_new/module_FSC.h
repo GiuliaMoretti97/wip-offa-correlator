@@ -152,6 +152,7 @@ class FSC
 	int merge_buffers();
 	int initSubChunks();
 	int processSubChunks();
+	int processSubChunks_alternative();
 	int getCombinedSignal(DataFlow * data_flow_c, TimeTag &TimeTag0);
 	int getMonitor(MonitorObject * monitoring, TimeTag &TimeTag0);
 

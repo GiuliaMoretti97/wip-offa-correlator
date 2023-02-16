@@ -36,10 +36,11 @@ int Subchunk::tauphaseUpdate()
 	
 	vector<float> CCnorm;
 	CCnorm.resize(CC.size());
+	double normalization_factor = sqrt(norm(sigma_1*conj(sigma_2)));
 	for (int i=0; i<CC.size(); i++)
 	{
-		CC[i] = CC[i]/(sigma_1*conj(sigma_2)); 	//normalize
-		CCnorm[i] =  sqrt(norm(CC[i]));		//module
+		//CC[i] = CC[i]/(sigma_1*conj(sigma_2)); 			//normalize
+		CCnorm[i] =  sqrt(norm(CC[i]))/normalization_factor;		//module
 	}
 	
 	
@@ -68,23 +69,26 @@ int Subchunk::tauphaseUpdate()
 	float max_CC;
 	float max_offset;
 	parabolic_fitting(cc_points, time_points, max_CC, max_offset);
-
+	
 	phase_res += atan2( imag(CC[ind_max]), real(CC[ind_max]));
 	delay_res += (double)max_offset/Fs; 
 	maxcorr = max_CC;
+	maxcorr_complex = complex<float> (CC[ind_max]);
 
 	set->tau_pre = delay_res;	
 	set->phi_pre = phase_res;	
 	//set->tau_pre += atan2( imag(CC[ind_max]), real(CC[ind_max]));
 	//set->phi_pre += (double)max_offset/Fs;
 	
-	/*	
-	printf("max_corr = %f \n", max_CC);
-	printf("delay_res= %e \n", delay_res);
-	printf("phase_res= %e \n", phase_res);
-	printf("delay_res updated into set = %e \n", set->tau_pre);
-	printf("phase_res updated into set = %e \n", set->phi_pre);
-	*/	
+		
+	printf("max_corr interpolated = %f \n", maxcorr);
+	printf("max_corr not interpolated = %f \n", sqrt(norm(CC[ind_max])));
+	printf("max_corr complex not normalized  = (%f, %f)  \n", real(maxcorr_complex), imag(maxcorr_complex) );
+	//printf("delay_res= %e \n", delay_res);
+	//printf("phase_res= %e \n", phase_res);
+	//printf("delay_res updated into set = %e \n", set->tau_pre);
+	//printf("phase_res updated into set = %e \n", set->phi_pre);
+		
 		
 	return 0;
 
