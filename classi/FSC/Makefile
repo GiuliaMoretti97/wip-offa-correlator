@@ -7,8 +7,6 @@ SOURCES_routines_double=$(shell find ${SRC_routines_double} -maxdepth 1 -name '*
 
 rc_0:
 	g++ -Ofast -w -I./routines  -o rc0 RunCorrelation.cpp ${SOURCES_routines} -fopenmp
-pesi:
-	g++ -Ofast -w -I./routines_new  -o prove_pesi prove_pesi.cpp ${SOURCES_routines_new} -fopenmp
 pesi_double:
 	g++ -Ofast -w -I./routines_double  -o prove_pesi_double prove_pesi_double.cpp ${SOURCES_routines_double} -fopenmp
 fsc:

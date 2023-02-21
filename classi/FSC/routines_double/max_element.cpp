@@ -1,14 +1,14 @@
 #include "module_FSC.h"
 
-int max_element(vector<float> &v, float &max, int &max_ind)
+int max_element(vector<float> &v, double &max, int &max_ind)
 {
-        max = v[0];
+        max = double(v[0]);
         
 	for (int i=1; i<v.size(); i++)
         {
-                if ( v[i] > max)
+                if ( double(v[i]) > max )
                 {
-                        max = v[i];
+                        max = double(v[i]);
                         max_ind = i;
                 }
         }

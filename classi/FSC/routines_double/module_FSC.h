@@ -67,7 +67,7 @@ class Signal
 	//vector<double> Phi;
 	
 	//methods
-	int autocorrelate(int start, int end, float &ac);
+	int autocorrelate(int start, int end, double &ac);
 	int pll();
 	int filter(int start, int end, double band);
 	
