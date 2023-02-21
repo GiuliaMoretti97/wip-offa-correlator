@@ -11,7 +11,7 @@ int FSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 {
 
 	int records = data_flow_1.chunk_header.nrecords;
-	int tot_samp = data_flow_1.records[0].data.samples.size();
+	int tot_samp = data_flow_1.records[0].data.samplesF.size();
 
 	//station id
 	signal_1.station_id = data_flow_1.chunk_header.istat;
@@ -60,11 +60,12 @@ int FSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 			signal_2.phaseLO_polynomial[rec_ind][k] = data_flow_2.records[rec_ind].header.phase_polynomial[k-1];
 		}
 	
+		
 		for (int samp_ind = 0; samp_ind<tot_samp; samp_ind += 2) 
 		{	
 			//samples
-			complex<float> complex_sample_1 (float(data_flow_1.records[rec_ind].data.samples[samp_ind]), float(data_flow_1.records[rec_ind].data.samples[samp_ind+1]) );
-			complex<float> complex_sample_2 (float(data_flow_2.records[rec_ind].data.samples[samp_ind]), float(data_flow_2.records[rec_ind].data.samples[samp_ind+1]) );
+			complex<float> complex_sample_1 (float(data_flow_1.records[rec_ind].data.samplesF[samp_ind]), float(data_flow_1.records[rec_ind].data.samplesF[samp_ind+1]) );
+			complex<float> complex_sample_2 (float(data_flow_2.records[rec_ind].data.samplesF[samp_ind]), float(data_flow_2.records[rec_ind].data.samplesF[samp_ind+1]) );
 			signal_1.samples.push_back(complex_sample_1);
 			signal_2.samples.push_back(complex_sample_2);
 		}

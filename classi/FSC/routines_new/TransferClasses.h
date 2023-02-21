@@ -68,7 +68,8 @@ class MonitorObject
 class RecordData 
 {
 	public:
-	vector<float> samples;
+	vector<float> samplesF;
+	vector<int> samplesI;
 };
 
 

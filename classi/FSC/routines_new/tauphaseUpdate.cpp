@@ -81,9 +81,9 @@ int Subchunk::tauphaseUpdate()
 	//set->phi_pre += (double)max_offset/Fs;
 	
 		
-	printf("max_corr interpolated = %f \n", maxcorr);
-	printf("max_corr not interpolated = %f \n", sqrt(norm(CC[ind_max])));
-	printf("max_corr complex not normalized  = (%f, %f)  \n", real(maxcorr_complex), imag(maxcorr_complex) );
+	//printf("max_corr interpolated = %f \n", maxcorr);
+	//printf("max_corr not interpolated = %f \n", sqrt(norm(CC[ind_max])));
+	//printf("max_corr complex not normalized  = (%f, %f)  \n", real(maxcorr_complex), imag(maxcorr_complex) );
 	//printf("delay_res= %e \n", delay_res);
 	//printf("phase_res= %e \n", phase_res);
 	//printf("delay_res updated into set = %e \n", set->tau_pre);

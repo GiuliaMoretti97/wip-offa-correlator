@@ -55,8 +55,8 @@ int FSC::getCombinedSignal(DataFlow * data_flow_c, TimeTag &TimeTag0)
 
 		for (int samp=0; samp<end; samp++)
 		{
-			record_c[rec_iter].data.samples.push_back(real(signal_c.samples[samp+start+START]));
-			record_c[rec_iter].data.samples.push_back(imag(signal_c.samples[samp+start+START]));
+			record_c[rec_iter].data.samplesF.push_back(real(signal_c.samples[samp+start+START]));
+			record_c[rec_iter].data.samplesF.push_back(imag(signal_c.samples[samp+start+START]));
 		}
 
 	}	

@@ -17,7 +17,8 @@ int main()
 	//ifstream input_path_file ("./input_path_filtered.txt");		//offa_1	
 	//ifstream input_path_file ("./input_offa_2.txt");		//offa_2
 	//ifstream input_path_file ("./input_offa_3.txt");		//offa_3
-	ifstream input_path_file ("./input_offa_4.txt");		//offa_4
+	ifstream input_path_file ("./input_offa_3a.txt");		//offa_3
+	//ifstream input_path_file ("./input_offa_4.txt");		//offa_4
 	
 	read_input_path(input_path_file, paths);
 	

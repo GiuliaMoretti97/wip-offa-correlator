@@ -148,20 +148,29 @@ int FSC::processSubChunks_alternative()
 	float normalize_HC = sqrt(norm(sigma_1*conj(Hsigma_c)));
 	
 
-	printf("\n controllo se sono in LOW o in HIGH \n");
-	printf("C12 = (%f, %f), ac_1 = %f, ac_2 = %f \n", real(C12), imag(C12), ac_1, ac_2);
+	printf("\n ***** controllo se sono in LOW o in HIGH ***** \n");
+	printf("C12 = (%.6f, %.6f) , modulo =  %.6f \n", real(C12), imag(C12), sqrt(norm(C12))); 
+	printf("ac_1 = %.6f, ac_2 = %.6f \n", ac_1, ac_2);
+	printf("r21 = (%.6f, %.6f) \n ", real(r21), imag(r21) );
+	printf("r12 = (%.6f, %.6f) \n ", real(r12), imag(r12) );
+	
 	printf(" LOW: \n");
 	printf(" w1 = (%e, %e) , w2 = (%f, %f) \n", real(low.w1), imag(low.w1), real(low.w2), imag(low.w2));
 	printf(" p1 = %e, p2 = %e \n", low.p1, low.p2);
 	printf(" n1 = %e, n2 = %e \n", low.n1, low.n2);
 	printf(" r1c = %e \n", low_r1c);
 	printf(" r1c normalized = %e \n", low_r1c/normalize_LC);
+	printf(" SNR_1 = %.6f dB \n", 10*log10(low.p1/low.n1));
+	printf(" SNR_2 = %.6f dB \n", 10*log10(low.p2/low.n2));
+	
 	printf(" HIGH: \n");
 	printf(" w1 = (%e, %e) , w2 = (%f, %f) \n", real(high.w1), imag(high.w1), real(high.w2), imag(high.w2));
 	printf(" p1 = %e, p2 = %e \n", high.p1, high.p2);
 	printf(" n1 = %e, n2 = %e \n", high.n1, high.n2);
 	printf(" r1c = %e \n", high_r1c);
 	printf(" r1c normalized = %e \n", high_r1c/normalize_HC);
+	printf(" SNR_1 = %.6f dB \n", 10*log10(high.p1/high.n1));
+        printf(" SNR_2 = %.6f dB \n", 10*log10(high.p2/high.n2));
 
 
 

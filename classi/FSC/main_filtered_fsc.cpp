@@ -202,19 +202,19 @@ int main()
 			
 			//printf("Record header fatti \n");
 			
-			record_1[rec_iter].data.samples = {};
-			record_2[rec_iter].data.samples = {};
+			record_1[rec_iter].data.samplesF = {};
+			record_2[rec_iter].data.samplesF = {};
 			
 			for (int ind = 0; ind<fs; ind++)
 			{	
 				
 				// sample = (i&q) 
 				
-				record_1[rec_iter].data.samples.push_back(float(i1[current_record*fs + ind]));
-				record_1[rec_iter].data.samples.push_back(float(q1[current_record*fs + ind]));
+				record_1[rec_iter].data.samplesF.push_back(float(i1[current_record*fs + ind]));
+				record_1[rec_iter].data.samplesF.push_back(float(q1[current_record*fs + ind]));
 
-				record_2[rec_iter].data.samples.push_back(float(i2[current_record*fs + ind]));
-				record_2[rec_iter].data.samples.push_back(float(q2[current_record*fs + ind]));
+				record_2[rec_iter].data.samplesF.push_back(float(i2[current_record*fs + ind]));
+				record_2[rec_iter].data.samplesF.push_back(float(q2[current_record*fs + ind]));
 				
 
 			}
