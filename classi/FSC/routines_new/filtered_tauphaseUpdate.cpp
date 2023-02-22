@@ -145,7 +145,7 @@ int Subchunk::filtered_tauphaseUpdate()
 	CCnorm.resize(CC.size());
 	for (int i=0; i<CC.size(); i++)
 	{
-		CC[i] = CC[i]/(sigma_1*conj(sigma_2)); 	//normalize
+		//CC[i] = CC[i]/(sigma_1*conj(sigma_2)); 	//normalize
 		CCnorm[i] =  sqrt(norm(CC[i]));		//module
 	}
 	
@@ -178,7 +178,8 @@ int Subchunk::filtered_tauphaseUpdate()
 	float max_CC;
 	float max_offset;
 	parabolic_fitting(cc_points, time_points, max_CC, max_offset);
-	maxcorr = max_CC;
+	maxcorr = double(max_CC);
+	maxcorr_complex = maxcorr* complex<double> (cos(phase_offset) , sin(phase_offset));
 
 	printf("maxcorr interpolated = %f \n", maxcorr);
 

@@ -1,7 +1,7 @@
 #include "correlator_utils.h"
 
-const complex<double> img (0,1);
-const double pi = 3.141592653589793;
+//const complex<double> img (0,1);
+//const double pi = 3.141592653589793;
 
 // fft Function
 // recursive algorithm 

@@ -1,6 +1,6 @@
 #include "module_FSC.h"
 
-const double pi = 3.141592653589793;    //pi
+//const double pi = 3.141592653589793;    //pi
 
 int Subchunk::filtered_tauphaseUpdate()
 {
@@ -21,54 +21,27 @@ int Subchunk::filtered_tauphaseUpdate()
 	int start_L = N/2;
 	int end_L = N;
 
-	/*
-	vector< complex<float> > fftU_1;
-	vector< complex<float> > fftL_1;
-	vector< complex<float> > fftU_2;
-	vector< complex<float> > fftL_2;
-	fftU_1.resize(N);
-	fftL_1.resize(N);
-	fftU_2.resize(N);
-	fftL_2.resize(N);
-	for (int ind=0; ind<N/2; ind++)
-	{
-		fftU_1[ind] = signal_1->fft_filtered[ind];
-		fftU_2[ind] = signal_2->fft_filtered[ind];
-	}
-	for (int ind=N/2; ind<N; ind++)
-	{
-		fftL_1[ind] = signal_1->fft_filtered[ind];
-		fftL_2[ind] = signal_2->fft_filtered[ind];
-	}
-	*/
-
 	//standard devaiation Lower
 	complex<double> sigma1_L;
 	complex<double> sigma2_L;
 	standard_deviation(signal_1->fft_filtered, start_L, end_L, sigma1_L); 
 	standard_deviation(signal_2->fft_filtered, start_L, end_L, sigma2_L); 
-	//standard_deviation(fftL_1, 0, N, sigma1_L); 
-	//standard_deviation(fftL_2, 0, N, sigma2_L); 
 	
 	//standard devaiation Upper
 	complex<double> sigma1_U;
 	complex<double> sigma2_U;
 	standard_deviation(signal_1->fft_filtered, start_U, end_U, sigma1_U); 
 	standard_deviation(signal_2->fft_filtered, start_U, end_U, sigma2_U); 
-	//standard_deviation(fftU_1, 0, N, sigma1_U); 
-	//standard_deviation(fftU_2, 0, N, sigma2_U); 
 	
 	//cross correlation Lower
 	vector< complex<double> > CC_L;
 	vector<int> nc_L;
 	cross_correlation(nthreads, ampcorr, signal_1->fft_filtered, signal_2->fft_filtered, start_L, end_L, CC_L, nc_L);	
-	//cross_correlation(nthreads, ampcorr, fftL_1, fftL_2, 0, N, CC_L, nc_L);	
 	
 	//cross correlation Upper
 	vector< complex<double> > CC_U;
 	vector<int> nc_U;
 	cross_correlation(nthreads, ampcorr, signal_1->fft_filtered, signal_2->fft_filtered, start_U, end_U, CC_U, nc_U);
-	//cross_correlation(nthreads, ampcorr, fftU_1, fftU_2, 0, N, CC_U, nc_U);
 	
 	// CCnorm Lower and Upper
 	vector<double> CCnorm_L;
@@ -77,11 +50,11 @@ int Subchunk::filtered_tauphaseUpdate()
 	CCnorm_U.resize(CC_U.size());
 	for (int i=0; i<CC_L.size(); i++)
 	{
-		CC_L[i] = CC_L[i]/(sigma1_L*conj(sigma2_L));
-		CC_U[i] = CC_U[i]/(sigma1_U*conj(sigma2_U));
+		CC_L[i] = CC_L[i]/(sigma1_L*conj(sigma2_L));	//normalize
+		CC_U[i] = CC_U[i]/(sigma1_U*conj(sigma2_U));	//normalize
 		
-		CCnorm_L[i] =  sqrt(norm(CC_L[i]));
-		CCnorm_U[i] =  sqrt(norm(CC_U[i]));
+		CCnorm_L[i] =  sqrt(norm(CC_L[i]));		//module
+		CCnorm_U[i] =  sqrt(norm(CC_U[i]));		//module
 	}
 	
 	
@@ -127,7 +100,8 @@ int Subchunk::filtered_tauphaseUpdate()
 
 	// -----------------------------------------------------------------------------------------------------------------
 	// update maxcorr	
-	
+	// qui si cross correlano i segnali filtered
+
 	//cross_correlation
 	int ind0 = 0;
 	int indN = signal_1->fft_filtered.size();
@@ -145,8 +119,8 @@ int Subchunk::filtered_tauphaseUpdate()
 	CCnorm.resize(CC.size());
 	for (int i=0; i<CC.size(); i++)
 	{
-		CC[i] = CC[i]/(sigma_1*conj(sigma_2)); 	//normalize
-		CCnorm[i] =  sqrt(norm(CC[i]));		//module
+		CC[i] = CC[i]/(sigma_1*conj(sigma_2)); 		//normalize
+		CCnorm[i] =  sqrt(norm(CC[i]));			//module
 	}
 	
 	
@@ -156,7 +130,7 @@ int Subchunk::filtered_tauphaseUpdate()
 	double CC_max = CCnorm[ind_max];
 	
 
-	printf("\nmax of correlation function not interpolated = \n");
+	printf("\n max of correlation function not interpolated = \n");
 	printf("ind_max = %d , CC_max = %f \n", ind_max, CC_max); 
 
          vector<double> cc_points;

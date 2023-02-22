@@ -1,6 +1,6 @@
 #include "module_FSC.h"
 
-const double pi = 3.141592653589793;    //pi
+//const double pi = 3.141592653589793;    //pi
 
 int Subchunk::filtered_computeSNRs()
 {
@@ -36,8 +36,8 @@ int Subchunk::filtered_computeSNRs()
 		
 	// max corr e nromalizzato e devo denormalizzarlo
 	double norm_corr = sqrt(norm(sigma_1*conj(sigma_2)));
-	//float corr = maxcorr*norm_corr/float(corrL);
-	double corr = maxcorr/float(corrL);
+	float corr = maxcorr*norm_corr/float(corrL);
+	//double corr = maxcorr/float(corrL);
 	
 	double SN01_tot = pow(10, (signal_1->SN0)/10);
 	double snr1_tot = SN01_tot/(2*band);

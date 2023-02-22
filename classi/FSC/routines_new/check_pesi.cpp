@@ -11,10 +11,10 @@ int check_pesi(double ac_1, double ac_2, complex<double> C12, complex<double> r1
 	double c1 = sqrt(norm(r12)/norm(C12));
         double c2 = sqrt(norm(r21)*norm(C12));
         double x;
-        double x0 = 0.5*ac_2;
+        double x0 = 0.8*ac_2;
 
         double err = 1;
-        while ( err > pow(10,-12) )
+        while ( err > pow(10,-7) )
         {
                 double f3 = 1 - exp((x0 - ac_2)/x0) - c1*(ac_2 - x0);
                 double df3 = - exp((x0 - ac_2)/x0)*(ac_2/(x0*x0)) + c1;

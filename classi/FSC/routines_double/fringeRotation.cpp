@@ -6,8 +6,8 @@
 //Not processed samples are set to zero
 
 
-const double pi = 3.141592653589793;	//pi 
-const complex<double> img (0,1);	//complex unit
+//const double pi = 3.141592653589793;	//pi 
+//const complex<double> img (0,1);	//complex unit
 
 int Subchunk::fringeRotation()
 {	

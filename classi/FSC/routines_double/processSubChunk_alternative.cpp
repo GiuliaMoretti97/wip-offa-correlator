@@ -116,7 +116,7 @@ int FSC::processSubChunks_alternative()
 	// evaluate weights
 	PowerData low;
 	PowerData high;
-	check_pesi(double(ac_1), double(ac_2), C12, complex<double>(r12), complex<double>(r21), low, high);
+	check_pesi(ac_1, ac_2, C12, r12, r21, low, high);
 	
 	// combine s1 with s2 in low and high case
 	vector< complex<float> > low_Scomb;

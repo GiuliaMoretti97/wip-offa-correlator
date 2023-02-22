@@ -7,9 +7,19 @@ SOURCES_routines_double=$(shell find ${SRC_routines_double} -maxdepth 1 -name '*
 
 rc_0:
 	g++ -Ofast -w -I./routines  -o rc0 RunCorrelation.cpp ${SOURCES_routines} -fopenmp
+
 pesi_double:
 	g++ -Ofast -w -I./routines_double  -o prove_pesi_double prove_pesi_double.cpp ${SOURCES_routines_double} -fopenmp
+
 fsc:
+	g++ -Ofast -w -I./routines_double  -o main_fsc main_fsc.cpp ${SOURCES_routines_double} -fopenmp
+
+fsc_new:
 	g++ -Ofast -w -I./routines_new  -o main_fsc main_fsc.cpp ${SOURCES_routines_new} -fopenmp
+
 filtered_fsc:
+	g++ -Ofast -w -I./routines_double  -o main_filtered_fsc main_filtered_fsc.cpp ${SOURCES_routines_double} -fopenmp
+
+
+filtered_fsc_new:
 	g++ -Ofast -w -I./routines_new  -o main_filtered_fsc main_filtered_fsc.cpp ${SOURCES_routines_new} -fopenmp
