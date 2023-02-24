@@ -6,18 +6,21 @@ const double sec_per_day = 24.0*3600.00;
 //
 //INPUT:
 //int seconds		amout of seconds to add to TimeTag
-//int picoseconds	picoseconds < 10e+12
+//double picoseconds	picoseconds < 10e+12
 //int y0 		optional innput, default 0 --> year0 = 2022, else year0 = y0
 //
 //It sums an input number of seconds 'seconds' to the given TimeTag reference and converts to the TimeTag convention
 //TimeTag_new = seconds + TimeTag_old
 //TimeTag = { year, day_of_the_year, second_of_the_day, fractional_picoseconds }
 
-int TimeTag::sum(int seconds, unsigned int picoseconds, int y0)
+int TimeTag::sum(int seconds, double picoseconds, int y0)
 {
 	
+	// picoseconds should be unsigned 
+	picoseconds = abs(picoseconds);
+	
 	// if y0 is given in input, set it as reference value
-	// if y0 is not give, y0=2022
+	// if y0 is not givein, y0=2022
 	if ( y0 != 0)
 	{
 		year_zero = y0;
@@ -74,12 +77,12 @@ int TimeTag::sum(int seconds, unsigned int picoseconds, int y0)
 	
 	printf("\n year zero  = %d \n", year_zero);
         printf("sec_zero = %f \n", sec_zero);
-	printf("Entire seconds from 1st Jan of %d = %f s\n", year,  relative_seconds);
-	printf("Entire seconds from 1st Jan of %d = %f s\n", year_zero, absolute_seconds);
-	printf("New entire seconds from 1st Jan of %d = %f s\n", year_zero, absolute_seconds_plus);	
+	printf("Entire seconds from 1st Jan of %d = %.13f s\n", year,  relative_seconds);
+	printf("Entire seconds from 1st Jan of %d = %.13f s\n", year_zero, absolute_seconds);
+	printf("New entire seconds from 1st Jan of %d = %.13f s\n", year_zero, absolute_seconds_plus);	
 	printf("New entire days from 1st Jan of %d = %d days \n", year_zero, absolute_days_plus);
-	printf("Residul_seconds = %f s \n", residual_seconds);
-	printf("residual picoseconds = %f ps \n", residual_pico);
+	printf("Residul_seconds = %.13f s \n", residual_seconds);
+	printf("residual picoseconds = %.13f ps \n", residual_pico);
 
 	year = year_zero;
 	is_leap_year(year, loy);
@@ -102,7 +105,7 @@ int TimeTag::sum(int seconds, unsigned int picoseconds, int y0)
 
 	//update picoseconds
         //pico = (double)(double(residual_seconds) - double(sod))*double(pow(10,12));
-        pico = floor(residual_pico);
+        pico = (residual_pico);
 
 
         return 0;

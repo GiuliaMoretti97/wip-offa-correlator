@@ -4,47 +4,67 @@
 
 //INPUT:
 //int seconds			entire number of seconds, it defines also the sign
-//unsigned int picoseconds	fractional part in picoseconds < 10E+12
+//double picoseconds		fractional part in picoseconds < 10E+12
 
-int printSeconds(int seconds, unsigned int picoseconds)
+int printSeconds(int seconds, double picoseconds)
 {	
 	
+	// CHECK
+	if (picoseconds > double(10E+12) )
+	{
+		printf("ERROR! Input variable 'double picoseconds' must be a fraction of  1 second \n");
+		printf("picosends must be less than 10E+12 \n");
+		exit(0);
+	}
+
+	
 	int s = abs(seconds);
-	unsigned int p = (picoseconds);
+	string string_sec = to_string(s);
 
+	
+	long int int_pico = floor(picoseconds);
+	
 	int digits = 0;
-	int number = p;
-
-   	while(number != 0) 
+        //int number = int_pico;
+        long int number = int_pico;
+	if (number == 0)
 	{
-      		number = number / 10;
-      		digits++;
-   	}
-	
-	int num_zeros = 12 - digits;
-	
-	string sp;
-	string ss;
-        sp = to_string(p);
-	ss = to_string(s);
-
-	for (int i=0; i<num_zeros; i++)
+		digits = 1;
+	}
+	else
 	{
-		sp = "0" + sp;
+        	while(number != 0)
+        	{
+
+			number = number / 10;
+                	digits++;
+        	}
 	}
 	
-	printf("\n %d seconds and  %d picoseconds: \n", seconds, picoseconds);
+	//printf(" **** digits = %d = ", digits);
+
+	string string_pico = to_string(picoseconds);
+	string_pico.erase(digits, 1);	
+
+	int num_zeros = 12 - digits;
+	for (int i=0; i<num_zeros; i++)
+	{
+		string_pico = "0" + string_pico;
+	}
+
+
+	printf("\n %d seconds and  %f picoseconds: \n", seconds, picoseconds);
 	
 	//Print 
 	if (seconds<0)
 	{
 		//negative with minus
-		printf(" - %s.%s \n", ss.c_str(),  sp.c_str() );
+		printf(" - %s.%s \n", string_sec.c_str(),  string_pico.c_str() );
 	}	
 	else
 	{
 		//positive
-		printf("%s.%s \n", ss.c_str(),  sp.c_str() );
+		printf(" %s.%s \n", string_sec.c_str(),  string_pico.c_str() );
 	}
 
 	return 0;

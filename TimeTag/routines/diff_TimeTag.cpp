@@ -10,12 +10,12 @@ const double sec_per_day = 24.0*3600.0;
 //	int y0				optional, if no reference year is given default is 2022
 //OUTPUT:
 //int &delta_seconds			entire seconds of delta=B-A, it defines the sign
-//unsigned int &delta_picoseconds	fractional part of delta_seconds <10E+12
+//double &delta_picoseconds		fractional part of delta_seconds <10E+12
 
 // It makes delta = B-A
 // It Retruns delta t as delta_seconds and delta_picoseconds 
 
-int diff_TimeTag(TimeTag &A, TimeTag &B, int &delta_seconds, unsigned int &delta_picoseconds, int y0)
+int diff_TimeTag(TimeTag &A, TimeTag &B, int &delta_seconds, double &delta_picoseconds, int y0)
 {
 	
 	bool A_before_B;
@@ -105,8 +105,8 @@ int diff_TimeTag(TimeTag &A, TimeTag &B, int &delta_seconds, unsigned int &delta
 		diff_pico = 1 - diff_pico;
 	}
 	
-	delta_seconds = int(diff_sec);
-	delta_picoseconds = int(abs(diff_pico));
+	delta_seconds = floor(diff_sec);
+	delta_picoseconds = abs(diff_pico);
 
 	if (A_before_B == false)
 	{
