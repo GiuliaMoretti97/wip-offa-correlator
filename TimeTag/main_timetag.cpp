@@ -17,29 +17,29 @@ int main()
 	TimeTag time0 = TimeTag(2020, 200, 120, 434);
 	TimeTag time = time0;
 		
-	int seconds = 47690;
-	int picoseconds = 123;
+	int seconds = -47690;
+	unsigned int picoseconds = 123;
 	time.sum(seconds, picoseconds, 2015);
 
 	printf("Time zero : \n");
 	printf("year = %d \n", time0.year);
 	printf("doy = %d \n",  time0.doy);
 	printf("sod = %d \n", time0.sod);
-	printf("pico = %f \n", time0.pico);
+	printf("pico = %d \n", time0.pico);
 	
-	printf("\n Summing %d secons ann %d pico \n", seconds, picoseconds);
+	printf("\n Summing %d secons and %u pico \n", seconds, picoseconds);
 
 	printf("\n Time0 + seconds: \n");
 	printf("year = %d \n", time.year);
         printf("doy = %d \n",  time.doy);
         printf("sod = %d \n", time.sod);
-        printf("pico = %f \n", time.pico);
+        printf("pico = %d \n", time.pico);
 	
 	int delta_seconds;
-	int delta_picoseconds;
+	unsigned int delta_picoseconds;
 	diff_TimeTag(time0, time, delta_seconds, delta_picoseconds, 2015); 
 	
-	printf("DELTA = %d s, %d pico \n", delta_seconds, delta_picoseconds);
+	printf("DELTA = %d s, %u pico \n", delta_seconds, delta_picoseconds);
 	
 	printSeconds(seconds, picoseconds);
 

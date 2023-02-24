@@ -13,7 +13,7 @@ const double sec_per_day = 24.0*3600.00;
 //TimeTag_new = seconds + TimeTag_old
 //TimeTag = { year, day_of_the_year, second_of_the_day, fractional_picoseconds }
 
-int TimeTag::sum(int seconds, int picoseconds, int y0)
+int TimeTag::sum(int seconds, unsigned int picoseconds, int y0)
 {
 	
 	// if y0 is given in input, set it as reference value
@@ -41,7 +41,8 @@ int TimeTag::sum(int seconds, int picoseconds, int y0)
 	}	
 	
 	// fractional part
-	double fractional_sum = double(pico) + double(picoseconds);
+	
+	double fractional_sum = double(pico) + int(seconds/abs(seconds))*double(picoseconds);
 	double seconds_from_pico = floor(fractional_sum*pow(10,-12));
 	double residual_pico = fractional_sum - ( double(seconds_from_pico)*pow(10,12));	
 		

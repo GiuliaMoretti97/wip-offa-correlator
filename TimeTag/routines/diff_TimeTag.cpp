@@ -4,10 +4,18 @@
 
 const double sec_per_day = 24.0*3600.0;
 
-// It makes B-A
+//INPUT:
+//	TimeTag &A
+//	TimeTag &B
+//	int y0				optional, if no reference year is given default is 2022
+//OUTPUT:
+//int &delta_seconds			entire seconds of delta=B-A, it defines the sign
+//unsigned int &delta_picoseconds	fractional part of delta_seconds <10E+12
+
+// It makes delta = B-A
 // It Retruns delta t as delta_seconds and delta_picoseconds 
 
-int diff_TimeTag(TimeTag &A, TimeTag &B, int &delta_seconds, int &delta_picoseconds, int y0)
+int diff_TimeTag(TimeTag &A, TimeTag &B, int &delta_seconds, unsigned int &delta_picoseconds, int y0)
 {
 	
 	bool A_before_B;
@@ -50,21 +58,21 @@ int diff_TimeTag(TimeTag &A, TimeTag &B, int &delta_seconds, int &delta_picoseco
 	// check the order
 	if (abs_sec_B>abs_sec_A)
 	{
-		A_before_B = true;
+		A_before_B = true;		//positive delta
 	}
 	if (abs_sec_B<abs_sec_A)
 	{
-		A_before_B = false;
+		A_before_B = false;		//negative delta
 	}
 	if(abs_sec_B == abs_sec_A)
 	{
 		if (B.pico>A.pico)
 		{
-			A_before_B = true;
+			A_before_B = true;	//positive delta 
 		}
 		else
 		{
-			A_before_B = false;
+			A_before_B = false;	//negative delta
 		}
 	}
 	
@@ -73,17 +81,20 @@ int diff_TimeTag(TimeTag &A, TimeTag &B, int &delta_seconds, int &delta_picoseco
 	{
 		TimeTag appo1 = A;
 		TimeTag appo2 = B;
+		double appo3 = abs_sec_A;
+		double appo4 = abs_sec_B;
+
 		A = appo2;
 		B = appo1;
+		abs_sec_A = appo4;
+		abs_sec_B = appo3;
+
 	}
 	
-	//update
-	abs_sec_A = sec_zero_A + double(A.doy)*sec_per_day + double(A.sod);
-	abs_sec_B = sec_zero_B + double(B.doy)*sec_per_day + double(B.sod);
-	
+		
 	double diff_sec = abs_sec_B - abs_sec_A; 
 
-	double diff_pico = B.pico - A.pico;
+	double diff_pico = double(B.pico) - double(A.pico);
 	
 	if (diff_pico<0)
 	{
@@ -95,7 +106,15 @@ int diff_TimeTag(TimeTag &A, TimeTag &B, int &delta_seconds, int &delta_picoseco
 	}
 	
 	delta_seconds = int(diff_sec);
-	delta_picoseconds = int(diff_pico);
+	delta_picoseconds = int(abs(diff_pico));
+
+	if (A_before_B == false)
+	{
+		//negative delta
+		delta_seconds = - delta_seconds;
+	}
 
 	return 0;
+
 }
+
