@@ -17,10 +17,14 @@ int TimeTag::sum(int seconds, double picoseconds, int y0)
 {
 	
 	// picoseconds should be unsigned 
+	// I use signed picoseconds only if seconds=0
+	
+	double signed_picoseconds = picoseconds;
 	picoseconds = abs(picoseconds);
 	
 	// if y0 is given in input, set it as reference value
 	// if y0 is not givein, y0=2022
+	
 	if ( y0 != 0)
 	{
 		year_zero = y0;
@@ -44,19 +48,25 @@ int TimeTag::sum(int seconds, double picoseconds, int y0)
 	}	
 	
 	// fractional part
-	
-	double fractional_sum = double(pico) + int(seconds/abs(seconds))*double(picoseconds);
+	double fractional_sum;
+	if ( seconds != 0)
+	{
+		fractional_sum = double(pico) + int(seconds/abs(seconds))*double(picoseconds);
+	}
+	else
+	{
+		fractional_sum = double(pico) + double(signed_picoseconds);
+	}
+
 	double seconds_from_pico = floor(fractional_sum*pow(10,-12));
-	double residual_pico = fractional_sum - ( double(seconds_from_pico)*pow(10,12));	
+	double residual_pico = fractional_sum - (double(seconds_from_pico)*pow(10,12));	
 		
-	
 	//second passed from 1st January of the current TimeTag.year to current TimeTag 
 	double relative_seconds = double(doy)*sec_per_day + double(sod);
 		
 	//second passed from reference year to current TimeTag
 	double absolute_seconds = sec_zero + relative_seconds;
 	
-
 	//second passed from reference year to currentTimeTag + seconds
 	//double absolute_seconds_plus = absolute_seconds + seconds;
 	double absolute_seconds_plus = absolute_seconds + double(seconds) + seconds_from_pico;
@@ -106,7 +116,6 @@ int TimeTag::sum(int seconds, double picoseconds, int y0)
 	//update picoseconds
         //pico = (double)(double(residual_seconds) - double(sod))*double(pow(10,12));
         pico = (residual_pico);
-
 
         return 0;
 }

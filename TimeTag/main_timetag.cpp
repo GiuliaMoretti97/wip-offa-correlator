@@ -14,12 +14,13 @@ using namespace std;
 
 int main()
 {	
-	TimeTag time0 = TimeTag(2020, 200, 1, 0);
+	TimeTag time0 = TimeTag(2020, 200, 27545, 999997325700);
 	TimeTag time = time0;
 		
-	int seconds = - 2*24*3600;
-	double picoseconds = 45678;
-
+	double dt = 1/40000000; 
+	int seconds = 0;
+	double picoseconds = -25000;
+	
 	time.sum(seconds, picoseconds, 2015);
 
 	printf("Time zero : \n");
@@ -28,7 +29,7 @@ int main()
 	printf("sod = %d \n", time0.sod);
 	printf("pico = %f \n", time0.pico);
 	
-	printf("\n Summing %d secons and %f pico \n", seconds, picoseconds);
+	printf("\n Summing %d secons and %.16f pico \n", seconds, picoseconds);
 
 	printf("\n Time0 + seconds: \n");
 	printf("year = %d \n", time.year);

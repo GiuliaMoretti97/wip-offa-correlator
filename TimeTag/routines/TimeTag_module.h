@@ -25,7 +25,8 @@ class TimeTag
         int sum(int seconds, double picoseconds,  int y0 = 0); 
 	
 	//class constructor
-	TimeTag(int y, int d, int s, int p) : year(y), doy(d), sod(s), pico(p)  {};
+	TimeTag() {};
+	TimeTag(int y, int d, int s, double p) : year(y), doy(d), sod(s), pico(p)  {};
 };
 
 // ---------- functions declarations

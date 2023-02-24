@@ -112,8 +112,13 @@ int diff_TimeTag(TimeTag &A, TimeTag &B, int &delta_seconds, double &delta_picos
 	{
 		//negative delta
 		delta_seconds = - delta_seconds;
+	
+		if (delta_seconds == 0)
+		{
+			delta_picoseconds = - delta_picoseconds;
+		}
 	}
-
+	
 	return 0;
 
 }

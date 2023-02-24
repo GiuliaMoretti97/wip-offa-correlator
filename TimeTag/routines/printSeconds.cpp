@@ -16,13 +16,24 @@ int printSeconds(int seconds, double picoseconds)
 		printf("picosends must be less than 10E+12 \n");
 		exit(0);
 	}
-
+	bool negative = false;
+	if (seconds<0)
+	{
+		negative = true;
+	}
+	if (seconds == 0)
+	{
+		if (picoseconds<0)
+		{
+			negative = true;
+		}
+	}
 	
 	int s = abs(seconds);
 	string string_sec = to_string(s);
 
 	
-	long int int_pico = floor(picoseconds);
+	long int int_pico = floor(abs(picoseconds));
 	
 	int digits = 0;
         //int number = int_pico;
@@ -43,7 +54,7 @@ int printSeconds(int seconds, double picoseconds)
 	
 	//printf(" **** digits = %d = ", digits);
 
-	string string_pico = to_string(picoseconds);
+	string string_pico = to_string(abs(picoseconds));
 	string_pico.erase(digits, 1);	
 
 	int num_zeros = 12 - digits;
@@ -56,7 +67,7 @@ int printSeconds(int seconds, double picoseconds)
 	printf("\n %d seconds and  %f picoseconds: \n", seconds, picoseconds);
 	
 	//Print 
-	if (seconds<0)
+	if (negative)
 	{
 		//negative with minus
 		printf(" - %s.%s \n", string_sec.c_str(),  string_pico.c_str() );
