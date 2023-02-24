@@ -1,3 +1,6 @@
+#include "TimeTag_module.h"
+#include <cstdio>
+#include <cmath> 
 
 //INPUT:
 //int seconds		entire number of seconds
@@ -8,26 +11,35 @@ int printSeconds(int seconds, int picoseconds)
 	
 	if ( seconds*picoseconds < 0)
 	{
-		printf("ERROR! entire and fractional part must be sign coherent);
+		printf("ERROR! entire and fractional part must be sign coherent");
 		exit(0);
 	}
 	int s = abs(seconds);
-	int p = ans(picoseconds);
+	int p = abs(picoseconds);
 
 	int digits = 0;
-	number = p;
+	int number = p;
+
    	while(number != 0) 
 	{
       		number = number / 10;
       		digits++;
    	}
 	
-	string sp;
-	sp = to_string(p);
+	int num_zeros = 12 - digits;
 	
+	string sp;
+	string ss;
+        sp = to_string(p);
+	ss = to_string(s);
+
+	for (int i=0; i<num_zeros; i++)
+	{
+		sp = "0" + sp;
+	}
 	
 	printf("\n %d seconds + %d picoseconds: \n", seconds, picoseconds);
-	
+	printf(" %s.%s \n", ss.c_str(),  sp.c_str() );	
 
 	return 0;
 }

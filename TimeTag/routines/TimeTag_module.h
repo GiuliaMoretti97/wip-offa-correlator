@@ -1,3 +1,12 @@
+#include <cmath>
+#include <iostream>
+#include <cmath>
+#include <fstream>
+#include <string>
+#include <cstring>
+#include <sstream>
+#include <stdlib.h>
+using namespace std;
 
 // ---------- TimeTag Class ----------
 
@@ -24,4 +33,6 @@ class TimeTag
 bool is_leap_year(int year, int &length);
 
 int diff_TimeTag(TimeTag &A, TimeTag &B, int &delta_seconds, int &delta_picoseconds, int y0 = 0);
+
+int printSeconds(int seconds, int picoseconds);
 

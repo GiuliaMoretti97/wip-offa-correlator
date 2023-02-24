@@ -26,6 +26,8 @@ int main()
 	printf("doy = %d \n",  time0.doy);
 	printf("sod = %d \n", time0.sod);
 	printf("pico = %f \n", time0.pico);
+	
+	printf("\n Summing %d secons ann %d pico \n", seconds, picoseconds);
 
 	printf("\n Time0 + seconds: \n");
 	printf("year = %d \n", time.year);
@@ -38,6 +40,8 @@ int main()
 	diff_TimeTag(time0, time, delta_seconds, delta_picoseconds, 2015); 
 	
 	printf("DELTA = %d s, %d pico \n", delta_seconds, delta_picoseconds);
+	
+	printSeconds(seconds, picoseconds);
 
 	return 0;
 }
