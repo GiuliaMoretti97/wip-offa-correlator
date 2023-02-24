@@ -1,0 +1,101 @@
+#include "TimeTag_module.h"
+#include <cmath>
+#include <cstdio>
+
+const double sec_per_day = 24.0*3600.0;
+
+// It makes B-A
+// It Retruns delta t as delta_seconds and delta_picoseconds 
+
+int diff_TimeTag(TimeTag &A, TimeTag &B, int &delta_seconds, int &delta_picoseconds, int y0)
+{
+	
+	bool A_before_B;
+
+	int loy; //length of the year variable
+
+	if (y0 !=0)
+	{
+		//update reference 
+		B.year_zero = y0;
+		A.year_zero = y0;
+	}
+	else
+	{
+		// uniform reference anyway 
+		B.year_zero = A.year_zero;
+	}
+	
+		
+	//seconds passed from year zero to current TimeTag.year
+	double sec_zero_A;
+	for (int y=A.year_zero; y<A.year; y++)
+	{
+		is_leap_year(y, loy);
+			
+		sec_zero_A += double(loy)*sec_per_day;
+	}
+	double abs_sec_A = sec_zero_A + double(A.doy)*sec_per_day + double(A.sod);
+	
+
+	double sec_zero_B;
+	for (int y=B.year_zero; y<B.year; y++)
+	{
+		is_leap_year(y, loy);
+			
+		sec_zero_B += double(loy)*sec_per_day;
+	}
+	double abs_sec_B = sec_zero_B + double(B.doy)*sec_per_day + double(B.sod);
+	
+	// check the order
+	if (abs_sec_B>abs_sec_A)
+	{
+		A_before_B = true;
+	}
+	if (abs_sec_B<abs_sec_A)
+	{
+		A_before_B = false;
+	}
+	if(abs_sec_B == abs_sec_A)
+	{
+		if (B.pico>A.pico)
+		{
+			A_before_B = true;
+		}
+		else
+		{
+			A_before_B = false;
+		}
+	}
+	
+	// if A is not before B, reverse order
+	if (A_before_B == false)
+	{
+		TimeTag appo1 = A;
+		TimeTag appo2 = B;
+		A = appo2;
+		B = appo1;
+	}
+	
+	//update
+	abs_sec_A = sec_zero_A + double(A.doy)*sec_per_day + double(A.sod);
+	abs_sec_B = sec_zero_B + double(B.doy)*sec_per_day + double(B.sod);
+	
+	double diff_sec = abs_sec_B - abs_sec_A; 
+
+	double diff_pico = B.pico - A.pico;
+	
+	if (diff_pico<0)
+	{
+		double sec_into_diff_pico = floor(double(diff_pico)*pow(10,-12));
+
+		diff_sec = diff_sec + sec_into_diff_pico;
+	       	
+		diff_pico = 1 - diff_pico;
+	}
+	
+	delta_seconds = int(diff_sec);
+	delta_picoseconds = int(diff_pico);
+
+	return 0;
+}

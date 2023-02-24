@@ -1,0 +1,27 @@
+
+// ---------- TimeTag Class ----------
+
+class TimeTag
+{
+        public:
+        int year_zero = 2022;		//reference year (zero)
+	int year;			//year
+        int doy;			//day of the year starting from 1st January
+        int sod;			//entire second of the day starting from 0
+        double pico;			//fractional part of the seconds in picoseconds
+
+	//method
+	
+	// calculate new TimTag after a given number of seconds
+        int sum(int seconds, int picoseconds,  int y0 = 0); 
+	
+	//class constructor
+	TimeTag(int y, int d, int s, double p) : year(y), doy(d), sod(s), pico(p)  {};
+};
+
+// ---------- functions declarations
+
+bool is_leap_year(int year, int &length);
+
+int diff_TimeTag(TimeTag &A, TimeTag &B, int &delta_seconds, int &delta_picoseconds, int y0 = 0);
+
