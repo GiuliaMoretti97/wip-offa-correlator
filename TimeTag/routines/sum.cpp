@@ -30,12 +30,14 @@ int TimeTag::sum(int seconds, double picoseconds, int y0)
 		year_zero = y0;
 	}
 	
+	/*
 	//ERROR
 	if (year_zero > year)
 	{
 		printf("\n ERROR! Reference year must be before current year \n");
 		exit(0);
 	}
+	*/
 
 	//seconds passed from year zero to current TimeTag.year
 	int loy;
@@ -71,13 +73,14 @@ int TimeTag::sum(int seconds, double picoseconds, int y0)
 	//double absolute_seconds_plus = absolute_seconds + seconds;
 	double absolute_seconds_plus = absolute_seconds + double(seconds) + seconds_from_pico;
 	
-	
+	/*
 	if (absolute_seconds_plus<0)
 	{
 		printf("\n ERROR! Can not go before reference year %d \n", year_zero);
 		printf("Set a previus date as reference\n");
 		exit(0);
 	}
+	*/
 
 	//days passed from reference year to currentTimeTag + seconds
 	int absolute_days_plus = floor(absolute_seconds_plus/sec_per_day);
@@ -115,7 +118,7 @@ int TimeTag::sum(int seconds, double picoseconds, int y0)
 
 	//update picoseconds
         //pico = (double)(double(residual_seconds) - double(sod))*double(pow(10,12));
-        pico = (residual_pico);
+        pico = residual_pico;
 
         return 0;
 }

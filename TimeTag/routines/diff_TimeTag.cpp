@@ -102,7 +102,7 @@ int diff_TimeTag(TimeTag &A, TimeTag &B, int &delta_seconds, double &delta_picos
 
 		diff_sec = diff_sec + sec_into_diff_pico;
 	       	
-		diff_pico = 1 - diff_pico;
+		diff_pico = double(pow(10,12)) - abs(diff_pico);
 	}
 	
 	delta_seconds = floor(diff_sec);
