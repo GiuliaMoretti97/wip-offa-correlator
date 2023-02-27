@@ -14,12 +14,12 @@ using namespace std;
 
 int main()
 {	
-	TimeTag time0 = TimeTag(2020, 200, 27545, 999997325700);
+	TimeTag time0 = TimeTag(2018, 1, 27545, 999997325700);
 	TimeTag time = time0;
 		
 	double dt = 1/40000000; 
 	int seconds = 0;
-	double picoseconds = -25000;
+	double picoseconds = - 999997325700 -50 ;
 	
 	time.sum(seconds, picoseconds, 2015);
 
