@@ -143,6 +143,7 @@ class FSC
 	FD fd_buffer;
 	InitObject init;
 	Settings set;
+	TimeTag time0; //TimeTag0
 
 	Subchunk * subchunk; //array of objects Subchunks
 	Signal signal_c;
@@ -153,8 +154,8 @@ class FSC
 	int initSubChunks();
 	int processSubChunks();
 	int processSubChunks_alternative();
-	int getCombinedSignal(DataFlow * data_flow_c, TimeTag TimeTag0);
-	int getMonitor(MonitorObject * monitoring, TimeTag TimeTag0);
+	int getCombinedSignal(DataFlow * data_flow_c);
+	int getMonitor(MonitorObject * monitoring);
 
 };
 

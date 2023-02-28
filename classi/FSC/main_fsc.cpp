@@ -104,6 +104,11 @@ int main()
 	myFSC.fd_buffer = {};	
 	myFSC.init = init;
 	myFSC.set = settings;
+	myFSC.time0.year_zero  = 2015;
+	myFSC.time0.year = 2018;
+	myFSC.time0.doy = 1;
+	myFSC.time0.sod = floor( double(master_time) - (double(myFSC.time0.doy-1)*24.0*3600.0)) ;
+	myFSC.time0.pico = ((double) master_time - double(myFSC.time0.sod))*(pow(10,12)); 
 		
 	ofstream monitor_file ("./monitor_file.txt");
 	ofstream monitor_timetag ("./monitor_timetag.txt");
@@ -116,7 +121,7 @@ int main()
 	double Elapsed_time[chunks] = {};
 
 	//-------------------------------------- cycle con chunks -------------------------------------------------------------------------------
-	for (int i=0; i<1; i++)
+	for (int i=0; i<chunks; i++)
 	{	
 
 

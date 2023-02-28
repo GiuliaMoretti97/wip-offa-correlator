@@ -1,6 +1,6 @@
 #include "module_FSC.h"
 
-int FSC::getCombinedSignal(DataFlow * data_flow_c, TimeTag TimeTag0)
+int FSC::getCombinedSignal(DataFlow * data_flow_c)
 {
 
         // ---- initial usefull variables ----------------------------------------------------------------------
@@ -38,8 +38,8 @@ int FSC::getCombinedSignal(DataFlow * data_flow_c, TimeTag TimeTag0)
 		int delta_s = floor(delta_t);
                double delta_p = (double) delta_t*pow(10,12) - floor(delta_t)*pow(10,12);	
 
-		aux_time_tag = TimeTag0;
-		aux_time_tag.sum(delta_s, delta_p, 2015);
+		aux_time_tag = time0;
+		aux_time_tag.sum(delta_s, delta_p);
 
 		record_c[rec_iter].header.timetag0_year = aux_time_tag.year;
 		record_c[rec_iter].header.timetag0_doy = aux_time_tag.doy;

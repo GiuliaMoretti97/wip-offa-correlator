@@ -94,29 +94,17 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 	processSubChunks();
 	//processSubChunks_alternative();
 	printf("--- process sub chunks done ---\n");
-
-
-	//Save Reference time = time0 of first record of first chunk  
-	TimeTag TimeTag0;
-	if (ichunk == 0)
-	{
-		TimeTag0.year = data_flow_1.records[0].header.timetag0_year;
-		TimeTag0.doy = data_flow_1.records[0].header.timetag0_doy;
-		TimeTag0.sod = data_flow_1.records[0].header.timetag0_sod;
-		TimeTag0.pico = data_flow_1.records[0].header.timetag0_pico;
-	
-	}
-	       
+ 
 	//getMonitor
         MonitorObject * tm = new MonitorObject[num_subchunks];
-       	getMonitor(tm, TimeTag0);
+       	getMonitor(tm);
         monitoring = tm;
 	printf("--- get Monitor done ---\n");
 
 
 	//getCombinedSignal
 	DataFlow * dfc = new DataFlow;
-	getCombinedSignal(dfc, TimeTag0);
+	getCombinedSignal(dfc);
 	data_flow_c = *dfc;
 	printf("--- get Combined signal done ---\n");
 

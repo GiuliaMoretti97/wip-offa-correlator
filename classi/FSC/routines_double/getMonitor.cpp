@@ -9,7 +9,7 @@
 // MonitorObject * monitoring	pointer to a list of monitor obj / one for each subchunk		
 //
 
-int FSC::getMonitor(MonitorObject * monitoring, TimeTag TimeTag0)
+int FSC::getMonitor(MonitorObject * monitoring)
 {
 	
 	double Fs = signal_1.Fsampling;
@@ -49,10 +49,10 @@ int FSC::getMonitor(MonitorObject * monitoring, TimeTag TimeTag0)
 		//save timetag into monitor object
 		if (subchunk[sub_iter].save_monitor[0])
 		{
-			aux_time_tag = TimeTag0;
+			aux_time_tag = time0;
 			
 			//sum with detla_t
-			aux_time_tag.sum(delta_s, delta_p, 2015);
+			aux_time_tag.sum(delta_s, delta_p);
 
 			//update time_tag
 			monitoring[sub_iter].timetag_year = aux_time_tag.year;
