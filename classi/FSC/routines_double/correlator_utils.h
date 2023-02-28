@@ -91,6 +91,8 @@ int fft(vector< complex<float> > v, int N, vector< complex<float> > &v_out);
 
 // ---------- auxiliary functions
 
+int subchunk_organization(int ichunk, int SL, double buffer_time, double f, double corr_time, int &START, int &STOP, int &subchunk_length, int &num_subchunks);
+
 int weighted_sum(complex<double> w1, complex<double> w2, vector< complex<float> > &s1, vector< complex<float> > &s2, int start, int end, vector< complex<float> > &s_comb);
 
 int check_pesi(double ac_1, double ac_2, complex<double> C12, complex<double> r12, complex<double> r21, PowerData &low, PowerData &high);

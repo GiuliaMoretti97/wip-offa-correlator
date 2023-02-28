@@ -20,9 +20,11 @@ int Subchunk :: weightsUpdate()
 
 	set->w1_pre = w1;
 	set->w2_pre = w2;	
-
+	
+	/*
 	printf("\n ***** compute weights info ***** \n");
 	printf("w1 = %f, w2 = %f \n", w1, w2);
+	*/
 
 	return 0;
 }

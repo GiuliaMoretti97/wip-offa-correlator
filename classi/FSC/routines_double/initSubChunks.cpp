@@ -6,39 +6,14 @@
 int FSC::initSubChunks()
 {	
 			
-	//set START and END of the entire process (on the chunk)
+	double Fs = signal_1.Fsampling;
+        int SL = signal_1.samples.size();
         int START, STOP;
-        STOP = signal_1.samples.size() - int(init.buffer_time*signal_1.Fsampling);
-        if (ichunk == 0)
-        {
-                START = int(init.buffer_time*signal_1.Fsampling); //can not process first part
-        }
-        else
-        {
-                START = 0;
-        }
-  	int process_length = STOP - START;				//process chunk from START to END
-        int subchunk_length = int(init.corr_time*signal_1.Fsampling);	//(first guess) 
-        if (subchunk_length > process_length)
-	{
-		subchunk_length = process_length;
-	}
-	else
-	{
+        int  subchunk_length, num_subchunks;
 
-	//algoritmo da controllare
-	//calcola la lunghezza del subchunk tale che sia maggiore o uguale al correlation time e sottomultiplo del chunk da processare (from START to END)
-        while ((double(process_length)/double(subchunk_length)) - floor(double(process_length)/double(subchunk_length)) != 0)
-        {
-                subchunk_length++;
-        }
-        if (subchunk_length > process_length)
-        {
-                subchunk_length = process_length;
-        }
-	}
-	//number of subchunks to process
-        int num_subchunks = process_length/subchunk_length;  
+        subchunk_organization(ichunk, SL, init.buffer_time, Fs, init.corr_time, START, STOP, subchunk_length, num_subchunks);
+
+        int process_length = STOP - START;
 
 	//-------------------------------------------------------------------------------------------------------------------------------------------------------
 	

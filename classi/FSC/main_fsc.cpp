@@ -121,7 +121,7 @@ int main()
 	double Elapsed_time[chunks] = {};
 
 	//-------------------------------------- cycle con chunks -------------------------------------------------------------------------------
-	for (int i=0; i<1; i++)
+	for (int i=0; i<2; i++)
 	{	
 
 
@@ -260,36 +260,15 @@ int main()
 		// --------------------------------------------- update total output variable -----------------------------------------------------------
 		
 			
-		//START and END in the chunk
+		double Fs = myFSC.signal_1.Fsampling;
+        	int SL = myFSC.signal_1.samples.size();
         	int START, STOP;
-		int process_length;
-        	if (i == 0)
-        	{
-                	START = int(init.buffer_time*fs); //can not process first part
-        	}
-        	else
-        	{
-                	START = 0;
-        	}
-		STOP = myFSC.signal_1.samples.size() - int(init.buffer_time*fs);
-		process_length = STOP - START;
+        	int  subchunk_length, num_subchunks;
+
+        	subchunk_organization(i, SL, init.buffer_time, Fs, init.corr_time, START, STOP, subchunk_length, num_subchunks);
+
+        	int process_length = STOP - START;
 		
-		//subchunk length starting from the correlation time
-		int minimum_subchunk = int(init.corr_time*fs);
-		printf("START = %d, STOP = %d, process length = %d \n", START, STOP, process_length);
-		printf("minimum subchunk length = %d \n", minimum_subchunk);
-		
-		//algoritmo da controllare
-		while ((double(process_length)/double(minimum_subchunk)) - floor(double(process_length)/double(minimum_subchunk)) != 0)
-		{
-			minimum_subchunk++;
-		}
-		if (minimum_subchunk > process_length)
-		{
-			minimum_subchunk = process_length;
-		}
-        	int subchunk_length =  minimum_subchunk;
-		int num_subchunks = process_length/subchunk_length;
 		printf("subchunk_length = %d \n", subchunk_length);	
 		printf("num_subchunks = %d \n", num_subchunks);	
 		
