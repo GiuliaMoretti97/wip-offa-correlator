@@ -1,6 +1,6 @@
 #include "module_SSC.h"
 
-int SSC::getMoniotr(MonitorObject * monitoring, TimeTag &TimeTag0)
+int SSC::getMoniotr(MonitorObject * monitoring)
 {	
 	
 	//get monitor object

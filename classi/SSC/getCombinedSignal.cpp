@@ -1,6 +1,6 @@
 #include "module_SSC.h"
 
-int SSC::getCombinedSignal( DataFlow * data_flow_c, TimeTag &TimeTag0 )
+int SSC::getCombinedSignal( DataFlow * data_flow_c )
 {
 	//concatenate combined subchunks 
 	
