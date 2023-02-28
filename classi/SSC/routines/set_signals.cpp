@@ -4,10 +4,8 @@ int SSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 {
 	
 	int records = data_flow_1.chunk_header.nrecords;
-	int tot_samp = data_flow_1.records[0].data.samples.size();
 
 	cout << "records = " <<records <<endl;
-	cout << "tot_samp = " <<tot_samp <<endl;
 
 	//station id
         signal_1.station_id = data_flow_1.chunk_header.istat;
@@ -61,16 +59,18 @@ int SSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 
 		//fill bit stream 
 		//non so se si fa cosi
-		for (int samp=0; samp<tot_samp; samp++)
+		for (int samp=0; samp<data_flow_1.records[rec_ind].data.samplesI.size() ; samp++)
 		{
-			signal_1.samples.push_back( data_flow_1.records[rec_ind].data.samples[samp] );
-			signal_2.samples.push_back( data_flow_2.records[rec_ind].data.samples[samp] );
+			signal_1.samples.push_back( float(data_flow_1.records[rec_ind].data.samplesI[samp]) );
+		}
+
+		for (int samp=0; samp<data_flow_2.records[rec_ind].data.samplesI.size() ; samp++)
+		{
+			signal_2.samples.push_back( float(data_flow_2.records[rec_ind].data.samplesI[samp]) );
 		}
 		
 
 	} 
-
-
 
 	return 0;
 }

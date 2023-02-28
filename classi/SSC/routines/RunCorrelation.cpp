@@ -12,7 +12,7 @@
 //It calls the following functions:
 //      set_signals(...)
 //      merge_buffers()
-//      nitSubChunks()
+//      initSubChunks()
 //      processSubChunks()
 //      getMonitor(...)
 //      getCombinedSignal(...)
@@ -34,9 +34,27 @@ int SSC::RunCorrelation(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &
         printf("signal_1 + buffer sample size = %d, signal 2 + buffer  sample size = %d \n", signal_1.samples.size(), signal_2.samples.size());
         printf("fd records + buffer size = %d \n", fd.T0.size());
 
-	//calculate num_subchunks
+	// --------------------------------------------------------------------------------------------------------------------------------------------
+	// 	Subchunk logic
+	
+	double SymRate = signal_1.symbol_rate;
+	int SL = signal_1.samples.size();
+	int START, STOP;
+	int  subchunk_length, num_subchunks;
+	
+	subchunk_organization(ichunk, SL, init.buffer_time, SymRate, init.corr_time, START, STOP, subchunk_length, num_subchunks);	
+        
+	int process_length = STOP - START;
+	
+	printf("calculated subchunk length = %d \n", subchunk_length);
+        printf("START = %d, STOP = %d \n", START, STOP);
+        printf(" num_subchunks = %d \n", num_subchunks);
+	
+	//---------------------------------------------------------------------------------------------------------------------------------------------
 
-	//initSubChunks();
+	initSubChunks();
+	printf("--- init Sub Chunks done ---\n");
+        printf("list of %d subchunks of %d length inizialized into FSC class\n", num_subchunks, subchunk_length);
 
 	//processSubChunks();
 	

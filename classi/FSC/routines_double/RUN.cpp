@@ -59,15 +59,15 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 	}
 	else
 	{
-	//algoritmo da controllare
-	while ((double(process_length)/double(minimum_subchunk)) - floor(double(process_length)/double(minimum_subchunk)) != 0)
-	{
-		minimum_subchunk++;
-	}
-	if (minimum_subchunk > process_length)
-	{
-		minimum_subchunk = process_length;
-	}
+		//algoritmo da controllare
+		while ((double(process_length)/double(minimum_subchunk)) - floor(double(process_length)/double(minimum_subchunk)) != 0)
+		{
+			minimum_subchunk++;
+		}
+		if (minimum_subchunk > process_length)
+		{
+			minimum_subchunk = process_length;
+		}
 	}
 	int num_subchunks = process_length/minimum_subchunk;
 	

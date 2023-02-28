@@ -45,6 +45,10 @@ int main()
 	mySSC.fd_buffer = {};
 	mySSC.init = init;
 	mySSC.set = settings;
+	mySSC.time0.year = 2018;
+	mySSC.time0.doy = 1;
+	mySSC.time0.sod = 0;
+	mySSC.time0.pico = 0;
 	
 
 	// ---------- cycle on chunks ------------------------------------------------------------------------------
@@ -127,8 +131,8 @@ int main()
                         record_header_2.quantization_factor = {};
 			
 			// data.samples (to be filled with symbol stream)
-			record_1[rec_iter].data.samples = {};
-                	record_2[rec_iter].data.samples = {};
+			record_1[rec_iter].data.samplesI = {};
+                	record_2[rec_iter].data.samplesI = {};
 
 			record_1[rec_iter].header = record_header_1;
 			record_2[rec_iter].header = record_header_2;
