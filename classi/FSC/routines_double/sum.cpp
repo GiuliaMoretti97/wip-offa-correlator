@@ -99,14 +99,21 @@ int TimeTag::sum(int seconds, double picoseconds, int y0)
 
 	//year = year_zero;
 	int y = year_zero;
+	int adp;
+	//printf(" \n ***** year_zero = %d \n", y);
 	is_leap_year(y, loy);
 	while ( abs(absolute_days_plus) > loy)
 	{	
+		
 		// add an year
 		y ++;
+		//printf("year updated = %d \n", y);
 
 		absolute_days_plus = absolute_days_plus - loy;
-	
+		//adp = absolute_days_plus - loy;
+
+		//absolute_days_plus = adp;
+
 		// update length of the year 
 		is_leap_year(y, loy);	
 	}

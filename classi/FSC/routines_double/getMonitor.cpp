@@ -44,6 +44,7 @@ int FSC::getMonitor(MonitorObject * monitoring, TimeTag TimeTag0)
 		double delta_t = double(fd.T0[0]) + double(( double(br)-bt)) + double(START)/Fs + (double(sub_iter)*double(subchunk_length)/Fs); //s	
 		int delta_s = floor(delta_t);
                	double delta_p = (double) delta_t*pow(10,12) - double(floor(delta_t)*pow(10,12));
+		printf(" >>> sub_iter = %d , delta_t = %e, delta_s = %d, delta_p = %e \n", sub_iter, delta_t, delta_s, delta_p);
 			
 		//save timetag into monitor object
 		if (subchunk[sub_iter].save_monitor[0])
