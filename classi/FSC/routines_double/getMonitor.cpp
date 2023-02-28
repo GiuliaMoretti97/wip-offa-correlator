@@ -36,7 +36,8 @@ int FSC::getMonitor(MonitorObject * monitoring)
 	//cycle on subchunks ------------------------------------------------------------------------------
 	
 	TimeTag aux_time_tag;
-	
+		
+
 	for (int sub_iter=0; sub_iter<num_subchunks; sub_iter++)
 	{
 	
@@ -44,15 +45,23 @@ int FSC::getMonitor(MonitorObject * monitoring)
 		double delta_t = double(fd.T0[0]) + double(( double(br)-bt)) + double(START)/Fs + (double(sub_iter)*double(subchunk_length)/Fs); //s	
 		int delta_s = floor(delta_t);
                	double delta_p = (double) delta_t*pow(10,12) - double(floor(delta_t)*pow(10,12));
-		printf(" >>> sub_iter = %d , delta_t = %e, delta_s = %d, delta_p = %e \n", sub_iter, delta_t, delta_s, delta_p);
+		//printf(" >>> sub_iter = %d , delta_t = %e, delta_s = %d, delta_p = %e \n", sub_iter, delta_t, delta_s, delta_p);
+		//printf(" >>> sub_iter  \n");
 			
+		//TimeTag aux_time_tag;
+		
 		//save timetag into monitor object
 		if (subchunk[sub_iter].save_monitor[0])
 		{
 			aux_time_tag = time0;
+
+			printf(" year = %d \n", aux_time_tag.year);
 			
 			//sum with detla_t
 			aux_time_tag.sum(delta_s, delta_p);
+			
+			
+			printf("  ** year = %d \n", aux_time_tag.year);
 
 			//update time_tag
 			monitoring[sub_iter].timetag_year = aux_time_tag.year;

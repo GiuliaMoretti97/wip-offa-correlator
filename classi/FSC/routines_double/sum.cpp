@@ -28,6 +28,7 @@ int TimeTag::sum(int seconds, double picoseconds, int y0)
 	if ( y0 != 0)
 	{
 		year_zero = y0;
+		printf(" fdgjdfsjhsdfhj %d \n", year_zero);
 	}
 	
 	/*
@@ -41,7 +42,7 @@ int TimeTag::sum(int seconds, double picoseconds, int y0)
 
 	//seconds passed from year zero to current TimeTag.year
 	int loy;
-	double sec_zero;
+	double sec_zero = 0;
 	for (int y=year_zero; y<year; y++)
 	{
 		is_leap_year(y, loy);
@@ -88,6 +89,7 @@ int TimeTag::sum(int seconds, double picoseconds, int y0)
 	//residulas seconds once entire days are romoved
 	double residual_seconds = double(absolute_seconds_plus) - double(absolute_days_plus)*sec_per_day;
 	
+		
 	printf("\n year zero  = %d \n", year_zero);
         printf("sec_zero = %f \n", sec_zero);
 	printf("Entire seconds from 1st Jan of %d = %.13f s\n", year,  relative_seconds);
@@ -96,6 +98,7 @@ int TimeTag::sum(int seconds, double picoseconds, int y0)
 	printf("New entire days from 1st Jan of %d = %d days \n", year_zero, absolute_days_plus);
 	printf("Residul_seconds = %.13f s \n", residual_seconds);
 	printf("residual picoseconds = %.13f ps \n", residual_pico);
+	
 
 	//year = year_zero;
 	int y = year_zero;

@@ -13,7 +13,7 @@ using namespace std;
 class TimeTag
 {
         public:
-        int year_zero = 2022;		//reference year (zero)
+        int year_zero;			//reference year (zero)
 	int year;			//year
         int doy;			//day of the year starting from 1st January
         int sod;			//entire second of the day starting from 0
