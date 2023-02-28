@@ -106,6 +106,7 @@ class SSC
 	FD fd_buffer;
 	Settings set;
 	InitObject init;
+	TimeTag time0;
 
 	Subchunk * subchunk;
 	BitStream signal_c;
