@@ -4,23 +4,19 @@ int FSC::getCombinedSignal(DataFlow * data_flow_c)
 {
 
         // ---- initial usefull variables ----------------------------------------------------------------------
-        int START, STOP;
+	
 	double Fs = signal_1.Fsampling;
-        STOP = signal_1.samples.size() - int(init.buffer_time*signal_1.Fsampling);
-        if (ichunk == 0)
-        {
-                START = int(init.buffer_time*signal_1.Fsampling); //can not process first part
-        }
-        else
-        {
-                START = 0;
-        }
-	int process_length = STOP - START;
+	int SL = signal_1.samples.size();
+        int START, STOP;
+        int  subchunk_length, num_subchunks;
+
+        subchunk_organization(ichunk, SL, init.buffer_time, Fs, init.corr_time, START, STOP, subchunk_length, num_subchunks);
+
+        int process_length = STOP - START;
 
 	int processed_records = ceil(double(process_length)/Fs);
 
-	
-        double bt = init.buffer_time;  //effective buffer time
+        double bt = init.buffer_time;	//effective buffer time
         int br = ceil(bt);              //number of entire records (seconds)  in a buffer
 
 
