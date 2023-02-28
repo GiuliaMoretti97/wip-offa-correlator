@@ -38,40 +38,14 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 	//	Subchunk logic
 		
 	double Fs = signal_1.Fsampling;
+	int SL = signal_1.samples.size();
+        int START, STOP;
+        int  subchunk_length, num_subchunks;
 
-	//set START and END of the entire process (on the chunk)
-	int START, STOP;
-	STOP = signal_1.samples.size() - int(init.buffer_time*signal_1.Fsampling);
-	if (ichunk == 0)
-	{
-		START = int(init.buffer_time*signal_1.Fsampling); //can not process first part
-	}
-	else
-	{
-		START = 0;
-	}
-	int process_length = STOP - START;
-	int minimum_subchunk = ceil(init.corr_time*signal_1.Fsampling);
-	printf("Initial allcoated corr time = %d \n", minimum_subchunk);
-	if (minimum_subchunk > process_length)
-	{
-		minimum_subchunk = process_length;
-	}
-	else
-	{
-		//algoritmo da controllare
-		while ((double(process_length)/double(minimum_subchunk)) - floor(double(process_length)/double(minimum_subchunk)) != 0)
-		{
-			minimum_subchunk++;
-		}
-		if (minimum_subchunk > process_length)
-		{
-			minimum_subchunk = process_length;
-		}
-	}
-	int num_subchunks = process_length/minimum_subchunk;
+        subchunk_organization(ichunk, SL, init.buffer_time, Fs, init.corr_time, START, STOP, subchunk_length, num_subchunks);
+
+        int process_length = STOP - START;
 	
-	printf("calculated subchunk length = %d \n", minimum_subchunk);
 	printf("START = %d, STOP = %d \n", START, STOP);
 	printf(" num_subchunks = %d \n", num_subchunks);
 
@@ -81,7 +55,7 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 	//initSubchunks 
 	initSubChunks();
 	printf("--- init Sub Chunks done ---\n");
-	printf("list of %d subchunks of %d length inizialized into FSC class\n", num_subchunks, minimum_subchunk);
+	printf("list of %d subchunks of %d length inizialized into FSC class\n", num_subchunks, subchunk_length);
 	
 	//inizialize processSuchunk outputs
 	signal_2.samples_interpolated.resize(signal_1.samples.size());	//dove non processa mette zeri
