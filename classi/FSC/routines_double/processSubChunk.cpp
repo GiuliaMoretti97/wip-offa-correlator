@@ -7,19 +7,16 @@ int FSC::processSubChunks()
 {
 	// ---- initial usefull variables ----------------------------------------------------------------------
 	
-	int START, STOP;
-        STOP = signal_1.samples.size() - int(init.buffer_time*signal_1.Fsampling);
-        if (ichunk == 0)
-        {
-                START = int(init.buffer_time*signal_1.Fsampling); //can not process first part
-        }
-        else
-        {
-                START = 0;
-        }
+        
+        double Fs = signal_1.Fsampling;
+        int SL = signal_1.samples.size();
+        int START, STOP;
+        int  subchunk_length, num_subchunks;
+
+        subchunk_organization(ichunk, SL, init.buffer_time, Fs, init.corr_time, START, STOP, subchunk_length, num_subchunks);
+
         int process_length = STOP - START;
-	int subchunk_length = subchunk[0].end - subchunk[0].start; //the difference is always the same
-	int num_subchunks = process_length/subchunk_length; 
+
 
 	//-------------------------------------------------------------------------------------------------------
 	// ----- cycle on subchunks ------------------------------------------------------------------------------
