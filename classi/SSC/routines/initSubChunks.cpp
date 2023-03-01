@@ -40,7 +40,6 @@ int SSC::initSubChunks()
 		int near_weight = int(init.weight_update_rate/(subchunk_length/SymRate));
 
 
-
 		if ( sub_iter % near_corr == 0)
 		{
 			subchunk[sub_iter].correlate_TF = true;
@@ -73,12 +72,11 @@ int SSC::initSubChunks()
 	
 	}	
 	
-
-		//delay and phase res
-		//allocated only for first subchunk and then updated
-		subchunk[0].delay_res = set.tau_pre; 			
-		subchunk[0].w1 = set.w1_pre;		
-		subchunk[0].w2 = set.w2_pre;
+	//delay and phase res
+	//allocated only for first subchunk and then updated
+	subchunk[0].delay_res = set.tau_pre; 			
+	subchunk[0].w1 = set.w1_pre;		
+	subchunk[0].w2 = set.w2_pre;
 
 	return 0;
 }

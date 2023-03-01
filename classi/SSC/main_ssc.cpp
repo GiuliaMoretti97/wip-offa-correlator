@@ -1,11 +1,49 @@
 #include "module_SSC.h"
 
+int sym_rate = 8000000; //[sps]
+int secpc = 5;		//records per chunk
+
 int main()
 {
-	int chunks = 1; //?
-	int secpc = 1; //?
+	//------------------------------------------------ reading input files --------------------------------------------------------------
+	
+	PATHS paths;
+        ifstream input_path_file ("./input_path.txt");		//input temporanei
+        read_input_path(input_path_file, paths);
 
-	// ---------- settings and init object --------------------
+        ifstream s1_file (paths.path_to_s1_file);
+        ifstream s2_file (paths.path_to_s2_file);
+        ifstream dyn_file (paths.path_to_dyn_file);
+	
+	//read_symbol_stream
+	vector<int> s1;
+	vector<int> s2;
+	read_2byte_vect(s1_file, s1);
+	read_2byte_vect(s2_file, s2);
+
+
+	//read dynamics poly
+        vector<double> dt0, d0, d1, d2;
+        read_dynamics(dyn_file, dt0, d0, d1, d2);
+        int seconds = dt0.size();       //s
+        double master_time = dt0[0];    //ora lo definisco qui poi vediamo dove metterlo
+					
+	
+	
+	//-------------------------------------------------------------------------------------------------------------------------------------
+
+	int chunks = seconds/secpc; 	//tot num of chunks 
+	int spc = secpc*sym_rate; 	//symbols per chunk
+	
+	printf(" \n ----- General Info ----- \n");
+        printf("Symbol Rate = %d sps \n", sym_rate);
+        printf("seconds (records) = %d s\n", seconds);
+        printf("seconds (records) per chunk = %d s \n", secpc);
+        printf("chunks = %d \n", chunks);
+        printf("symbols per chunk = %d \n", spc);
+        printf("master time = %2.15e \n", master_time);		
+
+	//---------------------------------------- settings and init objects  -----------------------------------------------------------------------------	
 	
 	//settings (known)
         Settings settings;
@@ -20,12 +58,12 @@ int main()
         init.mod_idx = {};
         init.nominal_freq = {};
         init.sc_freq = {};
-        init.sym_rate = {};
+        init.sym_rate = 8000000;
         init.buffer_time = 1; //1sec
-        init.corr_update_rate = 0.05; //50ms
+        init.corr_update_rate = 1; //1s
         init.corr_time = 0.05; //50ms
         init.corr_shift = 15;
-        init.weight_update_rate = 1; //1sec
+        init.weight_update_rate = 1; //1s
         init.ASM_correlation = {};
         init.filter_bandwidth = {};
         init.initial_offset = {};
@@ -47,14 +85,16 @@ int main()
 	mySSC.set = settings;
 	mySSC.time0.year = 2018;
 	mySSC.time0.doy = 1;
-	mySSC.time0.sod = 0;
-	mySSC.time0.pico = 0;
+	mySSC.time0.sod = floor(master_time);
+	mySSC.time0.pico = master_time*pow(10,12) - floor(master_time)*pow(10,12);
+	mySSC.time0.year_zero  = 2015;
+	
 	
 
 	// ---------- cycle on chunks ------------------------------------------------------------------------------
 	// ---------------------------------------------------------------------------------------------------------
 	
-	for (int i=0; i<chunks; i++)
+	for (int i=0; i<1; i++)
 	{
 		//Input inizialization
         	DataFlow data_flow_1;
@@ -105,9 +145,9 @@ int main()
 			RecordHeader record_header_1;
 			record_header_1.timetag0_year = 2018;
                         record_header_1.timetag0_doy = 1;
-                        record_header_1.timetag0_sod = {} ;
-                        record_header_1.timetag0_pico = {};
-			record_header_1.nsamples = {};
+                        record_header_1.timetag0_sod = floor( dt0[record_start+rec_iter]- ((record_header_1.timetag0_doy-1)*24*3600)) ;
+                        record_header_1.timetag0_pico = ((double) dt0[record_start+rec_iter] - record_header_1.timetag0_sod )/(pow(10,-12));
+			record_header_1.nsamples = sym_rate;
 			record_header_1.demod_lock_status[0] = 0; //carrier lock status 
 			record_header_1.demod_lock_status[1] = 0; //subcarrier lock status
 			record_header_1.demod_lock_status[2] = 0; //timing lock status
@@ -118,12 +158,15 @@ int main()
 			RecordHeader record_header_2;
 			record_header_2.timetag0_year = 2018;
                         record_header_2.timetag0_doy = 1;
-                        record_header_2.timetag0_sod = {} ;
-                        record_header_2.timetag0_pico = {};
-                        record_header_2.nsamples = {};
-			record_header_2.dynamics_polynomial[0] = 0.0; //d0
-			record_header_2.dynamics_polynomial[1] = 0.0; //d1
-			record_header_2.dynamics_polynomial[2] = 0.0; //d2
+                        record_header_2.timetag0_sod = record_header_1.timetag0_sod;
+                        record_header_2.timetag0_pico = record_header_1.timetag0_pico;
+                        record_header_2.nsamples = sym_rate;
+			record_header_2.dynamics_polynomial[0] = 0; //d0
+			record_header_2.dynamics_polynomial[1] = 0; //d1
+			record_header_2.dynamics_polynomial[2] = 0; //d2
+			//record_header_2.dynamics_polynomial[0] = d0[record_start+rec_iter]; //d0
+			//record_header_2.dynamics_polynomial[1] = d1[record_start+rec_iter]; //d1
+			//record_header_2.dynamics_polynomial[2] = d2[record_start+rec_iter]; //d2
                         record_header_2.demod_lock_status[0] = 0; //carrier lock status
                         record_header_2.demod_lock_status[1] = 0; //subcarrier lock status
                         record_header_2.demod_lock_status[2] = 0; //timing lock status
@@ -133,6 +176,15 @@ int main()
 			// data.samples (to be filled with symbol stream)
 			record_1[rec_iter].data.samplesI = {};
                 	record_2[rec_iter].data.samplesI = {};
+			int ns = record_header_1.nsamples;
+			for (int ind = 0; ind<record_header_1.nsamples; ind++)
+                        {
+                                record_1[rec_iter].data.samplesI.push_back(s1[current_record*ns + ind]);
+			}
+			for (int ind = 0; ind<record_header_2.nsamples; ind++)
+			{
+                                record_2[rec_iter].data.samplesI.push_back(s2[current_record*ns + ind]);
+			}
 
 			record_1[rec_iter].header = record_header_1;
 			record_2[rec_iter].header = record_header_2;
@@ -149,8 +201,8 @@ int main()
 		
 		//mySSC update
 		mySSC.ichunk = i;
-		mySSC.signal_1.T0 = 0;
-		mySSC.signal_2.T0 = 0;
+		mySSC.signal_1.T0 = dt0[0] - master_time; //zero
+		mySSC.signal_2.T0 = dt0[0] - master_time; //zero
 
 		// -------------------- SSC RUN --------------------------------------------------------------
 
@@ -169,7 +221,9 @@ int main()
 	}
 	
 	printf(".......... END .......... \n");
-
+	
+	
+	
 	return 0;
 
 }

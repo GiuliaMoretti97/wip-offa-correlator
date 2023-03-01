@@ -18,7 +18,7 @@ using namespace std;
 // settings class
 struct Settings
 {	
-	double tau_pre;
+	int tau_pre;
 	double w1_pre;
 	double w2_pre;
 
@@ -49,6 +49,7 @@ class BitStream
 	double symbol_rate;
 	vector< vector<short int> > dem_lock_status;
 	
+	vector<float> samples_aligned;
 	vector<double> sigma;
 	double  EsN0;
 	vector<short int> bitsig;
@@ -74,7 +75,7 @@ class Subchunk
 
 	double w1;
 	double w2;
-	double delay_res;
+	int delay_res;
 	
 	vector<double> AP_delay;
 	BitStream * signal_c;

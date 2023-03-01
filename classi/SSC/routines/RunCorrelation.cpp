@@ -56,8 +56,19 @@ int SSC::RunCorrelation(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &
 	printf("--- init Sub Chunks done ---\n");
         printf("list of %d subchunks of %d length inizialized into FSC class\n", num_subchunks, subchunk_length);
 
-	//processSubChunks();
+	//inizialize processSuchunk outputs
+	signal_2.samples_aligned.resize(signal_1.samples.size());	//dove non processa mette zeri
+	signal_c.samples.resize(signal_1.samples.size());		//dove non processa mette zeri
+
+	processSubChunks();
 	
+	ofstream s2_aligned ("./output_txt/s2_aligned");
+	s2_aligned.precision(6);
+	for (int ind=0; ind<signal_2.samples_aligned.size(); ind++)
+	{
+		s2_aligned << signal_2.samples_aligned[ind] <<"		" <<signal_1.samples[ind]  <<endl;
+	}
+
 	//MonitorObject * tm = new MonitorObject[num_subchunks];
 	//getMonitor(tm);
 	//monitoring = tm
