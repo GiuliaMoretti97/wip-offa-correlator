@@ -1,9 +1,9 @@
 // SSC_module
 #include "TransferClasses.h"
 #include "TimeTag_module.h"
+#include "outSSC.h"
 
 using namespace std;
-
  
 // ---------- SSC classes ------------------------
 // class Settings
@@ -49,8 +49,8 @@ class BitStream
 	double symbol_rate;
 	vector< vector<short int> > dem_lock_status;
 	
-	vector<float> samples_aligned;
-	vector<double> sigma;
+	vector<float> samples_aligned;		//non c'era nella diagramma
+	vector<double> sigma;			
 	double  EsN0;
 	vector<short int> bitsig;
 	

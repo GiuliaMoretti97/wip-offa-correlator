@@ -64,7 +64,7 @@ int standard_deviation(vector<float> &v, int start, int end, double &sigma);
 
 int cross_correlation(int nthreads, int &ampcorr, vector<float> &s1, vector<float> &s2, int start, int end,  vector<double> &CC, vector<int> &nc);
 
-//int autocorrelation(vector< complex<float> > &v, int start, int end, double &ac);
+int autocorrelation(vector<float> &v, int start, int end, double &ac);
 
 // ---------- auxiliary functions
 
