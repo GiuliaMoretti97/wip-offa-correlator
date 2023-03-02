@@ -1,23 +1,8 @@
 
 // ---------- Includes ---------- 
 
-#include <iostream>
-#include <cmath>
-#include <fstream>
-#include <string>
-#include <cstring>
-#include <sstream>
-#include <vector>
-#include <complex>
-#include <algorithm>
-#include <ctime>
-#include <omp.h>
-#include <chrono>
-#include <stdlib.h> 
-
-
-using namespace std;
-
+#include "utils.h"
+#include "module_FSC.h"
 
 // ---------- Number of Threads for OpenMP --------------------------------------------------------------------------------------------------------
 
@@ -90,6 +75,8 @@ int fft_rec(vector< complex<float> > &v, int N);
 int fft(vector< complex<float> > v, int N, vector< complex<float> > &v_out);
 
 // ---------- auxiliary functions
+
+int evaluate_START(FD fd, double Fs, int bL, int &START);
 
 int subchunk_organization(int ichunk, int SL, double buffer_time, double f, double corr_time, int &START, int &STOP, int &subchunk_length, int &num_subchunks);
 

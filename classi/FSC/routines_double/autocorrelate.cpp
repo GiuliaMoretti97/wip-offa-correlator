@@ -1,4 +1,5 @@
-#include "module_FSC.h"
+//#include "module_FSC.h"
+#include "correlator_utils.h"
 
 //Method of Signal class
 //Autocorrelate a given number of samples (from start to end)  of the signal

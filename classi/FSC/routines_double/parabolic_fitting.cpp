@@ -1,5 +1,5 @@
-#include "module_FSC.h"
-
+//#include "module_FSC.h"
+#include "correlator_utils.h"
 //Parabolic fitting 
 //y = ax^2 + bx +c
 //

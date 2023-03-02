@@ -1,5 +1,5 @@
-#include "module_FSC.h"
-
+//#include "module_FSC.h"
+#include "correlator_utils.h"
 //Method of Subchunk class
 //phase adjust 'signal_2.samples_interpolated' with respect to 'signal_1.samples'
 //Calculate 'signal_2.samples_rotated' from 'start' to 'end'

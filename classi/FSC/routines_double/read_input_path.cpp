@@ -1,4 +1,6 @@
-#include "module_FSC.h"
+//#include "module_FSC.h"
+#include "correlator_utils.h"
+
 int read_input_path (ifstream& input_paths, PATHS &paths)
 {
 	if (input_paths.is_open())

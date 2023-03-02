@@ -1,5 +1,5 @@
-#include "module_FSC.h"
-
+//#include "module_FSC.h"
+#include "correlator_utils.h"
 // Method of Subchunk class
 //
 // It time aligns signal_2.samples with signal_1.samples

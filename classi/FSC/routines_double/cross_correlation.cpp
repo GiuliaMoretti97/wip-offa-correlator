@@ -1,5 +1,5 @@
-#include "module_FSC.h"
-
+//#include "module_FSC.h"
+#include "correlator_utils.h"
 // Not normalized Cross correlation function
 // 
 // INPUT:
