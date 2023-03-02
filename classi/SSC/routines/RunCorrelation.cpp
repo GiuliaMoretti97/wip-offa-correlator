@@ -66,7 +66,7 @@ int SSC::RunCorrelation(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &
 	s2_aligned.precision(6);
 	for (int ind=0; ind<signal_2.samples_aligned.size(); ind++)
 	{
-		s2_aligned << signal_2.samples_aligned[ind] <<"		" <<signal_1.samples[ind]  <<endl;
+		s2_aligned << signal_2.samples_aligned[ind] <<"		" <<signal_1.samples[ind] <<"		" <<signal_c.samples[ind]  <<endl;
 	}
 
 	//MonitorObject * tm = new MonitorObject[num_subchunks];

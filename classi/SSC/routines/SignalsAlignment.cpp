@@ -48,7 +48,8 @@ int Subchunk::signalsAlignment()
 		standard_deviation(signal_2->samples_aligned, start, end, sigma_2);
 	
 		//normalize
-		double normalization_factor = sqrt( abs(sigma_1*sigma_2) );
+		//double normalization_factor = sqrt( abs(sigma_1*sigma_2) );
+		double normalization_factor = ( abs(sigma_1*sigma_2) );
 		vector<double> CCnorm;
 		CCnorm.resize(CC.size());	
 		for (int ind=0; ind<CC.size(); ind++)
@@ -69,7 +70,7 @@ int Subchunk::signalsAlignment()
 		// save maxcorr
 		maxcorr = CC[ind_max];
 
-		printf("maxcorr = %f , delay_res num bits = %d \n", CC_max, delay_res);
+		printf("********** maxcorr normalized = %f , delay_res num bits = %d \n", CC_max, delay_res);
 
 	}
 
