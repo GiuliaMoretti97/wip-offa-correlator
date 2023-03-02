@@ -26,7 +26,16 @@ int Subchunk::fringeRotation()
 		buffer_offset = int(init->buffer_time*Fs);
 	}
 
-	double bt = init->buffer_time; //effective buffer time
+	double bt;
+	if (ichunk == 0 && start == 0)
+	{	
+		bt = 0;
+	}
+	else
+	{
+		bt = init->buffer_time; //effective buffer time
+	}
+
 	int br_1 = ceil(bt);	//entire records in a buffer in chunk_1
 	int br_2 = ceil(2*bt);	//entire records in a buffer in chunk_2
 	

@@ -9,8 +9,17 @@ int Subchunk::compute_delay()
 {	
 		
 	double Fs = signal_1->Fsampling;
+	
+	double bt;
+	if (ichunk == 0 && start == 0)
+	{
+		bt = 0;
+	}
+	else
+	{
+		double bt = init->buffer_time;	//effective buffer time
+	}
 
-	double bt = init->buffer_time;	//effective buffer time
 	int br = ceil(bt);		//number of entire records (seconds)  in a buffer
 	
 	AP_delay.resize(end-start);
