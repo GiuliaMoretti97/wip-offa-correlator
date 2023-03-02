@@ -9,12 +9,16 @@ int SSC::initSubChunks()
 			
         double SymRate = signal_1.symbol_rate;
         int SL = signal_1.samples.size();
+        int bL = int(init.buffer_time*SymRate);
+
         int START, STOP;
         int  subchunk_length, num_subchunks;
 
-        subchunk_organization(ichunk, SL, init.buffer_time, SymRate, init.corr_time, START, STOP, subchunk_length, num_subchunks);
-
+        evaluate_START(fd, SymRate, bL, START);
+        STOP = SL - bL;
         int process_length = STOP - START;
+	
+	subchunk_organization(init.corr_time, SymRate, process_length, subchunk_length, num_subchunks);
 
 	//-------------------------------------------------------------------------------------------------------------------------------------------------------
 	

@@ -39,14 +39,19 @@ int SSC::RunCorrelation(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &
 	// 	Subchunk logic
 	
 	double SymRate = signal_1.symbol_rate;
-	int SL = signal_1.samples.size();
-	int START, STOP;
-	int  subchunk_length, num_subchunks;
-	
-	subchunk_organization(ichunk, SL, init.buffer_time, SymRate, init.corr_time, START, STOP, subchunk_length, num_subchunks);	
-        
-	int process_length = STOP - START;
-	
+        int SL = signal_1.samples.size();
+        int bL = int(init.buffer_time*SymRate);
+
+        int START, STOP;
+        int  subchunk_length, num_subchunks;
+
+        evaluate_START(fd, SymRate, bL, START);
+        STOP = SL - bL;
+        int process_length = STOP - START;
+
+	subchunk_organization(init.corr_time, SymRate, process_length, subchunk_length, num_subchunks);	
+
+
 	printf("calculated subchunk length = %d \n", subchunk_length);
         printf("START = %d, STOP = %d \n", START, STOP);
         printf(" num_subchunks = %d \n", num_subchunks);
