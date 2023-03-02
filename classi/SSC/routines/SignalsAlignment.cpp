@@ -29,6 +29,7 @@ int Subchunk::signalsAlignment()
 	// delay_res update
 	// ----------------------------------------------------------------------------------------------------------------
 	
+		
 	if (correlate_TF)
 	{
 		
@@ -47,7 +48,7 @@ int Subchunk::signalsAlignment()
 		standard_deviation(signal_2->samples_aligned, start, end, sigma_2);
 	
 		//normalize
-		double normalization_factor = sqrt(sigma_1*sigma_2);
+		double normalization_factor = sqrt( abs(sigma_1*sigma_2) );
 		vector<double> CCnorm;
 		CCnorm.resize(CC.size());	
 		for (int ind=0; ind<CC.size(); ind++)
@@ -64,12 +65,14 @@ int Subchunk::signalsAlignment()
 	
 		// into settings (in seconds)
 		set->tau_pre = delay_res;
-
-		//check CC[ind_max] sign
+		
+		// save maxcorr
+		maxcorr = CC[ind_max];
 
 		printf("maxcorr = %f , delay_res num bits = %d \n", CC_max, delay_res);
 
 	}
+
 
 		return 0;
 }

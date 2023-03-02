@@ -24,13 +24,15 @@ int SSC::processSubChunks()
 		subchunk[sub_iter].signalsAlignment();
 		
 		//printf("sub_iter  = %d, signals Alignemnt done \n", sub_iter);
+	}
+		
+		printf(" Maxcorr = %f \n", subchunk[0].maxcorr);
 
 		//subchunk[sub_iter].combination();
-	
+
 		//subchunk[sub_iter].computeSNRs();
 		
 		//subchunk[sub_iter].weightsUpdate();
-	}
 
 	
 		return 0;

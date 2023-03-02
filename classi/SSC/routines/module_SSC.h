@@ -49,10 +49,10 @@ class BitStream
 	double symbol_rate;
 	vector< vector<short int> > dem_lock_status;
 	
-	vector<float> samples_aligned;		//non c'era nella diagramma
+	vector<float> samples_aligned;		//non c'era nel diagramma
 	vector<double> sigma;			
 	double  EsN0;
-	vector<short int> bitsig;
+	vector<short int> bitsign;
 	
 
 };
@@ -77,6 +77,7 @@ class Subchunk
 	double w2;
 	int delay_res;
 	
+	double maxcorr; 		//non c'era nel diagramma
 	vector<double> AP_delay;
 	BitStream * signal_c;
 	double EsN0_1;

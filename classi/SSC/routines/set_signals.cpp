@@ -22,6 +22,8 @@ int SSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 	//inizialize samples
 	signal_1.samples = {};
 	signal_2.samples = {};
+	signal_1.bitsign = {};
+	signal_2.bitsign = {};
 	
 	//T0 
 	
@@ -42,7 +44,7 @@ int SSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 	for (int rec_ind=0; rec_ind<records; rec_ind++)
 	{	
 		int abs_rec = records*ichunk + rec_ind; //record index with respect to first chunk
-		
+				
 		//FD
 		fd.T0[rec_ind] = signal_1.T0 + abs_rec;
 		for (int k=0; k<3; k++)
@@ -62,11 +64,13 @@ int SSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 		for (int samp=0; samp<data_flow_1.records[rec_ind].data.samplesI.size() ; samp++)
 		{
 			signal_1.samples.push_back( float(data_flow_1.records[rec_ind].data.samplesI[samp]) );
+			signal_1.bitsign.push_back(1);  //temporaneo
 		}
 
 		for (int samp=0; samp<data_flow_2.records[rec_ind].data.samplesI.size() ; samp++)
 		{
 			signal_2.samples.push_back( float(data_flow_2.records[rec_ind].data.samplesI[samp]) );
+			signal_2.bitsign.push_back(1);	//temporaneo
 		}
 		
 
