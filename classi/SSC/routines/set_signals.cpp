@@ -1,4 +1,5 @@
-#include "module_SSC.h"
+//#include "module_SSC.h"
+#include "correlator_utils.h"
 
 int SSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 {

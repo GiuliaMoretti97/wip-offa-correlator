@@ -1,4 +1,4 @@
-#include "module_SSC.h"
+#include "correlator_utils.h"
 
 int sym_rate = 8000000; //[sps]
 int secpc = 5;		//records per chunk

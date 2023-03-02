@@ -1,4 +1,5 @@
-#include "module_SSC.h"
+//#include "module_SSC.h"
+#include "correlator_utils.h"
 
 //standard_deviation 
 //It assumes mean = 0

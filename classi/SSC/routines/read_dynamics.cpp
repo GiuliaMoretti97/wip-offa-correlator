@@ -1,4 +1,5 @@
-#include "module_SSC.h"
+//#include "module_SSC.h"
+#include "correlator_utils.h"
 
 int read_dynamics(ifstream& dynamics_file, vector<double> &dt0, vector<double> &d0, vector<double> &d1, vector<double> &d2)
 {

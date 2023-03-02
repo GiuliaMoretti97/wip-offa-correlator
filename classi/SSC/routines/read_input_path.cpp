@@ -1,4 +1,5 @@
-#include "module_SSC.h"
+//#include "module_SSC.h"
+#include "correlator_utils.h"
 
 int read_input_path (ifstream& input_paths, PATHS &paths)
 {

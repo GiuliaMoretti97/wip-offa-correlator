@@ -2,21 +2,7 @@
  
 // ---------- Includes ---------- 
 
-#include <iostream>
-#include <cmath>
-#include <fstream>
-#include <string>
-#include <cstring>
-#include <sstream>
-#include <vector>
-#include <complex>
-#include <algorithm>
-#include <ctime>
-#include <omp.h>
-#include <chrono>
-#include <stdlib.h> 
-
-using namespace std;
+#include "module_SSC.h"
 
 // ---------- Number of Threads for OpenMP --------------------------------------------------------------------------------------------------------
 

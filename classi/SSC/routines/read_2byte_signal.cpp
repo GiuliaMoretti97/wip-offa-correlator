@@ -1,4 +1,5 @@
-#include "module_SSC.h"
+//#include "module_SSC.h"
+#include "correlator_utils.h"
 
 // read_2byte_vect
 // INPUT

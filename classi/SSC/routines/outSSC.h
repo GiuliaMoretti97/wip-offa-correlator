@@ -1,7 +1,4 @@
-
-#include <vector>
-#include <complex>
-
+#include "utils.h"
 // -------------------------------------------------------- OUTPUT struct (check) -------------------------------------------------------------------
 
 struct outputSSC

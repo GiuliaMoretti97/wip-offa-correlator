@@ -1,4 +1,4 @@
-#include "module_SSC.h"
+#include "correlator_utils.h"
 
 int Subchunk::computeSNRs()
 {	
