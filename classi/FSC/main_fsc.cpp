@@ -122,7 +122,7 @@ int main()
 	double Elapsed_time[chunks] = {};
 
 	//-------------------------------------- cycle con chunks -------------------------------------------------------------------------------
-	for (int i=0; i<2; i++)
+	for (int i=0; i<1; i++)
 	{	
 
 
@@ -263,12 +263,16 @@ int main()
 			
 		double Fs = myFSC.signal_1.Fsampling;
         	int SL = myFSC.signal_1.samples.size();
+        	int bL = int(init.buffer_time*Fs);
+
         	int START, STOP;
         	int  subchunk_length, num_subchunks;
 
-        	subchunk_organization(i, SL, init.buffer_time, Fs, init.corr_time, START, STOP, subchunk_length, num_subchunks);
-
+        	evaluate_START(myFSC.fd, Fs, bL, START);
+        	STOP = SL - bL;
         	int process_length = STOP - START;
+
+		subchunk_organization(init.corr_time, Fs, process_length, subchunk_length, num_subchunks);
 		
 		printf("subchunk_length = %d \n", subchunk_length);	
 		printf("num_subchunks = %d \n", num_subchunks);	

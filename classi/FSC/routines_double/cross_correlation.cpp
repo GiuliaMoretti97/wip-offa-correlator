@@ -35,6 +35,7 @@ int cross_correlation(int nthreads, int &ampcorr, vector< complex<float> > &s1, 
                 {
                         int ID = omp_get_thread_num();
                         c[ID] +=  complex<double>(s1[ampcorr+k])*complex<double>(conj(s2[k+j]));
+
                 }
 
                 for (int k = 0; k<nthreads;k++)

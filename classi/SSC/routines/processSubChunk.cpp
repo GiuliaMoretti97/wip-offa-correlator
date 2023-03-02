@@ -47,6 +47,7 @@ int SSC::processSubChunks()
 		subchunk[sub_iter].combination();
 
 		subchunk[sub_iter].computeSNRs();
+
 	}
 
 		

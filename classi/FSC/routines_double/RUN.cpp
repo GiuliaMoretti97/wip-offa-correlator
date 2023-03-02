@@ -37,15 +37,20 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 	//----------------------------------------------------------------------------------------------------------------------
 	//	Subchunk logic
 		
+	
 	double Fs = signal_1.Fsampling;
-	int SL = signal_1.samples.size();
+        int SL = signal_1.samples.size();
+        int bL = int(init.buffer_time*Fs);
+
         int START, STOP;
         int  subchunk_length, num_subchunks;
 
-        subchunk_organization(ichunk, SL, init.buffer_time, Fs, init.corr_time, START, STOP, subchunk_length, num_subchunks);
-
+        evaluate_START(fd, Fs, bL, START);
+        STOP = SL - bL;
         int process_length = STOP - START;
-	
+
+	subchunk_organization(init.corr_time, Fs, process_length, subchunk_length, num_subchunks);
+		
 	printf("START = %d, STOP = %d \n", START, STOP);
 	printf(" num_subchunks = %d \n", num_subchunks);
 
@@ -89,21 +94,21 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 
 	//inizialize output files 
 	//ofstream s_interpolated ("./s_interpolated.txt");
-	//ofstream s_rotated ("./s_rotated.txt");
+	ofstream s_rotated ("./s_rotated.txt");
 	//ofstream s_combined ("./s_combined.txt");
 	//ofstream chunk_d ("./chunk_delay.txt");
 	//ofstream phi_check ("./phi_check");
 	//ofstream weights ("./weights.txt");
-	ofstream fft_1_filtered ("./output_txt/fft_1_filtered");
-	ofstream fft_2_filtered ("./output_txt/fft_2_filtered");
+	//ofstream fft_1_filtered ("./output_txt/fft_1_filtered");
+	//ofstream fft_2_filtered ("./output_txt/fft_2_filtered");
 	//s_interpolated.precision(10);
-	//s_rotated.precision(10);
+	s_rotated.precision(10);
 	//s_combined.precision(10);
 	//chunk_d.precision(16);
 	//phi_check.precision(16);
 	//weights.precision(8);
-	fft_1_filtered.precision(6);
-	fft_2_filtered.precision(6);
+	//fft_1_filtered.precision(6);
+	//fft_2_filtered.precision(6);
 	
 	//not processed samples are set to zero
 		
@@ -119,8 +124,8 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 		
 		for (int ind=0; ind<signal_1.fft_filtered.size(); ind++)
 		{
-			fft_1_filtered << real(signal_1.fft_filtered[ind]) <<"," <<imag(signal_1.fft_filtered[ind]) <<endl;
-			fft_2_filtered << real(signal_2.fft_filtered[ind]) <<"," <<imag(signal_2.fft_filtered[ind]) <<endl;
+			//fft_1_filtered << real(signal_1.fft_filtered[ind]) <<"," <<imag(signal_1.fft_filtered[ind]) <<endl;
+			//fft_2_filtered << real(signal_2.fft_filtered[ind]) <<"," <<imag(signal_2.fft_filtered[ind]) <<endl;
 			
 		}
 		
@@ -144,7 +149,7 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 		{
 			//s_interpolated<<signal_2.samples[ind+8000000] <<"          " <<signal_2.samples_interpolated[ind] <<endl;
 			//chunk_d <<floor(double(ind)/Fs)+ fd.T0[0]  <<"     "   <<chunk_delay[ind] <<"          " <<int_delay[ind] <<"          " <<frac_delay[ind] <<"          " <<frac_delay[ind]*128 <<endl;
-			//s_rotated <<signal_2.samples_rotated[ind]  <<endl;
+			s_rotated <<signal_2.samples_rotated[ind]  <<endl;
 			//s_combined <<signal_c.samples[ind]  <<endl;
 			
 			//phi_check<<signal_1.Phi[ind] <<"          " <<signal_2.Phi[ind] <<"          "  <<(signal_2.Phi[ind]-signal_1.Phi[ind]) <<endl;
