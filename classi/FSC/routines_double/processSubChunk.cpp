@@ -33,7 +33,6 @@ int FSC::processSubChunks()
 		subchunk[sub_iter].signalsAlignment();
 		//printf("... signals alignemnt with AP_delay done \n");
 		
-
                 //combine
                 subchunk[sub_iter].combination();
 		//printf("... combination done \n");
