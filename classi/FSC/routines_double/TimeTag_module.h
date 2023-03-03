@@ -1,12 +1,5 @@
-#include <cmath>
-#include <iostream>
-#include <cmath>
-#include <fstream>
-#include <string>
-#include <cstring>
-#include <sstream>
-#include <stdlib.h>
-using namespace std;
+#include "utils.h"
+const double sec_per_day = 24.0*3600.0;
 
 // ---------- TimeTag Class ----------
 

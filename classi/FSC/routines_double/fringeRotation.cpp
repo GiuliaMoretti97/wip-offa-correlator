@@ -1,13 +1,9 @@
-//#include "module_FSC.h"
 #include "correlator_utils.h"
+
 //Method of Subchunk class
 //phase adjust 'signal_2.samples_interpolated' with respect to 'signal_1.samples'
 //Calculate 'signal_2.samples_rotated' from 'start' to 'end'
 //Not processed samples are set to zero
-
-
-//const double pi = 3.141592653589793;	//pi 
-//const complex<double> img (0,1);	//complex unit
 
 int Subchunk::fringeRotation()
 {	
@@ -25,7 +21,8 @@ int Subchunk::fringeRotation()
 	{
 		buffer_offset = int(init->buffer_time*Fs);
 	}
-
+	
+	//check buffer offset
 	double bt;
 	if (ichunk == 0 && start == 0)
 	{	

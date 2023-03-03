@@ -1,6 +1,4 @@
-//#include "module_FSC.h"
 #include "correlator_utils.h"
-//const double pi = 3.141592653589793;    //pi
 
 int Subchunk::filtered_tauphaseUpdate()
 {

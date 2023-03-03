@@ -1,5 +1,5 @@
-//#include "module_FSC.h"
 #include "correlator_utils.h"
+
 //Determinant 3nt Determinant( vector 3x3 = 9, Det )
 //INPUT
 // vector<float> &M	reference to M matrix (3x3) written as a 9 element vector [00,01,02,10,11,12,20,21,22]

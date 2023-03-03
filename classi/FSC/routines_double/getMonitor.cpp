@@ -1,5 +1,5 @@
-//#include "module_FSC.h"
 #include "correlator_utils.h"
+
 // Method of FSC class
 // 
 // INPUT
@@ -19,12 +19,20 @@ int FSC::getMonitor(MonitorObject * monitoring)
         int START, STOP;
         int  subchunk_length, num_subchunks;
 
-        evaluate_START(fd, Fs, bL, START);
+	if (ichunk == 0)
+	{
+        	evaluate_START(fd, Fs, bL, START);
+	}
+	else
+	{
+		START = 0;
+	}
         STOP = SL - bL;
         int process_length = STOP - START;
 
 	subchunk_organization(init.corr_time, Fs, process_length, subchunk_length, num_subchunks);	
 	
+	//buffer offset
 	double bt;
 	if (ichunk == 0 && subchunk[0].start == 0)
 	{

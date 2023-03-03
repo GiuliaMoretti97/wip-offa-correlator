@@ -1,5 +1,5 @@
-//#include "module_FSC.h"
 #include "correlator_utils.h"
+
 //Method of Subchunk class
 //
 //It combines samples of s1 with the aligned samples of s2

@@ -1,5 +1,5 @@
-//#include "module_FSC.h"
 #include "correlator_utils.h"
+
 int FSC::getCombinedSignal(DataFlow * data_flow_c)
 {
 
@@ -12,15 +12,22 @@ int FSC::getCombinedSignal(DataFlow * data_flow_c)
 
         int START, STOP;
         int  subchunk_length, num_subchunks;
-
-        evaluate_START(fd, Fs, bL, START);
+	if (ichunk == 0)
+	{
+        	evaluate_START(fd, Fs, bL, START);
+	}
+	else
+	{
+		START = 0;
+	}
         STOP = SL - bL;
         int process_length = STOP - START;
 
 	subchunk_organization(init.corr_time, Fs, process_length, subchunk_length, num_subchunks);
 
 	int processed_records = ceil(double(process_length)/Fs);
-
+	
+	//buffer offset
 	double bt = 0;
 	if (ichunk == 0 && subchunk[0].start == 0)
 	{

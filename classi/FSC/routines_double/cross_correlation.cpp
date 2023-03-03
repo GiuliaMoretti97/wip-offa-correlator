@@ -1,6 +1,6 @@
-//#include "module_FSC.h"
 #include "correlator_utils.h"
-// Not normalized Cross correlation function
+
+// Not normalized COMPLEX Cross correlation function 
 // 
 // INPUT:
 // int nthreads  			number of threads for OpenMP parallelization

@@ -1,5 +1,5 @@
-//#include "module_FSC.h"
 #include "correlator_utils.h"
+
 // Method of Subchunk class
 // It computes the AP_delay of the samples from 'start' to 'end'
 // AP_delay is defined into a subchunk
@@ -10,10 +10,11 @@ int Subchunk::compute_delay()
 		
 	double Fs = signal_1->Fsampling;
 	
+	// buffer offset	
 	double bt;
 	if (ichunk == 0 && start == 0)
 	{
-		bt = 0;
+		bt = 0;		
 	}
 	else
 	{

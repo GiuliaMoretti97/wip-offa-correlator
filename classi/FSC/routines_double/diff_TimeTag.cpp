@@ -1,8 +1,4 @@
 #include "TimeTag_module.h"
-#include <cmath>
-#include <cstdio>
-
-const double sec_per_day = 24.0*3600.0;
 
 //INPUT:
 //	TimeTag &A
