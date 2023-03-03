@@ -1,4 +1,3 @@
-//#include "module_SSC.h"
 #include "correlator_utils.h"
 
 //Method of Subchunk class

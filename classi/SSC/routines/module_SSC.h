@@ -3,8 +3,6 @@
 #include "TimeTag_module.h"
 #include "TransferClasses.h"
 #include "outSSC.h"
-
-using namespace std;
  
 // ---------- SSC classes ------------------------
 // class Settings

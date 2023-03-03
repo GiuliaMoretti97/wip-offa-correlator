@@ -37,7 +37,7 @@ int SSC::processSubChunks()
 		
 	}
 		
-	// reverse bitsign of bitstream_2 if Maxcorr is negayive 
+	// reverse bitsign of bitstream_2 if Maxcorr is negative 
 	if ( subchunk[0].maxcorr < 0 ) 
 	{
 		for (int ind = 0; ind< signal_2.bitsign.size(); ind++)
