@@ -41,8 +41,23 @@ int FSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 		
 		int abs_rec = records*ichunk + rec_ind; //record index with respect to first chunk 
 		
+		//TimeTag of the current record 
+		TimeTag rtt;
+		rtt.year = data_flow_2.records[rec_ind].header.timetag0_year;
+		rtt.doy = data_flow_2.records[rec_ind].header.timetag0_doy;
+		rtt.sod = data_flow_2.records[rec_ind].header.timetag0_sod;
+		rtt.pico = data_flow_2.records[rec_ind].header.timetag0_pico;
+		
+		//Difference between TimeTag of current record and TimeTag0
+		int dt;
+		double dpico;
+		diff_TimeTag(time0, rtt, dt, dpico);
+		
+		printf("record_index = %d , dt = %d s + %e ps \n", rec_ind, dt, dpico);
+		
 		//FD
-		fd.T0[rec_ind] = signal_1.T0 + abs_rec;
+		fd.T0[rec_ind] = signal_1.T0 + double(dt) + dpico*pow(10,-12);
+
 			for (int k=0; k<3; k++) 		
 			{	
 				fd.polynomial[rec_ind][k] = data_flow_2.records[rec_ind].header.dynamics_polynomial[k];
@@ -61,12 +76,18 @@ int FSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 		}
 	
 		
-		for (int samp_ind = 0; samp_ind<tot_samp; samp_ind += 2) 
+		for (int samp_ind = 0; samp_ind<(2*data_flow_1.records[rec_ind].header.nsamples); samp_ind += 2) 
 		{	
 			//samples
 			complex<float> complex_sample_1 (float(data_flow_1.records[rec_ind].data.samplesF[samp_ind]), float(data_flow_1.records[rec_ind].data.samplesF[samp_ind+1]) );
-			complex<float> complex_sample_2 (float(data_flow_2.records[rec_ind].data.samplesF[samp_ind]), float(data_flow_2.records[rec_ind].data.samplesF[samp_ind+1]) );
 			signal_1.samples.push_back(complex_sample_1);
+		}
+
+
+		for (int samp_ind = 0; samp_ind<(2*data_flow_2.records[rec_ind].header.nsamples); samp_ind += 2) 
+		{	
+			//samples
+			complex<float> complex_sample_2 (float(data_flow_2.records[rec_ind].data.samplesF[samp_ind]), float(data_flow_2.records[rec_ind].data.samplesF[samp_ind+1]) );
 			signal_2.samples.push_back(complex_sample_2);
 		}
 	}

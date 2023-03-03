@@ -21,7 +21,15 @@ int FSC::getCombinedSignal(DataFlow * data_flow_c)
 
 	int processed_records = ceil(double(process_length)/Fs);
 
-        double bt = init.buffer_time;	//effective buffer time
+	double bt = 0;
+	if (ichunk == 0 && subchunk[0].start == 0)
+	{
+		bt = 0;
+	}
+	else
+	{
+		bt = init.buffer_time;   //effective buffer time
+	}
         int br = ceil(bt);              //number of entire records (seconds)  in a buffer
 
 
@@ -46,21 +54,24 @@ int FSC::getCombinedSignal(DataFlow * data_flow_c)
 		record_c[rec_iter].header.timetag0_doy = aux_time_tag.doy;
 		record_c[rec_iter].header.timetag0_sod = aux_time_tag.sod;
 		record_c[rec_iter].header.timetag0_pico = aux_time_tag.pico;
-		
-		record_c[rec_iter].header.nsamples = {};
-		
+			
 		int start = rec_iter*Fs;
 		int end = start + Fs;
 		if (end > process_length)
 		{
 			int end = process_length;
 		}
-
-		for (int samp=0; samp<end; samp++)
+		
+		record_c[rec_iter].data.samplesF = {};
+		for (int samp=0; samp<(end-start); samp++)
 		{
 			record_c[rec_iter].data.samplesF.push_back(real(signal_c.samples[samp+start+START]));
 			record_c[rec_iter].data.samplesF.push_back(imag(signal_c.samples[samp+start+START]));
 		}
+
+		record_c[rec_iter].header.nsamples = record_c[rec_iter].data.samplesF.size()/2;
+
+		printf("RECORD COMBINED NUM SAMPLES ===== %d \n", record_c[rec_iter].header.nsamples);
 
 	}	
 

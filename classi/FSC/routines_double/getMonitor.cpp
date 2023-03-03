@@ -24,9 +24,18 @@ int FSC::getMonitor(MonitorObject * monitoring)
         int process_length = STOP - START;
 
 	subchunk_organization(init.corr_time, Fs, process_length, subchunk_length, num_subchunks);	
-
-        double bt = init.buffer_time;  //effective buffer time
-        int br = ceil(bt);             //number of entire records (seconds)  in a buffer
+	
+	double bt;
+	if (ichunk == 0 && subchunk[0].start == 0)
+	{
+		bt = 0;
+	}
+	else
+	{
+		bt = init.buffer_time;  //effective buffer time
+        
+	}
+	int br = ceil(bt);             //number of entire records (seconds)  in a buffer
 	
 	//-------------------------------------------------------------------------------------------------------
 	//cycle on subchunks ------------------------------------------------------------------------------

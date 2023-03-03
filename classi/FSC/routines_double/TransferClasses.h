@@ -82,7 +82,7 @@ class RecordHeader
 	short int timetag0_year;
 	short int timetag0_doy;
 	int timetag0_sod;
-	long int timetag0_pico;
+	double timetag0_pico;
 	int nsamples;
 	double RFtoCHfreq;
 	double phase_polynomial[4] = {};

@@ -108,8 +108,8 @@ int main()
 	myFSC.time0.year_zero  = 2015;
 	myFSC.time0.year = 2018;
 	myFSC.time0.doy = 1;
-	myFSC.time0.sod = floor( double(master_time) - (double(myFSC.time0.doy-1)*24.0*3600.0)) ;
-	myFSC.time0.pico = ((double) master_time - double(myFSC.time0.sod))*(pow(10,12)); 
+	myFSC.time0.sod =  floor( dt0[0]- ((myFSC.time0.doy-1)*24*3600));
+	myFSC.time0.pico = pow(10,12)*(dt0[0] - double(myFSC.time0.sod)); 
 		
 	ofstream monitor_file ("./monitor_file.txt");
 	ofstream monitor_timetag ("./monitor_timetag.txt");
@@ -122,7 +122,7 @@ int main()
 	double Elapsed_time[chunks] = {};
 
 	//-------------------------------------- cycle con chunks -------------------------------------------------------------------------------
-	for (int i=0; i<1; i++)
+	for (int i=0; i<2; i++)
 	{	
 
 
@@ -175,7 +175,7 @@ int main()
 			record_header_1.timetag0_year = 2018; 
 			record_header_1.timetag0_doy = 1; 
 			record_header_1.timetag0_sod = floor( dt0[record_start+rec_iter]- ((record_header_1.timetag0_doy-1)*24*3600)) ;
-			record_header_1.timetag0_pico = ((double) dt0[record_start+rec_iter] - record_header_1.timetag0_sod )/(pow(10,-12)); 
+			record_header_1.timetag0_pico = (dt0[record_start+rec_iter] - double(record_header_1.timetag0_sod))*(pow(10,12)); 
 			record_header_1.nsamples = fs;
 			record_header_1.RFtoCHfreq = PLO_1[record_start+rec_iter][1];		//RF to CH
 			record_header_1.phase_polynomial[0] = PLO_1[record_start+rec_iter][0];	//coefficient c0

@@ -1,5 +1,6 @@
 #include "TimeTag_module.h"
-#include "utils.h"
+#include <cmath>
+#include <cstdio>
 
 const double sec_per_day = 24.0*3600.0;
 
@@ -14,7 +15,7 @@ const double sec_per_day = 24.0*3600.0;
 // It makes delta = B-A
 // It Retruns delta t as delta_seconds and delta_picoseconds 
 
-int diff_TimeTag(TimeTag &A, TimeTag &B, int &delta_seconds, double &delta_picoseconds, int y0)
+int diff_TimeTag(TimeTag A, TimeTag B, int &delta_seconds, double &delta_picoseconds, int y0)
 {
 	
 	bool A_before_B;
@@ -93,7 +94,7 @@ int diff_TimeTag(TimeTag &A, TimeTag &B, int &delta_seconds, double &delta_picos
 		
 	double diff_sec = abs_sec_B - abs_sec_A; 
 
-	double diff_pico = double(B.pico) - double(A.pico);
+	double diff_pico = B.pico - A.pico;
 	
 	if (diff_pico<0)
 	{
@@ -112,7 +113,7 @@ int diff_TimeTag(TimeTag &A, TimeTag &B, int &delta_seconds, double &delta_picos
 		//negative delta
 		delta_seconds = - delta_seconds;
 	
-		if (delta_seconds == 0)
+		if (delta_seconds == 0 && delta_picoseconds != 0)
 		{
 			delta_picoseconds = - delta_picoseconds;
 		}
