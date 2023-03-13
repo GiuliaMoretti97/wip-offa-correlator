@@ -1,8 +1,4 @@
 #include "TimeTag_module.h"
-#include <cmath>
-#include <cstdio>
-
-const double sec_per_day = 24.0*3600.0;
 
 //INPUT:
 //	TimeTag &A
@@ -36,7 +32,7 @@ int diff_TimeTag(TimeTag A, TimeTag B, int &delta_seconds, double &delta_picosec
 	
 		
 	//seconds passed from year zero to current TimeTag.year
-	double sec_zero_A;
+	double sec_zero_A = 0;
 	for (int y=A.year_zero; y<A.year; y++)
 	{
 		is_leap_year(y, loy);
@@ -46,7 +42,7 @@ int diff_TimeTag(TimeTag A, TimeTag B, int &delta_seconds, double &delta_picosec
 	double abs_sec_A = sec_zero_A + double(A.doy)*sec_per_day + double(A.sod);
 	
 
-	double sec_zero_B;
+	double sec_zero_B = 0;
 	for (int y=B.year_zero; y<B.year; y++)
 	{
 		is_leap_year(y, loy);

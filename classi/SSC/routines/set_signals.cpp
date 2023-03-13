@@ -1,4 +1,3 @@
-//#include "module_SSC.h"
 #include "correlator_utils.h"
 
 int SSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
@@ -45,9 +44,22 @@ int SSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 	for (int rec_ind=0; rec_ind<records; rec_ind++)
 	{	
 		int abs_rec = records*ichunk + rec_ind; //record index with respect to first chunk
-				
+		
+		//TimeTag of the current record
+                TimeTag rtt;
+                rtt.year = data_flow_2.records[rec_ind].header.timetag0_year;
+                rtt.doy = data_flow_2.records[rec_ind].header.timetag0_doy;
+                rtt.sod = data_flow_2.records[rec_ind].header.timetag0_sod;
+                rtt.pico = data_flow_2.records[rec_ind].header.timetag0_pico;
+		
+		//Difference between TimeTag of current record and TimeTag0
+                int dt;
+                double dpico;
+                diff_TimeTag(time0, rtt, dt, dpico);
+
 		//FD
-		fd.T0[rec_ind] = signal_1.T0 + abs_rec;
+                fd.T0[rec_ind] = signal_1.T0 + double(dt) + dpico*pow(10,-12);
+		
 		for (int k=0; k<3; k++)
 		{
 			fd.polynomial[rec_ind][k] = data_flow_2.records[rec_ind].header.dynamics_polynomial[k];

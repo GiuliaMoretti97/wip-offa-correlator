@@ -1,4 +1,13 @@
-#include "utils.h"
+#include <cmath>
+#include <iostream>
+#include <cmath>
+#include <fstream>
+#include <string>
+#include <cstring>
+#include <sstream>
+#include <stdlib.h>
+using namespace std;
+
 const double sec_per_day = 24.0*3600.0;
 
 // ---------- TimeTag Class ----------
@@ -6,14 +15,17 @@ const double sec_per_day = 24.0*3600.0;
 class TimeTag
 {
         public:
-        int year_zero;			//reference year (zero)
+        int year_zero = 2022;		//reference year (zero)
 	int year;			//year
         int doy;			//day of the year starting from 1st January
         int sod;			//entire second of the day starting from 0
         double pico;			//fractional part of the seconds in picoseconds <10E+12
 
 	//method
-	
+
+	// print date
+	string printDate();
+
 	// calculate new TimTag after a given number of seconds
         int sum(int seconds, double picoseconds,  int y0 = 0); 
 	
@@ -30,3 +42,6 @@ int diff_TimeTag(TimeTag A, TimeTag B, int &delta_seconds, double &delta_picosec
 
 int printSeconds(int seconds, double picoseconds);
 
+int get_times(double time, int &seconds, double &pico);
+
+int sum_seconds(int seconds, double pico, double dt, int &out_seconds, double &out_pico);

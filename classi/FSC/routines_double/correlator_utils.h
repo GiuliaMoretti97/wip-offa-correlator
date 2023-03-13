@@ -84,3 +84,4 @@ int weighted_sum(complex<double> w1, complex<double> w2, vector< complex<float> 
 
 int check_pesi(double ac_1, double ac_2, complex<double> C12, complex<double> r12, complex<double> r21, PowerData &low, PowerData &high);
 
+int sign( float x );

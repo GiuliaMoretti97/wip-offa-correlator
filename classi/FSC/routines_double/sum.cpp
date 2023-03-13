@@ -1,5 +1,6 @@
 #include "TimeTag_module.h" //TimeTag class
 
+
 //Method of TimeTag class
 //
 //INPUT:
@@ -65,11 +66,11 @@ int TimeTag::sum(int seconds, double picoseconds, int y0)
 	double relative_seconds = double(doy)*sec_per_day + double(sod);
 		
 	//second passed from reference year to current TimeTag
-	double absolute_seconds = double(sec_zero) + double(relative_seconds);
+	double absolute_seconds = sec_zero + relative_seconds;
 	
 	//second passed from reference year to currentTimeTag + seconds
 	//double absolute_seconds_plus = absolute_seconds + seconds;
-	double absolute_seconds_plus = double(absolute_seconds) + double(seconds) + double(seconds_from_pico);
+	double absolute_seconds_plus = absolute_seconds + double(seconds) + seconds_from_pico;
 	
 	/*
 	if (absolute_seconds_plus<0)
@@ -81,12 +82,12 @@ int TimeTag::sum(int seconds, double picoseconds, int y0)
 	*/
 
 	//days passed from reference year to currentTimeTag + seconds
-	int absolute_days_plus = floor( double(absolute_seconds_plus/sec_per_day) );
+	int absolute_days_plus = floor(absolute_seconds_plus/sec_per_day);
 	
 	//residulas seconds once entire days are romoved
-	double residual_seconds = double(absolute_seconds_plus) - double(absolute_days_plus)*sec_per_day;
+	double residual_seconds = absolute_seconds_plus - double(absolute_days_plus)*sec_per_day;
 	
-	/*		
+	/*
 	printf("\n year zero  = %d \n", year_zero);
         printf("sec_zero = %f \n", sec_zero);
 	printf("Entire seconds from 1st Jan of %d = %.13f s\n", year,  relative_seconds);
@@ -97,22 +98,19 @@ int TimeTag::sum(int seconds, double picoseconds, int y0)
 	printf("residual picoseconds = %.13f ps \n", residual_pico);
 	*/
 
-	int y = year_zero;
-	int adp;
-	is_leap_year(y, loy);
+	year = year_zero;
+	is_leap_year(year, loy);
 	while ( abs(absolute_days_plus) > loy)
 	{	
-		
 		// add an year
-		y ++;
+		year ++;
 
 		absolute_days_plus = absolute_days_plus - loy;
-
+	
 		// update length of the year 
-		is_leap_year(y, loy);	
+		is_leap_year(year, loy);	
 	}
 	
-	year = y;
 	//update day of the year
 	doy = absolute_days_plus;
 
@@ -120,6 +118,7 @@ int TimeTag::sum(int seconds, double picoseconds, int y0)
         sod =  floor(residual_seconds);
 
 	//update picoseconds
+        //pico = (double)(double(residual_seconds) - double(sod))*double(pow(10,12));
         pico = residual_pico;
 
         return 0;

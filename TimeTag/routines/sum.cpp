@@ -1,6 +1,5 @@
 #include "TimeTag_module.h" //TimeTag class
 
-const double sec_per_day = 24.0*3600.00;
 
 //Method of TimeTag class
 //
