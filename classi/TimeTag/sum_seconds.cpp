@@ -8,14 +8,14 @@ int sum_seconds(int seconds, double pico, double dt, int &out_seconds, double &o
 
 	if (seconds == 0)
 	{
-		sig1 = sign( float(pico) );	//comandano i pico
+		sig1 = sign_tt( float(pico) );	//comandano i pico
 	}
 	else
 	{
-		sig1 = sign( float(seconds) );	//comandano i secondi
+		sig1 = sign_tt( float(seconds) );	//comandano i secondi
 	}
 	
-	sig2 = sign( float(dt) ); //segno di dt
+	sig2 = sign_tt( float(dt) ); //segno di dt
 
 	//get times
 	int dt_s;

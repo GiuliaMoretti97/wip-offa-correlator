@@ -1,6 +1,6 @@
 #include "utils.h"
 
-int sign(float x)
+int sign_tt(float x)
 {
 	int r;
 

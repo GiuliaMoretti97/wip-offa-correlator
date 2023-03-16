@@ -1,2 +1,0 @@
-
-int sign(float x);

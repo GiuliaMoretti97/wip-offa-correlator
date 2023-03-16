@@ -37,6 +37,8 @@ class TimeTag
 
 // ---------- functions declarations
 
+int sign_tt(float x);
+
 bool is_leap_year(int year, int &length);
 
 int diff_TimeTag(TimeTag A, TimeTag B, int &delta_seconds, double &delta_picoseconds, int y0 = 0);

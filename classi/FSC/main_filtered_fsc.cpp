@@ -115,6 +115,11 @@ int main()
 	myFSC.fd_buffer = {};	
 	myFSC.init = init;
 	myFSC.set = settings;
+	myFSC.time0.year_zero  = 2015;
+	myFSC.time0.year = 2018;
+	myFSC.time0.doy = 1;
+	myFSC.time0.sod =  floor( dt0[0]- ((myFSC.time0.doy-1)*24*3600));
+	myFSC.time0.pico = pow(10,12)*(dt0[0] - double(myFSC.time0.sod)); 
 		
 		
 	// check output temporaneo (totale)
