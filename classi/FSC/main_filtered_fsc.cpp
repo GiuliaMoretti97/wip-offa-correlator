@@ -1,4 +1,5 @@
-#include "module_FSC.h" 
+//#include "module_FSC.h" 
+#include "correlator_utils.h"
 
 int fs = 50000;      //Hz
 int secpc = 60;      //60sec
