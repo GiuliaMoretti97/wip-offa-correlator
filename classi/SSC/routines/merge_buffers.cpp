@@ -20,10 +20,16 @@ int SSC::merge_buffers()
 	signal_2.dem_lock_status.insert(signal_2.dem_lock_status.begin(), buffer_2.dem_lock_status.begin(), buffer_2.dem_lock_status.end());
 
 	//sigma
-	//
+	signal_1.sigma.insert(signal_1.sigma.begin(), buffer_1.sigma.begin(), buffer_1.sigma.end());
+	signal_2.sigma.insert(signal_2.sigma.begin(), buffer_2.sigma.begin(), buffer_2.sigma.end());
+
 	//EsN0
-	//
+	
+
 	//bitsign
+        signal_1.bitsign.insert(signal_1.bitsign.begin(), buffer_1.bitsign.begin(), buffer_1.bitsign.end());
+        signal_2.bitsign.insert(signal_2.bitsign.begin(), buffer_2.bitsign.begin(), buffer_2.bitsign.end());
+
 
 	//fd merge
         fd.T0.insert(fd.T0.begin(), fd_buffer.T0.begin(), fd_buffer.T0.end());
@@ -40,7 +46,11 @@ int SSC::merge_buffers()
 
 	buffer_1.samples = {};
 	buffer_2.samples = {};
+	buffer_1.bitsign = {};
+	buffer_2.bitsign = {};
 
+	buffer_1.sigma.resize(buffer_records);
+	buffer_2.sigma.resize(buffer_records);
 	fd_buffer.T0.resize(buffer_records);
         fd_buffer.polynomial.resize(buffer_records, vector<double>(3));
 
@@ -48,21 +58,29 @@ int SSC::merge_buffers()
         for (int k=0; k<buffer_length; k++)
         {
                 buffer_1.samples.push_back(signal_1.samples[ signal_1.samples.size() - buffer_length + k ]);
+                buffer_1.bitsign.push_back(signal_1.bitsign[ signal_1.bitsign.size() - buffer_length + k ]);
+
         }
 	for (int k=0; k<(2*buffer_length); k++)
         {
                 buffer_2.samples.push_back(signal_2.samples[ signal_2.samples.size() - (2*buffer_length) + k ]);
+                buffer_2.bitsign.push_back(signal_2.bitsign[ signal_2.bitsign.size() - (2*buffer_length) + k ]);
         }
 
 	//fd
         for (int k=0; k<buffer_records; k++)
         {
-                fd_buffer.T0[k] = fd.T0[ fd.T0.size() - buffer_records + k ];
+                buffer_1.sigma[k] = signal_1.sigma[ signal_1.sigma.size() - buffer_records + k ];
+                buffer_2.sigma[k] = signal_2.sigma[ signal_2.sigma.size() - buffer_records + k ];
+
+		fd_buffer.T0[k] = fd.T0[ fd.T0.size() - buffer_records + k ];
                 for (int j=0; j<3; j++)
                 {
                         fd_buffer.polynomial[k][j] = fd.polynomial[ fd.T0.size() - buffer_records + k ][j];
 
                 }
+
+
         }
 
 

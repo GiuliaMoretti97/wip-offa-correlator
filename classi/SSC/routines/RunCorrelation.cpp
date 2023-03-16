@@ -27,12 +27,29 @@ int SSC::RunCorrelation(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &
 	printf("--- set signals done ---\n");
 	printf("signal_1 sample size = %d, signal 2 sample size = %d \n", signal_1.samples.size(), signal_2.samples.size());
         printf("signal 1 T0 = %.10f, signal 2 T0 = %.10f \n", signal_1.T0, signal_2.T0);
+	printf(" >> signla_1.sigma size = %d \n", signal_1.sigma.size());
+
 	
+	printf(" Sigma into signal: \n");
+	for (int ind=0; ind < signal_1.sigma.size(); ind++)
+	{
+		printf("ind = %d, sigma = %f  \n", ind, signal_1.sigma[ind]);
+	}
+	
+
 	// merge buffers and update buffers for next step
 	merge_buffers();
 	printf("--- merge buffer done ---\n");
         printf("signal_1 + buffer sample size = %d, signal 2 + buffer  sample size = %d \n", signal_1.samples.size(), signal_2.samples.size());
         printf("fd records + buffer size = %d \n", fd.T0.size());
+	
+	
+	printf(" Sigma into signal after buffer : \n");
+	for (int ind=0; ind< signal_1.sigma.size(); ind++)
+	{
+		printf("ind = %d, sigma = %f  \n", ind, signal_1.sigma[ind]);
+	}
+	
 
 	// --------------------------------------------------------------------------------------------------------------------------------------------
 	// 	Subchunk logic
@@ -59,7 +76,7 @@ int SSC::RunCorrelation(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &
 
 	initSubChunks();
 	printf("--- init Sub Chunks done ---\n");
-        printf("list of %d subchunks of %d length inizialized into FSC class\n", num_subchunks, subchunk_length);
+        printf("list of %d subchunks of %d length inizialized into SSC class\n", num_subchunks, subchunk_length);
 
 	//inizialize processSuchunk outputs
 	signal_2.samples_aligned.resize(signal_1.samples.size());	//dove non processa mette zeri

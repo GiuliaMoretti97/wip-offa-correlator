@@ -1,7 +1,32 @@
 #include "correlator_utils.h" 
+#include <math.h>
 
 int fs = 50000;      //Hz
 int secpc = 60;      //60sec
+
+double rho_ii(double ac, double x)
+{
+	double g = exp(-x)*( (1+2*x)*( cyl_bessel_i(0,x) ) + 2*x*cyl_bessel_i(1,x) );
+	double f = 2*sqrt(ac/(1+(2*x))/pi)*g;
+	
+	return f;
+}
+
+double rho_ij(double ac, double x1, double x2)
+{
+	double g = exp(-x1)*( cyl_bessel_i(0,x1) + cyl_bessel_i(1,x1) );
+	double f = 2*sqrt(ac/(1+2*x2)/pi)*sqrt(4*x1*x2)*g;
+	return f;
+}
+
+double rho_ji(double ac, double x1, double x2)
+{
+	double g = exp(-x2)*( cyl_bessel_i(0,x2) + cyl_bessel_i(1,x2) );
+	double f = 2*sqrt(ac/(1+2*x1)/pi)*sqrt(4*x1*x2)*g;
+	return f;
+}
+
+
 
 int main()
 {	
@@ -17,8 +42,8 @@ int main()
 	//ifstream input_path_file ("./input_path_filtered.txt");		//offa_1 Low snr	
 	//ifstream input_path_file ("./input_offa_2.txt");		//offa_2 Mid snr
 	//ifstream input_path_file ("./input_offa_3.txt");		//offa_3 High snr fc=0
-	//ifstream input_path_file ("./input_offa_3a.txt");		//offa_3 High snr
-	ifstream input_path_file ("./input_offa_4.txt");		//offa_4 Low snr 2bit
+	ifstream input_path_file ("./input_offa_3a.txt");		//offa_3 High snr
+	//ifstream input_path_file ("./input_offa_4.txt");		//offa_4 Low snr 2bit
 	
 	read_input_path(input_path_file, paths);
 	
@@ -59,7 +84,8 @@ int main()
 		u2[ind] = complex<float> ( float(sign(i2[ind])), float(sign(q2[ind])) );
 
 	}
-
+	
+	
 	// standard deviation
 	complex<double> sigma_1;
 	complex<double> sigma_u1;
@@ -111,6 +137,46 @@ int main()
         cross_correlation(nthreads, ampcorr, u2, s1, start, end, C21, nc21);
         p21 = sqrt(norm(C21[ampcorr]));
 	printf("complex p21 = (%f, %f) \n", real(C21[ampcorr]), imag(C21[ampcorr]));
+
+	vector<double> x;
+	x.resize(10000*5);
+	for (int ind=0; ind<x.size(); ind++)
+	{
+		x[ind] = ind*0.0001;
+	}
+	
+	double rho_11;
+	double rho_22;
+	double rho_12;
+	double rho_21;
+	rho_11 = rho_ii(ac_1, 0.1);
+	rho_22 = rho_ii(ac_2, 0.1);
+	rho_12 = rho_ij(ac_2, 0.1, 0.1);
+	rho_21 = rho_ji(ac_1, 0.1, 0.1);
+
+	printf("rho_11 = %f \n", rho_11);
+	printf("rho_22 = %f \n", rho_22);
+	printf("rho_12 = %f \n", rho_12);
+	printf("rho_21 = %f \n", rho_21);
+
+	int L = 10;
+	double M[L][L];
+
+	double m1, m2, m3, m4;
+	for (int row=0; row<L; row++)
+	{
+		for(int col=0; col<L; col++)
+		{
+			m1 = rho_ii(ac_1, x[row]) - p11;
+			m2 = rho_ii(ac_2, x[col]) - p22;
+			m3 = rho_ij(ac_2, x[row], x[col]) - p12;
+			m4 = rho_ji(ac_1, x[row], x[col]) - p21;
+			
+			M[row][col] = pow(m1,2) + pow(m2,2) + pow(m3,2) + pow(m4,2);
+
+		}
+	}
+
 
 	//------------------------------------------------------------------------------------------------------------------------------------
 

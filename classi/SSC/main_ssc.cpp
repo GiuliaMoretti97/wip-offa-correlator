@@ -29,7 +29,6 @@ int main()
         double master_time = dt0[0];    //ora lo definisco qui poi vediamo dove metterlo
 					
 	
-	
 	//-------------------------------------------------------------------------------------------------------------------------------------
 
 	int chunks = seconds/secpc; 	//tot num of chunks 
@@ -89,12 +88,11 @@ int main()
 	mySSC.time0.pico = master_time*pow(10,12) - floor(master_time)*pow(10,12);
 	mySSC.time0.year_zero  = 2015;
 	
-	
 
 	// ---------- cycle on chunks ------------------------------------------------------------------------------
 	// ---------------------------------------------------------------------------------------------------------
 	
-	for (int i=0; i<1; i++)
+	for (int i=0; i<2; i++)
 	{
 		//Input inizialization
         	DataFlow data_flow_1;

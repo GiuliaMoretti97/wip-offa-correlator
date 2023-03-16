@@ -58,6 +58,8 @@ int evaluate_START(FD fd, double Fs, int bL, int &START);
 
 int subchunk_organization(double corr_time, double f, int process_length, int &subchunk_length, int &num_subchunks);
 
+int sign(float x);
+
 //int weighted_sum(complex<double> w1, complex<double> w2, vector< complex<float> > &s1, vector< complex<float> > &s2, int start, int end, vector< complex<float> > &s_comb);
 
 //int check_pesi(double ac_1, double ac_2, complex<double> C12, complex<double> r12, complex<double> r21, PowerData &low, PowerData &high);
