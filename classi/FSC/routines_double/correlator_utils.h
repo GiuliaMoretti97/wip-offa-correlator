@@ -45,12 +45,7 @@ struct PowerData {
 //--------------------------------------------------------- FUNCTIONS DECLARATIONS -------------------------------------------------------------------
 
 // ---------- Read Functions 
-
 int read_input_path(ifstream& input_path_file, PATHS &paths);
-int read_2byte_vect(ifstream& input_file, vector<int> &v);
-int read_dynamics(ifstream& dynamics_file, vector<double> &dt0, vector<double> &d0, vector<double> &d1, vector<double> &d2);
-int read_phase(ifstream& phase_file, vector<double> &LOt0, vector< vector<double> > &PLO);
-int read_polyphase_filter_matrix(ifstream& PF_data, vector<float> &Fvec);
 
 // ---------- Cross correlation use Functions 
 

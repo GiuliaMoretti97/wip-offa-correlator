@@ -1,7 +1,4 @@
-#include "module_FSC.h"
-
-
-
+#include "read_utils.h"
 
 int read_dynamics(ifstream& dynamics_file, vector<double> &dt0, vector<double> &d0, vector<double> &d1, vector<double> &d2)
 {

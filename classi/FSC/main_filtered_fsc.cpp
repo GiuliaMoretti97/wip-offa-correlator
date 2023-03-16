@@ -1,5 +1,6 @@
 //#include "module_FSC.h" 
 #include "correlator_utils.h"
+#include "../../ReadFilesFunc/read_utils.h"
 
 int fs = 50000;      //Hz
 int secpc = 60;      //60sec

@@ -1,5 +1,6 @@
 //#include "module_FSC.h" 
 #include "correlator_utils.h"
+#include "../../ReadFilesFunc/read_utils.h"
 
 int fs = 8000000;       //sampling frequency Hz
 int secpc = 5;          //seconds per chunk
