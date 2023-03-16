@@ -1,6 +1,6 @@
 // SSC_module
 #include "utils.h"
-#include "TimeTag_module.h"
+#include "../../TimeTag/TimeTag_module.h"
 #include "TransferClasses.h"
 #include "outSSC.h"
  
