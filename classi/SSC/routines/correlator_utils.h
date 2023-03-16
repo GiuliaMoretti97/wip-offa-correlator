@@ -41,8 +41,6 @@ struct PowerData {
 // ---------- Read Functions 
 
 int read_input_path(ifstream& input_path_file, PATHS &paths);
-int read_2byte_vect(ifstream& input_file, vector<int> &v);
-int read_dynamics(ifstream& dynamics_file, vector<double> &dt0, vector<double> &d0, vector<double> &d1, vector<double> &d2);
 
 // ---------- Cross correlation use Functions 
 
