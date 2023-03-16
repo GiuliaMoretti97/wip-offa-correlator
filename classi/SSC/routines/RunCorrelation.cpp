@@ -83,6 +83,7 @@ int SSC::RunCorrelation(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &
 	signal_c.samples.resize(signal_1.samples.size());		//dove non processa mette zeri
 
 	processSubChunks();
+	printf("--- process Sub Chunk done --- \n");
 	
 	ofstream s2_aligned ("./output_txt/s2_aligned");
 	s2_aligned.precision(6);

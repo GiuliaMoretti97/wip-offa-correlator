@@ -6,6 +6,7 @@
 #include <cstring>
 #include <sstream>
 #include <stdlib.h>
+#include "utils.h"
 using namespace std;
 
 const double sec_per_day = 24.0*3600.0;
