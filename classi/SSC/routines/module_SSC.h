@@ -48,7 +48,8 @@ class BitStream
 	double symbol_rate;
 	vector< vector<short int> > dem_lock_status;
 	
-	vector<float> samples_aligned;		//non c'era nel diagramma
+	vector<int> _framesize;			//not in the diagramm
+	vector<float> samples_aligned;		//not in the diagramm
 	vector<double> sigma;			
 	double  EsN0;
 	vector<short int> bitsign;

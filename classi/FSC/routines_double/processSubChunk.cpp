@@ -7,7 +7,8 @@ int FSC::processSubChunks()
 {
 	// ---- initial usefull variables ----------------------------------------------------------------------
 	
-        
+       	printf(" DENTRO PROCESS SUBCHUNK \n");
+
         double Fs = signal_1.Fsampling;
         int SL = signal_1.samples.size();
 	int bL = int(init.buffer_time*Fs);
@@ -20,6 +21,8 @@ int FSC::processSubChunks()
 	int process_length = STOP - START;
 
 	subchunk_organization(init.corr_time, Fs, process_length, subchunk_length, num_subchunks);
+	
+	cout<<">>>>>>> " << num_subchunks <<endl;
 
 	//-------------------------------------------------------------------------------------------------------
 	// ----- cycle on subchunks ------------------------------------------------------------------------------

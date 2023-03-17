@@ -9,20 +9,9 @@ int Subchunk::compute_delay()
 {	
 		
 	double Fs = signal_1->Fsampling;
-	
-	// buffer offset	
-	double bt;
-	if (ichunk == 0 && start == 0)
-	{
-		bt = 0;		
-	}
-	else
-	{
-		double bt = init->buffer_time;	//effective buffer time
-	}
+	int record = 0;
+	int samp_count = signal_1->_recordsize[record];
 
-	int br = ceil(bt);		//number of entire records (seconds)  in a buffer
-	
 	AP_delay.resize(end-start);
 	
 	
@@ -31,13 +20,27 @@ int Subchunk::compute_delay()
 	for (int samp=start; samp<end; samp++)
 	{	
 		//t relative to T0 
-		//double(( double(br)-bt)) : because the buffer_time can be a fraction of second(s) but .... 
-		//...fd->T0[0] is the time_zero of the record corresponding to the initiall buffer in signal_1
+		//buffer_offset : because the buffer_time can be a fraction of record(s) but .... 
+		//...fd->T0[0] is the time_zero of the record corresponding to the initial buffer in signal_1
 		
-		double t = double(samp)/Fs + double(( double(br)-bt)) + fd->T0[0];
+		double t = double(samp)/Fs + double(signal_1->buffer_offset)/Fs + fd->T0[0];
 		
+		
+		while (samp + signal_1->buffer_offset >= samp_count)
+		{
+			record ++;
+			samp_count += signal_1->_recordsize[record];
+		}
+		
+		if (samp == start)
+		{
+			printf("start = %d , record = %d \n", start, record);
+		}
+
+		int now = record;
+				
 		//index of the record into the chunk
-		int now = floor(double(samp)/Fs + (double(br)-bt));
+		//int now = floor(double(samp)/Fs + (double(br)-bt));
 		
 		//Flight Dynamics polynomial coefficients 
 		double t0 = fd->T0[now];

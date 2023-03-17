@@ -10,8 +10,9 @@
 int FSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 {
 
-	int records = data_flow_1.chunk_header.nrecords;
-	int tot_samp = data_flow_1.records[0].data.samplesF.size();
+	int records_1 = data_flow_1.chunk_header.nrecords;
+	int records_2 = data_flow_2.chunk_header.nrecords;
+
 
 	//station id
 	signal_1.station_id = data_flow_1.chunk_header.istat;
@@ -21,26 +22,27 @@ int FSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 	signal_1.station = Cebreros;
 	signal_2.station = Malargue;
 
+	//buffer offset
+	signal_1.buffer_offset = 0;
+	signal_2.buffer_offset = 0;
+
 	signal_1.samples = {};
 	signal_2.samples = {};
 	
-	//resize if num of records is changed 	
-	if ( fd.T0.size() != records)
-	{
-		signal_1.phaseLO_polynomial.resize( records, vector<double>(5) );
-		signal_2.phaseLO_polynomial.resize( records, vector<double>(5) );
-		signal_1.phaseLO_T0.resize(records);
-		signal_2.phaseLO_T0.resize(records);
-		fd.T0.resize(records);
-		fd.polynomial.resize(records, vector<double>(3));
-	}
+	// resize 	
+	signal_1.phaseLO_polynomial.resize( records_1, vector<double>(5) );
+	signal_2.phaseLO_polynomial.resize( records_2, vector<double>(5) );
+	signal_1.phaseLO_T0.resize(records_1);
+	signal_2.phaseLO_T0.resize(records_2);
+	signal_1._recordsize.resize(records_1);
+	signal_2._recordsize.resize(records_2);
+	fd.T0.resize(records_2);
+	fd.polynomial.resize(records_2, vector<double>(3));
 
-	//from records
-	for (int rec_ind = 0;  rec_ind < records; rec_ind++) 
-	{	
-		
-		int abs_rec = records*ichunk + rec_ind; //record index with respect to first chunk 
-		
+	// Fill FD from data_flow_2
+	for (int rec_ind = 0; rec_ind< records_2; rec_ind++)
+	{
+
 		//TimeTag of the current record 
 		TimeTag rtt;
 		rtt.year = data_flow_2.records[rec_ind].header.timetag0_year;
@@ -58,21 +60,40 @@ int FSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 		//FD
 		fd.T0[rec_ind] = signal_1.T0 + double(dt) + dpico*pow(10,-12);
 
-			for (int k=0; k<3; k++) 		
-			{	
-				fd.polynomial[rec_ind][k] = data_flow_2.records[rec_ind].header.dynamics_polynomial[k];
-			}
 
+		for (int k=0; k<3; k++) 		
+		{	
+			fd.polynomial[rec_ind][k] = data_flow_2.records[rec_ind].header.dynamics_polynomial[k];
+		}
+
+	}
+	
+
+	// Fill Signal_1
+	for (int rec_ind = 0;  rec_ind < records_1; rec_ind++) 
+	{	
+		
+		signal_1._recordsize[rec_ind] = data_flow_1.records[rec_ind].header.nsamples; 
+		
+		//TimeTag of the current record 
+		TimeTag rtt;
+		rtt.year = data_flow_2.records[rec_ind].header.timetag0_year;
+		rtt.doy = data_flow_2.records[rec_ind].header.timetag0_doy;
+		rtt.sod = data_flow_2.records[rec_ind].header.timetag0_sod;
+		rtt.pico = data_flow_2.records[rec_ind].header.timetag0_pico;
+		
+		//Difference between TimeTag of current record and TimeTag0
+		int dt;
+		double dpico;
+		diff_TimeTag(time0, rtt, dt, dpico);
+		
 		//phaseLO
-		signal_1.phaseLO_T0[rec_ind] = fd.T0[rec_ind]; 
-		signal_2.phaseLO_T0[rec_ind] = fd.T0[rec_ind]; 
+		signal_1.phaseLO_T0[rec_ind] = signal_1.T0 + double(dt) + dpico*pow(10,-12); 
 		signal_1.phaseLO_polynomial[rec_ind][0] = data_flow_1.records[rec_ind].header.RFtoCHfreq;
-		signal_2.phaseLO_polynomial[rec_ind][0] = data_flow_2.records[rec_ind].header.RFtoCHfreq;
 
 		for (int k=1; k<5; k++)
 		{
 			signal_1.phaseLO_polynomial[rec_ind][k] = data_flow_1.records[rec_ind].header.phase_polynomial[k-1];
-			signal_2.phaseLO_polynomial[rec_ind][k] = data_flow_2.records[rec_ind].header.phase_polynomial[k-1];
 		}
 	
 		
@@ -83,7 +104,25 @@ int FSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 			signal_1.samples.push_back(complex_sample_1);
 		}
 
+	}
+	
+	
 
+	// Fill signal_2
+	for (int rec_ind = 0;  rec_ind < records_2; rec_ind++) 
+	{	
+		signal_2._recordsize[rec_ind] = data_flow_2.records[rec_ind].header.nsamples;
+
+		//phaseLO
+		signal_2.phaseLO_T0[rec_ind] = fd.T0[rec_ind]; //the same as FD
+		signal_2.phaseLO_polynomial[rec_ind][0] = data_flow_2.records[rec_ind].header.RFtoCHfreq;
+
+		for (int k=1; k<5; k++)
+		{
+			signal_2.phaseLO_polynomial[rec_ind][k] = data_flow_2.records[rec_ind].header.phase_polynomial[k-1];
+		}
+	
+		
 		for (int samp_ind = 0; samp_ind<(2*data_flow_2.records[rec_ind].header.nsamples); samp_ind += 2) 
 		{	
 			//samples

@@ -46,6 +46,7 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
         int  subchunk_length, num_subchunks;
 
         evaluate_START(fd, Fs, bL, START);
+	cout << " ................................................................" <<endl;
         STOP = SL - bL;
         int process_length = STOP - START;
 
@@ -112,6 +113,7 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 	
 	//not processed samples are set to zero
 		
+	/*
 	if (ichunk == 0) //check the chunk you want 
 	{
 		
@@ -157,7 +159,7 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 		
 		
 	}	
-	
+	*/
 
 	return 0;
 

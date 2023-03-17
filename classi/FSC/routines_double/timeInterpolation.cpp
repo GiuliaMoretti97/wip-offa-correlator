@@ -11,15 +11,15 @@ int Subchunk::timeInterpolation()
 	double Fs = signal_1->Fsampling;
 
 	//buffer_offset is due to the fact that buffer_2 = 2*buffer_1
-	int buffer_offset;
+	int bo;
 	if (ichunk == 0)
 	{
-		buffer_offset = 0;
+		bo = 0;
 	}
 	else
 	{
 		
-		buffer_offset =  int(init->buffer_time*Fs);
+		bo =  int(init->buffer_time*Fs);
 	}
 	
 	//polyphase filter	
@@ -30,7 +30,7 @@ int Subchunk::timeInterpolation()
 	for (int samp=start; samp<end; samp++)
 	{
 		
-		int ind2 = samp + buffer_offset;			
+		int ind2 = samp + bo;			
 		double tau = AP_delay[samp-start] + (set->tau_pre);	//positive or negative 
 		int intsamp = floor((double)tau*Fs);		 	//positive or negative           
 		double frac_delay = (double)tau*Fs - double(intsamp);	//positive (distance from point of  intsamp and point of tau)

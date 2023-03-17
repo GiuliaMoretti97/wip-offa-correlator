@@ -3,7 +3,8 @@
 int SSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 {
 	
-	int records = data_flow_1.chunk_header.nrecords;
+	int records_1 = data_flow_1.chunk_header.nrecords;
+	int records_2 = data_flow_2.chunk_header.nrecords;
 
 
 	//station id
@@ -15,8 +16,8 @@ int SSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
         signal_2.station_name = Malargue;
 
 	//number of frames
-	signal_1.nframes = {};
-	signal_2.nframes = {};
+	signal_1.nframes = data_flow_1.chunk_header.nrecords;
+	signal_2.nframes = data_flow_2.chunk_header.nrecords;
 
 	//inizialize samples
 	signal_1.samples = {};
@@ -35,16 +36,48 @@ int SSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 	signal_2.EsN0 = data_flow_2.chunk_header.es_n0;
 
 
-	signal_1.dem_lock_status.resize(records, vector<short int>(3) );
-	signal_2.dem_lock_status.resize(records, vector<short int>(3) );
-	fd.T0.resize(records);
-	fd.polynomial.resize(records, vector<double>(3));
-	signal_1.sigma.resize(records);
-	signal_2.sigma.resize(records);
+	signal_1.dem_lock_status.resize(records_1, vector<short int>(3) );
+	signal_2.dem_lock_status.resize(records_2, vector<short int>(3) );
+	
+	fd.T0.resize(records_2);
+	fd.polynomial.resize(records_2, vector<double>(3));
+	
+	signal_1.sigma.resize(records_1);
+	signal_2.sigma.resize(records_2);
 
-	for (int rec_ind=0; rec_ind<records; rec_ind++)
+	signal_1._framesize.resize(records_1);
+	signal_2._framesize.resize(records_2);
+	
+	// FIIL Bitrstream_1	
+	for (int rec_ind=0; rec_ind<records_1; rec_ind++)
 	{	
-		int abs_rec = records*ichunk + rec_ind; //record index with respect to first chunk
+		
+		//dem lock status
+		for (int k=0; k<3; k++)
+		{
+			signal_1.dem_lock_status[rec_ind][k] = data_flow_1.records[rec_ind].header.demod_lock_status[k];
+		}
+
+		//fill bit stream 
+		//non so se si fa cosi
+		for (int samp=0; samp<data_flow_1.records[rec_ind].header.nsamples; samp++)
+		{
+			signal_1.samples.push_back( float(data_flow_1.records[rec_ind].data.samplesI[samp]) );
+			signal_1.bitsign.push_back( sign( float(data_flow_1.records[rec_ind].data.samplesI[samp]) ));  //temporaneo
+		}
+
+		// sigma (one per record)
+		double sigma_1;
+		standard_deviation(signal_1.samples, 0, data_flow_1.records[rec_ind].header.nsamples, sigma_1);
+		signal_1.sigma[rec_ind] = sigma_1;
+
+		signal_1._framesize[rec_ind] = data_flow_1.records[rec_ind].header.nsamples;
+
+	} 
+	
+	// FIIL Bitstream_2
+	for (int rec_ind=0; rec_ind<records_2; rec_ind++)
+	{	
 		
 		//TimeTag of the current record
                 TimeTag rtt;
@@ -69,17 +102,11 @@ int SSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 		//dem lock status
 		for (int k=0; k<3; k++)
 		{
-			signal_1.dem_lock_status[rec_ind][k] = data_flow_1.records[rec_ind].header.demod_lock_status[k];
 			signal_2.dem_lock_status[rec_ind][k] = data_flow_2.records[rec_ind].header.demod_lock_status[k];
 		}
 
 		//fill bit stream 
 		//non so se si fa cosi
-		for (int samp=0; samp<data_flow_1.records[rec_ind].header.nsamples; samp++)
-		{
-			signal_1.samples.push_back( float(data_flow_1.records[rec_ind].data.samplesI[samp]) );
-			signal_1.bitsign.push_back( sign( float(data_flow_1.records[rec_ind].data.samplesI[samp]) ));  //temporaneo
-		}
 
 		for (int samp=0; samp<data_flow_2.records[rec_ind].header.nsamples; samp++)
 		{
@@ -88,12 +115,12 @@ int SSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 		}
 
 		// sigma (one per record)
-		double sigma_1, sigma_2;
-		standard_deviation(signal_1.samples, 0, data_flow_1.records[rec_ind].header.nsamples, sigma_1);
+		double sigma_2;
 		standard_deviation(signal_2.samples, 0, data_flow_2.records[rec_ind].header.nsamples, sigma_2);
-		printf(" SIGMA : %f, %f \n", sigma_1, sigma_2);
-		signal_1.sigma[rec_ind] = sigma_1;
 		signal_2.sigma[rec_ind] = sigma_2;
+
+		signal_2._framesize[rec_ind] = data_flow_2.records[rec_ind].header.nsamples;
+
 		
 
 	} 

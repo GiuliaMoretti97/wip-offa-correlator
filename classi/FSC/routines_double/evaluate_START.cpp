@@ -12,10 +12,14 @@ int evaluate_START(FD fd, double Fs, int bL, int &START)
 	dt.resize(bL);
 
 	omp_set_num_threads(nthreads);
-        
+	
+	cout << "kowffweifhnw " <<endl;
+		
 	#pragma omp parallel for
         for (int samp=0; samp<bL; samp++)
         {
+		
+
 		double t = double(samp)/Fs + fd.T0[0];
 
                 int now = floor(t);
