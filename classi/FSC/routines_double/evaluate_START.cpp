@@ -8,7 +8,6 @@ int evaluate_START(FD fd, double Fs, int bL, int &START)
 	
 	START = 0;	//assume to have a positive delay
 	
-	cout << " qui va !" <<endl;
 
 	vector<double> dt;
 	dt.resize(bL);
@@ -24,8 +23,7 @@ int evaluate_START(FD fd, double Fs, int bL, int &START)
 
                 int now = floor( double(samp)/Fs );
 
-		
-
+	
 		//Flight Dynamics polynomial coefficients
                 double t0 = fd.T0[now];
                 double d0 = fd.polynomial[now][0];

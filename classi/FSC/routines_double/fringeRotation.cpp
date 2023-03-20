@@ -29,14 +29,15 @@ int Subchunk::fringeRotation()
 		double t1 = double(samp)/Fs + double(signal_1->buffer_offset)/Fs + t01;		//time wrt chunk0 
 		double t2 = t1 + AP_delay[samp-start];						// t+tau
 		
-		while ( ceil((t1-t01)*Fs) >= samp_count_1)
+
+		while ( ceil((t1-t01)*Fs) >= samp_count_1 && record_1 < signal_1->_recordsize.size()-1)
                 {
                         record_1 ++;
                         samp_count_1 += signal_1->_recordsize[record_1];
                 }
 		
 
-		while ( ceil((t2-t02)*Fs) >= samp_count_2)
+		while ( ceil((t2-t02)*Fs) >= samp_count_2 && record_2 < signal_2->_recordsize.size()-1)
                 {
                         record_2 ++;
                         samp_count_2 += signal_2->_recordsize[record_2];
@@ -45,14 +46,18 @@ int Subchunk::fringeRotation()
                 int now_1 = record_1;
 		int now_2 = record_2;
 		
-		/*
+		
 		if (samp == end-1)
 		{
+			printf("primo -> %d \n", int(ceil((t1-t01)*Fs)));
+			printf("secondo -> %d \n", int(ceil((t2-t02)*Fs)));
 			printf("t1 = %.12f , t2 = %.12f \n", t1, t2);
 			printf("end = %d, now_1 = %d, now_2 = %d \n", samp, now_1, now_2);
+			printf("samp_count_1 = %d, samp_count_2 = %d \n", samp_count_1, samp_count_2);
 			printf(" delay = %f \n", AP_delay[samp-start]);
 		}
-		*/
+		
+
 			
 		// phaseLO polynomial coefficients of signal_1
 		double RFtoCH_1 = signal_1->phaseLO_polynomial[now_1][0];

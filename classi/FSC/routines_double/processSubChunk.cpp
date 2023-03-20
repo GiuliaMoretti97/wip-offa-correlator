@@ -30,7 +30,7 @@ int FSC::processSubChunks()
 	for (int sub_iter=0; sub_iter<num_subchunks; sub_iter++)
 	{	
 		
-		//printf(" sub_iter = %d, start = %d end = %d \n", sub_iter, subchunk[sub_iter].start, subchunk[sub_iter].end);
+		printf(" sub_iter = %d, start = %d end = %d \n", sub_iter, subchunk[sub_iter].start, subchunk[sub_iter].end);
 		
 		// time alignment
 		subchunk[sub_iter].signalsAlignment();
@@ -47,15 +47,21 @@ int FSC::processSubChunks()
 			// calculate signal.samples_stopped
 			// PLL
 			subchunk[sub_iter].stopSignals();
+
+			//printf(" stop signals done \n ");
 			
 			//calculate signal.fft_filtered
 			// FFT + band pass filter
 			subchunk[sub_iter].bandPassFilter();
+
+			//printf(" band pass Filter done \n ");
 			
 			// is it time to correlate?	
                 	if (subchunk[sub_iter].correlate_TF)
                 	{
                         	subchunk[sub_iter].filtered_tauphaseUpdate();
+
+				//printf(" correlation done \n ");
                 	}
 
    			if (sub_iter < num_subchunks -1)
