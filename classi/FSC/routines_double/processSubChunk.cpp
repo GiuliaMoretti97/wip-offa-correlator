@@ -22,7 +22,7 @@ int FSC::processSubChunks()
 
 	subchunk_organization(init.corr_time, Fs, process_length, subchunk_length, num_subchunks);
 	
-	cout<<">>>>>>> " << num_subchunks <<endl;
+	printf(" START = %d, STOP = %d , subchunk_length = %d, num_subchunks = %d \n", START, STOP, subchunk_length, num_subchunks);
 
 	//-------------------------------------------------------------------------------------------------------
 	// ----- cycle on subchunks ------------------------------------------------------------------------------
