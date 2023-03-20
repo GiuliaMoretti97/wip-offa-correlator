@@ -9,25 +9,15 @@
 // MonitorObject * monitoring	pointer to a list of monitor obj / one for each subchunk		
 //
 
-int SSC::getMonitor(MonitorObject * monitoring)
+int SSC::getMonitor(int START, int STOP, MonitorObject * monitoring)
 {
 	
 	double SymRate = signal_1.symbol_rate;
         int SL = signal_1.samples.size();
         int bL = int(init.buffer_time*SymRate);
 
-        int START, STOP;
         int  subchunk_length, num_subchunks;
 
-	if (ichunk == 0)
-	{
-        	evaluate_START(fd, SymRate, bL, START);
-	}
-	else
-	{
-		START = 0;
-	}
-        STOP = SL - bL;
         int process_length = STOP - START;
 
 	subchunk_organization(init.corr_time, SymRate, process_length, subchunk_length, num_subchunks);	

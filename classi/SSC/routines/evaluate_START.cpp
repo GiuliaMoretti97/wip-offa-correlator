@@ -3,22 +3,37 @@
 // called only for ichunk=0
 // it evaluates if it is necessary to cut an initial buffer or not
 
-int evaluate_START(FD fd, double Fs, int bL, int &START)
+int evaluate_START(FD fd, BitStream sig, int bL)
 {
+	int START;
 	
+	double Fs = sig.symbol_rate;
+	int record = 0;
+	int samp_count = sig._framesize[record];
+
+
 	START = 0;	//assume to have a positive delay
+	
 
 	vector<double> dt;
 	dt.resize(bL);
 
 	omp_set_num_threads(nthreads);
-        
+		
 	#pragma omp parallel for
         for (int samp=0; samp<bL; samp++)
         {
-		double t = double(samp)/Fs + fd.T0[0];
+		
 
-                int now = floor(double(samp)/Fs);
+		double t = double(samp)/Fs + double(sig.buffer_offset)/Fs + fd.T0[0];
+
+		while (samp + sig.buffer_offset >= samp_count && record < sig._framesize.size() - 1 )
+		{
+			record ++;
+			samp_count += sig._framesize[record];
+		}
+			
+		int now = record;
 
 		//Flight Dynamics polynomial coefficients
                 double t0 = fd.T0[now];
@@ -36,5 +51,5 @@ int evaluate_START(FD fd, double Fs, int bL, int &START)
 			
 	}
 
-	return 0;
+	return START;
 }

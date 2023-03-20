@@ -46,7 +46,14 @@ int SSC::RunCorrelation(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &
         int START, STOP;
         int  subchunk_length, num_subchunks;
 
-        evaluate_START(fd, SymRate, bL, START);
+        if (ichunk == 0)
+	{
+		START = evaluate_START(fd, signal_1, bL);
+	}
+	else
+	{
+		START = 0;
+	}
         STOP = SL - bL;
         int process_length = STOP - START;
 
@@ -59,7 +66,7 @@ int SSC::RunCorrelation(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &
 	
 	//---------------------------------------------------------------------------------------------------------------------------------------------
 
-	initSubChunks();
+	initSubChunks(START, STOP);
 	printf("--- init Sub Chunks done ---\n");
         printf("list of %d subchunks of %d length inizialized into SSC class\n", num_subchunks, subchunk_length);
 
@@ -67,7 +74,7 @@ int SSC::RunCorrelation(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &
 	signal_2.samples_aligned.resize(signal_1.samples.size());	//dove non processa mette zeri
 	signal_c.samples.resize(signal_1.samples.size());		//dove non processa mette zeri
 
-	processSubChunks();
+	processSubChunks(START, STOP);
 	printf("--- process Sub Chunk done --- \n");
 	
 	/*
@@ -80,11 +87,11 @@ int SSC::RunCorrelation(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &
 	*/
 
 	MonitorObject * tm = new MonitorObject[num_subchunks];
-	getMonitor(tm);
+	getMonitor(START, STOP, tm);
 	monitoring = tm;
 	
 	DataFlow * dfc = new DataFlow;
-	getCombinedSignal(dfc);
+	getCombinedSignal(START, STOP, dfc);
 	data_flow_c = *dfc;
 	
 	return 0;

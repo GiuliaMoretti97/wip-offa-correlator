@@ -1,6 +1,6 @@
 #include "correlator_utils.h"
 
-int SSC::processSubChunks()
+int SSC::processSubChunks(int START, int STOP)
 {
 	//calculate num_subchunks
 	
@@ -8,11 +8,8 @@ int SSC::processSubChunks()
         int SL = signal_1.samples.size();
         int bL = int(init.buffer_time*SymRate);
 
-        int START, STOP;
         int  subchunk_length, num_subchunks;
 
-        evaluate_START(fd, SymRate, bL, START);
-        STOP = SL - bL;
         int process_length = STOP - START;
 
 	subchunk_organization(init.corr_time, SymRate, process_length, subchunk_length, num_subchunks);

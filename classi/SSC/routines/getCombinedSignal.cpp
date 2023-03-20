@@ -1,6 +1,6 @@
 #include "correlator_utils.h"
 
-int SSC::getCombinedSignal(DataFlow * data_flow_c)
+int SSC::getCombinedSignal(int START, int STOP, DataFlow * data_flow_c)
 {
 
         // ---- initial usefull variables ----------------------------------------------------------------------
@@ -10,18 +10,9 @@ int SSC::getCombinedSignal(DataFlow * data_flow_c)
         int SL = signal_1.samples.size();
         int bL = int(init.buffer_time*SymRate);
 
-        int START, STOP;
         int  subchunk_length, num_subchunks;
-	if (ichunk == 0)
-	{
-        	evaluate_START(fd, SymRate, bL, START);
-	}
-	else
-	{
-		START = 0;
-	}
-        STOP = SL - bL;
-        int process_length = STOP - START;
+        
+	int process_length = STOP - START;
 
 	subchunk_organization(init.corr_time, SymRate, process_length, subchunk_length, num_subchunks);
 

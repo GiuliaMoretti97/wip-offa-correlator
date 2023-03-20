@@ -52,7 +52,7 @@ int autocorrelation(vector<float> &v, int start, int end, double &ac);
 
 // ---------- auxiliary functions
 
-int evaluate_START(FD fd, double Fs, int bL, int &START);
+int evaluate_START(FD fd, BitStream sig, int bL);
 
 int subchunk_organization(double corr_time, double f, int process_length, int &subchunk_length, int &num_subchunks);
 
