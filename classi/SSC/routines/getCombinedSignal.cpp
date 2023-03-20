@@ -66,7 +66,7 @@ int SSC::getCombinedSignal(int START, int STOP, DataFlow * data_flow_c)
 	data_flow_c->records = record_c; 	
 	
 	data_flow_c->chunk_header.nrecords = processed_records;
-	data_flow_c->chunk_header.is_symbolstream = {};
+	data_flow_c->chunk_header.is_symbolstream = true;
 	data_flow_c->chunk_header.istat = {};
 	data_flow_c->chunk_header.sample_size = {};
 	data_flow_c->chunk_header.sample_rate = int(SymRate);

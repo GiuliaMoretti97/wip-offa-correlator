@@ -44,7 +44,8 @@ int SSC::initSubChunks(int START, int STOP)
 		int near_corr = int(init.corr_update_rate/(subchunk_length/SymRate));
 		int near_weight = int(init.weight_update_rate/(subchunk_length/SymRate));
 
-
+		subchunk[sub_iter].save_monitor[0] = true; 	//save time_tag
+		
 		if ( sub_iter % near_corr == 0)
 		{
 			subchunk[sub_iter].correlate_TF = true;
@@ -67,12 +68,8 @@ int SSC::initSubChunks(int START, int STOP)
 			subchunk[sub_iter].save_monitor[2] = false;
 		}
 
-		//delay and phase res
-		//subchunk[sub_iter].delay_res = subchunk[sub_iter].set->tau_pre; 	//zero		
+		subchunk[sub_iter].save_monitor[5] = true; 	//save dem_lock_status
 		
-		//weights
-		//subchunk[sub_iter].w1 = subchunk[sub_iter].set->w1_pre;		//0.5
-		//subchunk[sub_iter].w2 = subchunk[sub_iter].set->w2_pre;		//0.5
 		
 	
 	}	

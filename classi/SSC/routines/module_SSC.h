@@ -72,7 +72,8 @@ class Subchunk
 	FD * fd;
 	bool correlate_TF;
 	bool update_w_TF;
-	bool save_monitor[6]; //[save_timetag, save_corr_info, save_snr, save_decframes, save_intdoppler, save_demlockstatus]
+	bool save_monitor[6]; 
+	//[0,1,2,3,4,5] =  //[save_timetag, save_corr_info, save_snr, save_decframes, save_intdoppler, save_demlockstatus]
 
 	double w1;
 	double w2;
@@ -110,7 +111,7 @@ class SSC
 	FD fd_buffer;
 	Settings set;
 	InitObject init;
-	TimeTag time0;
+	TimeTag time0;			//not in the diagramm
 
 	Subchunk * subchunk;
 	BitStream signal_c;

@@ -54,9 +54,7 @@ int FSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 		int dt;
 		double dpico;
 		diff_TimeTag(time0, rtt, dt, dpico);
-		
-		printf("record_index = %d , dt = %d s + %e ps \n", rec_ind, dt, dpico);
-		
+			
 		//FD
 		fd.T0[rec_ind] = signal_1.T0 + double(dt) + dpico*pow(10,-12);
 
