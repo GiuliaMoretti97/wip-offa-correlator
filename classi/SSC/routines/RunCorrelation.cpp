@@ -20,7 +20,6 @@
 int SSC::RunCorrelation(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c, MonitorObject *&monitoring)
 {
 	
-	cout << "dentro run correlation " <<endl;
 
 	// set signals according to chunks
 	set_signals(data_flow_1, data_flow_2);
@@ -95,5 +94,6 @@ int SSC::RunCorrelation(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &
 	data_flow_c = *dfc;
 	
 	return 0;
+
 }
 

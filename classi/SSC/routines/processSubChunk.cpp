@@ -26,21 +26,25 @@ int SSC::processSubChunks(int START, int STOP)
 
 		subchunk[sub_iter].signalsAlignment();
 		
-		if (subchunk[sub_iter + 1].correlate_TF == false)
+		if (sub_iter < num_subchunks-1)
+		{	
+			if (subchunk[sub_iter + 1].correlate_TF == false)
+			{
+				subchunk[sub_iter + 1].maxcorr = subchunk[sub_iter].maxcorr;
+			}
+		}
+
+		//if maxcorr<0 reverse bitsign
+		if (subchunk[sub_iter].maxcorr < 0)
 		{
-			subchunk[sub_iter + 1].maxcorr = subchunk[sub_iter].maxcorr;
+			for (int ind=subchunk[sub_iter].start; ind<subchunk[sub_iter].end; ind++)
+			{
+				signal_2.bitsign[ind] = - signal_2.bitsign[ind];
+			}
 		}
 		
 	}
 		
-	// reverse bitsign of bitstream_2 if Maxcorr is negative 
-	if ( subchunk[0].maxcorr < 0 ) 
-	{
-		for (int ind = 0; ind< signal_2.bitsign.size(); ind++)
-		{
-			signal_2.bitsign[ind] = - signal_2.bitsign[ind];
-		}
-	}
 
 	// Combination
 	for (int sub_iter=0; sub_iter<num_subchunks; sub_iter++)

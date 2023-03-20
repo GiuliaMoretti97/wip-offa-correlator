@@ -54,7 +54,6 @@ int Subchunk::signalsAlignment()
 		standard_deviation(signal_2->samples_aligned, start, end, sigma_2);
 	
 		//normalize
-		//double normalization_factor = sqrt( abs(sigma_1*sigma_2) );
 		double normalization_factor = ( abs(sigma_1*sigma_2) );
 		vector<double> CCnorm;
 		CCnorm.resize(CC.size());
@@ -65,7 +64,6 @@ int Subchunk::signalsAlignment()
 			//printf(" ind = %d, CCnorm = %f, nc = %d \n", ind, CCnorm[ind], nc[ind]);
 		}
 	
-		//parabilic fitting
         	int ind_max = max_element(CCnorm.begin(), CCnorm.end()) - CCnorm.begin();
         	double CC_max = CCnorm[ind_max];
 
