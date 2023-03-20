@@ -7,18 +7,20 @@ int evaluate_START(FD fd, double Fs, int bL, int &START)
 {
 	
 	START = 0;	//assume to have a positive delay
+	
+	cout << " qui va !" <<endl;
 
 	vector<double> dt;
 	dt.resize(bL);
 
 	omp_set_num_threads(nthreads);
-	
-	cout << "kowffweifhnw " <<endl;
 		
 	#pragma omp parallel for
         for (int samp=0; samp<bL; samp++)
         {
 		
+		if (samp == bL -1 )
+			cout <<" zero ! " <<endl;
 
 		double t = double(samp)/Fs + fd.T0[0];
 

@@ -25,18 +25,12 @@ int Subchunk::compute_delay()
 		
 		double t = double(samp)/Fs + double(signal_1->buffer_offset)/Fs + fd->T0[0];
 		
-		
 		while (samp + signal_1->buffer_offset >= samp_count)
 		{
 			record ++;
 			samp_count += signal_1->_recordsize[record];
 		}
 		
-		if (samp == start)
-		{
-			printf("start = %d , record = %d \n", start, record);
-		}
-
 		int now = record;
 				
 		//index of the record into the chunk
