@@ -79,13 +79,13 @@ int SSC::RunCorrelation(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &
 	}
 	*/
 
-	//MonitorObject * tm = new MonitorObject[num_subchunks];
-	//getMonitor(tm);
-	//monitoring = tm
+	MonitorObject * tm = new MonitorObject[num_subchunks];
+	getMonitor(tm);
+	monitoring = tm;
 	
-	//DataFlow * dfc = new DataFlow;
-	//getCombinedSignal(dfc);
-	//data_flow_c = *dfc;
+	DataFlow * dfc = new DataFlow;
+	getCombinedSignal(dfc);
+	data_flow_c = *dfc;
 	
 	return 0;
 }
