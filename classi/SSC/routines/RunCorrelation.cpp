@@ -27,29 +27,14 @@ int SSC::RunCorrelation(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &
 	printf("--- set signals done ---\n");
 	printf("signal_1 sample size = %d, signal 2 sample size = %d \n", signal_1.samples.size(), signal_2.samples.size());
         printf("signal 1 T0 = %.10f, signal 2 T0 = %.10f \n", signal_1.T0, signal_2.T0);
-	printf(" >> signla_1.sigma size = %d \n", signal_1.sigma.size());
 
 	
-	printf(" Sigma into signal: \n");
-	for (int ind=0; ind < signal_1.sigma.size(); ind++)
-	{
-		printf("ind = %d, sigma = %f  \n", ind, signal_1.sigma[ind]);
-	}
-	
-
 	// merge buffers and update buffers for next step
 	merge_buffers();
 	printf("--- merge buffer done ---\n");
         printf("signal_1 + buffer sample size = %d, signal 2 + buffer  sample size = %d \n", signal_1.samples.size(), signal_2.samples.size());
         printf("fd records + buffer size = %d \n", fd.T0.size());
-	
-	
-	printf(" Sigma into signal after buffer : \n");
-	for (int ind=0; ind< signal_1.sigma.size(); ind++)
-	{
-		printf("ind = %d, sigma = %f  \n", ind, signal_1.sigma[ind]);
-	}
-	
+		
 
 	// --------------------------------------------------------------------------------------------------------------------------------------------
 	// 	Subchunk logic
@@ -85,12 +70,14 @@ int SSC::RunCorrelation(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &
 	processSubChunks();
 	printf("--- process Sub Chunk done --- \n");
 	
+	/*
 	ofstream s2_aligned ("./output_txt/s2_aligned");
 	s2_aligned.precision(6);
 	for (int ind=0; ind<signal_2.samples_aligned.size(); ind++)
 	{
 		s2_aligned << signal_2.samples_aligned[ind] <<"		" <<signal_1.samples[ind] <<"		" <<signal_c.samples[ind]  <<endl;
 	}
+	*/
 
 	//MonitorObject * tm = new MonitorObject[num_subchunks];
 	//getMonitor(tm);

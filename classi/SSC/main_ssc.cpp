@@ -93,7 +93,7 @@ int main()
 	// ---------- cycle on chunks ------------------------------------------------------------------------------
 	// ---------------------------------------------------------------------------------------------------------
 	
-	for (int i=0; i<2; i++)
+	for (int i=0; i<chunks; i++)
 	{
 		//Input inizialization
         	DataFlow data_flow_1;
@@ -175,14 +175,15 @@ int main()
 			// data.samples (to be filled with symbol stream)
 			record_1[rec_iter].data.samplesI = {};
                 	record_2[rec_iter].data.samplesI = {};
-			int ns = record_header_1.nsamples;
+			int ns_1 = record_header_1.nsamples;
+			int ns_2 = record_header_1.nsamples;
 			for (int ind = 0; ind<record_header_1.nsamples; ind++)
                         {
-                                record_1[rec_iter].data.samplesI.push_back(s1[current_record*ns + ind]);
+                                record_1[rec_iter].data.samplesI.push_back(s1[current_record*ns_1 + ind]);
 			}
 			for (int ind = 0; ind<record_header_2.nsamples; ind++)
 			{
-                                record_2[rec_iter].data.samplesI.push_back(s2[current_record*ns + ind]);
+                                record_2[rec_iter].data.samplesI.push_back(s2[current_record*ns_2 + ind]);
 			}
 
 			record_1[rec_iter].header = record_header_1;

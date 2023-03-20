@@ -18,7 +18,7 @@ int evaluate_START(FD fd, double Fs, int bL, int &START)
         {
 		double t = double(samp)/Fs + fd.T0[0];
 
-                int now = floor(t);
+                int now = floor(double(samp)/Fs);
 
 		//Flight Dynamics polynomial coefficients
                 double t0 = fd.T0[now];

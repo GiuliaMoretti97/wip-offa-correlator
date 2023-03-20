@@ -4,31 +4,27 @@
 int Subchunk::signalsAlignment()
 {
 	
-	ofstream delay_file ("./output_txt/delay");
 	
 	// compute delay
 	compute_delay();
-	for (int ind=0; ind<AP_delay.size(); ind++)
-	{
-		delay_file << AP_delay[ind] <<endl;
-	}
-	
-	
+		
 	// first alignemnt with AP_delay
 
 	double SymRate = signal_1->symbol_rate;	
-	int buffer_offset;
-	if (ichunk == 0)
+	
+	// offset due to the fact s2 has 2buffer_length 
+	int bo;
+	if (ichunk == 0 )
 	{
-		buffer_offset = 0;
+		bo = 0;
 	}
 	else
 	{
-		buffer_offset = int(init->buffer_time*SymRate);
+		bo = int(init->buffer_time*SymRate);
 	}
 	for (int ind=start; ind<end; ind++)
 	{
-		int ind_delay = ind + int(AP_delay[ind-start]*SymRate) + int(set->tau_pre*SymRate) + buffer_offset;
+		int ind_delay = ind + int(AP_delay[0]*SymRate) + int(set->tau_pre*SymRate) + bo;
 
 		signal_2->samples_aligned[ind] = signal_2->samples[ind_delay];	
 	}

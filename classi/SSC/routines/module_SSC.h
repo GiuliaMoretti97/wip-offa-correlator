@@ -48,6 +48,7 @@ class BitStream
 	double symbol_rate;
 	vector< vector<short int> > dem_lock_status;
 	
+	int buffer_offset = 0;			//not in the diagramm	
 	vector<int> _framesize;			//not in the diagramm
 	vector<float> samples_aligned;		//not in the diagramm
 	vector<double> sigma;			

@@ -34,6 +34,15 @@ int SSC::merge_buffers()
 	//fd merge
         fd.T0.insert(fd.T0.begin(), fd_buffer.T0.begin(), fd_buffer.T0.end());
         fd.polynomial.insert(fd.polynomial.begin(), fd_buffer.polynomial.begin(), fd_buffer.polynomial.end());
+
+	//framesize
+        signal_1._framesize.insert(signal_1._framesize.begin(), buffer_1._framesize.begin(), buffer_1._framesize.end());
+        signal_2._framesize.insert(signal_2._framesize.begin(), buffer_2._framesize.begin(), buffer_2._framesize.end());
+
+	// buffer offset
+	signal_1.buffer_offset = buffer_1.buffer_offset;
+        signal_2.buffer_offset = buffer_2.buffer_offset;
+
 	
 
 	// ---------- update buffer for next operation -----------------------------------------------------------
@@ -72,6 +81,10 @@ int SSC::merge_buffers()
 
 	buffer_1.sigma.resize(buffer_records_1);
 	buffer_2.sigma.resize(buffer_records_2);
+	
+	buffer_1._framesize.resize(buffer_records_1);
+	buffer_2._framesize.resize(buffer_records_2);
+
 	fd_buffer.T0.resize(buffer_records_1);
         fd_buffer.polynomial.resize(buffer_records_1, vector<double>(3));
 
@@ -87,11 +100,22 @@ int SSC::merge_buffers()
                 buffer_2.samples.push_back(signal_2.samples[ signal_2.samples.size() - (2*buffer_length) + k ]);
                 buffer_2.bitsign.push_back(signal_2.bitsign[ signal_2.bitsign.size() - (2*buffer_length) + k ]);
         }
+	
+	printf(" buffer samples created \n");
 
+	int tot_samples_buffer_records = 0;
 	//fd and sigma_1
         for (int k=0; k<buffer_records_1; k++)
         {
-                buffer_1.sigma[k] = signal_1.sigma[ signal_1.sigma.size() - buffer_records_1 + k ];
+		
+		buffer_1.sigma[k] = signal_1.sigma[ signal_1.sigma.size() - buffer_records_1 + k ];
+               	
+		// effective size of each record
+                buffer_1._framesize[k] = signal_1._framesize[ signal_1._framesize.size() - buffer_records_1 + k];
+		
+
+		// effective number of samples for all records
+                tot_samples_buffer_records += buffer_1._framesize[k];
 
 		fd_buffer.T0[k] = fd.T0[ fd.T0.size() - buffer_records_1 + k ];
                 for (int j=0; j<3; j++)
@@ -102,12 +126,24 @@ int SSC::merge_buffers()
 
 
         }
+
+	buffer_1.buffer_offset = tot_samples_buffer_records - buffer_length;
+
+	tot_samples_buffer_records = 0;
 	//sigma_2
-	for (int k=0; k<buffer_records_1; k++)
+	for (int k=0; k<buffer_records_2; k++)
         {
-                buffer_2.sigma[k] = signal_2.sigma[ signal_2.sigma.size() - buffer_records_2 + k ];
+
+                // effective size of each record
+                buffer_2._framesize[k] = signal_2._framesize[ signal_2._framesize.size() - buffer_records_2 + k];
+
+                // effective number of samples for all records
+                tot_samples_buffer_records += buffer_2._framesize[k];
+		
+		buffer_2.sigma[k] = signal_2.sigma[ signal_2.sigma.size() - buffer_records_2 + k ];
 	}
 
-	
+	buffer_2.buffer_offset = tot_samples_buffer_records - 2*buffer_length;
+
 	return 0;
 }

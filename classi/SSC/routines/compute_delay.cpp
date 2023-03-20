@@ -5,33 +5,28 @@ int Subchunk::compute_delay()
 	//compute delay with FD polynomials
 	
 	double SymRate = signal_1->symbol_rate;
+	int record = 0;
+	int samp_count = signal_1->_framesize[record];
 
-        double bt;
-	if (ichunk == 0 && start == 0)
-	{
-		bt = 0;
-	}
-	else
-	{
-		bt = init->buffer_time;  //effective buffer time
-	}
+	// one per subchunk (convention)
+        AP_delay.resize(1);
 
-        int br = ceil(bt);              //number of entire records (seconds)  in a buffer
-
-        AP_delay.resize(end-start);
-
-	omp_set_num_threads(nthreads);
-        #pragma omp parallel for
-        for (int samp=start; samp<end; samp++)
-        {
                 //t relative to T0
                 //double(( double(br)-bt)) : because the buffer_time can be a fraction of second(s) but ....
                 //...fd->T0[0] is the time_zero of the record corresponding to the initiall buffer in signal_1
 
-                double t = double(samp)/SymRate + double(( double(br)-bt)) + fd->T0[0];
+                double t = double(start)/SymRate + double(signal_1->buffer_offset)/SymRate + fd->T0[0];
+		
+		while( start + signal_1->buffer_offset >= samp_count && record < signal_1->_framesize.size() - 1) 
+		{
+			record++;
+			samp_count += signal_1->_framesize[record];
+		}
 
-                //index of the record into the chunk
-                int now = floor(double(samp)/SymRate + (double(br)-bt));
+		int now = record;
+
+		//index of the record into the chunk
+                //int now = floor(t - fd->T0[0] );
 
                 //Flight Dynamics polynomial coefficients
                 double t0 = fd->T0[now];
@@ -39,10 +34,9 @@ int Subchunk::compute_delay()
                 double d1 = fd->polynomial[now][1];
                 double d2 = fd->polynomial[now][2];
 
-                //A priori delay vector
-		AP_delay[samp-start]  =(d0) + (d1*(t-t0)) + (d2*(t-t0)*(t-t0));
+                //A priori delay vecto
+		AP_delay[0]  =(d0) + (d1*(t-t0)) + (d2*(t-t0)*(t-t0));
 
-        }
 
 	
 	return 0;

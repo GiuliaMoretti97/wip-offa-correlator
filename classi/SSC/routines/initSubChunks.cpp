@@ -19,6 +19,10 @@ int SSC::initSubChunks()
 	
 	subchunk_organization(init.corr_time, SymRate, process_length, subchunk_length, num_subchunks);
 
+	printf("Subchunk Inizializaton: \n");
+	printf(" START = %d, STOP = %d \n", START, STOP);
+	printf(" process_length = %d , subchunk_length = %d, num_subchunks = %d \n", process_length, subchunk_length, num_subchunks);
+	
 	//-------------------------------------------------------------------------------------------------------------------------------------------------------
 	
 	//inizialize new subchunks list (evry time for each chunk) 	
