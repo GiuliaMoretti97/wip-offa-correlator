@@ -21,15 +21,12 @@ int evaluate_START(FD fd, double Fs, int bL, int &START)
 
 		double t = double(samp)/Fs + fd.T0[0];
 
-<<<<<<< HEAD
                 int now = floor(double(samp)/Fs);
 
 		if (now > 0)
 		printf(" samp = %d, now = %d \n", samp, now);
 		
-=======
-                int now = floor( double(samp)/Fs );
->>>>>>> branch_pc
+                //int now = floor( double(samp)/Fs );
 
 	
 		//Flight Dynamics polynomial coefficients
