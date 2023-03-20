@@ -19,12 +19,12 @@ int evaluate_START(FD fd, double Fs, int bL, int &START)
         for (int samp=0; samp<bL; samp++)
         {
 		
-		if (samp == bL -1 )
-			cout <<" zero ! " <<endl;
 
 		double t = double(samp)/Fs + fd.T0[0];
 
-                int now = floor(t);
+                int now = floor( double(samp)/Fs );
+
+		
 
 		//Flight Dynamics polynomial coefficients
                 double t0 = fd.T0[now];
