@@ -27,18 +27,6 @@ int FSC::getCombinedSignal(DataFlow * data_flow_c)
 
 	int processed_records = ceil(double(process_length)/Fs);
 	
-	//buffer offset
-	double bt = 0;
-	if (ichunk == 0 && subchunk[0].start == 0)
-	{
-		bt = 0;
-	}
-	else
-	{
-		bt = init.buffer_time;   //effective buffer time
-	}
-        int br = ceil(bt);              //number of entire records (seconds)  in a buffer
-
 
 	//-----------------------------------------------------------------------------------------------------
 	
@@ -50,10 +38,12 @@ int FSC::getCombinedSignal(DataFlow * data_flow_c)
 	for (int rec_iter=0; rec_iter<processed_records; rec_iter++)
 	{
 		//from signal_1.T0=0 to record
-		double delta_t = double(fd.T0[0]) + double(( double(br)-bt)) + double(START)/Fs + double(rec_iter);
-		int delta_s = floor(delta_t);
-               double delta_p = (double) delta_t*pow(10,12) - floor(delta_t)*pow(10,12);	
-
+		double delta_t = double(fd.T0[0]) + double(signal_1.buffer_offset)/Fs + double(START)/Fs + double(rec_iter);
+		
+		int delta_s;
+		double delta_p;
+		get_times(delta_t, delta_s, delta_p);
+		
 		aux_time_tag = time0;
 		aux_time_tag.sum(delta_s, delta_p);
 

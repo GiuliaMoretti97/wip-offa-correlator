@@ -299,10 +299,10 @@ int main()
 			myOutFSC.SNR_C.push_back(monitoring[sub_iter].SNR_c);
 			
 			//monitor timetag file
-			monitor_timetag <<sub_iter <<"          " <<monitoring[sub_iter].timetag_year <<"          " <<monitoring[sub_iter].timetag_doy <<"            " <<monitoring[sub_iter].timetag_sod <<"          " <<monitoring[sub_iter].timetag_pico <<endl;
+			//monitor_timetag <<sub_iter <<"          " <<monitoring[sub_iter].timetag_year <<"          " <<monitoring[sub_iter].timetag_doy <<"            " <<monitoring[sub_iter].timetag_sod <<"          " <<monitoring[sub_iter].timetag_pico <<endl;
 			
 			//monitor file
-			monitor_file<<sub_iter <<"          " << monitoring[sub_iter].maxcorr <<"          " << monitoring[sub_iter].res_phase <<"          " <<monitoring[sub_iter].res_delay <<"          " <<monitoring[sub_iter].SNR_1 <<"          " <<monitoring[sub_iter].SNR_2 <<"          " <<monitoring[sub_iter].SNR_c <<"\n";
+			//monitor_file<<sub_iter <<"          " << monitoring[sub_iter].maxcorr <<"          " << monitoring[sub_iter].res_phase <<"          " <<monitoring[sub_iter].res_delay <<"          " <<monitoring[sub_iter].SNR_1 <<"          " <<monitoring[sub_iter].SNR_2 <<"          " <<monitoring[sub_iter].SNR_c <<"\n";
 
 		}
 		

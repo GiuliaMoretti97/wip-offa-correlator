@@ -36,23 +36,44 @@ int SSC::merge_buffers()
         fd.polynomial.insert(fd.polynomial.begin(), fd_buffer.polynomial.begin(), fd_buffer.polynomial.end());
 	
 
-
-
 	// ---------- update buffer for next operation -----------------------------------------------------------
 	
        	int buffer_length = int(init.buffer_time*signal_1.symbol_rate);   	//sample per buffer
-        int buffer_records = ceil(init.buffer_time);                    //entire records in a buffer
+        
+	//int buffer_records = ceil(init.buffer_time);                    	//entire records in a buffer
+	int buffer_records_1 = 0;
+	int buffer_records_2 = 0;
 	
+	// count number of records in buffer_1
+	int k = 0;
+	int R = buffer_length;
+	while (R > 0)
+	{
+		R = R - signal_1._framesize[signal_1._framesize.size() - 1 - k];
+		k ++;
+		buffer_records_1 ++;
+	}
+	// count number of records in buffer_2
+	k = 0;
+	R = 2*buffer_length;
+	while (R > 0)
+	{
+		R = R - signal_2._framesize[signal_2._framesize.size() - 1 - k];
+		k ++;
+		buffer_records_2 ++;
+	}
+	
+	printf(" buffer_records_1 = %d, buffer_records_2 = %d \n", buffer_records_1, buffer_records_2);
 
 	buffer_1.samples = {};
 	buffer_2.samples = {};
 	buffer_1.bitsign = {};
 	buffer_2.bitsign = {};
 
-	buffer_1.sigma.resize(buffer_records);
-	buffer_2.sigma.resize(buffer_records);
-	fd_buffer.T0.resize(buffer_records);
-        fd_buffer.polynomial.resize(buffer_records, vector<double>(3));
+	buffer_1.sigma.resize(buffer_records_1);
+	buffer_2.sigma.resize(buffer_records_2);
+	fd_buffer.T0.resize(buffer_records_1);
+        fd_buffer.polynomial.resize(buffer_records_1, vector<double>(3));
 
 	//samples
         for (int k=0; k<buffer_length; k++)
@@ -67,24 +88,25 @@ int SSC::merge_buffers()
                 buffer_2.bitsign.push_back(signal_2.bitsign[ signal_2.bitsign.size() - (2*buffer_length) + k ]);
         }
 
-	//fd
-        for (int k=0; k<buffer_records; k++)
+	//fd and sigma_1
+        for (int k=0; k<buffer_records_1; k++)
         {
-                buffer_1.sigma[k] = signal_1.sigma[ signal_1.sigma.size() - buffer_records + k ];
-                buffer_2.sigma[k] = signal_2.sigma[ signal_2.sigma.size() - buffer_records + k ];
+                buffer_1.sigma[k] = signal_1.sigma[ signal_1.sigma.size() - buffer_records_1 + k ];
 
-		fd_buffer.T0[k] = fd.T0[ fd.T0.size() - buffer_records + k ];
+		fd_buffer.T0[k] = fd.T0[ fd.T0.size() - buffer_records_1 + k ];
                 for (int j=0; j<3; j++)
                 {
-                        fd_buffer.polynomial[k][j] = fd.polynomial[ fd.T0.size() - buffer_records + k ][j];
+                        fd_buffer.polynomial[k][j] = fd.polynomial[ fd.T0.size() - buffer_records_1 + k ][j];
 
                 }
 
 
         }
-
-
-
+	//sigma_2
+	for (int k=0; k<buffer_records_1; k++)
+        {
+                buffer_2.sigma[k] = signal_2.sigma[ signal_2.sigma.size() - buffer_records_2 + k ];
+	}
 
 	
 	return 0;

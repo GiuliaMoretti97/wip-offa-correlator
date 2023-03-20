@@ -12,30 +12,11 @@ int Subchunk::fringeRotation()
 	//OpenMP use
 	omp_set_num_threads(nthreads);
 		
-	int buffer_offset; 
-	if (ichunk == 0)
-	{
-		buffer_offset = 0;
-	}
-	else
-	{
-		buffer_offset = int(init->buffer_time*Fs);
-	}
-	
-	//check buffer offset
-	double bt;
-	if (ichunk == 0 && start == 0)
-	{	
-		bt = 0;
-	}
-	else
-	{
-		bt = init->buffer_time; //effective buffer time
-	}
+	int record_1 = 0;
+	int record_2 = 0;
+	int samp_count_1 = signal_1->_recordsize[record_1];
+	int samp_count_2 = signal_2->_recordsize[record_2];
 
-	int br_1 = ceil(bt);	//entire records in a buffer in chunk_1
-	int br_2 = ceil(2*bt);	//entire records in a buffer in chunk_2
-	
 	//t0 of the first record in the chunk
 	double t01 = signal_1->phaseLO_T0[0];
 	double t02 = signal_2->phaseLO_T0[0];
@@ -44,11 +25,40 @@ int Subchunk::fringeRotation()
 	for (int samp=start; samp<end; samp++)
 	{
 			
-		double t1 = double(samp)/Fs + ( double(br_1)-bt) + t01;	//time wrt chunk0 
-		int now_1 = floor((double)(t1 - t01));			//index of the record into the chunk_1
-		double t2 = t1 + AP_delay[samp-start];			// t+tau
-		int now_2 = floor((double)(t2 - t02));			//index of the record into the chunk_2
+			
+		double t1 = double(samp)/Fs + double(signal_1->buffer_offset)/Fs + t01;		//time wrt chunk0 
+		double t2 = t1 + AP_delay[samp-start];						// t+tau
 		
+
+		while ( ceil((t1-t01)*Fs) >= samp_count_1 && record_1 < signal_1->_recordsize.size()-1)
+                {
+                        record_1 ++;
+                        samp_count_1 += signal_1->_recordsize[record_1];
+                }
+		
+
+		while ( ceil((t2-t02)*Fs) >= samp_count_2 && record_2 < signal_2->_recordsize.size()-1)
+                {
+                        record_2 ++;
+                        samp_count_2 += signal_2->_recordsize[record_2];
+                }
+
+                int now_1 = record_1;
+		int now_2 = record_2;
+		
+		
+		if (samp == end-1)
+		{
+			printf("primo -> %d \n", int(ceil((t1-t01)*Fs)));
+			printf("secondo -> %d \n", int(ceil((t2-t02)*Fs)));
+			printf("t1 = %.12f , t2 = %.12f \n", t1, t2);
+			printf("end = %d, now_1 = %d, now_2 = %d \n", samp, now_1, now_2);
+			printf("samp_count_1 = %d, samp_count_2 = %d \n", samp_count_1, samp_count_2);
+			printf(" delay = %f \n", AP_delay[samp-start]);
+		}
+		
+
+			
 		// phaseLO polynomial coefficients of signal_1
 		double RFtoCH_1 = signal_1->phaseLO_polynomial[now_1][0];
 		double f0_1 = signal_1->phaseLO_polynomial[now_1][1];

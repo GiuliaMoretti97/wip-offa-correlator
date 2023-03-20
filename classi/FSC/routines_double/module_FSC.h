@@ -57,6 +57,8 @@ class Signal
 	double subcarrier_frequency;
 	double symbol_rate;
 	double SN0;
+	vector<int> _recordsize;				// not in the diagramm
+	int buffer_offset = 0;					// not in the diagramm 
 	
 	//input-output
 	double SNR;
@@ -65,7 +67,6 @@ class Signal
 	vector< complex<float> > samples_rotated;
 	vector< complex<float> > fft_filtered;
 	vector< complex<float> > samples_stopped;
-	//vector<double> Phi;
 	
 	//methods
 	int autocorrelate(int start, int end, double &ac);

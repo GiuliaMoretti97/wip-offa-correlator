@@ -32,18 +32,6 @@ int FSC::getMonitor(MonitorObject * monitoring)
 
 	subchunk_organization(init.corr_time, Fs, process_length, subchunk_length, num_subchunks);	
 	
-	//buffer offset
-	double bt;
-	if (ichunk == 0 && subchunk[0].start == 0)
-	{
-		bt = 0;
-	}
-	else
-	{
-		bt = init.buffer_time;  //effective buffer time
-        
-	}
-	int br = ceil(bt);             //number of entire records (seconds)  in a buffer
 	
 	//-------------------------------------------------------------------------------------------------------
 	//cycle on subchunks ------------------------------------------------------------------------------
@@ -53,7 +41,7 @@ int FSC::getMonitor(MonitorObject * monitoring)
 	{
 	
 		// delta_t with respect to signal_1.T0=0
-		double delta_t = double(fd.T0[0]) + double(( double(br)-bt)) + double(START)/Fs + (double(sub_iter)*double(subchunk_length)/Fs); //s	
+		double delta_t = double(fd.T0[0]) + double(signal_1.buffer_offset)/Fs + double(START)/Fs + (double(sub_iter)*double(subchunk_length)/Fs); //s	
 		int delta_s = floor(delta_t);
                	double delta_p = (double) delta_t*pow(10,12) - double(floor(delta_t)*pow(10,12));
 			
