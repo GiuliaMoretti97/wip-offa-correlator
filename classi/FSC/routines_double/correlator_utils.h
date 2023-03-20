@@ -71,7 +71,7 @@ int fft(vector< complex<float> > v, int N, vector< complex<float> > &v_out);
 
 // ---------- auxiliary functions
 
-int evaluate_START(FD fd, double Fs, int bL, int &START);
+int evaluate_START(FD fd, Signal sig, int bL);
 
 int subchunk_organization(double corr_time, double f, int process_length, int &subchunk_length, int &num_subchunks);
 

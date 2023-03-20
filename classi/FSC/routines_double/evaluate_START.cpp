@@ -3,9 +3,15 @@
 // called only for ichunk=0
 // it evaluates if it is necessary to cut an initial buffer or not
 
-int evaluate_START(FD fd, double Fs, int bL, int &START)
+int evaluate_START(FD fd, Signal sig, int bL)
 {
+	int START;
 	
+	double Fs = sig.Fsampling;
+	int record = 0;
+	int samp_count = sig._recordsize[record];
+
+
 	START = 0;	//assume to have a positive delay
 	
 
@@ -19,16 +25,16 @@ int evaluate_START(FD fd, double Fs, int bL, int &START)
         {
 		
 
-		double t = double(samp)/Fs + fd.T0[0];
+		double t = double(samp)/Fs + double(sig.buffer_offset)/Fs + fd.T0[0];
 
-                int now = floor(double(samp)/Fs);
+		while (samp + sig.buffer_offset >= samp_count && record < sig._recordsize.size() - 1 )
+		{
+			record ++;
+			samp_count += sig._recordsize[record];
+		}
+			
+		int now = record;
 
-		if (now > 0)
-		printf(" samp = %d, now = %d \n", samp, now);
-		
-                //int now = floor( double(samp)/Fs );
-
-	
 		//Flight Dynamics polynomial coefficients
                 double t0 = fd.T0[now];
                 double d0 = fd.polynomial[now][0];
@@ -45,5 +51,5 @@ int evaluate_START(FD fd, double Fs, int bL, int &START)
 			
 	}
 
-	return 0;
+	return START;
 }

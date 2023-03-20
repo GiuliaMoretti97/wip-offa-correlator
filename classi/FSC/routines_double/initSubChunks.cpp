@@ -3,27 +3,13 @@
 //Method of FSC class
 //Inizialize a list of objects 'SubChunk'
 
-int FSC::initSubChunks()
+int FSC::initSubChunks(int START, int STOP)
 {	
 			
 	
 	double Fs = signal_1.Fsampling;
-        int SL = signal_1.samples.size();
-        int bL = int(init.buffer_time*Fs);
-
-        int START;
-	int STOP;
         int  subchunk_length, num_subchunks;
 
-	if (ichunk == 0)
-	{
-		evaluate_START(fd, Fs, bL, START);
-	}
-	else
-	{	
-		START = 0;
-	}	
-        STOP = SL - bL;
         int process_length = STOP - START;
 
 	subchunk_organization(init.corr_time, Fs, process_length, subchunk_length, num_subchunks);

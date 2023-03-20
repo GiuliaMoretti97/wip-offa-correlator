@@ -9,25 +9,15 @@
 // MonitorObject * monitoring	pointer to a list of monitor obj / one for each subchunk		
 //
 
-int FSC::getMonitor(MonitorObject * monitoring)
+int FSC::getMonitor(int START, int STOP, MonitorObject * monitoring)
 {
 	
 	double Fs = signal_1.Fsampling;
         int SL = signal_1.samples.size();
         int bL = int(init.buffer_time*Fs);
 
-        int START, STOP;
         int  subchunk_length, num_subchunks;
 
-	if (ichunk == 0)
-	{
-        	evaluate_START(fd, Fs, bL, START);
-	}
-	else
-	{
-		START = 0;
-	}
-        STOP = SL - bL;
         int process_length = STOP - START;
 
 	subchunk_organization(init.corr_time, Fs, process_length, subchunk_length, num_subchunks);	

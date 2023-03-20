@@ -269,7 +269,14 @@ int main()
         	int START, STOP;
         	int  subchunk_length, num_subchunks;
 
-        	evaluate_START(myFSC.fd, Fs, bL, START);
+        	if (myFSC.ichunk == 0)
+		{
+			START = evaluate_START(myFSC.fd, myFSC.signal_1, bL);
+		}
+		else
+		{	
+			START = 0;
+		}
         	STOP = SL - bL;
         	int process_length = STOP - START;
 

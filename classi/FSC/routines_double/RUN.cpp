@@ -46,7 +46,15 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
         int START, STOP;
         int  subchunk_length, num_subchunks;
 
-        evaluate_START(fd, Fs, bL, START);
+        if (ichunk == 0)
+	{
+		START = evaluate_START(fd, signal_1, bL);
+	}
+	else
+	{
+		START = 0;
+	}
+
         STOP = SL - bL;
         int process_length = STOP - START;
 
@@ -59,7 +67,7 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 	//-------------------------------------------------------------------------------------------------------------------------
 	
 	//initSubchunks 
-	initSubChunks();
+	initSubChunks(START, STOP);
 	printf("--- init Sub Chunks done ---\n");
 	printf("list of %d subchunks of %d length inizialized into FSC class\n", num_subchunks, subchunk_length);
 	
@@ -71,20 +79,20 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 	signal_c.samples.resize(signal_1.samples.size());		//dove non processa mette zeri
 		
 	//processSubChunks
-	processSubChunks();
+	processSubChunks(START, STOP);
 	//processSubChunks_alternative();
 	printf("--- process sub chunks done ---\n");
  
 	//getMonitor
         MonitorObject * tm = new MonitorObject[num_subchunks];
-       	getMonitor(tm);
+       	getMonitor(START, STOP, tm);
         monitoring = tm;
 	printf("--- get Monitor done ---\n");
 
 
 	//getCombinedSignal
 	DataFlow * dfc = new DataFlow;
-	getCombinedSignal(dfc);
+	getCombinedSignal(START, STOP, dfc);
 	data_flow_c = *dfc;
 	printf("--- get Combined signal done ---\n");
 

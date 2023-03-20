@@ -3,21 +3,16 @@
 // Method of FSC class
 // Process the list of SubChunks obj(:) 
 
-int FSC::processSubChunks()
+int FSC::processSubChunks(int START, int STOP)
 {
 	// ---- initial usefull variables ----------------------------------------------------------------------
 	
        	printf(" DENTRO PROCESS SUBCHUNK \n");
 
         double Fs = signal_1.Fsampling;
-        int SL = signal_1.samples.size();
-	int bL = int(init.buffer_time*Fs);
 
-        int START, STOP;
         int  subchunk_length, num_subchunks;
 
-	evaluate_START(fd, Fs, bL, START);
-	STOP = SL - bL;
 	int process_length = STOP - START;
 
 	subchunk_organization(init.corr_time, Fs, process_length, subchunk_length, num_subchunks);
