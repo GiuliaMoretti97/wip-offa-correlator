@@ -37,7 +37,7 @@ int SSC::getCombinedSignal(int START, int STOP, DataFlow * data_flow_c)
 
 		aux_time_tag = time0;
 		aux_time_tag.sum(delta_s, delta_p);
-
+		
 		record_c[rec_iter].header.timetag0_year = aux_time_tag.year;
 		record_c[rec_iter].header.timetag0_doy = aux_time_tag.doy;
 		record_c[rec_iter].header.timetag0_sod = aux_time_tag.sod;
@@ -58,6 +58,11 @@ int SSC::getCombinedSignal(int START, int STOP, DataFlow * data_flow_c)
 
 		record_c[rec_iter].header.nsamples = record_c[rec_iter].data.samplesI.size();
 
+		for (int j=0; j<3; j++)
+		{
+			record_c[rec_iter].header.demod_lock_status[j] = signal_c.dem_lock_status[rec_iter][j];
+		}
+
 		printf("RECORD COMBINED NUM SAMPLES ===== %d \n", record_c[rec_iter].header.nsamples);
 
 	}	
@@ -68,7 +73,7 @@ int SSC::getCombinedSignal(int START, int STOP, DataFlow * data_flow_c)
 	data_flow_c->chunk_header.nrecords = processed_records;
 	data_flow_c->chunk_header.is_symbolstream = true;
 	data_flow_c->chunk_header.istat = {};
-	data_flow_c->chunk_header.sample_size = {};
+	data_flow_c->chunk_header.sample_size = init.sample_size_out;
 	data_flow_c->chunk_header.sample_rate = int(SymRate);
 	data_flow_c->chunk_header.carrier_offset = {};
 	data_flow_c->chunk_header.carrier_rate = {};

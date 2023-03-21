@@ -23,10 +23,6 @@ int Subchunk::signalsAlignment()
 		bo = int(init->buffer_time*SymRate);
 	}
 	
-	int record_1 = 0;
-	int record_2 = 0;
-	int samp_count_1 = signal_1->_framesize[record_1];
-        int samp_count_2 = signal_2->_framesize[record_2];
 	signal_c->dem_lock_status.resize( signal_1->_framesize.size(), vector<short int>(3));
 
 	for (int ind=start; ind<end; ind++)
@@ -34,21 +30,13 @@ int Subchunk::signalsAlignment()
 		int ind_delay = ind + int(AP_delay[0]*SymRate) + int(set->tau_pre*SymRate) + bo;
 
 		signal_2->samples_aligned[ind] = signal_2->samples[ind_delay];	
-
-		while ( (ind+signal_1->buffer_offset) >= samp_count_1 && record_1 < signal_1->_framesize.size() -1 )
-		{
-			record_1++;
-			samp_count_1 += signal_1->_framesize[record_1];
-		}
 		
-
-		while ( (ind_delay+signal_2->buffer_offset) >= samp_count_2 && record_2 < signal_2->_framesize.size() -1 )
-		{
-			record_2++;
-			samp_count_2 += signal_2->_framesize[record_1];
-		}
-	
-		
+		int ind1 = ind + signal_1->buffer_offsert;
+		int ind2 = ind_delay + signal_2->buffer_offset;
+		int record_1, record_2;
+		record_1 = get_record(ind1, signal_1->_framesize);
+		record_2 = get_record(ind2, signal_2->_framesize);
+			
 		for (int j=0; j<3; j++)
 		{
 			signal_c->dem_lock_status[record_1][j] = (signal_1->dem_lock_status[record_1][j])*(signal_2->dem_lock_status[record_2][j]);

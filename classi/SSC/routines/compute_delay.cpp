@@ -5,8 +5,6 @@ int Subchunk::compute_delay()
 	//compute delay with FD polynomials
 	
 	double SymRate = signal_1->symbol_rate;
-	int record = 0;
-	int samp_count = signal_1->_framesize[record];
 
 	// one per subchunk (convention)
         AP_delay.resize(1);
@@ -16,14 +14,10 @@ int Subchunk::compute_delay()
                 //...fd->T0[0] is the time_zero of the record corresponding to the initiall buffer in signal_1
 
                 double t = double(start)/SymRate + double(signal_1->buffer_offset)/SymRate + fd->T0[0];
-		
-		while( start + signal_1->buffer_offset >= samp_count && record < signal_1->_framesize.size() - 1) 
-		{
-			record++;
-			samp_count += signal_1->_framesize[record];
-		}
+		int ind = start + signal_1->buffer_offset;
 
-		int now = record;
+		int now;
+		now = get_record(ind, signal_1->_framesize);
 
 		//index of the record into the chunk
                 //int now = floor(t - fd->T0[0] );

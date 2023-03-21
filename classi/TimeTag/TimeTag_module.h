@@ -39,6 +39,8 @@ class TimeTag
 
 int sign_tt(float x);
 
+int get_record(int ind, vector<int> record_size);
+
 bool is_leap_year(int year, int &length);
 
 int diff_TimeTag(TimeTag A, TimeTag B, int &delta_seconds, double &delta_picoseconds, int y0 = 0);

@@ -25,13 +25,21 @@ int SSC::getMonitor(int START, int STOP, MonitorObject * monitoring)
 	//-------------------------------------------------------------------------------------------------------
 	//cycle on subchunks ------------------------------------------------------------------------------
 	
+	
+	printf(" MONITORING \n");
 	TimeTag aux_time_tag;
 	for (int sub_iter=0; sub_iter<num_subchunks; sub_iter++)
 	{
 	
 		// delta_t with respect to signal_1.T0=0
 		double delta_t = double(fd.T0[0]) + double(signal_1.buffer_offset)/SymRate + double(START)/SymRate + (double(sub_iter)*double(subchunk_length)/SymRate); //s	
+		int ind = subchunk[sub_iter].start + signal_1.buffer_offset;
 		
+		int record;
+		record = get_record(ind, signal_1._framesize);
+		
+		//printf(" sub_iter = %d, ind = %d, record = %d \n", sub_iter, ind, record);
+
 		int delta_s;
                	double delta_p;
 		get_times(delta_t, delta_s, delta_p);
@@ -78,6 +86,12 @@ int SSC::getMonitor(int START, int STOP, MonitorObject * monitoring)
 			monitoring[sub_iter].EsN0_1 = NULL;
 			monitoring[sub_iter].EsN0_2 = NULL;
 			monitoring[sub_iter].EsN0_c = NULL;
+		}
+
+		//save demodulator lock status
+		if (subchunk[sub_iter].save_monitor[6])
+		{
+
 		}
 
 		
