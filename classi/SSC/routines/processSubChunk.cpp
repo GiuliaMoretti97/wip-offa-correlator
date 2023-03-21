@@ -40,6 +40,7 @@ int SSC::processSubChunks(int START, int STOP)
 			for (int ind=subchunk[sub_iter].start; ind<subchunk[sub_iter].end; ind++)
 			{
 				signal_2.bitsign[ind] = - signal_2.bitsign[ind];
+				signal_2.samples[ind] = - signal_2.samples[ind];
 			}
 		}
 		

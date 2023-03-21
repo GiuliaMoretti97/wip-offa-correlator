@@ -1,6 +1,4 @@
-//#include "module_FSC.h"
 #include "correlator_utils.h"
-//const complex<double> img(0,1);
 
 //Method of Subchunk class
 //

@@ -8,13 +8,9 @@ int evaluate_START(FD fd, BitStream sig, int bL)
 	int START;
 	
 	double Fs = sig.symbol_rate;
-	int record = 0;
-	int samp_count = sig._framesize[record];
-
 
 	START = 0;	//assume to have a positive delay
 	
-
 	vector<double> dt;
 	dt.resize(bL);
 
@@ -26,14 +22,9 @@ int evaluate_START(FD fd, BitStream sig, int bL)
 		
 
 		double t = double(samp)/Fs + double(sig.buffer_offset)/Fs + fd.T0[0];
-
-		while (samp + sig.buffer_offset >= samp_count && record < sig._framesize.size() - 1 )
-		{
-			record ++;
-			samp_count += sig._framesize[record];
-		}
-			
-		int now = record;
+		int ind = samp + sig.buffer_offset;
+		int now;
+		now = get_record(ind, sig._framesize);
 
 		//Flight Dynamics polynomial coefficients
                 double t0 = fd.T0[now];

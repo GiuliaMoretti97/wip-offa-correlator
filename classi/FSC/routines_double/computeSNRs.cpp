@@ -22,26 +22,24 @@ int Subchunk::computeSNRs()
 
 	//SNR_1
 	SNR_1 = SN0_1/Fs;
-	N1 = ac_1/(1+SNR_1);
-	P1 = ac_1- N1;
-	amp1 = sqrt(P1);
-        
-	//SNR_1 *****        
-	//P1 = ac_1- N1;
-        //amp1=sqrt(P1);
-        //SNR_1=P1/N1;
-               
+         
        	//SNR_2	
 	double aux=SNR_1/(1+SNR_1);
         SNR_2 = (pow(maxcorr,2))/(aux-(pow(maxcorr,2)));
-        N2=ac_2/(1+SNR_2);
-        P2=SNR_2*N2;
-        amp2=sqrt(P2);
-               
+              
+	// assume to have an estimate of snr_1 and snr_2 from the gird
+	N1 = ac_1/(1 + SNR_1);
+	N2 = ac_2/(1 + SNR_2);
+	P1 = SNR_1*N1;
+	P2 = SNR_2*N2;
+	amp1 = sqrt(P1);
+	amp2 = sqrt(P2);
+
 	//SNR_comb
 	double Ncomb = (pow(w1,2))*N1 + (pow(w2,2))*N2;
         Pcomb = ac_c - Ncomb;
         SNR_c = Pcomb/Ncomb;
+	
 	
 	/*		
 	printf("\n *********** info computeSNRs ********** \n");

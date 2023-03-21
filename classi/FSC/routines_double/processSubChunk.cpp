@@ -1,5 +1,5 @@
-//#include "module_FSC.h"
 #include "correlator_utils.h"
+
 // Method of FSC class
 // Process the list of SubChunks obj(:) 
 
@@ -25,7 +25,6 @@ int FSC::processSubChunks(int START, int STOP)
 	for (int sub_iter=0; sub_iter<num_subchunks; sub_iter++)
 	{	
 		
-		printf(" sub_iter = %d, start = %d end = %d \n", sub_iter, subchunk[sub_iter].start, subchunk[sub_iter].end);
 		
 		// time alignment
 		subchunk[sub_iter].signalsAlignment();
