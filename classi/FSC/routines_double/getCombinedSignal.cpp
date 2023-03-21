@@ -57,6 +57,7 @@ int FSC::getCombinedSignal(int START, int STOP, DataFlow * data_flow_c)
 		}
 
 		record_c[rec_iter].header.nsamples = record_c[rec_iter].data.samplesF.size()/2;
+		
 
 		printf("RECORD COMBINED NUM SAMPLES ===== %d \n", record_c[rec_iter].header.nsamples);
 

@@ -55,7 +55,7 @@ class MonitorObject
 	double EsN0_1;
 	double EsN0_2;
 	double EsN0_c;
-	short int dem_lock_status;
+	short int dem_lock_status[3];
 	int decoded_frames;
 	vector<double> int_doppler;
 		

@@ -31,7 +31,7 @@ int Subchunk::signalsAlignment()
 
 		signal_2->samples_aligned[ind] = signal_2->samples[ind_delay];	
 		
-		int ind1 = ind + signal_1->buffer_offsert;
+		int ind1 = ind + signal_1->buffer_offset;
 		int ind2 = ind_delay + signal_2->buffer_offset;
 		int record_1, record_2;
 		record_1 = get_record(ind1, signal_1->_framesize);

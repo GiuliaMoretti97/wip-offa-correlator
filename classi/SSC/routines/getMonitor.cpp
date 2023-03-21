@@ -91,7 +91,10 @@ int SSC::getMonitor(int START, int STOP, MonitorObject * monitoring)
 		//save demodulator lock status
 		if (subchunk[sub_iter].save_monitor[6])
 		{
-
+			for (int j=0; j<3; j++)
+			{
+				monitoring[sub_iter].dem_lock_status[j] = signal_c.dem_lock_status[record][j];
+			}
 		}
 
 		
