@@ -8,9 +8,6 @@ int evaluate_START(FD fd, Signal sig, int bL)
 	int START;
 	
 	double Fs = sig.Fsampling;
-	int record = 0;
-	int samp_count = sig._recordsize[record];
-
 
 	START = 0;	//assume to have a positive delay
 	
@@ -26,14 +23,9 @@ int evaluate_START(FD fd, Signal sig, int bL)
 		
 
 		double t = double(samp)/Fs + double(sig.buffer_offset)/Fs + fd.T0[0];
-
-		while (samp + sig.buffer_offset >= samp_count && record < sig._recordsize.size() - 1 )
-		{
-			record ++;
-			samp_count += sig._recordsize[record];
-		}
-			
-		int now = record;
+		int ind = samp + sig.buffer_offset;
+		int now = get_record(ind, sig._recordsize);
+		
 
 		//Flight Dynamics polynomial coefficients
                 double t0 = fd.T0[now];

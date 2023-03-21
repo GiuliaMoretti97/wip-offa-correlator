@@ -9,8 +9,6 @@ int Subchunk::compute_delay()
 {	
 		
 	double Fs = signal_1->Fsampling;
-	int record = 0;
-	int samp_count = signal_1->_recordsize[record];
 
 	AP_delay.resize(end-start);
 	
@@ -24,16 +22,9 @@ int Subchunk::compute_delay()
 		//...fd->T0[0] is the time_zero of the record corresponding to the initial buffer in signal_1
 		
 		double t = double(samp)/Fs + double(signal_1->buffer_offset)/Fs + fd->T0[0];
-		
-			
-		while (samp + signal_1->buffer_offset >= samp_count && record < signal_1->_recordsize.size() - 1)
-		{
-			record ++;
-			samp_count += signal_1->_recordsize[record];
-		}
-		
-		int now = record;
-		
+		int ind = samp + signal_1->buffer_offset;
+		int now;
+		now = get_record(ind, signal_1->_recordsize);
 
 		//index of the record into the chunk
 		//int now = floor(double(samp)/Fs + (double(br)-bt));

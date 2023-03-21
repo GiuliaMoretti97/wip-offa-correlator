@@ -12,10 +12,6 @@ int Subchunk::fringeRotation()
 	//OpenMP use
 	omp_set_num_threads(nthreads);
 		
-	int record_1 = 0;
-	int record_2 = 0;
-	int samp_count_1 = signal_1->_recordsize[record_1];
-	int samp_count_2 = signal_2->_recordsize[record_2];
 
 	//t0 of the first record in the chunk
 	double t01 = signal_1->phaseLO_T0[0];
@@ -29,24 +25,12 @@ int Subchunk::fringeRotation()
 		double t1 = double(samp)/Fs + double(signal_1->buffer_offset)/Fs + t01;		//time wrt chunk0 
 		double t2 = t1 + AP_delay[samp-start];						// t+tau
 		
+		int ind1 = samp + signal_1->buffer_offset;
+		int ind2 = ceil((t2-t02)*Fs);
+		int now_1, now_2;
+		now_1 = get_record(ind1, signal_1->_recordsize);
+		now_2 = get_record(ind2, signal_2->_recordsize);
 
-		while ( ceil((t1-t01)*Fs) >= samp_count_1 && record_1 < signal_1->_recordsize.size()-1)
-                {
-                        record_1 ++;
-                        samp_count_1 += signal_1->_recordsize[record_1];
-                }
-		
-
-		while ( ceil((t2-t02)*Fs) >= samp_count_2 && record_2 < signal_2->_recordsize.size()-1)
-                {
-                        record_2 ++;
-                        samp_count_2 += signal_2->_recordsize[record_2];
-                }
-
-                int now_1 = record_1;
-		int now_2 = record_2;
-		
-			
 		// phaseLO polynomial coefficients of signal_1
 		double RFtoCH_1 = signal_1->phaseLO_polynomial[now_1][0];
 		double f0_1 = signal_1->phaseLO_polynomial[now_1][1];
@@ -68,11 +52,7 @@ int Subchunk::fringeRotation()
 		double phi_2 = (double)(RFtoCH_2*t2) + (double)(f0_2 + f1_2*(t2 - ft0_2) + f2_2*pow((t2 - ft0_2),2) + f3_2*pow((t2 - ft0_2),3));
 		
 		double delta_phi = 2.0*pi*(phi_2 - phi_1) + (set->phi_pre);
-		
-		//save phase (to delete)
-		//signal_1->Phi[samp] = phi_1;
-		//signal_2->Phi[samp] = phi_2;
-		
+			
 		//samples rotated 
 		signal_2->samples_rotated[samp] = signal_2->samples_interpolated[samp]*complex<float>(exp(img*delta_phi));
 
