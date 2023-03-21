@@ -79,7 +79,7 @@ class Subchunk
 	double w2;
 	int delay_res;
 	
-	double maxcorr; 		//non c'era nel diagramma
+	double maxcorr; 		//not in the diagramm
 	vector<double> AP_delay;
 	BitStream * signal_c;
 	double EsN0_1;

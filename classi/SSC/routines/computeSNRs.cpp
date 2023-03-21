@@ -16,5 +16,7 @@ int Subchunk::computeSNRs()
 	//printf(" Sigma into ComputeSNRs ...\n");
 	//printf(" sigma_1 = %f, sigma_2 = %f , sigma_c = %f \n", sigma1, sigma2, sigmaC);
 	
+
+	
 	return 0;
 }

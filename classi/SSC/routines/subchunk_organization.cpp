@@ -6,8 +6,6 @@
 // int process_length	STOP-START
 //
 //OUTPUT:
-// int START
-// int STOP
 // int subchunk_length
 // int num_subchunks
 

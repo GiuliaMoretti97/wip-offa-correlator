@@ -5,11 +5,11 @@
 //It assumes mean = 0
 //
 //INPUT:
-// vector<float>  &v			reference to the vector of signal samples
-// int start				starting index (from start...)
-// int end				final index (... to end)
+// 	ector<float>  &v			reference to the vector of signal samples
+// 	int start				starting index (from start...)
+// 	int end					final index (... to end)
 // OUTPUT:
-// double &sigma			computed standard deviation  
+// 	double &sigma				computed standard deviation  
 
 
 int standard_deviation( vector<float> &v, int start, int end, double &sigma)

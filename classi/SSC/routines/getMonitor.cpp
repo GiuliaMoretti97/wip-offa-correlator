@@ -3,10 +3,10 @@
 // Method of SSC class
 // 
 // INPUT
-// TimeTag &TimeTag0		reference to TimeTag class, time zero of the first record of the first chunk
-//
+// 	int START
+// 	int STOP
 // INPUT/OUTPUT
-// MonitorObject * monitoring	pointer to a list of monitor obj / one for each subchunk		
+// 	MonitorObject * monitoring	pointer to a list of monitor obj / one for each subchunk		
 //
 
 int SSC::getMonitor(int START, int STOP, MonitorObject * monitoring)

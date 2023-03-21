@@ -58,7 +58,6 @@ int SSC::processSubChunks(int START, int STOP)
 	}
 
 		
-		//subchunk[sub_iter].weightsUpdate();
 
 	
 		return 0;

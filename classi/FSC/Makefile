@@ -16,7 +16,7 @@ pesi_double:
 	g++ -Ofast -w -I./routines_double  -o prove_pesi_double prove_pesi_double.cpp ${SOURCES_routines_double} -fopenmp
 
 pesi_b:
-	g++ -Ofast -w -I./routines_double  -o pesi_bessel pesi_bessel.cpp ${SOURCES_routines_double} -fopenmp
+	g++ -Ofast -w -I./routines_double  -o pesi_bessel pesi_bessel.cpp ${SOURCES_routines_double} ${SOURCES_read} ${SOURCES_TimeTag} -fopenmp
 
 fsc:
 	g++ -Ofast -w -I./routines_double  -o main_fsc main_fsc.cpp ${SOURCES_routines_double} ${SOURCES_TimeTag} ${SOURCES_read} -fopenmp

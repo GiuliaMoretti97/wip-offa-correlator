@@ -19,30 +19,30 @@ int FSC::merge_buffers()
 	printf(" buffer 1 size = %d \n", buffer_1.samples.size());	
 	printf(" buffer 2 size = %d \n", buffer_2.samples.size());
 	
-		//samples
-		signal_1.samples.insert(signal_1.samples.begin(), buffer_1.samples.begin(), buffer_1.samples.end());
-		signal_2.samples.insert(signal_2.samples.begin(), buffer_2.samples.begin(), buffer_2.samples.end());
+	//samples
+	signal_1.samples.insert(signal_1.samples.begin(), buffer_1.samples.begin(), buffer_1.samples.end());
+	signal_2.samples.insert(signal_2.samples.begin(), buffer_2.samples.begin(), buffer_2.samples.end());
+
+	//Fsampling (keep the same) 
 	
-		//Fsampling (keep the same) 
-	
-		//T0 (the same)
+	//T0 (the same)
 	 
-		//phaseLO_polynomial 
-		signal_1.phaseLO_polynomial.insert(signal_1.phaseLO_polynomial.begin(), buffer_1.phaseLO_polynomial.begin(), buffer_1.phaseLO_polynomial.end());
-		signal_2.phaseLO_polynomial.insert(signal_2.phaseLO_polynomial.begin(), buffer_2.phaseLO_polynomial.begin(), buffer_2.phaseLO_polynomial.end());
+	//phaseLO_polynomial 
+	signal_1.phaseLO_polynomial.insert(signal_1.phaseLO_polynomial.begin(), buffer_1.phaseLO_polynomial.begin(), buffer_1.phaseLO_polynomial.end());
+	signal_2.phaseLO_polynomial.insert(signal_2.phaseLO_polynomial.begin(), buffer_2.phaseLO_polynomial.begin(), buffer_2.phaseLO_polynomial.end());
 
-		//phaseLO_T0 
-		signal_1.phaseLO_T0.insert(signal_1.phaseLO_T0.begin(), buffer_1.phaseLO_T0.begin(), buffer_1.phaseLO_T0.end());
-		signal_2.phaseLO_T0.insert(signal_2.phaseLO_T0.begin(), buffer_2.phaseLO_T0.begin(), buffer_2.phaseLO_T0.end());
+	//phaseLO_T0 
+	signal_1.phaseLO_T0.insert(signal_1.phaseLO_T0.begin(), buffer_1.phaseLO_T0.begin(), buffer_1.phaseLO_T0.end());
+	signal_2.phaseLO_T0.insert(signal_2.phaseLO_T0.begin(), buffer_2.phaseLO_T0.begin(), buffer_2.phaseLO_T0.end());
 
 
-		//recordsize 
-		signal_1._recordsize.insert(signal_1._recordsize.begin(), buffer_1._recordsize.begin(), buffer_1._recordsize.end());
-		signal_2._recordsize.insert(signal_2._recordsize.begin(), buffer_2._recordsize.begin(), buffer_2._recordsize.end());
+	//recordsize 
+	signal_1._recordsize.insert(signal_1._recordsize.begin(), buffer_1._recordsize.begin(), buffer_1._recordsize.end());
+	signal_2._recordsize.insert(signal_2._recordsize.begin(), buffer_2._recordsize.begin(), buffer_2._recordsize.end());
 
-		//fd 
-		fd.T0.insert(fd.T0.begin(), fd_buffer.T0.begin(), fd_buffer.T0.end());
-		fd.polynomial.insert(fd.polynomial.begin(), fd_buffer.polynomial.begin(), fd_buffer.polynomial.end());
+	//fd 
+	fd.T0.insert(fd.T0.begin(), fd_buffer.T0.begin(), fd_buffer.T0.end());
+	fd.polynomial.insert(fd.polynomial.begin(), fd_buffer.polynomial.begin(), fd_buffer.polynomial.end());
 
 	// buffer offset
 	signal_1.buffer_offset = buffer_1.buffer_offset;
@@ -103,9 +103,9 @@ int FSC::merge_buffers()
 	buffer_1.samples = {};
 	buffer_2.samples = {};
 	
-		
 	fd_buffer.T0.resize(buffer_records_1);
 	fd_buffer.polynomial.resize(buffer_records_1, vector<double>(3));
+	
 	buffer_1.phaseLO_T0.resize(buffer_records_1);
 	buffer_1.phaseLO_polynomial.resize(buffer_records_1, vector<double>(5));
 	buffer_2.phaseLO_T0.resize(buffer_records_2);

@@ -1,4 +1,5 @@
 #include "correlator_utils.h" 
+#include "../../ReadFilesFunc/read_utils.h"
 #include <math.h>
 
 int fs = 50000;      //Hz
@@ -39,10 +40,10 @@ int main()
 	//------------------------------------------------ reading input files -------------------------------------------------------------- 
 	
 	PATHS paths;
-	//ifstream input_path_file ("./input_path_filtered.txt");		//offa_1 Low snr	
+	ifstream input_path_file ("./input_path_filtered.txt");		//offa_1 Low snr	
 	//ifstream input_path_file ("./input_offa_2.txt");		//offa_2 Mid snr
 	//ifstream input_path_file ("./input_offa_3.txt");		//offa_3 High snr fc=0
-	ifstream input_path_file ("./input_offa_3a.txt");		//offa_3 High snr
+	//ifstream input_path_file ("./input_offa_3a.txt");		//offa_3 High snr
 	//ifstream input_path_file ("./input_offa_4.txt");		//offa_4 Low snr 2bit
 	
 	read_input_path(input_path_file, paths);
@@ -142,7 +143,7 @@ int main()
 	x.resize(10000*5);
 	for (int ind=0; ind<x.size(); ind++)
 	{
-		x[ind] = ind*0.0001;
+		x[ind] = ind*0.001;
 	}
 	
 	double rho_11;

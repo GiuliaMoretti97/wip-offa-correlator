@@ -166,9 +166,9 @@ int main()
 			//record_header_2.dynamics_polynomial[0] = d0[record_start+rec_iter]; //d0
 			//record_header_2.dynamics_polynomial[1] = d1[record_start+rec_iter]; //d1
 			//record_header_2.dynamics_polynomial[2] = d2[record_start+rec_iter]; //d2
-                        record_header_2.demod_lock_status[0] = 0; //carrier lock status
-                        record_header_2.demod_lock_status[1] = 0; //subcarrier lock status
-                        record_header_2.demod_lock_status[2] = 0; //timing lock status
+                        record_header_2.demod_lock_status[0] = 1; //carrier lock status
+                        record_header_2.demod_lock_status[1] = 1; //subcarrier lock status
+                        record_header_2.demod_lock_status[2] = 1; //timing lock status
                         record_header_2.carrier_level = {};
                         record_header_2.quantization_factor = {};
 			

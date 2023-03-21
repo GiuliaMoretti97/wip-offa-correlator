@@ -112,9 +112,6 @@ int FSC::processSubChunks(int START, int STOP)
 			subchunk[sub_iter+1].w2 = subchunk[sub_iter].w2;
 		}
 
-				
-
-
 	}
 
 	return 0;
