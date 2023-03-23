@@ -18,23 +18,41 @@ using namespace std;
 int main()
 {
 	//------------------------------------------------ reading input files --------------------------------------------------------------
-	
-	
-	ifstream sbin ("../TESTUNPACKER/stat1bin");
-	ifstream sascii ("../TESTUNPACKER/stat1ascii");
-	ofstream myfile ("./myfile");
+	int num;
+	int nsamples;
+	int nbits;
 
-	if (sbin.is_open())
-	{
-		printf("binary file open \n");
-	}
+	/*
+	// TESTUNPACKER2bit		
+	num = 8000000;	
+	nsamples = num;
+	nbits = 2;
+	ifstream sbin ("../TESTUNPACKER/TESTUNPACKER2bit/stat1bin");
+	ifstream sascii ("../TESTUNPACKER/TESTUNPACKER2bit/stat1ascii");
+	*/		
+
+	/*
+	// TESTUNPACKER4bit
+	num = 50000;	
+	nsamples = num;
+	nbits = 4;
+	ifstream sbin ("../TESTUNPACKER/TESTUNPACKER4bit/stat1bin");
+	ifstream sascii ("../TESTUNPACKER/TESTUNPACKER4bit/stat1ascii");
+	*/	
 	
+	// TESTUNPACKER8bit
+	num = 50000;	
+	nsamples = num;
+	nbits = 8;
+	ifstream sbin ("../TESTUNPACKER/TESTUNPACKER8bit/stat1bin");
+	ifstream sascii ("../TESTUNPACKER/TESTUNPACKER8bit/stat1ascii");
+
 	vector<unsigned int> samples;
 	read_32bit_packed(sbin, samples);
 	vector<double> i;
 	vector<double> q;
-	int num = 8000000;
 	read_signal(sascii, num, i, q);
+	
 	printf(" PRIMI CAMPIONI ASCII :\n");
 	for (int ind=0; ind<8; ind++)
 	{
@@ -46,12 +64,10 @@ int main()
 	cout<< "first element of samples as bitset = " << bitset<32>(samples[0]) <<endl;
 
 	// to be packed into 32bits word
-	int nsamples = 8000000;
-	int nbits = 2;
+	
 	int sym_per_word = 32/nbits;
 	bitset<32> word;
 	bitset<16> sym;
-	double Qf = 2;
 	int wi;
 	int si;
 	double val;
@@ -122,7 +138,9 @@ int main()
 		}
 	}
 
-
+	
+	// output
+	ofstream myfile ("./myfile");
 	for (int ind=0; ind<nsamples; ind++)
 	{
 		myfile << isample[ind] <<"	" <<qsample[ind] <<endl;

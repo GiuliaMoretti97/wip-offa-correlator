@@ -71,6 +71,9 @@ int fft(vector< complex<float> > v, int N, vector< complex<float> > &v_out);
 
 // ---------- auxiliary functions
 
+
+int cmplxData_unpacker(DataFlow input_data_flow, vector< complex<float> > &sig );
+
 int evaluate_START(FD fd, Signal sig, int bL);
 
 int subchunk_organization(double corr_time, double f, int process_length, int &subchunk_length, int &num_subchunks);
