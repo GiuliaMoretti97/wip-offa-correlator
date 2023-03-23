@@ -1,7 +1,7 @@
 #include "utils.h" 
 #include "module_FSC.h"
 
-int cmplxData_unpacker(DataFlow input_data_flow, vector< complex<float> > &sig )
+int cmplxData_unpacker(DataFlow &input_data_flow, vector< complex<float> > &sig )
 {
 	int records = input_data_flow.chunk_header.nrecords;
 	int nbits = input_data_flow.chunk_header.sample_size;
@@ -14,7 +14,7 @@ int cmplxData_unpacker(DataFlow input_data_flow, vector< complex<float> > &sig )
 	int si;
 	float val;
 	float sample;
-	vector<double> tot_samples;
+	vector<float> tot_samples;
 	int tot;
 
 	// unpack
