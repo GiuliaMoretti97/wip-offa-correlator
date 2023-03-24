@@ -42,18 +42,18 @@ int FSC::getCombinedSignal(int START, int STOP, DataFlow * data_flow_c)
 		record_c[rec_iter].header.timetag0_sod = aux_time_tag.sod;
 		record_c[rec_iter].header.timetag0_pico = aux_time_tag.pico;
 			
-		int start = rec_iter*Fs;
+		int start = START + rec_iter*Fs;
 		int end = start + Fs;
-		if (end > process_length)
+		if (end > STOP)
 		{
-			int end = process_length;
+			end = STOP;
 		}
 		
 		record_c[rec_iter].data.samplesF = {};
 		for (int samp=0; samp<(end-start); samp++)
 		{
-			record_c[rec_iter].data.samplesF.push_back(real(signal_c.samples[samp+start+START]));
-			record_c[rec_iter].data.samplesF.push_back(imag(signal_c.samples[samp+start+START]));
+			record_c[rec_iter].data.samplesF.push_back(real(signal_c.samples[samp+start]));
+			record_c[rec_iter].data.samplesF.push_back(imag(signal_c.samples[samp+start]));
 		}
 
 		record_c[rec_iter].header.nsamples = record_c[rec_iter].data.samplesF.size()/2;

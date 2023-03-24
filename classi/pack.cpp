@@ -15,10 +15,14 @@ using namespace std;
 #include <bitset> 
 #include "./ReadFilesFunc/read_utils.h"
 
+
 int main()
 {
 	//------------------------------------------------ reading input files --------------------------------------------------------------
 	
+	
+	
+			
 	int num;
 	int nsamples;
 	int nbits;
@@ -99,26 +103,27 @@ int main()
 	printf(" TOT num parole necessarie = %d \n", tot_words);
 	printf(" sym_per_word = %d \n ", sym_per_word);
 		
-	bitset<32> word;
-	bitset<16> sym;
-	int wi;
-	int si;
-	double val;
-	int sample;
 	vector<unsigned int> packed_samples;
 	packed_samples.resize(tot_words);
 
 	// pack
 	// ----------------------------------------------------------------------------------
+		
+	omp_set_num_threads(nbits);
+	
+	bitset<32> word;
+	bitset<16> sym;
+	
 	for (int ind=0; ind<2*nsamples; ind++)
 	{
 		
 		// word 
-		wi = ind/sym_per_word;
+		int wi = ind/sym_per_word;
 		
 		// bit into sym
-		si = ind%sym_per_word;
-
+		int si = ind%sym_per_word;
+		
+		int sample;
 		// sample to be converted into bitset
 		if ( iq[ind] >= 0)
 		{
@@ -149,6 +154,7 @@ int main()
 		packed_samples[wi] = static_cast<int>(word.to_ulong());
 	}
 	
+	#pragma omp parallel for
 	for (int ind=0; ind<packed_samples.size(); ind++)
 	{
 		if ( packed_samples[ind] != samples[ind])

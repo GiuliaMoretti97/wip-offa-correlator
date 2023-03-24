@@ -1,6 +1,17 @@
 #include "utils.h" 
 #include "module_FSC.h"
 
+// unpacker of RDEF data  
+// it takes data from DataFlow
+// it returns a vector of complex samples quantized 
+// it makes +0.5 for symmetry  
+
+//INPUT:
+//	DataFlow &input_data_flow
+//OUTPUT:
+//	vector< complex<float> > &sig
+
+
 int cmplxData_unpacker(DataFlow &input_data_flow, vector< complex<float> > &sig )
 {
 	int records = input_data_flow.chunk_header.nrecords;
@@ -53,7 +64,8 @@ int cmplxData_unpacker(DataFlow &input_data_flow, vector< complex<float> > &sig 
 			}
 				
 			// i&q samples
-			tot_samples.push_back( 2*sample + 1);
+			tot_samples.push_back(sample + 0.5);
+			//tot_samples.push_back(2*sample + 1);
 		
 		}
 
@@ -61,6 +73,7 @@ int cmplxData_unpacker(DataFlow &input_data_flow, vector< complex<float> > &sig 
 
 	}
 	
+	sig.resize(tot/2);	
 	for (int ind=0; ind<tot ; ind+=2)
 	{
 		sig[ind] = complex<float> ( tot_samples[ind], tot_samples[ind+1]);
