@@ -71,6 +71,9 @@ int fft(vector< complex<float> > v, int N, vector< complex<float> > &v_out);
 
 // ---------- auxiliary functions
 
+int cmplxData_packer(int nbits, vector< complex<int> > &sig, vector<int> &packed_data);
+
+int cmplxData_quantize(vector< complex<float> > &sig, complex<double> sigma, int nbits, vector< complex<int> >  &sig_quantized);
 
 int cmplxData_unpacker(DataFlow &input_data_flow, vector< complex<float> > &sig );
 

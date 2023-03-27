@@ -16,19 +16,8 @@ int FSC::getCombinedSignal(int START, int STOP, DataFlow * data_flow_c)
 	subchunk_organization(init.corr_time, Fs, process_length, subchunk_length, num_subchunks);
 
 	int processed_records = ceil(double(process_length)/Fs);
-
-	// ----- quantization  --------------------------------------------------------------------------------------
 	
-	int nbits = init.sample_size_out;
-	
-	complex<double> sigma_c;
-	standard_deviation(signal_c.samples, START, STOP, sigma_c);
 
-
-        // quantize data
-        vector< complex<int> >  quantized_combined;
-	cmplxData_quantize(signal_c.samples, sigma_c, nbits, quantized_combnined);
-	
 	//-----------------------------------------------------------------------------------------------------
 	
 	
@@ -52,36 +41,44 @@ int FSC::getCombinedSignal(int START, int STOP, DataFlow * data_flow_c)
 		record_c[rec_iter].header.timetag0_doy = aux_time_tag.doy;
 		record_c[rec_iter].header.timetag0_sod = aux_time_tag.sod;
 		record_c[rec_iter].header.timetag0_pico = aux_time_tag.pico;
-		
-		// record index into signal_c	
-		int rec_start = START + rec_iter*Fs;
-		int rec_end = min(rec_start + Fs, STOP);
-		record_c[rec_iter].header.nsamples = rec_end - rec_start;
-		
-		// select record from quantized signal
-		vector<int> record_signal;
-		for (int ind=rec_start; ind<rec_end; ind++)
+			
+		int start = START + rec_iter*Fs;
+		int end = start + Fs;
+		if (end > STOP)
 		{
-			record_signal.push_back(quantized_combined[ind]);
+			end = STOP;
 		}
 		
-		// pack record samples into 32bit words
-		cmplxData_packer(nbits, record_signal, record_c[rec_ind].data.samplesI)	
+		record_c[rec_iter].data.samplesF = {};
+		for (int samp=0; samp<(end-start); samp++)
+		{
+			record_c[rec_iter].data.samplesF.push_back(real(signal_c.samples[samp+start]));
+			record_c[rec_iter].data.samplesF.push_back(imag(signal_c.samples[samp+start]));
+		}
+
+		record_c[rec_iter].header.nsamples = record_c[rec_iter].data.samplesF.size()/2;
 		
+
+		printf("RECORD COMBINED NUM SAMPLES ===== %d \n", record_c[rec_iter].header.nsamples);
+
 	}	
 
 
 	data_flow_c->records = record_c; 	
 	
 	data_flow_c->chunk_header.nrecords = processed_records;
-	data_flow_c->chunk_header.is_symbolstream = false;
+	data_flow_c->chunk_header.is_symbolstream = {};
 	data_flow_c->chunk_header.istat = {};
-	data_flow_c->chunk_header.sample_size = init.sample_size_out;
+	data_flow_c->chunk_header.sample_size = {};
 	data_flow_c->chunk_header.sample_rate = int(Fs);
 	data_flow_c->chunk_header.carrier_offset = {};
 	data_flow_c->chunk_header.carrier_rate = {};
 	data_flow_c->chunk_header.s_n0 = signal_c.SNR;
 	data_flow_c->chunk_header.es_n0 = {};
-	
+
+
+
+
+
 	return 0;
 }

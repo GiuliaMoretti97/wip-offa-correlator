@@ -1,5 +1,3 @@
-#include "utils.h" 
-#include "module_FSC.h"
 #include "correlator_utils.h"
 
 int cmplxData_quantize(vector< complex<float> > &sig, complex<double> sigma, int nbits, vector< complex<int> >  &sig_quantized)
@@ -13,7 +11,7 @@ int cmplxData_quantize(vector< complex<float> > &sig, complex<double> sigma, int
 	sig_quantized.resize(sig.size());
 
 	#pragma omp parallel for 
-	for (int ind=0; ind<sig.size(); ind+=)
+	for (int ind=0; ind<sig.size(); ind++)
 	{
 		int real_sample = round( real(sig[ind])*pow(2, nbits-1)/4/real(sigma));
 		int img_sample = round( imag(sig[ind])*pow(2, nbits-1)/4/imag(sigma));
