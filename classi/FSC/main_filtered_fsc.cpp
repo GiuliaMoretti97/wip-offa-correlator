@@ -85,7 +85,7 @@ int main()
 
 	//InitObject
 	InitObject init;
-	init.sample_size_out = {}; //
+	init.sample_size_out = 3; //
 	init.mod_scheme = {};
 	init.mod_idx = 1;	//rad-pk
 	init.nominal_freq = 0;	//Hz

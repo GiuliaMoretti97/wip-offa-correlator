@@ -53,7 +53,7 @@ int main()
 
 	//InitObject
         InitObject init;
-        init.sample_size_out = {}; //
+        init.sample_size_out = 3; //
         init.mod_scheme = {};
         init.mod_idx = {};
         init.nominal_freq = {};

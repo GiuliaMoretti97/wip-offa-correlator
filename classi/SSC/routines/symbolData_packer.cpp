@@ -1,7 +1,6 @@
 // TO CHECK
 
-#include "utils.h" 
-#include "module_SSC.h"
+#include "correlator_utils.h"
 
 // packer of SSEF data  
 // it takes a vector of samples of the signal
@@ -20,9 +19,9 @@ int symbolData_packer(int nbits, vector<int> &sig, vector<int> &packed_data)
 	int sym_per_word = 32/nbits;
 	bitset<32> word;
 	bitset<16> sym;
-	int tot_bits = nbits*sig.size();
-	int tot_words = ceil(tot_bits/32);
+	int tot_words = ceil(sig.size()/sym_per_word);
 	packed_data.resize(tot_words);
+
 
 	int wi;
 	int si;
@@ -65,12 +64,13 @@ int symbolData_packer(int nbits, vector<int> &sig, vector<int> &packed_data)
                 {
                         // to check
 			//word[ si*nbits + l] = sym[l];
-			word[31-si*nbit-l] = sym[nbit-1-l];
+			word[31-si*nbits-l] = sym[nbits-1-l];
                 }
 
 		packed_data[wi] = static_cast<int>(word.to_ulong());
 	}
-		
+	
+
 	return 0;
 
 }

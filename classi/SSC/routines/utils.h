@@ -11,6 +11,6 @@
 #include <omp.h>
 #include <chrono>
 #include <stdlib.h>
-
+#include <bitset>
 
 using namespace std;

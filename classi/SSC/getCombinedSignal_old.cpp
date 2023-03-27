@@ -17,16 +17,7 @@ int SSC::getCombinedSignal(int START, int STOP, DataFlow * data_flow_c)
 	subchunk_organization(init.corr_time, SymRate, process_length, subchunk_length, num_subchunks);
 
 	int processed_records = ceil(double(process_length)/SymRate);
-
-	// ----- quantize ------------------------------------------------------------------------------------
 	
-	int nbits = init.sample_size_out;
-
-	double sigma_c;
-	standard_deviation(signal_c.samples, START, STOP, sigma_c);
-
-	vector<int> quantized_combined;
-	cmplxData_quantize(signal_c.samples, sigma, nbits, quantized_combined);
 
 	//-----------------------------------------------------------------------------------------------------
 	
@@ -55,18 +46,22 @@ int SSC::getCombinedSignal(int START, int STOP, DataFlow * data_flow_c)
 		record_c[rec_iter].header.timetag0_sod = aux_time_tag.sod;
 		record_c[rec_iter].header.timetag0_pico = aux_time_tag.pico;
 		
-		int rec_start = START + rec_iter*SymRate;
-		int rec_end = min(start + SymRate, STOP);
-		record_c[rec_iter].header.nsamples = rec_end - rec_start;
-
-		// record
-		record_c[rec_iter].data.samplesI = {};
-		vector<int> record_signal;
-		for (int ind=rec_start; ind<rec_end; ind++)
+		// Data
+		int start = rec_iter*SymRate;
+		int end = start + SymRate;
+		if (end > process_length)
 		{
-			record_signal.push_back(quantized_combined[ind]);
+			int end = process_length;
 		}
-		symbolData_packer(nbits, record_signal, record_c[rec_iter].data.samplesI);
+		
+		record_c[rec_iter].data.samplesI = {};
+		for (int samp=0; samp<(end-start); samp++)
+		{
+			record_c[rec_iter].data.samplesI.push_back(signal_c.samples[samp+start+START]);
+		}
+		
+		// nsamples
+		record_c[rec_iter].header.nsamples = record_c[rec_iter].data.samplesI.size();
 
 		// dem_lock_status
 		for (int j=0; j<3; j++)

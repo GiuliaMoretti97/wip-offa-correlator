@@ -17,7 +17,13 @@ int SSC::getCombinedSignal(int START, int STOP, DataFlow * data_flow_c)
 	subchunk_organization(init.corr_time, SymRate, process_length, subchunk_length, num_subchunks);
 
 	int processed_records = ceil(double(process_length)/SymRate);
+
+	// ----- quantize ------------------------------------------------------------------------------------
 	
+	int nbits = init.sample_size_out;
+
+	double sigma_c;
+	standard_deviation(signal_c.samples, START, STOP, sigma_c);
 
 	//-----------------------------------------------------------------------------------------------------
 	
@@ -46,28 +52,33 @@ int SSC::getCombinedSignal(int START, int STOP, DataFlow * data_flow_c)
 		record_c[rec_iter].header.timetag0_sod = aux_time_tag.sod;
 		record_c[rec_iter].header.timetag0_pico = aux_time_tag.pico;
 		
-		// Data
-		int start = rec_iter*SymRate;
-		int end = start + SymRate;
-		if (end > process_length)
-		{
-			int end = process_length;
-		}
-		
+		int rec_start = START + rec_iter*SymRate;
+		int rec_end = min(rec_start + int(SymRate), STOP);
+		record_c[rec_iter].header.nsamples = rec_end - rec_start;
+
+		// record signal_c.sample stored
 		record_c[rec_iter].data.samplesI = {};
-		for (int samp=0; samp<(end-start); samp++)
+		vector<float> record_signal;
+		for (int ind=rec_start; ind<rec_end; ind++)
 		{
-			record_c[rec_iter].data.samplesI.push_back(signal_c.samples[samp+start+START]);
+			record_signal.push_back(signal_c.samples[ind]);
 		}
 		
-		// nsamples
-		record_c[rec_iter].header.nsamples = record_c[rec_iter].data.samplesI.size();
+		// quantization
+		vector<int> quantized_combined;	
+        	cmplxData_quantize(record_signal, sigma_c, nbits, quantized_combined);
+		
+		// packing
+		symbolData_packer(nbits, quantized_combined, record_c[rec_iter].data.samplesI);
 
 		// dem_lock_status
 		for (int j=0; j<3; j++)
 		{
 			record_c[rec_iter].header.demod_lock_status[j] = signal_c.dem_lock_status[rec_iter][j];
 		}
+
+		printf("number of samples = %d \n", record_c[rec_iter].header.nsamples);
+		printf(" rec_iter = %d , combined size = %d \n", rec_iter, record_c[rec_iter].data.samplesI.size());
 
 	}	
 
