@@ -18,3 +18,7 @@ int read_phase(ifstream& phase_file, vector<double> &LOt0, vector< vector<double
 int read_polyphase_filter_matrix(ifstream& PF_data, vector<float> &Fvec);
 int read_signal(ifstream& station_data, int num, vector<double> &i, vector<double> &q);
 int read_32bit_packed(ifstream& input_file, vector<unsigned int> &v);
+
+// ---------- Pack and Unpack utils
+int IandQ_packer(int nbits, vector<int> &i, vector<int> &q, vector<unsigned int> &packed_samples); //32bit packer
+
