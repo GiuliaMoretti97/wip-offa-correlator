@@ -75,7 +75,7 @@ int main()
 
 	//InitObject
 	InitObject init;
-	init.sample_size_out = {}; //
+	init.sample_size_out = 3; //
 	init.mod_scheme = {};
 	init.mod_idx = {};
 	init.nominal_freq = {};
@@ -209,12 +209,13 @@ int main()
 			{	
 				
 				// sample = (i&q) 
+				// questi andrebbero spacchettati
 				
-				record_1[rec_iter].data.samplesF.push_back(float(i1[current_record*fs + ind]));
-				record_1[rec_iter].data.samplesF.push_back(float(q1[current_record*fs + ind]));
+				record_1[rec_iter].data.samplesF.push_back(float(i1[current_record*fs + ind])/2.0);
+				record_1[rec_iter].data.samplesF.push_back(float(q1[current_record*fs + ind])/2.0);
 
-				record_2[rec_iter].data.samplesF.push_back(float(i2[current_record*fs + ind]));
-				record_2[rec_iter].data.samplesF.push_back(float(q2[current_record*fs + ind]));
+				record_2[rec_iter].data.samplesF.push_back(float(i2[current_record*fs + ind])/2.0);
+				record_2[rec_iter].data.samplesF.push_back(float(q2[current_record*fs + ind])/2.0);
 				
 
 			}

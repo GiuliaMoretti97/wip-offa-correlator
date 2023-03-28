@@ -13,7 +13,8 @@ using namespace std;
 //------------ MAIN ------------------------------------------------------------------------------------------------------
 
 int main()
-{	
+{
+	/*	
 	TimeTag time0 = TimeTag(2018, 1, 27545, 999997325700);
 	TimeTag time = time0;
 		
@@ -61,6 +62,20 @@ int main()
 	printf("DELTA = %d s, %f pico \n", delta_seconds, delta_picoseconds);
 	
 	printSeconds(seconds, picoseconds);
+	*/
+
+
+        TimeTag tm1958(2027,1,0,0.0);
+        TimeTag tm2020(2025,1,0,0.0);
+        int delta_seconds;
+        double delta_picoseconds;
+        diff_TimeTag(tm2020, tm1958, delta_seconds, delta_picoseconds);
+
+        printf("tm1958 = (%d, %d, %d, %f) \n", tm1958.year, tm1958.doy, tm1958.sod, tm1958.pico);
+        printf("tm2020 = (%d, %d, %d, %f) \n", tm2020.year, tm2020.doy, tm2020.sod, tm2020.pico);
+	printf("N.seconds = %d  --> N.days = %d\n",delta_seconds,delta_seconds/86400);
+	printf("A.year_zero = %d, B.year_zero = %d \n ", tm1958.year_zero, tm2020.year_zero);
+
 
 	return 0;
 }

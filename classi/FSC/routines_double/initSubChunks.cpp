@@ -40,6 +40,8 @@ int FSC::initSubChunks(int START, int STOP)
 		int near_weight = int(init.weight_update_rate/(subchunk_length/signal_1.Fsampling));
 
 
+		subchunk[sub_iter].save_monitor[0] = true;
+
 		if ( sub_iter % near_corr == 0)
 		{
 			subchunk[sub_iter].correlate_TF = true;

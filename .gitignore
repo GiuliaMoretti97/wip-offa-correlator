@@ -3,6 +3,7 @@ output_data/
 outcorr/
 output_correlator/
 output_correlator_new/
+TESTUNPACKER/
 TESTREALDATA/
 TESTREALDATA2/
 TESTREALDATA_30SEC/

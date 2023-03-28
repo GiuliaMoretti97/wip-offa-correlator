@@ -29,14 +29,12 @@ int TimeTag::sum(int seconds, double picoseconds, int y0)
 		year_zero = y0;
 	}
 	
-	/*
+	
 	//ERROR
 	if (year_zero > year)
 	{
-		printf("\n ERROR! Reference year must be before current year \n");
-		exit(0);
+		year_zero = year;
 	}
-	*/
 
 	//seconds passed from year zero to current TimeTag.year
 	int loy;

@@ -26,6 +26,17 @@ int diff_TimeTag(TimeTag A, TimeTag B, int &delta_seconds, double &delta_picosec
 	}
 	else
 	{
+		
+		// min year0 between A and B
+		int min_y0_AB = min( A.year_zero, B.year_zero);
+		// min year between A and B
+		int min_y_AB = min( A.year, B.year);
+		
+		if (min_y0_AB > min_y_AB)
+		{
+			A.year_zero = min_y_AB;	
+		}	
+		
 		// uniform reference anyway 
 		B.year_zero = A.year_zero;
 	}

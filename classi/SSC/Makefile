@@ -9,3 +9,5 @@ SOURCES_read=$(shell find ${SRC_read} -maxdepth 1 -name '*.cpp')
 ssc_prova:
 	g++ -Ofast -w -I./routines  -o main_ssc  main_ssc.cpp ${SOURCES_routines} ${SOURCES_TimeTag} ${SOURCES_read}  -fopenmp
 
+pack:
+	g++ -Ofast -w -I./routines  -o main_pack  pack.cpp ${SOURCES_routines} ${SOURCES_TimeTag} ${SOURCES_read}  -fopenmp
