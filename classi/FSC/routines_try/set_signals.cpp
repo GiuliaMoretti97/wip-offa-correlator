@@ -1,5 +1,5 @@
-#include "module_FSC.h"
-
+//#include "module_FSC.h"
+#include "correlator_utils.h"
 //Method of FSC class
 //Inizialize signal_1 and signal_2 obj
 //
@@ -7,12 +7,15 @@
 //DataFlow &data_flow_1		reference to DataFlow obj of S1
 //DataFlow &data_flow_2		reference to DataFlow obj of S2
 
-int FSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
+int FSC::set_signals(DataFlow data_flow_1, DataFlow data_flow_2)
 {
 
 	int records_1 = data_flow_1.chunk_header.nrecords;
 	int records_2 = data_flow_2.chunk_header.nrecords;
+	int nbits = init.sample_size_out;
 
+
+	printf(" PROVA DENTRO SET SIGNALS : %d \n",  data_flow_1.records[1].data.samplesI[82]);
 
 	//station id
 	signal_1.station_id = data_flow_1.chunk_header.istat;
@@ -29,8 +32,6 @@ int FSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 	// samples
 	signal_1.samples = {};
 	signal_2.samples = {};
-	cmplxData_unpacker(data_flow_1, signal_1.samples);
-	cmplxData_unpacker(data_flow_2, signal_2.samples);
 	
 	// resize 	
 	signal_1.phaseLO_polynomial.resize( records_1, vector<double>(5) );
@@ -75,6 +76,21 @@ int FSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 	// Fill Signal_1
 	for (int rec_ind = 0;  rec_ind < records_1; rec_ind++) 
 	{	
+		vector< complex<float> > sig_record;
+		cmplxData_unpacker(nbits, data_flow_1.records[rec_ind].data.samplesI, sig_record);
+
+		if (rec_ind == 0)
+		{
+			printf("sig record :\n");
+			for (int ind=0; ind<20; ind++)
+			{
+				printf(" from data flow : %d \n", data_flow_1.records[rec_ind].data.samplesI[ind]);
+				printf(" (%f, %f) \n", real(sig_record[ind]), imag(sig_record[ind]));
+
+			}
+		}
+			
+		signal_1.samples.insert(signal_1.samples.end(), sig_record.begin(), sig_record.end());
 		
 		signal_1._recordsize[rec_ind] = data_flow_1.records[rec_ind].header.nsamples; 
 		
@@ -107,6 +123,13 @@ int FSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 	// Fill signal_2
 	for (int rec_ind = 0;  rec_ind < records_2; rec_ind++) 
 	{	
+		
+		
+		vector< complex<float> > sig_record;
+		cmplxData_unpacker(nbits, data_flow_2.records[rec_ind].data.samplesI, sig_record);
+			
+		signal_2.samples.insert(signal_2.samples.end(), sig_record.begin(), sig_record.end());
+		
 		signal_2._recordsize[rec_ind] = data_flow_2.records[rec_ind].header.nsamples;
 
 		//phaseLO

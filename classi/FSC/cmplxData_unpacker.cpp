@@ -12,96 +12,69 @@
 //	vector< complex<float> > &sig
 
 
-int cmplxData_unpacker(DataFlow &input_data_flow, vector< complex<float> > &sig )
+int cmplxData_unpacker(int nbits, vector<int> &packed_sig, vector< complex<float> > &sig )
 {
-	int records = input_data_flow.chunk_header.nrecords;
-	int nbits = input_data_flow.chunk_header.sample_size;
 	int sym_per_word = 32/nbits;
-	int nsamples_tot;
-	nsamples_tot = 0;
-	for (int rec_ind=0; rec_ind<records; rec_ind++)
-	{
-		nsamples_tot += input_data_flow.records[rec_ind].header.nsamples;
-	}
-	int tot_words = ceil(2*nsamples_tot/sym_per_word);
+	int nsyms = packed_sig.size()*sym_per_word;
 
-	sig.resize(nsamples_tot);
+	int tot_words = ceil(packed_sig.size());
 
-	vector<float> isig;
-	vector<float> qsig;
-	isig.resize(nsamples_tot);
-	qsig.resize(nsamples_tot);
+	sig.resize(nsyms/2);
+
 
 	omp_set_num_threads(16);
-        
-	int acc_samples;
-	acc_samples = 0;
-
-	#pragma omp parallel
-	for (int rec_ind=0; rec_ind<records; rec_ind++)
-	{
+        	
+	vector<float> isig;
+	vector<float> qsig;
+	isig.resize(nsyms/2);
+	qsig.resize(nsyms/2);
 		
-		int word_rec = ceil(2*input_data_flow.records[rec_ind].header.nsamples/sym_per_word);
-			
-		vector<float> isig;
-		vector<float> qsig;
-		isig.resize(input_data_flow.records[rec_ind].header.nsamples);
-		qsig.resize(input_data_flow.records[rec_ind].header.nsamples);
-		
-		#pragma omp parallel for
-        	for (int wind=0; wind<word_rec; wind++)
-        	{
-                	bitset<32> word;
-                	word = bitset<32> (input_data_flow.records[rec_ind].data.samples[wind]);
+	#pragma omp parallel for
+	for (int wind=0; wind<tot_words; wind++)
+        {
+               	bitset<32> word;
+               	word = bitset<32> (packed_signal[wind]);
 
-                	// fill the word
-                	int s0 = wind*sym_per_word;
-                	int sL = s0 + sym_per_word;
+               	// fill the word
+               	int s0 = wind*sym_per_word;
+               	int sL = s0 + sym_per_word;
 
-                	for (int ind = s0; ind<sL; ind++)
-                	{
-                        	int si = ind%sym_per_word;
-                        	double sample;
-                        	bitset<16> sym;
-                        	for (int l=0; l<nbits; l++)
-                        	{
-                                	sym[l] = word[ si*nbits + l];
-                        	}
-                        	sample = static_cast<double>(sym.to_ulong());
+                for (int ind = s0; ind<sL; ind++)
+               	{
+                       	int si = ind%sym_per_word;
+                       	double sample;
+                       	bitset<16> sym;
+                        	
+			for (int l=0; l<nbits; l++)
+                       	{
+                               	sym[l] = word[ si*nbits + l];
+                       	}
+                       	sample = static_cast<double>(sym.to_ulong());
 
-                        	if (sample >= pow(2,nbits-1))
-                        	{
-                                	sample = sample - pow(2,nbits);
-                        	}
+                       	if (sample >= pow(2,nbits-1))
+                       	{
+                               	sample = sample - pow(2,nbits);
+                       	}
 
                         	
 				
-				// i&q samples
-                        	if (ind%2 == 0)
-                        	{
-                                	isig[ind/2] = ( sample + 0.5);
-                        	}
-				else
-                        	{
-                                	qsig[(ind-1)/2] = ( sample + 0.5);
-                        	}
-                	}
-        	}
-		
-		for (int ind=0; ind<input_data_flow.records[rec_ind].header.nsamples; ind++)
-		{
-			sig[acc_samples+ind] = complex<float> (isig[ind], qsig[ind]);
+			// i&q samples
+                       	if (ind%2 == 0)
+                       	{
+                               	isig[ind/2] = (sample);
+                        }
+			else
+                        {
+                                qsig[(ind-1)/2] = (sample);
+                        }
 		}
+        }
 		
-		acc_samples += input_data_flow.records[rec_ind].header.nsamples;
-
+	for (int ind=0; ind<sig.size(); ind++)
+	{			
+		sig[ind] = complex<float> (isig[ind], qsig[ind]);
 	}
-
-	
-
-	
-	
-	
+			
 	/*
 	bitset<32> word;
 	bitset<16> sym;

@@ -4,7 +4,7 @@
 
 int fs = 8000000;       //sampling frequency Hz
 int secpc = 5;          //seconds per chunk
-
+int nbits = 2;
 
 int main()
 {	
@@ -75,7 +75,7 @@ int main()
 
 	//InitObject
 	InitObject init;
-	init.sample_size_out = 3; //
+	init.sample_size_out = nbits; //
 	init.mod_scheme = {};
 	init.mod_idx = {};
 	init.nominal_freq = {};
@@ -140,7 +140,7 @@ int main()
 		chunk_header_1.nrecords = secpc;
 		chunk_header_1.is_symbolstream = 0; //false
 		chunk_header_1.istat = {}; ///
-		chunk_header_1.sample_size = 3;
+		chunk_header_1.sample_size = nbits;
 		chunk_header_1.sample_rate = fs; //8000000Hz
 		chunk_header_1.carrier_offset = {};
 		chunk_header_1.carrier_rate = {};
@@ -151,7 +151,7 @@ int main()
 		chunk_header_2.nrecords = secpc;
 		chunk_header_2.is_symbolstream = 0; //false
 		chunk_header_2.istat = {}; ///
-		chunk_header_2.sample_size = 3;
+		chunk_header_2.sample_size = nbits;
 		chunk_header_2.sample_rate = fs; //8000000Hz
 		chunk_header_2.carrier_offset = {};
 		chunk_header_2.carrier_rate = {};

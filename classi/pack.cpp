@@ -164,7 +164,7 @@ int main()
 
 		}
 
-		packed_samples[wind] = static_cast<int>(word.to_ulong());
+		packed_samples[wind] = static_cast<unsigned int>(word.to_ulong());
 	
 	}
 
