@@ -13,15 +13,15 @@
 #include <stdlib.h>
 using namespace std;
 #include <bitset> 
-#include "./ReadFilesFunc/read_utils.h"
+#include "../ReadFilesFunc/read_utils.h"
 
 int main()
 {
 
 	int nbits = 2;
-	string path_to_i = "./../TESTREAL_INPUT/TESTREALDATA_60SEC/stationI_1";
-	string path_to_q = "./../TESTREAL_INPUT/TESTREALDATA_60SEC/stationQ_1";
-	string path_to_sig = "./../TESTREAL_INPUT/TESTREALDATA_60SEC/s1.bin";
+	string path_to_i = "../../TESTREAL_INPUT/TESTREALDATA_60SEC/stationI_1";
+	string path_to_q = "../../TESTREAL_INPUT/TESTREALDATA_60SEC/stationQ_1";
+	string path_to_sig = "../../TESTREAL_INPUT/TESTREALDATA_60SEC/s1.bin";
 	
 	// ---------------------------------------------------------------------------------------------------
 	

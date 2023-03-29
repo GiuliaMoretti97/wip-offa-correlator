@@ -13,7 +13,7 @@
 #include <stdlib.h>
 using namespace std;
 #include <bitset> 
-#include "./ReadFilesFunc/read_utils.h"
+#include "../ReadFilesFunc/read_utils.h"
 
 int main()
 {
@@ -27,8 +27,8 @@ int main()
 	num = 8000000;	
 	nsamples = num;
 	nbits = 2;
-	ifstream sbin ("../TESTUNPACKER/TESTUNPACKER2bit/stat1bin");
-	ifstream sascii ("../TESTUNPACKER/TESTUNPACKER2bit/stat1ascii");
+	ifstream sbin ("../../TESTUNPACKER/TESTUNPACKER2bit/stat1bin");
+	ifstream sascii ("../../TESTUNPACKER/TESTUNPACKER2bit/stat1ascii");
 	*/		
 
 	/*
@@ -36,7 +36,7 @@ int main()
 	num = 50000;	
 	nsamples = num;
 	nbits = 4;
-	ifstream sbin ("../TESTUNPACKER/TESTUNPACKER4bit/stat1bin");
+	ifstream sbin ("../../TESTUNPACKER/TESTUNPACKER4bit/stat1bin");
 	ifstream sascii ("../TESTUNPACKER/TESTUNPACKER4bit/stat1ascii");
 	*/	
 	
@@ -44,8 +44,8 @@ int main()
 	num = 50000;	
 	nsamples = num;
 	nbits = 8;
-	ifstream sbin ("../TESTUNPACKER/TESTUNPACKER8bit/stat1bin");
-	ifstream sascii ("../TESTUNPACKER/TESTUNPACKER8bit/stat1ascii");
+	ifstream sbin ("../../TESTUNPACKER/TESTUNPACKER8bit/stat1bin");
+	ifstream sascii ("../../TESTUNPACKER/TESTUNPACKER8bit/stat1ascii");
 
 	vector<unsigned int> samples;
 	read_32bit_packed(sbin, samples);
