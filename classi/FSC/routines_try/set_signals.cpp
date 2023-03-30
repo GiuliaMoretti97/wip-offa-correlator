@@ -72,12 +72,13 @@ int FSC::set_signals(DataFlow data_flow_1, DataFlow data_flow_2)
 
 	}
 	
-
+	int ns1 = 0;
 	// Fill Signal_1
 	for (int rec_ind = 0;  rec_ind < records_1; rec_ind++) 
 	{	
-		vector< complex<float> > sig_record;
-		cmplxData_unpacker(nbits, data_flow_1.records[rec_ind].data.samplesI, sig_record);
+		vector< complex<int> > sig_record;
+		vector<unsigned int> appo_samples = data_flow_1.records[rec_ind].data.samplesI;
+		unpack_function(nbits, appo_samples, sig_record);
 
 		if (rec_ind == 0)
 		{
@@ -90,7 +91,11 @@ int FSC::set_signals(DataFlow data_flow_1, DataFlow data_flow_2)
 			}
 		}
 			
-		signal_1.samples.insert(signal_1.samples.end(), sig_record.begin(), sig_record.end());
+		for (int ind=0; ind<data_flow_1.records[rec_ind].header.nsamples; ind++)
+		{
+			signal_1.samples.push_back( complex<float>( real(sig_record[ind]), imag(sig_record[ind]) )  );
+		}
+		ns1 += data_flow_1.records[rec_ind].header.nsamples;
 		
 		signal_1._recordsize[rec_ind] = data_flow_1.records[rec_ind].header.nsamples; 
 		
@@ -119,17 +124,23 @@ int FSC::set_signals(DataFlow data_flow_1, DataFlow data_flow_2)
 	}
 	
 	
-
+	int ns2 = 0;
 	// Fill signal_2
 	for (int rec_ind = 0;  rec_ind < records_2; rec_ind++) 
 	{	
 		
 		
-		vector< complex<float> > sig_record;
-		cmplxData_unpacker(nbits, data_flow_2.records[rec_ind].data.samplesI, sig_record);
+		vector< complex<int> > sig_record;
+
+		vector<unsigned int> appo_samples = data_flow_2.records[rec_ind].data.samplesI;
+		unpack_function(nbits, data_flow_2.records[rec_ind].data.samplesI, sig_record);
 			
-		signal_2.samples.insert(signal_2.samples.end(), sig_record.begin(), sig_record.end());
-		
+		for (int ind=0; ind<data_flow_2.records[rec_ind].header.nsamples; ind++)
+		{
+			signal_2.samples.push_back( complex<float>( real(sig_record[ind]), imag(sig_record[ind]) ) );
+		}
+		ns2 += data_flow_2.records[rec_ind].header.nsamples;
+			
 		signal_2._recordsize[rec_ind] = data_flow_2.records[rec_ind].header.nsamples;
 
 		//phaseLO

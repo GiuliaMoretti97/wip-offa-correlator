@@ -19,9 +19,9 @@ int main()
 {
 
 	int nbits = 2;
-	string path_to_i = "../../TESTREAL_INPUT/TESTREALDATA_60SEC/stationI_1";
-	string path_to_q = "../../TESTREAL_INPUT/TESTREALDATA_60SEC/stationQ_1";
-	string path_to_sig = "../../TESTREAL_INPUT/TESTREALDATA_60SEC/s1.bin";
+	string path_to_i = "../../TESTREAL_INPUT/TESTREALDATA_60SEC/stationI_2";
+	string path_to_q = "../../TESTREAL_INPUT/TESTREALDATA_60SEC/stationQ_2";
+	string path_to_sig = "../../TESTREAL_INPUT/TESTREALDATA_60SEC/s2.bin";
 	
 	// ---------------------------------------------------------------------------------------------------
 	
@@ -40,7 +40,12 @@ int main()
 		printf(" (%d, %d) \n ", i[ind], q[ind]);
 	}
 	
-	
+	for (int ind=0; ind<i.size(); ind++)
+	{
+		i[ind] = (i[ind]-1)/2;
+		q[ind] = (q[ind]-1)/2;
+	}
+
 	// pack signal
 	vector<unsigned int> s_packed;
 	IandQ_packer(nbits, i, q, s_packed);

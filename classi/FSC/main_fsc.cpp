@@ -30,6 +30,12 @@ int main()
 	read_2byte_vect(i2_file, i2);	
 	read_2byte_vect(q1_file, q1);	
 	read_2byte_vect(q2_file, q2);
+
+	printf(" >> check segnale 1 << \n");
+	for (int ind=0; ind<20; ind++)
+	{
+		printf("(%d, %d) \n", i1[ind], q1[ind]);
+	}
 	
 	//read dynamics poly
 	vector<double> dt0, d0, d1, d2;
@@ -123,7 +129,7 @@ int main()
 	double Elapsed_time[chunks] = {};
 
 	//-------------------------------------- cycle con chunks -------------------------------------------------------------------------------
-	for (int i=0; i<chunks; i++)
+	for (int i=0; i<1; i++)
 	{	
 
 

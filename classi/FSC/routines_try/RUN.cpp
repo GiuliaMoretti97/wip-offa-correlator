@@ -22,11 +22,14 @@
 int FSC::RUN(DataFlow data_flow_1, DataFlow data_flow_2, DataFlow &data_flow_c, MonitorObject *&monitoring)
 {	
 
+	
+	/*
 	//set signals according to chunks
 	set_signals(data_flow_1, data_flow_2);
 	printf("--- set signals done ---\n");
 	printf("signal_1 sample size = %d, signal 2 sample size = %d \n", signal_1.samples.size(), signal_2.samples.size());
 	printf("signal 1 T0 = %.10f, signal 2 T0 = %.10f \n", signal_1.T0, signal_2.T0);
+	
 	
 	//merge buffers and update buffers for next step
 	merge_buffers();
@@ -92,7 +95,7 @@ int FSC::RUN(DataFlow data_flow_1, DataFlow data_flow_2, DataFlow &data_flow_c, 
 	getCombinedSignal(START, STOP, dfc);
 	data_flow_c = *dfc;
 	printf("--- get Combined signal done ---\n");
-
+	*/
 	
 	//	 Check files and variables  //////////////////////////////////////////////////////////////////////////////
 	
@@ -100,7 +103,7 @@ int FSC::RUN(DataFlow data_flow_1, DataFlow data_flow_2, DataFlow &data_flow_c, 
 
 	//inizialize output files 
 	//ofstream s_interpolated ("./s_interpolated.txt");
-	ofstream s_rotated ("./s_rotated.txt");
+	//ofstream s_rotated ("./s_rotated.txt");
 	//ofstream s_combined ("./s_combined.txt");
 	//ofstream chunk_d ("./chunk_delay.txt");
 	//ofstream phi_check ("./phi_check");
@@ -108,7 +111,7 @@ int FSC::RUN(DataFlow data_flow_1, DataFlow data_flow_2, DataFlow &data_flow_c, 
 	//ofstream fft_1_filtered ("./output_txt/fft_1_filtered");
 	//ofstream fft_2_filtered ("./output_txt/fft_2_filtered");
 	//s_interpolated.precision(10);
-	s_rotated.precision(10);
+	//s_rotated.precision(10);
 	//s_combined.precision(10);
 	//chunk_d.precision(16);
 	//phi_check.precision(16);

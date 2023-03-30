@@ -11,7 +11,7 @@
 // OUTPUT:
 // 	vector<int> &packed_data
 
-int cmplxData_packer(int nbits, vector< complex<int> > &sig, vector<int> &packed_data)
+int cmplxData_packer(int nbits, vector< complex<int> > &sig, vector<unsigned int> &packed_data)
 {	
 
 
@@ -72,7 +72,7 @@ int cmplxData_packer(int nbits, vector< complex<int> > &sig, vector<int> &packed
 
                 }
 
-                packed_data[wind] = static_cast<int>(word.to_ulong());
+                packed_data[wind] = static_cast<unsigned int>(word.to_ulong());
 
         }
 

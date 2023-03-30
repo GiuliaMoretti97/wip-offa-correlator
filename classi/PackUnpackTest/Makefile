@@ -5,6 +5,8 @@ SOURCES_routines=$(shell find ${SRC_routines} -maxdepth 1 -name '*.cpp')
 
 
 
+read_test:
+	g++ -Ofast -w -o read_and_test  read_and_test.cpp ${SOURCES_read} ${SOURCES_routines} -fopenmp
 test:
 	g++ -Ofast -w -o main_test  test.cpp ${SOURCES_read} ${SOURCES_routines} -fopenmp
 read_pack:
