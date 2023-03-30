@@ -267,7 +267,7 @@ int main()
 		printf("EAPSED TIME = %e microseconds \n", double(elapsed_21));
 
 		// --------------------------------------------- update total output variable -----------------------------------------------------------
-		
+		printf("EAPSED TIME/5 = %.6f microseconds \n", double(elapsed_21)/5.0);	
 			
 		double Fs = myFSC.signal_1.Fsampling;
         	int SL = myFSC.signal_1.samples.size();

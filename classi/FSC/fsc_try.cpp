@@ -136,7 +136,7 @@ int main()
 		int wcount_2 = 0;
 
 	//-------------------------------------- cycle con chunks -------------------------------------------------------------------------------
-	for (int i=0; i<chunks; i++)
+	for (int i=0; i<1; i++)
 	{	
 
 
@@ -273,11 +273,12 @@ int main()
 		
 		Elapsed_time[i] = elapsed_21;
 
-		printf("EAPSED TIME = %e microseconds \n", double(elapsed_21));
+		printf("EAPSED TIME = %.6e microseconds \n", double(elapsed_21));
 
 		// --------------------------------------------- update total output variable -----------------------------------------------------------
 		
-		
+		printf("ELAPSED_TIME/5 = %.6e ", double(elapsed_21)/5.0);
+			
 		double Fs = myFSC.signal_1.Fsampling;
         	int SL = myFSC.signal_1.samples.size();
         	int bL = int(init.buffer_time*Fs);
@@ -382,3 +383,4 @@ int main()
 	return 0;
 
 }	
+

@@ -22,14 +22,13 @@
 int FSC::RUN(DataFlow data_flow_1, DataFlow data_flow_2, DataFlow &data_flow_c, MonitorObject *&monitoring)
 {	
 
-	
-	
+	auto t1 = chrono::steady_clock::now();	
 	//set signals according to chunks
 	set_signals(data_flow_1, data_flow_2);
 	printf("--- set signals done ---\n");
 	printf("signal_1 sample size = %d, signal 2 sample size = %d \n", signal_1.samples.size(), signal_2.samples.size());
 	printf("signal 1 T0 = %.10f, signal 2 T0 = %.10f \n", signal_1.T0, signal_2.T0);
-	
+	auto t2 = chrono::steady_clock::now();
 	
 	//merge buffers and update buffers for next step
 	merge_buffers();
@@ -37,6 +36,7 @@ int FSC::RUN(DataFlow data_flow_1, DataFlow data_flow_2, DataFlow &data_flow_c, 
 	printf("signal_1 + buffer sample size = %d, signal 2 + buffer  sample size = %d \n", signal_1.samples.size(), signal_2.samples.size());
 	printf("fd records + buffer size = %d \n", fd.T0.size());
 	printf("phase records + buffer size = %d , %d \n", signal_1.phaseLO_T0.size(), signal_2.phaseLO_T0.size());
+	auto t3 = chrono::steady_clock::now();
 	
 	//----------------------------------------------------------------------------------------------------------------------
 	//	Subchunk logic
@@ -69,11 +69,12 @@ int FSC::RUN(DataFlow data_flow_1, DataFlow data_flow_2, DataFlow &data_flow_c, 
 
 	//-------------------------------------------------------------------------------------------------------------------------
 	
+	auto t4 = chrono::steady_clock::now();
 	//initSubchunks 
 	initSubChunks(START, STOP);
 	printf("--- init Sub Chunks done ---\n");
 	printf("list of %d subchunks of %d length inizialized into FSC class\n", num_subchunks, subchunk_length);
-	
+	auto t5 = chrono::steady_clock::now();
 	
 	//inizialize processSuchunk outputs
 	signal_2.samples_interpolated.resize(signal_1.samples.size());	//dove non processa mette zeri
@@ -83,13 +84,14 @@ int FSC::RUN(DataFlow data_flow_1, DataFlow data_flow_2, DataFlow &data_flow_c, 
 	//processSubChunks
 	processSubChunks(START, STOP);
 	printf("--- process sub chunks done ---\n");
- 	
+ 	auto t6 = chrono::steady_clock::now();
 	
 	//getMonitor
         MonitorObject * tm = new MonitorObject[num_subchunks];
        	getMonitor(START, STOP, tm);
         monitoring = tm;
 	printf("--- get Monitor done ---\n");
+	auto t7 = chrono::steady_clock::now();
 
 
 	//getCombinedSignal
@@ -97,7 +99,30 @@ int FSC::RUN(DataFlow data_flow_1, DataFlow data_flow_2, DataFlow &data_flow_c, 
 	getCombinedSignal(START, STOP, dfc);
 	data_flow_c = *dfc;
 	printf("--- get Combined signal done ---\n");
+	auto t8 = chrono::steady_clock::now();
+
+	// ----- Elapsed Times ----------------------------------------------------------------------------------------
 	
+       	auto set_signals_time = std::chrono::duration_cast<std::chrono::microseconds>(t2- t1).count();
+       	auto merge_buffer_time = std::chrono::duration_cast<std::chrono::microseconds>(t3- t2).count();
+	auto auxiliary_time = std::chrono::duration_cast<std::chrono::microseconds>(t4- t3).count();
+	auto init_sub_time = std::chrono::duration_cast<std::chrono::microseconds>(t5- t4).count();
+	auto process_time = std::chrono::duration_cast<std::chrono::microseconds>(t6- t5).count();
+	auto monitor_time = std::chrono::duration_cast<std::chrono::microseconds>(t7- t6).count();
+	auto combined_time = std::chrono::duration_cast<std::chrono::microseconds>(t8- t7).count();
+	auto core_time =   std::chrono::duration_cast<std::chrono::microseconds>(t7- t2).count();
+	auto internal_tot =  std::chrono::duration_cast<std::chrono::microseconds>(t8- t1).count();
+
+	printf(" **** Elapsed Time distributiuon **** \n");
+	printf(" set signals + unpacking time = %.6f micros\n", double(set_signals_time)); 
+	printf(" merge_buffer_time = %.6f micros\n", double(merge_buffer_time)); 
+	printf(" init_sub_time = %.6f micros\n", double(init_sub_time));
+	printf(" process_time = %.6f micros\n", double(process_time));
+	printf(" monitor_time = %.6f micros\n", double(monitor_time));
+	printf(" getCombiend signal + packing  = %.6f micros\n", double(combined_time));
+	printf(" Core time   = %.6f micros\n", double(core_time));
+	printf(" Internal TOT time = %.6f micros \n", double(internal_tot));
+
 	
 	//	 Check files and variables  //////////////////////////////////////////////////////////////////////////////
 	

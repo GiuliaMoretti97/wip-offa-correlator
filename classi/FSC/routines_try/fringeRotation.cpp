@@ -17,7 +17,8 @@ int Subchunk::fringeRotation()
 	double t01 = signal_1->phaseLO_T0[0];
 	double t02 = signal_2->phaseLO_T0[0];
 
-	#pragma omp parallel for schedule(dynamic,1000000)
+	//#pragma omp parallel for schedule(dynamic,1000000)
+	#pragma omp parallel for
 	for (int samp=start; samp<end; samp++)
 	{
 			

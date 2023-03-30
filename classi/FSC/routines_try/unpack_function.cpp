@@ -1,5 +1,5 @@
 #include "utils.h"
-#include "module_FSC.h"
+#include "correlator_utils.h"
 
 int unpack_function(int nbits, vector<unsigned int> &packed_samples, vector< complex<int> > &unpacked_samples)
 {
@@ -15,7 +15,7 @@ int unpack_function(int nbits, vector<unsigned int> &packed_samples, vector< com
 	qsample.resize(tot_sym/2);	
 	unpacked_samples.resize(tot_sym/2);	
 	
-	omp_set_num_threads(16);
+	omp_set_num_threads(nthreads);
 	#pragma omp parallel for	
 	for (int wind=0; wind<tot_words; wind++)
 	{

@@ -22,21 +22,30 @@ int FSC::processSubChunks(int START, int STOP)
 	//-------------------------------------------------------------------------------------------------------
 	// ----- cycle on subchunks ------------------------------------------------------------------------------
 	
+	double align_time = 0.0;
+	double combine_time = 0.0;
+	double correlate_time = 0.0;
+	double weight_time = 0.0 ;
 	for (int sub_iter=0; sub_iter<num_subchunks; sub_iter++)
 	{	
 		
-		
 		//printf("sub_iter = %d, start = %d, stop = %d  \n", sub_iter, subchunk[sub_iter].start, subchunk[sub_iter].end);
 
+		auto t1  = chrono::steady_clock::now();
 		// time alignment
 		subchunk[sub_iter].signalsAlignment();
 		//printf("... signals alignemnt with AP_delay done \n");
-		
+		auto t2  = chrono::steady_clock::now();
+		auto elapsed_21 = std::chrono::duration_cast<std::chrono::microseconds>(t2- t1).count();
+		align_time += double(elapsed_21);
+
                 //combine
                 subchunk[sub_iter].combination();
 		//printf("... combination done \n");
+		auto t3  = chrono::steady_clock::now();
+		auto elapsed_32 = std::chrono::duration_cast<std::chrono::microseconds>(t3- t2).count();
+		combine_time += double(elapsed_32);
 
-	
 		//filtered type
 		if (type == filtered)
 		{	
@@ -76,7 +85,7 @@ int FSC::processSubChunks(int START, int STOP)
 		}
 		
 		
-			
+		auto t4  = chrono::steady_clock::now();
 		//standard type
 		if (type == standard)
 		{
@@ -98,8 +107,9 @@ int FSC::processSubChunks(int START, int STOP)
                 	signal_c.SNR =  subchunk[sub_iter].SNR_c;
                 	//printf("... compute SNRs done \n");
 		}                       
-
-
+		auto t5  = chrono::steady_clock::now();
+		auto elapsed_54 = std::chrono::duration_cast<std::chrono::microseconds>(t5 - t4).count();
+		correlate_time += double(elapsed_54);
 	
 		//update weights
 		if (subchunk[sub_iter].update_w_TF)
@@ -112,12 +122,21 @@ int FSC::processSubChunks(int START, int STOP)
 			subchunk[sub_iter+1].w1 = subchunk[sub_iter].w1;
 			subchunk[sub_iter+1].w2 = subchunk[sub_iter].w2;
 		}
+		auto t6  = chrono::steady_clock::now();
+		auto elapsed_65 = std::chrono::duration_cast<std::chrono::microseconds>(t6 - t5).count();
+		weight_time += double(elapsed_65);
 	
 	
 	}
 	
-	
-	
+
+	printf(" \n ***** ELAPSED TIME IN PROCESS SUBCHUNK ***** \n");
+	printf("alignment time -> 	%.6f \n", align_time);
+	printf("combine time   -> 	%.6f \n", combine_time);
+	printf("correlate time -> 	%.6f \n", correlate_time);
+	printf("weight time    -> 	%.6f \n", weight_time);
+
+
 	return 0;
 
 }

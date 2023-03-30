@@ -7,15 +7,12 @@
 //DataFlow &data_flow_1		reference to DataFlow obj of S1
 //DataFlow &data_flow_2		reference to DataFlow obj of S2
 
-int FSC::set_signals(DataFlow data_flow_1, DataFlow data_flow_2)
+int FSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 {
 
 	int records_1 = data_flow_1.chunk_header.nrecords;
 	int records_2 = data_flow_2.chunk_header.nrecords;
 	int nbits = init.sample_size_out;
-
-
-	printf(" PROVA DENTRO SET SIGNALS : %d \n",  data_flow_1.records[1].data.samplesI[82]);
 
 	//station id
 	signal_1.station_id = data_flow_1.chunk_header.istat;

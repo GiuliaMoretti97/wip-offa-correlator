@@ -151,7 +151,7 @@ class FSC
 	Signal signal_c;
 
 	int RUN(DataFlow data_flow_1, DataFlow data_flow_2, DataFlow &data_flow_c, MonitorObject *&monitoring);
-	int set_signals(DataFlow data_flow_1, DataFlow data_flow_2); 
+	int set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2); 
 	int merge_buffers();
 	int initSubChunks(int START, int STOP);
 	int processSubChunks(int START, int STOP);
