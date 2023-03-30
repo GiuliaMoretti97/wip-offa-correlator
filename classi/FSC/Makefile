@@ -23,6 +23,10 @@ pesi_b:
 fsc:
 	g++ -Ofast -w -I./routines_double  -o main_fsc main_fsc.cpp ${SOURCES_routines_double} ${SOURCES_TimeTag} ${SOURCES_read} -fopenmp
 
+
+filtered_try:
+	g++ -Ofast -w -I./routines_try  -o fil_try filtered_try.cpp ${SOURCES_routines_try} ${SOURCES_TimeTag} ${SOURCES_read} -fopenmp
+
 try:
 	g++ -Ofast -w -I./routines_try  -o fsc_try fsc_try.cpp ${SOURCES_routines_try} ${SOURCES_TimeTag} ${SOURCES_read} -fopenmp
 

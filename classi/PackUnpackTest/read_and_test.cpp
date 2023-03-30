@@ -9,9 +9,9 @@ int main()
 	int nsamples;
 	int nbits;
 
-	string path_i = "../../TESTREAL_INPUT/TESTREALDATA_60SEC/stationI_2";
-	string path_q = "../../TESTREAL_INPUT/TESTREALDATA_60SEC/stationQ_2";
-	string path_bin = "../../TESTREAL_INPUT/TESTREALDATA_60SEC/s2.bin";
+	string path_i = "../../TESTREAL_INPUT/OFFA_FILTERED_1/stationI_2";
+	string path_q = "../../TESTREAL_INPUT/OFFA_FILTERED_1/stationQ_2";
+	string path_bin = "../../TESTREAL_INPUT/OFFA_FILTERED_1/s2.bin";
 	
 	ifstream i_file (path_i);
 	ifstream q_file (path_q);
@@ -30,9 +30,9 @@ int main()
 		printf(" (%d, %d) \n", i[ind], q[ind]);
 	}
 	
-	num = 8000000*60;	
+	num = 50000*60;	
 	nsamples = num;
-	nbits = 2;
+	nbits = 8;
 
 	
 	printf(" \n *** TEST PACKER *** \n");
