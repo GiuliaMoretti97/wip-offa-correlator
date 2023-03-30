@@ -23,7 +23,7 @@ int FSC::RUN(DataFlow data_flow_1, DataFlow data_flow_2, DataFlow &data_flow_c, 
 {	
 
 	
-	/*
+	
 	//set signals according to chunks
 	set_signals(data_flow_1, data_flow_2);
 	printf("--- set signals done ---\n");
@@ -74,6 +74,7 @@ int FSC::RUN(DataFlow data_flow_1, DataFlow data_flow_2, DataFlow &data_flow_c, 
 	printf("--- init Sub Chunks done ---\n");
 	printf("list of %d subchunks of %d length inizialized into FSC class\n", num_subchunks, subchunk_length);
 	
+	
 	//inizialize processSuchunk outputs
 	signal_2.samples_interpolated.resize(signal_1.samples.size());	//dove non processa mette zeri
 	signal_2.samples_rotated.resize(signal_1.samples.size());	//dove non processa mette zeri
@@ -82,7 +83,8 @@ int FSC::RUN(DataFlow data_flow_1, DataFlow data_flow_2, DataFlow &data_flow_c, 
 	//processSubChunks
 	processSubChunks(START, STOP);
 	printf("--- process sub chunks done ---\n");
- 
+ 	
+	
 	//getMonitor
         MonitorObject * tm = new MonitorObject[num_subchunks];
        	getMonitor(START, STOP, tm);
@@ -95,7 +97,7 @@ int FSC::RUN(DataFlow data_flow_1, DataFlow data_flow_2, DataFlow &data_flow_c, 
 	getCombinedSignal(START, STOP, dfc);
 	data_flow_c = *dfc;
 	printf("--- get Combined signal done ---\n");
-	*/
+	
 	
 	//	 Check files and variables  //////////////////////////////////////////////////////////////////////////////
 	

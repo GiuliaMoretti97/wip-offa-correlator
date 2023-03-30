@@ -13,18 +13,18 @@ int  Subchunk::signalsAlignment()
 	//compute AP_delay
 	compute_delay();
 	
-	printf("... delay computed \n");
+	//printf("... delay computed \n");
 
 	
 	//time interpolation with polyphase filter
 	timeInterpolation();
 	
-	printf("... time interpolation done\n");
+	//printf("... time interpolation done\n");
 	
 	//finge rotation
 	fringeRotation();
 	
-	printf("... fringe rotation done\n");
+	//printf("... fringe rotation done\n");
 
 	return 0;
 }

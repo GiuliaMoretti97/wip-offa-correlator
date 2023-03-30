@@ -76,24 +76,13 @@ int FSC::set_signals(DataFlow data_flow_1, DataFlow data_flow_2)
 	// Fill Signal_1
 	for (int rec_ind = 0;  rec_ind < records_1; rec_ind++) 
 	{	
+		// unpack data 
 		vector< complex<int> > sig_record;
-		vector<unsigned int> appo_samples = data_flow_1.records[rec_ind].data.samplesI;
-		unpack_function(nbits, appo_samples, sig_record);
-
-		if (rec_ind == 0)
-		{
-			printf("sig record :\n");
-			for (int ind=0; ind<20; ind++)
-			{
-				printf(" from data flow : %d \n", data_flow_1.records[rec_ind].data.samplesI[ind]);
-				printf(" (%f, %f) \n", real(sig_record[ind]), imag(sig_record[ind]));
-
-			}
-		}
-			
+		unpack_function(nbits, data_flow_1.records[rec_ind].data.samplesI, sig_record);
+	
 		for (int ind=0; ind<data_flow_1.records[rec_ind].header.nsamples; ind++)
 		{
-			signal_1.samples.push_back( complex<float>( real(sig_record[ind]), imag(sig_record[ind]) )  );
+			signal_1.samples.push_back( complex<float>( float(real(sig_record[ind]))+0.5, float(imag(sig_record[ind]))+0.5 )  );
 		}
 		ns1 += data_flow_1.records[rec_ind].header.nsamples;
 		
@@ -129,15 +118,13 @@ int FSC::set_signals(DataFlow data_flow_1, DataFlow data_flow_2)
 	for (int rec_ind = 0;  rec_ind < records_2; rec_ind++) 
 	{	
 		
-		
+		// unpack data
 		vector< complex<int> > sig_record;
-
-		vector<unsigned int> appo_samples = data_flow_2.records[rec_ind].data.samplesI;
 		unpack_function(nbits, data_flow_2.records[rec_ind].data.samplesI, sig_record);
 			
 		for (int ind=0; ind<data_flow_2.records[rec_ind].header.nsamples; ind++)
 		{
-			signal_2.samples.push_back( complex<float>( real(sig_record[ind]), imag(sig_record[ind]) ) );
+			signal_2.samples.push_back( complex<float>( float(real(sig_record[ind]))+0.5, float(imag(sig_record[ind]))+0.5 ) );
 		}
 		ns2 += data_flow_2.records[rec_ind].header.nsamples;
 			

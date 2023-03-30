@@ -25,7 +25,9 @@ int main()
 	ifstream phi1_file (paths.path_to_phi1_file);
 	ifstream phi2_file (paths.path_to_phi2_file);
 	ifstream pf_file (paths.path_to_pf_file);
-
+	
+	// read binary files of s1 and s2
+	// when unpacked, it gives k and not (2k+1)
 	ifstream s1_file(path_to_s1);
 	ifstream s2_file(path_to_s2);
 
@@ -275,7 +277,7 @@ int main()
 
 		// --------------------------------------------- update total output variable -----------------------------------------------------------
 		
-		/*
+		
 		double Fs = myFSC.signal_1.Fsampling;
         	int SL = myFSC.signal_1.samples.size();
         	int bL = int(init.buffer_time*Fs);
@@ -327,7 +329,7 @@ int main()
 
 		}
 		
-	*/		
+			
 	}
 
 	/*	
