@@ -69,7 +69,7 @@ class RecordData
 {
 	public:
 	vector<float> samplesF;
-	vector<int> samplesI;
+	vector<unsigned int> samplesI;
 };
 
 

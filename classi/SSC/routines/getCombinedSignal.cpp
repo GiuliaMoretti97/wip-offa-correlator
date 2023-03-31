@@ -66,10 +66,10 @@ int SSC::getCombinedSignal(int START, int STOP, DataFlow * data_flow_c)
 		
 		// quantization
 		vector<int> quantized_combined;	
-        	cmplxData_quantize(record_signal, sigma_c, nbits, quantized_combined);
+        	symbolData_quantize(record_signal, sigma_c, nbits, quantized_combined);
 		
 		// packing
-		symbolData_packer(nbits, quantized_combined, record_c[rec_iter].data.samplesI);
+		pack_function(nbits, quantized_combined, record_c[rec_iter].data.samplesI);
 
 		// dem_lock_status
 		for (int j=0; j<3; j++)

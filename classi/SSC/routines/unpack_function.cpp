@@ -1,6 +1,5 @@
-// TO CHECK
 #include "utils.h"
-#include "../../ReadFilesFunc/read_utils.h"
+#include "correlator_utils.h"
 
 int unpack_function(int nbits, vector<unsigned int> &packed_samples, vector<int> &unpacked_samples)
 {
@@ -12,7 +11,7 @@ int unpack_function(int nbits, vector<unsigned int> &packed_samples, vector<int>
 	
 	unpacked_samples.resize(tot_sym);	
 	
-	omp_set_num_threads(16);
+	omp_set_num_threads(nthreads);
 	#pragma omp parallel for	
 	for (int wind=0; wind<tot_words; wind++)
 	{
@@ -31,21 +30,21 @@ int unpack_function(int nbits, vector<unsigned int> &packed_samples, vector<int>
                         
 			for (int l=0; l<nbits; l++)
                         {
-                                // inverse
-				sym[nbit-1-l]=word[31-si*nbit-l];
-				//sym[l] = word[ si*nbits + l];
+                                //sym[l] = word[ si*nbits + l];
+                                sym[nbits-1-l] = word[ 31- si*nbits - l];
                         }
 			sample = static_cast<double>(sym.to_ulong());
 
 			if (sample >= pow(2,nbits-1))
 			{
-				//sample = sample - pow(2,nbits);
+				// check this
 				sample = sample + 1.0  - pow(2,nbits);
 			}
 
 			unpacked_samples[ind] = int(sample);
 		}
 	}
+
 
 	return 0;
 

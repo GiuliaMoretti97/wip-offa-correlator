@@ -52,9 +52,11 @@ int autocorrelation(vector<float> &v, int start, int end, double &ac);
 
 // ---------- auxiliary functions
 
-int symbolData_packer(int nbits, vector<int> &sig, vector<int> &packed_data);
 
-int cmplxData_quantize(vector<float> &sig, double sigma, int nbits, vector<int>  &sig_quantized);
+int pack_function(int nbits, vector<int> &sig, vector<unsigned int> &packed_data);
+int unpack_function(int nbits, vector<int> &sig, vector<unsigned int> &packed_data);
+
+int symbolData_quantize(vector<float> &sig, double Qf, int nbits, vector<int> &sig_quantized);
 
 int evaluate_START(FD fd, BitStream sig, int bL);
 

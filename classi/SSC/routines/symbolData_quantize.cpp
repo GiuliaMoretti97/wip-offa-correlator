@@ -2,7 +2,7 @@
 
 #include "correlator_utils.h"
 
-int cmplxData_quantize(vector<float> &sig, double sigma, int nbits, vector<int>  &sig_quantized)
+int symbolData_quantize(vector<float> &sig, double Qf, int nbits, vector<int> &sig_quantized)
 {
 	
 	//OpenMP use
@@ -10,6 +10,13 @@ int cmplxData_quantize(vector<float> &sig, double sigma, int nbits, vector<int> 
 	
 	int max = pow(2,nbits) - 1;
 	int min = - pow(2,nbits);
+
+	double mean;
+	mean = 0.0;
+	for (int ind=0; ind<sig.size(); ind++)
+	{
+		mean += abs(double(sig[ind]));
+	}
 	
 	sig_quantized.resize(sig.size());
 
@@ -17,7 +24,7 @@ int cmplxData_quantize(vector<float> &sig, double sigma, int nbits, vector<int> 
 	for (int ind=0; ind<sig.size(); ind++)
 	{
 		// to check
-		int sample = round( (sig[ind])*pow(2, nbits-1)/4/(sigma) );
+		int sample = round( double(sig[ind])*Qf/mean);
 		
 		if (sample > max)
 		{
