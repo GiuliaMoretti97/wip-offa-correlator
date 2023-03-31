@@ -24,7 +24,8 @@ int evaluate_START(FD fd, Signal sig, int bL)
 
 		double t = double(samp)/Fs + double(sig.buffer_offset)/Fs + fd.T0[0];
 		int ind = samp + sig.buffer_offset;
-		int now = get_record(ind, sig._recordsize);
+		int now = floor(t-fd.T0[0]);
+		//int now = get_record(ind, sig._recordsize);
 		
 
 		//Flight Dynamics polynomial coefficients

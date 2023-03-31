@@ -113,15 +113,16 @@ int FSC::RUN(DataFlow data_flow_1, DataFlow data_flow_2, DataFlow &data_flow_c, 
 	auto core_time =   std::chrono::duration_cast<std::chrono::microseconds>(t7- t2).count();
 	auto internal_tot =  std::chrono::duration_cast<std::chrono::microseconds>(t8- t1).count();
 
-	printf(" **** Elapsed Time distributiuon **** \n");
-	printf(" set signals + unpacking time = %.6f micros\n", double(set_signals_time)); 
-	printf(" merge_buffer_time = %.6f micros\n", double(merge_buffer_time)); 
-	printf(" init_sub_time = %.6f micros\n", double(init_sub_time));
-	printf(" process_time = %.6f micros\n", double(process_time));
-	printf(" monitor_time = %.6f micros\n", double(monitor_time));
-	printf(" getCombiend signal + packing  = %.6f micros\n", double(combined_time));
-	printf(" Core time   = %.6f micros\n", double(core_time));
-	printf(" Internal TOT time = %.6f micros \n", double(internal_tot));
+	printf(" \n **** Elapsed Time distributiuon **** \n");
+	printf(" set signals + unpacking time = 	%.6f micros\n", double(set_signals_time)); 
+	printf(" merge_buffer_time = 			%.6f micros\n", double(merge_buffer_time));
+        printf(" auxiliary time = 			%.6f micros\n",	double(auxiliary_time));
+	printf(" init_sub_time = 			%.6f micros\n", double(init_sub_time));
+	printf(" process_time = 			%.6f micros\n", double(process_time));
+	printf(" monitor_time = 			%.6f micros\n", double(monitor_time));
+	printf(" getCombiend signal + packing  = 	%.6f micros\n", double(combined_time));
+	printf(" Core time   = 				%.6f micros\n", double(core_time));
+	printf(" Internal TOT time = 			%.6f micros \n", double(internal_tot));
 
 	
 	//	 Check files and variables  //////////////////////////////////////////////////////////////////////////////
