@@ -18,10 +18,10 @@ using namespace std;
 int main()
 {
 
-	int nbits = 8;
-	string path_to_i = "../../TESTREAL_INPUT/OFFA_FILTERED_1/stationI_2";
-	string path_to_q = "../../TESTREAL_INPUT/OFFA_FILTERED_1/stationQ_2";
-	string path_to_sig = "../../TESTREAL_INPUT/OFFA_FILTERED_1/s2.bin";
+	int nbits = 2;
+	string path_to_i = "../../TESTREAL_INPUT/TESTREALDATA_60SEC/stationI_2";
+	string path_to_q = "../../TESTREAL_INPUT/TESTREALDATA_60SEC/stationQ_2";
+	string path_to_sig = "../../TESTREAL_INPUT/TESTREALDATA_60SEC/s2.bin";
 	
 	// ---------------------------------------------------------------------------------------------------
 	
