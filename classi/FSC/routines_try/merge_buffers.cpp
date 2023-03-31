@@ -37,8 +37,8 @@ int FSC::merge_buffers()
 
 
 	//recordsize 
-	signal_1._recordsize.insert(signal_1._recordsize.begin(), buffer_1._recordsize.begin(), buffer_1._recordsize.end());
-	signal_2._recordsize.insert(signal_2._recordsize.begin(), buffer_2._recordsize.begin(), buffer_2._recordsize.end());
+	//signal_1._recordsize.insert(signal_1._recordsize.begin(), buffer_1._recordsize.begin(), buffer_1._recordsize.end());
+	//signal_2._recordsize.insert(signal_2._recordsize.begin(), buffer_2._recordsize.begin(), buffer_2._recordsize.end());
 
 	//fd 
 	fd.T0.insert(fd.T0.begin(), fd_buffer.T0.begin(), fd_buffer.T0.end());
@@ -68,7 +68,12 @@ int FSC::merge_buffers()
 	//------------------------------------ update buffer for next operation
 	
 	int buffer_length = int(init.buffer_time*signal_1.Fsampling); 	//sample per buffer
+	int buffer_records_1 = ceil(init.buffer_time);
+	int buffer_records_2 = ceil(init.buffer_time);
+	buffer_1.buffer_offset = int( double(buffer_records_1)*signal_1.Fsampling) - buffer_length;
+	buffer_2.buffer_offset = int( double(buffer_records_2)*signal_2.Fsampling) - buffer_length;
 	
+	/*
 	// entire records in a buffer
 	int buffer_records_1 = 0; 
 	int buffer_records_2 = 0; 
@@ -92,7 +97,7 @@ int FSC::merge_buffers()
                 k ++;
                 buffer_records_2 ++;
         }
-
+	*/
 
 	
 	printf("buffer time = %f \n", init.buffer_time);
@@ -111,8 +116,8 @@ int FSC::merge_buffers()
 	buffer_2.phaseLO_T0.resize(buffer_records_2);
 	buffer_2.phaseLO_polynomial.resize(buffer_records_2, vector<double>(5));
 
-	buffer_1._recordsize.resize( buffer_records_1 );
-	buffer_2._recordsize.resize( buffer_records_2 );
+	//buffer_1._recordsize.resize( buffer_records_1 );
+	//buffer_2._recordsize.resize( buffer_records_2 );
 
 	//samples of s1	
 	for (int k=0; k<buffer_length; k++)
@@ -141,10 +146,10 @@ int FSC::merge_buffers()
         for (int k=0; k<buffer_records_1; k++)
         {	
 		// effective size of each record
-                buffer_1._recordsize[k] = signal_1._recordsize[ signal_1._recordsize.size() - buffer_records_1 + k];
+                //buffer_1._recordsize[k] = signal_1._recordsize[ signal_1._recordsize.size() - buffer_records_1 + k];
 		
 		// effective number of samples for all records
-		tot_samples_buffer_records += buffer_1._recordsize[k];
+		//tot_samples_buffer_records += buffer_1._recordsize[k];
 		
 		buffer_1.phaseLO_T0[k] = signal_1.phaseLO_T0[ signal_1.phaseLO_T0.size() - buffer_records_1 + k ];
                 for (int j=0; j<5; j++)
@@ -153,17 +158,17 @@ int FSC::merge_buffers()
                 }
         }
 
-	buffer_1.buffer_offset = tot_samples_buffer_records - buffer_length; 
+	//buffer_1.buffer_offset = tot_samples_buffer_records - buffer_length; 
 
 	tot_samples_buffer_records = 0;
 	//phase of s2
        	for (int k=0; k<buffer_records_2; k++)
         {
 		// effective size of each record
-                buffer_2._recordsize[k] = signal_2._recordsize[ signal_2._recordsize.size() - buffer_records_2 + k];
+                //buffer_2._recordsize[k] = signal_2._recordsize[ signal_2._recordsize.size() - buffer_records_2 + k];
 
 		// effective number of samples for all records
-                tot_samples_buffer_records += buffer_2._recordsize[k];
+                //tot_samples_buffer_records += buffer_2._recordsize[k];
 		
 		buffer_2.phaseLO_T0[k] = signal_2.phaseLO_T0[ signal_2.phaseLO_T0.size() - buffer_records_2 + k ];
                 for (int j=0; j<5; j++)
@@ -173,7 +178,7 @@ int FSC::merge_buffers()
 	
         }
 
-	buffer_2.buffer_offset = tot_samples_buffer_records - 2*buffer_length;
+	//buffer_2.buffer_offset = tot_samples_buffer_records - 2*buffer_length;
 		
 	return 0;
 		

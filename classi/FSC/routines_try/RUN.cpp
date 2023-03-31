@@ -71,7 +71,7 @@ int FSC::RUN(DataFlow data_flow_1, DataFlow data_flow_2, DataFlow &data_flow_c, 
 	
 	auto t4 = chrono::steady_clock::now();
 	//initSubchunks 
-	initSubChunks(START, STOP);
+	initSubChunks(START, STOP, num_subchunks);
 	printf("--- init Sub Chunks done ---\n");
 	printf("list of %d subchunks of %d length inizialized into FSC class\n", num_subchunks, subchunk_length);
 	auto t5 = chrono::steady_clock::now();
@@ -82,13 +82,13 @@ int FSC::RUN(DataFlow data_flow_1, DataFlow data_flow_2, DataFlow &data_flow_c, 
 	signal_c.samples.resize(signal_1.samples.size());		//dove non processa mette zeri
 		
 	//processSubChunks
-	processSubChunks(START, STOP);
+	processSubChunks(START, STOP, num_subchunks);
 	printf("--- process sub chunks done ---\n");
  	auto t6 = chrono::steady_clock::now();
 	
 	//getMonitor
         MonitorObject * tm = new MonitorObject[num_subchunks];
-       	getMonitor(START, STOP, tm);
+       	getMonitor(START, STOP, num_subchunks, tm);
         monitoring = tm;
 	printf("--- get Monitor done ---\n");
 	auto t7 = chrono::steady_clock::now();
@@ -114,14 +114,15 @@ int FSC::RUN(DataFlow data_flow_1, DataFlow data_flow_2, DataFlow &data_flow_c, 
 	auto internal_tot =  std::chrono::duration_cast<std::chrono::microseconds>(t8- t1).count();
 
 	printf(" **** Elapsed Time distributiuon **** \n");
-	printf(" set signals + unpacking time = %.6f micros\n", double(set_signals_time)); 
-	printf(" merge_buffer_time = %.6f micros\n", double(merge_buffer_time)); 
-	printf(" init_sub_time = %.6f micros\n", double(init_sub_time));
-	printf(" process_time = %.6f micros\n", double(process_time));
-	printf(" monitor_time = %.6f micros\n", double(monitor_time));
-	printf(" getCombiend signal + packing  = %.6f micros\n", double(combined_time));
-	printf(" Core time   = %.6f micros\n", double(core_time));
-	printf(" Internal TOT time = %.6f micros \n", double(internal_tot));
+	printf(" set signals + unpacking time = 	%.6f micros\n", double(set_signals_time)); 
+	printf(" merge_buffer_time = 			%.6f micros\n", double(merge_buffer_time)); 
+	printf(" auxiliary time = 			%.6f micros\n", double(auxiliary_time));
+	printf(" init_sub_time = 			%.6f micros\n", double(init_sub_time));
+	printf(" process_time = 			%.6f micros\n", double(process_time));
+	printf(" monitor_time = 			%.6f micros\n", double(monitor_time));
+	printf(" getCombiend signal + packing  = 	%.6f micros\n", double(combined_time));
+	printf(" Core time   = 				%.6f micros\n", double(core_time));
+	printf(" Internal TOT time = 			%.6f micros \n", double(internal_tot));
 
 	
 	//	 Check files and variables  //////////////////////////////////////////////////////////////////////////////

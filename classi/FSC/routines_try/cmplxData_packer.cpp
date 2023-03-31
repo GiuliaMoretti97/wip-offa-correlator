@@ -19,7 +19,7 @@ int cmplxData_packer(int nbits, vector< complex<int> > &sig, vector<unsigned int
 	int tot_words = ceil(2*sig.size()/sym_per_word);
 	packed_data.resize(tot_words);
 
-	omp_set_num_threads(nthreads);
+	omp_set_num_threads(16);
 
 
 	#pragma omp parallel for

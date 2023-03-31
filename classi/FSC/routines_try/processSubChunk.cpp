@@ -3,22 +3,25 @@
 // Method of FSC class
 // Process the list of SubChunks obj(:) 
 
-int FSC::processSubChunks(int START, int STOP)
+int FSC::processSubChunks(int START, int STOP, int num_subchunks)
 {
 	// ---- initial usefull variables ----------------------------------------------------------------------
 	
-       	printf(" DENTRO PROCESS SUBCHUNK \n");
+       	auto t0_1  = chrono::steady_clock::now();
+	printf(" DENTRO PROCESS SUBCHUNK \n");
 
         double Fs = signal_1.Fsampling;
 
-        int  subchunk_length, num_subchunks;
+        //int  subchunk_length, num_subchunks;
 
 	int process_length = STOP - START;
 
-	subchunk_organization(init.corr_time, Fs, process_length, subchunk_length, num_subchunks);
+	//subchunk_organization(init.corr_time, Fs, process_length, subchunk_length, num_subchunks);
 	
-	printf(" START = %d, STOP = %d , subchunk_length = %d, num_subchunks = %d \n", START, STOP, subchunk_length, num_subchunks);
-
+	//printf(" START = %d, STOP = %d , subchunk_length = %d, num_subchunks = %d \n", START, STOP, subchunk_length, num_subchunks);
+	auto t0_2  = chrono::steady_clock::now();
+	auto elapsed_0= std::chrono::duration_cast<std::chrono::microseconds>(t0_2- t0_1).count();
+	printf(" Time for subchunk organization ---> %.6f micros \n", double(elapsed_0));
 	//-------------------------------------------------------------------------------------------------------
 	// ----- cycle on subchunks ------------------------------------------------------------------------------
 	

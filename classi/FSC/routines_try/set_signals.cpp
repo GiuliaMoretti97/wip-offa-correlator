@@ -7,9 +7,10 @@
 //DataFlow &data_flow_1		reference to DataFlow obj of S1
 //DataFlow &data_flow_2		reference to DataFlow obj of S2
 
-int FSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
+int FSC::set_signals(DataFlow data_flow_1, DataFlow data_flow_2)
 {
-
+	
+	
 	int records_1 = data_flow_1.chunk_header.nrecords;
 	int records_2 = data_flow_2.chunk_header.nrecords;
 	int nbits = init.sample_size_out;
@@ -36,8 +37,8 @@ int FSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 	signal_1.phaseLO_T0.resize(records_1);
 	signal_2.phaseLO_T0.resize(records_2);
 
-	signal_1._recordsize.resize(records_1);
-	signal_2._recordsize.resize(records_2);
+	//signal_1._recordsize.resize(records_1);
+	//signal_2._recordsize.resize(records_2);
 	
 	fd.T0.resize(records_2);
 	fd.polynomial.resize(records_2, vector<double>(3));
@@ -45,7 +46,8 @@ int FSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 	// Fill FD from data_flow_2
 	for (int rec_ind = 0; rec_ind< records_2; rec_ind++)
 	{
-
+		
+		/*
 		//TimeTag of the current record 
 		TimeTag rtt;
 		rtt.year = data_flow_2.records[rec_ind].header.timetag0_year;
@@ -57,9 +59,11 @@ int FSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 		int dt;
 		double dpico;
 		diff_TimeTag(time0, rtt, dt, dpico);
-			
+		*/
+
 		//FD
-		fd.T0[rec_ind] = signal_1.T0 + double(dt) + dpico*pow(10,-12);
+		//fd.T0[rec_ind] = signal_1.T0 + double(dt) + dpico*pow(10,-12);
+		fd.T0[rec_ind] = signal_1.T0 + double(rec_ind);
 
 
 		for (int k=0; k<3; k++) 		
@@ -69,7 +73,6 @@ int FSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 
 	}
 	
-	int ns1 = 0;
 	// Fill Signal_1
 	for (int rec_ind = 0;  rec_ind < records_1; rec_ind++) 
 	{	
@@ -81,10 +84,10 @@ int FSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 		{
 			signal_1.samples.push_back( complex<float>( float(real(sig_record[ind]))+0.5, float(imag(sig_record[ind]))+0.5 )  );
 		}
-		ns1 += data_flow_1.records[rec_ind].header.nsamples;
 		
-		signal_1._recordsize[rec_ind] = data_flow_1.records[rec_ind].header.nsamples; 
+		//signal_1._recordsize[rec_ind] = data_flow_1.records[rec_ind].header.nsamples; 
 		
+		/*
 		//TimeTag of the current record 
 		TimeTag rtt;
 		rtt.year = data_flow_2.records[rec_ind].header.timetag0_year;
@@ -96,9 +99,11 @@ int FSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 		int dt;
 		double dpico;
 		diff_TimeTag(time0, rtt, dt, dpico);
-		
+		*/
+
 		//phaseLO
-		signal_1.phaseLO_T0[rec_ind] = signal_1.T0 + double(dt) + dpico*pow(10,-12); 
+		signal_1.phaseLO_T0[rec_ind] = signal_1.T0 + double(rec_ind); 
+		//signal_1.phaseLO_T0[rec_ind] = signal_1.T0 + double(dt) + dpico*pow(10,-12); 
 		signal_1.phaseLO_polynomial[rec_ind][0] = data_flow_1.records[rec_ind].header.RFtoCHfreq;
 
 		for (int k=1; k<5; k++)
@@ -110,7 +115,6 @@ int FSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 	}
 	
 	
-	int ns2 = 0;
 	// Fill signal_2
 	for (int rec_ind = 0;  rec_ind < records_2; rec_ind++) 
 	{	
@@ -123,9 +127,8 @@ int FSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 		{
 			signal_2.samples.push_back( complex<float>( float(real(sig_record[ind]))+0.5, float(imag(sig_record[ind]))+0.5 ) );
 		}
-		ns2 += data_flow_2.records[rec_ind].header.nsamples;
 			
-		signal_2._recordsize[rec_ind] = data_flow_2.records[rec_ind].header.nsamples;
+		//signal_2._recordsize[rec_ind] = data_flow_2.records[rec_ind].header.nsamples;
 
 		//phaseLO
 		signal_2.phaseLO_T0[rec_ind] = fd.T0[rec_ind]; //the same as FD

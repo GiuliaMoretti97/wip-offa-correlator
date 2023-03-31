@@ -15,7 +15,7 @@ int unpack_function(int nbits, vector<unsigned int> &packed_samples, vector< com
 	qsample.resize(tot_sym/2);	
 	unpacked_samples.resize(tot_sym/2);	
 	
-	omp_set_num_threads(nthreads);
+	omp_set_num_threads(32);
 	#pragma omp parallel for	
 	for (int wind=0; wind<tot_words; wind++)
 	{

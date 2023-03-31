@@ -26,6 +26,7 @@ int Subchunk::combination()
 		{
 
 			signal_c->samples[samp] = w1a*(signal_1->samples[samp])  + w2a*(signal_2->samples_rotated[samp]);	
+			//signal_c->samples[samp] = w1*(signal_1->samples[samp])  + w2*(signal_2->samples_rotated[samp]);	
 		}	
 	}
 	

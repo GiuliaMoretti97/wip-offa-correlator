@@ -3,16 +3,17 @@
 //Method of FSC class
 //Inizialize a list of objects 'SubChunk'
 
-int FSC::initSubChunks(int START, int STOP)
+int FSC::initSubChunks(int START, int STOP, int num_subchunks)
 {	
 			
 	
 	double Fs = signal_1.Fsampling;
-        int  subchunk_length, num_subchunks;
+        int  subchunk_length;
 
         int process_length = STOP - START;
+	subchunk_length = process_length/num_subchunks;
 
-	subchunk_organization(init.corr_time, Fs, process_length, subchunk_length, num_subchunks);
+	//subchunk_organization(init.corr_time, Fs, process_length, subchunk_length, num_subchunks);
 
 
 	//-------------------------------------------------------------------------------------------------------------------------------------------------------
