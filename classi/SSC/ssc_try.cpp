@@ -94,13 +94,15 @@ int main()
 	mySSC.time0.pico = master_time*pow(10,12) - floor(master_time)*pow(10,12);
 	mySSC.time0.year_zero  = 2015;
 	
+		
+        double Elapsed_time[chunks];
 	cout << "1................................ \n";	
 	int ns1 = 0;
 	int ns2 = 0;
 	// ---------- cycle on chunks ------------------------------------------------------------------------------
 	// ---------------------------------------------------------------------------------------------------------
 	
-	for (int i=0; i<chunks; i++)
+	for (int i=0; i<1; i++)
 	{
 		//Input inizialization
         	DataFlow data_flow_1;
@@ -225,15 +227,17 @@ int main()
 		printf(" *************** RUN CHUNK %d *************** \n", i);
 		
 		
-                //auto T1 = chrono::steady_clock::now();
+                auto T1 = chrono::steady_clock::now();
 
                 mySSC.RunCorrelation(data_flow_1, data_flow_2, data_flow_c, monitoring);
 
-                //auto T2 = chrono::steady_clock::now();
+                auto T2 = chrono::steady_clock::now();
 
-                //auto elapsed_21 = std::chrono::duration_cast<std::chrono::microseconds>(T2- T1).count();
+                auto elapsed_21 = std::chrono::duration_cast<std::chrono::microseconds>(T2- T1).count();
 
-                //Elapsed_time[i] = elapsed_21;
+                Elapsed_time[i] = elapsed_21;
+
+		printf("ELAPSED TIME: %.6f micros \n", double(elapsed_21));
 	}
 	
 	printf(".......... END .......... \n");
