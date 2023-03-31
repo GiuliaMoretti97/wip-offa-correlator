@@ -29,8 +29,10 @@ int Subchunk::fringeRotation()
 		int ind1 = samp + signal_1->buffer_offset;
 		int ind2 = ceil((t2-t02)*Fs);
 		int now_1, now_2;
-		now_1 = get_record(ind1, signal_1->_recordsize);
-		now_2 = get_record(ind2, signal_2->_recordsize);
+		//now_1 = get_record(ind1, signal_1->_recordsize);
+		//now_2 = get_record(ind2, signal_2->_recordsize);
+		now_1 = floor(t1-t01);
+		now_2 = floor(t2-t02);
 
 		// phaseLO polynomial coefficients of signal_1
 		double RFtoCH_1 = signal_1->phaseLO_polynomial[now_1][0];
