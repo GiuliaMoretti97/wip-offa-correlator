@@ -6,15 +6,18 @@ int pesi(double ac1, double ac2, double p11, double p22, double p12, double p21,
 {
 
 	omp_set_num_threads(1);
-	
+		
 	double xmin_i = 0.0;
-	double xmax_i = 4.0;
+	double xmax_i = 5.0;
 	double xstep_i = 0.02;
-	int nlength_i = ((xmax_i-xmin_i)/xstep_i);
 	
 	double xmin_k = 0.0;
-	double xmax_k = 4.0;
+	double xmax_k = 5.0;
 	double xstep_k = 0.02;
+		
+	double rmintemp;
+	
+	int nlength_i = ((xmax_i-xmin_i)/xstep_i);
 	int nlength_k = int((xmax_k-xmin_k)/xstep_k);
 	
 	double rmin = 100;
@@ -22,50 +25,47 @@ int pesi(double ac1, double ac2, double p11, double p22, double p12, double p21,
 		
 	int i, k;
 	double r1, r2;
-	double rmintemp;
 	
 	double xspan_i;
 	double xspan_k;
 
-	//printf(" ... Ricerca iniziata ...\n");
-	#pragma omp parallel for
-	for (i=0; i<nlength_i; i++)
-	{	
-		xspan_i = xmin_i + double(i)*xstep_i; 
+
+		#pragma omp parallel for
+		for (i=0; i<nlength_i; i++)
+		{	
+			
+			xspan_i = xmin_i + double(i)*xstep_i; 
 		
-		for (k=0; k<nlength_k; k++)
-		{
+			for (k=0; k<nlength_k; k++)
+			{
 			
-			xspan_k = xmin_k + double(k)*xstep_k;
+				xspan_k = xmin_k + double(k)*xstep_k;
 			
-			r1 = Ratio(xspan_i, xspan_k) - (p12/p22);
-			r2 = Ratio(xspan_k, xspan_i) - (p21/p11);
+				r1 = Ratio(xspan_i, xspan_k) - (p12/p22);
+				r2 = Ratio(xspan_k, xspan_i) - (p21/p11);
 			
 
-			//SOS
-			rmintemp = (r1*r1) + (r2*r2) ;
+				//SOS
+				rmintemp = (r1*r1) + (r2*r2);
 
-					//min search
-					if (rmintemp < rmin)
-					{
-						rmin = rmintemp;
-						i_min = i;
-						k_min = k;
-					}
-
+				//min search
+				if (rmintemp < rmin)
+				{
+					rmin = rmintemp;
+					i_min = i;
+					k_min = k;
+				}
+			}
 		}
-	}
 
 			
 	// find SNR 
 	SNR_1 = 2.0*(xmin_i + double(i_min)*xstep_i);
-	SNR_2 = 2.0*(xmin_i + double(k_min)*xstep_i);
+	SNR_2 = 2.0*(xmin_k + double(k_min)*xstep_k);
 		
 	// find PN
-	//Pn_1 = (xmin_pn*pn_min_i)+double(pni_min)*(xstep_pn*pn_min_i);
-	//Pn_2 = (xmin_pn*pn_min_k)+double(pnk_min)*(xstep_pn*pn_min_k);
-	Pn_1 = 0;
-	Pn_2 = 0;
+	Pn_1 = ac1/(1+SNR_1);
+	Pn_2 = ac2/(1+SNR_2);
 
 	return 0;
 }

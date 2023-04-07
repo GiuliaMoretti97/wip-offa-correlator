@@ -12,8 +12,8 @@ int main()
 		
 	omp_set_num_threads(nthreads);
 	
-	string path_s1 = "../../TESTWEIGHT8bit/station1";
-	string path_s2 = "../../TESTWEIGHT8bit/station2";
+	string path_s1 = "../../TESTWEIGHT2bit/station1";
+	string path_s2 = "../../TESTWEIGHT2bit/station2";
 	
 	//string path_s1 = "../../station1mid1008bit";
 	//string path_s2 = "../../station2mid1008bit";
@@ -135,8 +135,8 @@ int main()
 		
 		// minimize function 
 		double snr1, snr2, pn1, pn2;
-		function_pesi(ac1, ac2, p11, p22, p12, p21, snr1, snr2, pn1, pn2);
-		//pesi(ac1, ac2, p11, p22, p12, p21, snr1, snr2, pn1, pn2);
+		myfunction_pesi(ac1, ac2, p11, p22, p12, p21, snr1, snr2, pn1, pn2);
+		//function_pesi(ac1, ac2, p11, p22, p12, p21, snr1, snr2, pn1, pn2);
 		SNR1[ind] = snr1;
 		SNR2[ind] = snr2;
 		PN1[ind] = pn1;

@@ -5,7 +5,7 @@
 int function_pesi(double ac1, double ac2, double p11, double p22, double p12, double p21, double &SNR_1, double &SNR_2, double &Pn_1, double &Pn_2)
 {
 	
-	omp_set_num_threads(32);
+	omp_set_num_threads(8);
 	
 	double xmin_i = 0.0;
 	double xmax_i = 5.0;
@@ -30,6 +30,8 @@ int function_pesi(double ac1, double ac2, double p11, double p22, double p12, do
 	xspan_k.resize(nlength_k);
 	vector<double> pn_ref_k;
 	pn_ref_k.resize(nlength_k);
+
+
 	#pragma opm parallel for
 	for (int k=0; k<nlength_k; k++)
 	{
@@ -39,7 +41,7 @@ int function_pesi(double ac1, double ac2, double p11, double p22, double p12, do
 
 	double xmin_pn = 0.90;
 	double xmax_pn = 1.10;
-	double xstep_pn = 0.05;
+	double xstep_pn = 0.1;
 	int nlength_pn = int((xmax_pn-xmin_pn)/xstep_pn);
 	
 	int i_min, k_min, pni_min, pnk_min; 
@@ -52,6 +54,12 @@ int function_pesi(double ac1, double ac2, double p11, double p22, double p12, do
 	int i, k, l, ll;
 	double r1, r2, r3, r4;
 	double rmintemp;
+
+	double xmin_pn = 0.90;
+	double xmax_pn = 1.10;
+	double xstep_pn = 0.1;
+	int nlength_pn = int((xmax_pn-xmin_pn)/xstep_pn);
+	
 	//printf(" ... Ricerca iniziata ...\n");
 	
 	#pragma opm parallel for

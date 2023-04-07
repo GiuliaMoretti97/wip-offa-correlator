@@ -4,6 +4,9 @@ SOURCES_read=$(shell find ${SRC_read} -maxdepth 1 -name '*.cpp')
 SOURCES_pesi=$(shell find ${SRC_pesi} -maxdepth 1 -name '*.cpp')
 
 
+testpesi84:
+	g++ -Ofast -w -o main84pesi  main84pesi.cpp ${SOURCES_read} ${SOURCES_pesi} -fopenmp
+
 testpesi:
 	g++ -Ofast -w -o main_pesi  main_pesi.cpp ${SOURCES_read} ${SOURCES_pesi} -fopenmp
 read_pack:
