@@ -26,6 +26,12 @@ int FSC::processSubChunks(int START, int STOP)
 	double combine_time = 0.0;
 	double correlate_time = 0.0;
 	double weight_time = 0.0 ;
+
+	double w1_mean;
+	double w2_mean;
+	vector<double> w1_vec;
+	vector<double> w2_vec;
+	
 	for (int sub_iter=0; sub_iter<num_subchunks; sub_iter++)
 	{	
 		
@@ -122,14 +128,16 @@ int FSC::processSubChunks(int START, int STOP)
 			subchunk[sub_iter+1].w1 = subchunk[sub_iter].w1;
 			subchunk[sub_iter+1].w2 = subchunk[sub_iter].w2;
 		}
+		w1_mean += subchunk[sub_iter].w1;
+		w2_mean += subchunk[sub_iter].w2;
+		
 		auto t6  = chrono::steady_clock::now();
 		auto elapsed_65 = std::chrono::duration_cast<std::chrono::microseconds>(t6 - t5).count();
 		weight_time += double(elapsed_65);
 	
 	
 	}
-	
-
+		
 	printf(" \n ***** ELAPSED TIME IN PROCESS SUBCHUNK ***** \n");
 	printf("alignment time -> 	%.6f \n", align_time);
 	printf("combine time   -> 	%.6f \n", combine_time);

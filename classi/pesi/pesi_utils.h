@@ -29,6 +29,8 @@ double rho_ii(double pn, double x);
 
 double rho_ij(double pn, double x1, double x2);
 
+double Ratio(double x1, double x2);
 
 int function_pesi(double ac1, double ac2, double p11, double p22, double p12, double p21, double &SNR_1, double &SNR_2, double &Pn_1, double &Pn_2);
 
+int pesi(double ac1, double ac2, double p11, double p22, double p12, double p21, double &SNR_1, double &SNR_2, double &Pn_1, double &Pn_2);

@@ -109,6 +109,12 @@ int FSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 		
 	}
 	
+	// x made of sign of s
+	signal_1.x.resize(signal_1.samples.size());
+	for (int ind=0; ind<signal_1.samples.size(); ind++)
+	{
+		signal_1.x[ind] = complex<float> ( sign(real(signal_1.samples[ind])), sign(imag(signal_1.samples[ind])) );
+	}
 	
 	//int ns2 = 0;
 	// Fill signal_2
@@ -136,6 +142,14 @@ int FSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 			signal_2.phaseLO_polynomial[rec_ind][k] = data_flow_2.records[rec_ind].header.phase_polynomial[k-1];
 		}	
 		
+	}
+
+
+	// x made of sign of s
+	signal_2.x.resize(signal_2.samples.size());
+	for (int ind=0; ind<signal_2.samples.size(); ind++)
+	{
+		signal_2.x[ind] = complex<float> ( sign(real(signal_2.samples[ind])), sign(imag(signal_2.samples[ind])) );
 	}
 
 	//Fsampling

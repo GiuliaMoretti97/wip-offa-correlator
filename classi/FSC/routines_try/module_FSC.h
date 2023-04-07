@@ -47,6 +47,7 @@ class Signal
 	char station_id;
 	Station station;
 	vector< complex<float> > samples;
+	vector< complex<float> > x;				// not in the diagramm
 	double Fsampling;
 	double T0;
 	vector< vector<double> > phaseLO_polynomial;

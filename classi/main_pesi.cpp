@@ -12,8 +12,12 @@ int main()
 		
 	omp_set_num_threads(nthreads);
 	
-	string path_s1 = "../../station1low1008bit";
-	string path_s2 = "../../station2low1008bit";
+	string path_s1 = "../../TESTWEIGHT8bit/station1";
+	string path_s2 = "../../TESTWEIGHT8bit/station2";
+	
+	//string path_s1 = "../../station1mid1008bit";
+	//string path_s2 = "../../station2mid1008bit";
+	
 	ifstream s1_file (path_s1);
        	ifstream s2_file (path_s2);
 
@@ -101,37 +105,38 @@ int main()
 		ampcorr = 0;
 		vector< complex<double> > CC_11;
 		vector<int> nc_11;
-		cross_correlation(nthreads, ampcorr, s1, x1, start, end, CC_11, nc_11);
+		cross_correlation(nthreads, ampcorr, x1, s1, start, end, CC_11, nc_11);
 		p11 = sqrt(norm(CC_11[ampcorr]));
 
 		// p22
 		ampcorr = 0;
 		vector< complex<double> > CC_22;
 		vector<int> nc_22;
-		cross_correlation(nthreads, ampcorr, s2, x2, start, end, CC_22, nc_22);
+		cross_correlation(nthreads, ampcorr, x2, s2, start, end, CC_22, nc_22);
 		p22 = sqrt(norm(CC_22[ampcorr]));
 	
 		// p12
 		ampcorr = 0;
 		vector< complex<double> > CC_12;
 		vector<int> nc_12;
-		cross_correlation(nthreads, ampcorr, s1, x2, start, end, CC_12, nc_12);
+		cross_correlation(nthreads, ampcorr, x1, s2, start, end, CC_12, nc_12);
 		p12 = sqrt(norm(CC_12[ampcorr]));
 		
 		// p21
 		ampcorr = 0;
 		vector< complex<double> > CC_21;
 		vector<int> nc_21;
-		cross_correlation(nthreads, ampcorr, s2, x1, start, end, CC_21, nc_21);
+		cross_correlation(nthreads, ampcorr, x2, s1, start, end, CC_21, nc_21);
 		p21 = sqrt(norm(CC_21[ampcorr]));
 
-		printf("ac1 = %.6f, ac2 = %.6f \n", ac1, ac2);
-		printf("p11 = %.6f, p22 = %.6f \n", p11, p22);
-		printf("p12 = %.6f, p21 = %.6f \n", p12, p21);
+		//printf("ac1 = %.6f, ac2 = %.6f \n", ac1, ac2);
+		//printf("p11 = %.6f, p22 = %.6f \n", p11, p22);
+		//printf("p12 = %.6f, p21 = %.6f \n", p12, p21);
 		
 		// minimize function 
 		double snr1, snr2, pn1, pn2;
 		function_pesi(ac1, ac2, p11, p22, p12, p21, snr1, snr2, pn1, pn2);
+		//pesi(ac1, ac2, p11, p22, p12, p21, snr1, snr2, pn1, pn2);
 		SNR1[ind] = snr1;
 		SNR2[ind] = snr2;
 		PN1[ind] = pn1;
@@ -152,58 +157,16 @@ int main()
 
 
 	}
-	
-	SNR1_mean = SNR1_mean/nintervals;
-	SNR2_mean = SNR2_mean/nintervals;
-	PN1_mean = PN1_mean/nintervals;
-	PN2_mean = PN2_mean/nintervals;
-	
-	double SNR1_median, SNR2_median;
-	double w1_median, w2_median;
-	sort(SNR1.begin(), SNR1.end());
-	sort(SNR2.begin(), SNR2.end());
-	sort(W1.begin(), W1.end());
-	sort(W2.begin(), W2.end());
-	if (nintervals % 2 == 0)
-	{
-		SNR1_median = (SNR1[nintervals/2 - 1] + SNR1[nintervals/2])/2.0;
-		SNR2_median = (SNR2[nintervals/2 - 1] + SNR2[nintervals/2])/2.0;
-		w1_median = (W1[nintervals/2 - 1] + W1[nintervals/2])/2.0;
-		w2_median = (W2[nintervals/2 - 1] + W2[nintervals/2])/2.0;
-	}
-	else
-	{		
-		SNR1_median = SNR1[nintervals/2];
-		SNR2_median = SNR2[nintervals/2];
-		w1_median = W1[nintervals/2];
-		w2_median = W2[nintervals/2];
-	}	
-	
-	double wnorm = sqrt( (SNR1_mean/PN1_mean) + (SNR2_mean/PN2_mean) );
-	w1_mean = sqrt(SNR1_mean/PN1_mean)/wnorm;
-	w2_mean = sqrt(SNR2_mean/PN2_mean)/wnorm;
-	
-	printf(" \n ***** Mean RESULTS ***** \n");
-	printf("SNR1_mean = %.6f \n", SNR1_mean);
-	printf("SNR2_mean = %.6f \n", SNR2_mean);
-	printf("PN1_mean =  %.6f \n", PN1_mean);
-	printf("PN2_mean =  %.6f \n", PN2_mean);
-	printf("w1_mean =   %.6f \n", w1_mean);
-	printf("w2_mean =   %.6f \n", w2_mean);
-	printf("\n ***** Median RESULTS ***** \n");
-	printf("SNR1_median = 	%.6f \n", SNR1_median);
-	printf("SNR2_median = 	%.6f \n", SNR2_median);
-	printf("w1_median = 	%.6f \n", w1_median);
-	printf("w2_median = 	%.6f \n", w2_median);
 
 
-	printf("\n Last interval values: \n");
-	printf("ac1 = %.6f \n", ac1);
-	printf("ac2 = %.6f \n", ac2);
-	printf("p11 = %.6f \n", p11);
-	printf("p22 = %.6f \n", p22);
-	printf("p12 = %.6f \n", p12);
-	printf("p21 = %.6f \n", p21);
+	auto T2 = chrono::steady_clock::now();
+
+	auto elapsed_21 = std::chrono::duration_cast<std::chrono::microseconds>(T2- T1).count();
+
+	printf(" \n EAPSED TIME = %.6f microseconds \n", double(elapsed_21));
+
+
+	printf("\n... creating output files...\n ");
 
 	// output files
 	ofstream snr1_file ("./snr1.txt");
@@ -223,12 +186,69 @@ int main()
 		ac2_file <<AC2[ind] <<endl;
 	}
 	
-	auto T2 = chrono::steady_clock::now();
+	SNR1_mean = SNR1_mean/nintervals;
+	SNR2_mean = SNR2_mean/nintervals;
+	PN1_mean = PN1_mean/nintervals;
+	PN2_mean = PN2_mean/nintervals;
+	
+	double SNR1_median, SNR2_median;
+	double w1_median, w2_median;
+	double PN1_median, PN2_median;
+	sort(SNR1.begin(), SNR1.end());
+	sort(SNR2.begin(), SNR2.end());
+	sort(PN1.begin(), PN1.end());
+	sort(PN2.begin(), PN2.end());
+	sort(W1.begin(), W1.end());
+	sort(W2.begin(), W2.end());
+	if (nintervals % 2 == 0)
+	{
+		SNR1_median = (SNR1[nintervals/2 - 1] + SNR1[nintervals/2])/2.0;
+		SNR2_median = (SNR2[nintervals/2 - 1] + SNR2[nintervals/2])/2.0;
+		PN1_median = (PN1[nintervals/2 - 1] + PN1[nintervals/2])/2.0;
+		PN2_median = (PN2[nintervals/2 - 1] + PN2[nintervals/2])/2.0;
+		w1_median = (W1[nintervals/2 - 1] + W1[nintervals/2])/2.0;
+		w2_median = (W2[nintervals/2 - 1] + W2[nintervals/2])/2.0;
+	}
+	else
+	{		
+		SNR1_median = SNR1[nintervals/2];
+		SNR2_median = SNR2[nintervals/2];
+		PN1_median = PN1[nintervals/2];
+		PN2_median = PN2[nintervals/2];
+		w1_median = W1[nintervals/2];
+		w2_median = W2[nintervals/2];
+	}	
+	
+	double wnorm = sqrt( (SNR1_mean/PN1_mean) + (SNR2_mean/PN2_mean) );
+	w1_mean = sqrt(SNR1_mean/PN1_mean)/wnorm;
+	w2_mean = sqrt(SNR2_mean/PN2_mean)/wnorm;
+	
+	printf(" \n ***** Mean RESULTS ***** \n");
+	printf("SNR1_mean = %.6f \n", SNR1_mean);
+	printf("SNR2_mean = %.6f \n", SNR2_mean);
+	printf("PN1_mean =  %.6f \n", PN1_mean);
+	printf("PN2_mean =  %.6f \n", PN2_mean);
+	printf("w1_mean =   %.6f \n", w1_mean);
+	printf("w2_mean =   %.6f \n", w2_mean);
+	printf("\n ***** Median RESULTS ***** \n");
+	printf("SNR1_median = 	%.6f \n", SNR1_median);
+	printf("SNR2_median = 	%.6f \n", SNR2_median);
+	printf("PN1_median = 	%.6f \n", PN1_median);
+	printf("PN2_median = 	%.6f \n", PN2_median);
+	printf("w1_median = 	%.6f \n", w1_median);
+	printf("w2_median = 	%.6f \n", w2_median);
 
-	auto elapsed_21 = std::chrono::duration_cast<std::chrono::microseconds>(T2- T1).count();
 
-	printf("EAPSED TIME = %e microseconds \n", double(elapsed_21));
+	printf("\n Last interval values: \n");
+	printf("ac1 = %.6f \n", ac1);
+	printf("ac2 = %.6f \n", ac2);
+	printf("p11 = %.6f \n", p11);
+	printf("p22 = %.6f \n", p22);
+	printf("p12 = %.6f \n", p12);
+	printf("p21 = %.6f \n", p21);
 
+	
+	
 	return 0;
 }
 

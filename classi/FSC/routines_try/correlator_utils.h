@@ -68,6 +68,14 @@ int fft_rec(vector< complex<float> > &v, int N);
 
 int fft(vector< complex<float> > v, int N, vector< complex<float> > &v_out);
 
+// ---------- weights utils 
+
+double rho_ii(double pn, double x);
+
+double rho_ij(double pnj, double xi, double xj);
+
+int function_pesi(double ac1, double ac2, double p11, double p22, double p12, double p21, double &SNR_1, double &SNR_2, double &Pn_1, double &Pn_2);
+
 // ---------- auxiliary functions
 
 

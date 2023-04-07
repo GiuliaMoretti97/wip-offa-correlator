@@ -112,6 +112,7 @@ int FSC::RUN(DataFlow data_flow_1, DataFlow data_flow_2, DataFlow &data_flow_c, 
 	auto combined_time = std::chrono::duration_cast<std::chrono::microseconds>(t8- t7).count();
 	auto core_time =   std::chrono::duration_cast<std::chrono::microseconds>(t7- t2).count();
 	auto internal_tot =  std::chrono::duration_cast<std::chrono::microseconds>(t8- t1).count();
+	
 
 	printf(" \n **** Elapsed Time distributiuon **** \n");
 	printf(" set signals + unpacking time = 	%.6f micros\n", double(set_signals_time)); 
@@ -138,6 +139,10 @@ int FSC::RUN(DataFlow data_flow_1, DataFlow data_flow_2, DataFlow &data_flow_c, 
 	//ofstream weights ("./weights.txt");
 	//ofstream fft_1_filtered ("./output_txt/fft_1_filtered");
 	//ofstream fft_2_filtered ("./output_txt/fft_2_filtered");
+	ofstream snr1_file ("./output_txt/snr1");
+	ofstream pn1_file ("./output_txt/pn1");
+	ofstream snr2_file ("./output_txt/snr2");
+	ofstream pn2_file ("./output_txt/pn22");
 	//s_interpolated.precision(10);
 	//s_rotated.precision(10);
 	//s_combined.precision(10);
@@ -146,6 +151,23 @@ int FSC::RUN(DataFlow data_flow_1, DataFlow data_flow_2, DataFlow &data_flow_c, 
 	//weights.precision(8);
 	//fft_1_filtered.precision(6);
 	//fft_2_filtered.precision(6);
+	snr1_file.precision(6);
+	snr2_file.precision(6);
+	pn1_file.precision(6);
+	pn2_file.precision(6);
+	
+	
+	for (int sub_iter = 0; sub_iter<num_subchunks; sub_iter++)
+	{			
+		//weights file
+		
+		snr1_file <<subchunk[sub_iter].SNR_1 <<endl;
+		snr2_file <<subchunk[sub_iter].SNR_2 <<endl;
+		pn1_file <<subchunk[sub_iter].N1 <<endl;
+		pn2_file <<subchunk[sub_iter].N2 <<endl;
+		
+
+	}
 	
 	//not processed samples are set to zero
 		

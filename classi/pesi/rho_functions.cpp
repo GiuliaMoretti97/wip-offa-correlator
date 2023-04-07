@@ -23,3 +23,11 @@ double rho_ij(double pnj, double xi, double xj)
 	return f;
 }
 
+double Ratio(double x1, double x2)
+{
+	double gx1 = exp(-x1)*( cyl_bessel_i(0,x1) + cyl_bessel_i(1,x1) );
+	double fx2 = exp(-x2)*( (1+2.0*x2)*( cyl_bessel_i(0,x2) ) + 2.0*x2*cyl_bessel_i(1,x2) );
+	double r = 2.0*sqrt(x1*x2)*gx1/fx2;
+
+	return r;
+}

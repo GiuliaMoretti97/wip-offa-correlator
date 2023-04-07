@@ -95,7 +95,7 @@ int main()
 	init.corr_update_rate = 0.05; //50ms
 	init.corr_time = 0.05; //50ms
 	init.corr_shift = 15;
-	init.weight_update_rate = 1; //1sec
+	init.weight_update_rate = 0.05; //1sec
 	init.ASM_correlation = {};
 	init.filter_bandwidth = {};
 	init.initial_offset = {};
@@ -136,7 +136,7 @@ int main()
 		int wcount_2 = 0;
 
 	//-------------------------------------- cycle con chunks -------------------------------------------------------------------------------
-	for (int i=0; i<chunks; i++)
+	for (int i=0; i<1; i++)
 	{	
 
 
