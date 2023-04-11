@@ -2,8 +2,17 @@
 
 int Subchunk::computeSNRs()
 {	
-	//EsN0 compute 
+	// per chunk o per record?? 
+	//EsN0 compute
 	
+	int now_1 = get_record(start, signal_1->_framesize);
+	int now_2 = get_record(start, signal_2->_framesize);
+
+	EsN0_1 = signal_1->EsN0[now_1];
+	EsN0_2 = signal_2->EsN0[now_2];
+	
+	EsN0_c = 0.0 //TO DO	
+
 	// sigma1 computed in SignalsAlignemnt
 	standard_deviation(signal_1->samples, start, end, sigma1);
 

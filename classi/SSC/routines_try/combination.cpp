@@ -25,7 +25,10 @@ int Subchunk::combination()
 		for (int samp=start; samp<end; samp++)
 		{
 				
+			//samples combined
 			signal_c->samples[samp] = w1a*(signal_1->samples[samp])  + w2a*(signal_2->samples_aligned[samp]);
+			// sign of samples combined
+			signal_c->bitsign[samp] = sign(signal_c->samples[samp]);
 
 		}	
 	}

@@ -52,7 +52,7 @@ class BitStream
 	vector<int> _framesize;			//not in the diagramm
 	vector<float> samples_aligned;		//not in the diagramm
 	vector<double> sigma;			
-	double  EsN0;
+	vector<double>  EsN0;
 	vector<short int> bitsign;
 	
 

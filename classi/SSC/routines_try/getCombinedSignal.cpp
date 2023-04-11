@@ -18,6 +18,7 @@ int SSC::getCombinedSignal(int START, int STOP, DataFlow * data_flow_c)
 
 	int processed_records = ceil(double(process_length)/SymRate);
 
+
 	// ----- quantize ------------------------------------------------------------------------------------
 	
 	int nbits = init.sample_size_out;
@@ -31,7 +32,6 @@ int SSC::getCombinedSignal(int START, int STOP, DataFlow * data_flow_c)
 	Record * record_c = new Record[processed_records];
 	
 	TimeTag aux_time_tag; 
-	
 	for (int rec_iter=0; rec_iter<processed_records; rec_iter++)
 	{
 		//from signal_1.T0=0 to record
@@ -54,8 +54,21 @@ int SSC::getCombinedSignal(int START, int STOP, DataFlow * data_flow_c)
 		
 		int rec_start = START + rec_iter*SymRate;
 		int rec_end = min(rec_start + int(SymRate), STOP);
-		record_c[rec_iter].header.nsamples = rec_end - rec_start;
 
+		int sub_idx0 = rec_start/subchunk_length;
+		int sub_idxL = rec_end/subchunk_length;
+		
+		record_c[rec_iter].header.nsamples = rec_end - rec_start;
+		
+		// faccio una media per es/n0
+		record_c[rec_iter].header.es_n0 = 0.0;
+		for (int j=sub_idx0; j<sub_idxL; j++)
+		{
+			record_c[rec_iter].header.es_n0 += subchunk[j].EsN0_c;
+		}
+		record_c[rec_iter].header.es_n0 = record_c[rec_iter].header.es_n0/double(sub_idxL-sub_idx0);
+		printf("rec_iter = %d, sub_idx0 = %d, sub_idxL = %d", rec_iter, sub_idx0, sub_idxL);
+		
 		// record signal_c.sample stored
 		record_c[rec_iter].data.samplesI = {};
 		vector<float> record_signal;
@@ -63,10 +76,12 @@ int SSC::getCombinedSignal(int START, int STOP, DataFlow * data_flow_c)
 		{
 			record_signal.push_back(signal_c.samples[ind]);
 		}
+	
+		//EsN0
 		
 		// quantization
 		vector<int> quantized_combined;	
-        	symbolData_quantize(record_signal, sigma_c, nbits, quantized_combined);
+        	symbolData_quantize(record_signal, nbits, quantized_combined);
 		
 		// packing
 		pack_function(nbits, record_c[rec_iter].data.samplesI, quantized_combined);
@@ -76,6 +91,7 @@ int SSC::getCombinedSignal(int START, int STOP, DataFlow * data_flow_c)
 		{
 			record_c[rec_iter].header.demod_lock_status[j] = signal_c.dem_lock_status[rec_iter][j];
 		}
+		
 
 		printf("number of samples = %d \n", record_c[rec_iter].header.nsamples);
 		printf(" rec_iter = %d , combined size = %d \n", rec_iter, record_c[rec_iter].data.samplesI.size());
@@ -93,7 +109,7 @@ int SSC::getCombinedSignal(int START, int STOP, DataFlow * data_flow_c)
 	data_flow_c->chunk_header.carrier_offset = {};
 	data_flow_c->chunk_header.carrier_rate = {};
 	data_flow_c->chunk_header.s_n0 = {};
-	data_flow_c->chunk_header.es_n0 = signal_c.EsN0;
+	//data_flow_c->chunk_header.es_n0 = signal_c.EsN0;
 
 
 

@@ -2,14 +2,17 @@
 
 #include "correlator_utils.h"
 
-int symbolData_quantize(vector<float> &sig, double Qf, int nbits, vector<int> &sig_quantized)
+int symbolData_quantize(vector<float> &sig, int nbits, vector<int> &sig_quantized)
 {
+	
+	double Qf;
+	Qf = 2.0;
 	
 	//OpenMP use
         omp_set_num_threads(nthreads);
 	
-	int max = pow(2,nbits) - 1;
-	int min = - pow(2,nbits);
+	int max = pow(2,nbits-1) - 1;
+	int min = - pow(2,nbits-1);
 
 	double mean;
 	mean = 0.0;

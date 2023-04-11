@@ -56,7 +56,7 @@ int autocorrelation(vector<float> &v, int start, int end, double &ac);
 int pack_function(int nbits, vector<unsigned int> &packed_data, vector<int> &sig);
 int unpack_function(int nbits, vector<unsigned int> &packed_data, vector<int> &sig);
 
-int symbolData_quantize(vector<float> &sig, double Qf, int nbits, vector<int> &sig_quantized);
+int symbolData_quantize(vector<float> &sig, int nbits, vector<int> &sig_quantized);
 
 int evaluate_START(FD fd, BitStream sig, int bL);
 

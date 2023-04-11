@@ -90,6 +90,8 @@ class RecordHeader
 	short int demod_lock_status[3] = {};
 	short int carrier_level;
 	float quantization_factor;
+	double es_n0;
+
 };
 
 //Record

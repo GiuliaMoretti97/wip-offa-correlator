@@ -31,11 +31,6 @@ int SSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 	signal_1.symbol_rate = init.sym_rate;
 	signal_2.symbol_rate = init.sym_rate;
 
-	//EsN0
-	signal_1.EsN0 = data_flow_1.chunk_header.es_n0;
-	signal_2.EsN0 = data_flow_2.chunk_header.es_n0;
-
-
 	signal_1.dem_lock_status.resize(records_1, vector<short int>(3) );
 	signal_2.dem_lock_status.resize(records_2, vector<short int>(3) );
 	
@@ -44,6 +39,9 @@ int SSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 	
 	signal_1.sigma.resize(records_1);
 	signal_2.sigma.resize(records_2);
+
+	signal_1.EsN0.resize(records_1);
+	signal_2.EsN0.resize(records_2);
 
 	signal_1._framesize.resize(records_1);
 	signal_2._framesize.resize(records_2);
@@ -74,7 +72,7 @@ int SSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 		double sigma_1;
 		standard_deviation(signal_1.samples, 0, data_flow_1.records[rec_ind].header.nsamples, sigma_1);
 		signal_1.sigma[rec_ind] = sigma_1;
-
+		signal_2.EsN0[rec_ind] = data_flow_1.records[rec_ind].header.es_n0;
 		signal_1._framesize[rec_ind] = data_flow_1.records[rec_ind].header.nsamples;
 
 	} 
@@ -124,12 +122,12 @@ int SSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 		// sigma (one per record)
 		double sigma_2;
 		standard_deviation(signal_2.samples, 0, data_flow_2.records[rec_ind].header.nsamples, sigma_2);
+		signal_2.EsN0[rec_ind] = data_flow_2.records[rec_ind].header.es_n0;
 		signal_2.sigma[rec_ind] = sigma_2;
 
 		signal_2._framesize[rec_ind] = data_flow_2.records[rec_ind].header.nsamples;
 
 		
-
 	} 
 
 	return 0;

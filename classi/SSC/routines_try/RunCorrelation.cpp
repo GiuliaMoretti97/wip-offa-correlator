@@ -72,6 +72,7 @@ int SSC::RunCorrelation(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &
 	//inizialize processSuchunk outputs
 	signal_2.samples_aligned.resize(signal_1.samples.size());	//dove non processa mette zeri
 	signal_c.samples.resize(signal_1.samples.size());		//dove non processa mette zeri
+	signal_c.bitsign.resize(signal_1.samples.size());		//dove non processa mette zeri
 
 	processSubChunks(START, STOP);
 	printf("--- process Sub Chunk done --- \n");

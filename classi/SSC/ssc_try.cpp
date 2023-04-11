@@ -102,7 +102,7 @@ int main()
 	// ---------- cycle on chunks ------------------------------------------------------------------------------
 	// ---------------------------------------------------------------------------------------------------------
 	
-	for (int i=0; i<1; i++)
+	for (int i=0; i<chunks; i++)
 	{
 		//Input inizialization
         	DataFlow data_flow_1;
@@ -122,7 +122,6 @@ int main()
                 chunk_header_1.carrier_offset = {};
                 chunk_header_1.carrier_rate = {};
                 chunk_header_1.s_n0 = {}; //dBHz
-                chunk_header_1.es_n0 = {};
 			
 		//chunk header_2
                 ChunkHeader chunk_header_2;
@@ -133,8 +132,7 @@ int main()
                 chunk_header_2.sample_rate = init.sym_rate; //8000000Hz
                 chunk_header_2.carrier_offset = {};
                 chunk_header_2.carrier_rate = {};
-                chunk_header_2.s_n0 = {}; //dBHz
-                chunk_header_2.es_n0 = {};
+                chunk_header_2.es_n0 = {}; 
 
                 //set number of records
                 Record record_1[chunk_header_1.nrecords];
@@ -163,6 +161,7 @@ int main()
 			record_header_1.demod_lock_status[2] = 0; //timing lock status
 			record_header_1.carrier_level = {};
 			record_header_1.quantization_factor = {};
+			record_header_1.es_n0 = {};	//known from demodulator
 
 			//record_header_2
 			RecordHeader record_header_2;
@@ -182,6 +181,7 @@ int main()
                         record_header_2.demod_lock_status[2] = 1; //timing lock status
                         record_header_2.carrier_level = {};
                         record_header_2.quantization_factor = {};
+			record_header_2.es_n0 = {};	//known from demodulator
 			
 			cout <<"3........................................................" <<ns1 <<", " <<ns2 <<endl;
 

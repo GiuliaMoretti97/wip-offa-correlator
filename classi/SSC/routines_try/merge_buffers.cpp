@@ -24,6 +24,8 @@ int SSC::merge_buffers()
 	signal_2.sigma.insert(signal_2.sigma.begin(), buffer_2.sigma.begin(), buffer_2.sigma.end());
 
 	//EsN0
+	signal_1.EsN0.insert(signal_1.EsN0.begin(), buffer_1.EsN0.begin(), buffer_1.EsN0.end());
+	signal_2.EsN0.insert(signal_2.EsN0.begin(), buffer_2.EsN0.begin(), buffer_2.EsN0.end());
 	
 
 	//bitsign
@@ -82,6 +84,9 @@ int SSC::merge_buffers()
 
 	buffer_1.sigma.resize(buffer_records_1);
 	buffer_2.sigma.resize(buffer_records_2);
+
+	buffer_1.EsN0.resize(buffer_records_1);
+	buffer_2.EsN0.resize(buffer_records_1);
 	
 	buffer_1._framesize.resize(buffer_records_1);
 	buffer_2._framesize.resize(buffer_records_2);
@@ -114,6 +119,9 @@ int SSC::merge_buffers()
 		// sigma_1
 		buffer_1.sigma[k] = signal_1.sigma[ signal_1.sigma.size() - buffer_records_1 + k ];
 		
+		// EsN0
+		buffer_1.EsN0[k] = signal_1.EsN0[ signal_1.EsN0.size() - buffer_records_1 + k ];
+
 		// dem_lock_status_1
                	for (int j=0; j<3; j++)
 		{
@@ -145,6 +153,9 @@ int SSC::merge_buffers()
         {
 		// sigma_2	
 		buffer_2.sigma[k] = signal_2.sigma[ signal_2.sigma.size() - buffer_records_2 + k ];
+
+		//EsN0
+		buffer_2.EsN0[k] = signal_2.EsN0[ signal_2.EsN0.size() - buffer_records_2 + k ];
 			
                 // dem_lock_status_2
                 for (int j=0; j<3; j++)
