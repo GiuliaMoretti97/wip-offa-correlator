@@ -5,6 +5,7 @@
 int Subchunk::computeSNRs()
 {	
 	
+	int nbits = init->sample_size_out;
 	int ampcorr;
 	double p11, p22, p12, p21;
 
@@ -47,8 +48,14 @@ int Subchunk::computeSNRs()
 	
 	
 	double snr1, snr2, pn1, pn2;
-	function_pesi(ac_1, ac_2, p11, p22, p12, p21, snr1, snr2, pn1, pn2);
-
+	if (nbits == 2)
+	{
+		weights_2bit(ac_1, ac_2, p11, p22, p12, p21, snr1, snr2, pn1, pn2);
+	}
+	else
+	{
+		weights_8bit(ac_1, ac_2, p11, p22, p12, p21, snr1, snr2, pn1, pn2);
+	}
 
 	printf(" \n ***** into compute SNR ***** \n ");
 	printf("p11 = 	%.6f \n", p11);
