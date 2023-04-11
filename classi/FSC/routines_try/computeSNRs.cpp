@@ -14,6 +14,7 @@ int Subchunk::computeSNRs()
 	double ac_1, ac_2, ac_c;
 	autocorrelation(signal_1->samples, start, end, ac_1);
 	autocorrelation(signal_2->samples_rotated, start, end, ac_2);
+	autocorrelation(signal_c->samples, start, end, ac_c);
 	
 	// p11
 	ampcorr = 0;
@@ -57,6 +58,18 @@ int Subchunk::computeSNRs()
 		weights_8bit(ac_1, ac_2, p11, p22, p12, p21, snr1, snr2, pn1, pn2);
 	}
 
+
+	SNR_1 = snr1;
+	SNR_2 = snr2;
+	N1 = pn1;
+	N2 = pn2;
+	amp1 = sqrt(ac_1 - pn1);
+	amp2 = sqrt(ac_2 - pn2);
+
+	double Nc = pow(set->w1_pre,2)*N1 + pow(set->w2_pre,2)*N2;
+	double Pc = ac_c - Nc;
+	SNR_c = Pc/Nc;
+
 	printf(" \n ***** into compute SNR ***** \n ");
 	printf("p11 = 	%.6f \n", p11);
 	printf("p22 = 	%.6f \n", p22);
@@ -64,8 +77,10 @@ int Subchunk::computeSNRs()
 	printf("p21 = 	%.6f \n", p21);
 	printf("snr1 = 	%.6e \n", snr1);
 	printf("snr2 = 	%.6e \n", snr2);
+	printf("SNR_c = %.6e \n", SNR_c);
 	printf("ac_1 = 	%.6f \n", ac_1);
 	printf("ac_2 = 	%.6f \n", ac_2);
+	printf("ac_c = 	%.6f \n", ac_c);
 	printf("pn1 = 	%.6f \n", pn1);
 	printf("pn2 = 	%.6f \n", pn2);
 	printf("amp1 = 	%.6f \n", sqrt(ac_1 - pn1));
@@ -73,12 +88,6 @@ int Subchunk::computeSNRs()
 	printf("w1 = 	%.6e \n", sqrt(snr1/pn1)/sqrt(snr1/pn1+snr2/pn2));
 	printf("w2 = 	%.6e \n", sqrt(snr2/pn2)/sqrt(snr1/pn1+snr2/pn2));
 	
-	SNR_1 = snr1;
-	SNR_2 = snr2;
-	N1 = pn1;
-	N2 = pn2;
-	amp1 = sqrt(ac_1 - pn1);
-	amp2 = sqrt(ac_2 - pn2);
 
 	////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 	/*	
