@@ -161,7 +161,7 @@ int main()
 			record_header_1.demod_lock_status[2] = 0; //timing lock status
 			record_header_1.carrier_level = {};
 			record_header_1.quantization_factor = {};
-			record_header_1.es_n0 = {};	//known from demodulator
+			record_header_1.es_n0 = sqrt(2.0)/2.0;	//known from demodulator
 
 			//record_header_2
 			RecordHeader record_header_2;
@@ -181,7 +181,7 @@ int main()
                         record_header_2.demod_lock_status[2] = 1; //timing lock status
                         record_header_2.carrier_level = {};
                         record_header_2.quantization_factor = {};
-			record_header_2.es_n0 = {};	//known from demodulator
+			record_header_2.es_n0 = sqrt(2.0)/2.0;	//known from demodulator
 			
 			cout <<"3........................................................" <<ns1 <<", " <<ns2 <<endl;
 

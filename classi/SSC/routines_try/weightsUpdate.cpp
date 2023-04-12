@@ -10,8 +10,8 @@ int Subchunk::weightsUpdate()
 	w2 = EsN0_2/wnorm;
 		
 	//update w
-	w1 = set->w1_pre;
-	w2 = set->w2_pre;
+	set->w1_pre = w1;
+	set->w2_pre = w2;
 
 	return 0;
 }

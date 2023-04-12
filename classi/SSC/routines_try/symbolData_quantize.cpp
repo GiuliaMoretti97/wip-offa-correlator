@@ -5,8 +5,15 @@
 int symbolData_quantize(vector<float> &sig, int nbits, vector<int> &sig_quantized)
 {
 	
-	double Qf;
-	Qf = 2.0;
+	double qf;
+	switch (nbits)
+	{
+		case 2: qf = Qf[0];
+		case 3: qf = Qf[1];
+		case 4: qf = Qf[2];
+		case 8: qf = Qf[3];
+	}
+		
 	
 	//OpenMP use
         omp_set_num_threads(nthreads);
@@ -27,7 +34,7 @@ int symbolData_quantize(vector<float> &sig, int nbits, vector<int> &sig_quantize
 	for (int ind=0; ind<sig.size(); ind++)
 	{
 		// to check
-		int sample = round( double(sig[ind])*Qf/mean);
+		int sample = round( double(sig[ind])*qf/mean);
 		
 		if (sample > max)
 		{
