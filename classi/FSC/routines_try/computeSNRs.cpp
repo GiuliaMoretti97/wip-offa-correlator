@@ -70,6 +70,9 @@ int Subchunk::computeSNRs()
 	double Pc = ac_c - Nc;
 	SNR_c = Pc/Nc;
 
+	Gain_1 = SNR_c/SNR_1;
+	Gain_2 = SNR_c/SNR_2;
+
 	printf(" \n ***** into compute SNR ***** \n ");
 	printf("p11 = 	%.6f \n", p11);
 	printf("p22 = 	%.6f \n", p22);
@@ -87,6 +90,8 @@ int Subchunk::computeSNRs()
 	printf("amp2 = 	%.6f \n", sqrt(ac_2 - pn2));
 	printf("w1 = 	%.6e \n", sqrt(snr1/pn1)/sqrt(snr1/pn1+snr2/pn2));
 	printf("w2 = 	%.6e \n", sqrt(snr2/pn2)/sqrt(snr1/pn1+snr2/pn2));
+	printf("G1 = 	%.6f dB \n", 10*log10(Gain_1));
+	printf("G2 = 	%.6f dB \n", 10*log10(Gain_2));
 	
 
 	////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

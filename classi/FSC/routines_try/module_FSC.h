@@ -109,7 +109,9 @@ class Subchunk
 	double N1;
 	double N2;
 	double maxcorr;
-	complex<double> maxcorr_complex;
+	complex<double> maxcorr_complex;	//not in the diagramm
+	double Gain_1;				//not in the diagramm
+	double Gain_2;				//not in the diagramm
 
 	int compute_delay();
 	int timeInterpolation();

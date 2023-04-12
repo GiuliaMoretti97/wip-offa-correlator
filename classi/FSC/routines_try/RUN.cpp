@@ -143,6 +143,7 @@ int FSC::RUN(DataFlow data_flow_1, DataFlow data_flow_2, DataFlow &data_flow_c, 
 	ofstream pn1_file ("./output_txt/pn1");
 	ofstream snr2_file ("./output_txt/snr2");
 	ofstream pn2_file ("./output_txt/pn22");
+	ofstream snrc_file ("./output_txt/snrc");
 	//s_interpolated.precision(10);
 	//s_rotated.precision(10);
 	//s_combined.precision(10);
@@ -153,8 +154,10 @@ int FSC::RUN(DataFlow data_flow_1, DataFlow data_flow_2, DataFlow &data_flow_c, 
 	//fft_2_filtered.precision(6);
 	snr1_file.precision(6);
 	snr2_file.precision(6);
+	snrc_file.precision(6);
 	pn1_file.precision(6);
 	pn2_file.precision(6);
+	
 	
 	
 	for (int sub_iter = 0; sub_iter<num_subchunks; sub_iter++)
@@ -163,6 +166,7 @@ int FSC::RUN(DataFlow data_flow_1, DataFlow data_flow_2, DataFlow &data_flow_c, 
 		
 		snr1_file <<subchunk[sub_iter].SNR_1 <<endl;
 		snr2_file <<subchunk[sub_iter].SNR_2 <<endl;
+		snrc_file <<subchunk[sub_iter].SNR_c <<endl;
 		pn1_file <<subchunk[sub_iter].N1 <<endl;
 		pn2_file <<subchunk[sub_iter].N2 <<endl;
 		
