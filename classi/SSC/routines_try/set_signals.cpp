@@ -72,7 +72,7 @@ int SSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 		double sigma_1;
 		standard_deviation(signal_1.samples, 0, data_flow_1.records[rec_ind].header.nsamples, sigma_1);
 		signal_1.sigma[rec_ind] = sigma_1;
-		signal_2.EsN0[rec_ind] = data_flow_1.records[rec_ind].header.es_n0;
+		signal_2.EsN0[rec_ind] = pow(10, data_flow_1.records[rec_ind].header.es_n0/10);
 		signal_1._framesize[rec_ind] = data_flow_1.records[rec_ind].header.nsamples;
 
 	} 
@@ -122,12 +122,10 @@ int SSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 		// sigma (one per record)
 		double sigma_2;
 		standard_deviation(signal_2.samples, 0, data_flow_2.records[rec_ind].header.nsamples, sigma_2);
-		signal_2.EsN0[rec_ind] = data_flow_2.records[rec_ind].header.es_n0;
+		signal_2.EsN0[rec_ind] = pow(10, data_flow_2.records[rec_ind].header.es_n0/10);
 		signal_2.sigma[rec_ind] = sigma_2;
-
 		signal_2._framesize[rec_ind] = data_flow_2.records[rec_ind].header.nsamples;
-
-		
+	
 	} 
 
 	return 0;

@@ -65,8 +65,17 @@ int SSC::getCombinedSignal(int START, int STOP, DataFlow * data_flow_c)
 		for (int j=sub_idx0; j<sub_idxL; j++)
 		{
 			record_c[rec_iter].header.es_n0 += subchunk[j].EsN0_c;
+
 		}
-		record_c[rec_iter].header.es_n0 = record_c[rec_iter].header.es_n0/double(sub_idxL-sub_idx0);
+		record_c[rec_iter].header.es_n0 = 10*log10(record_c[rec_iter].header.es_n0/double(sub_idxL-sub_idx0));
+		
+		// dem lock status
+		for (int k=0; k<3; k++)
+		{
+			int recind;
+			recind = min(rec_iter+1, int(signal_c.dem_lock_status.size()));
+			record_c[rec_iter].header.demod_lock_status[k] = signal_c.dem_lock_status[recind][k]; 
+		}
 		printf("rec_iter = %d, sub_idx0 = %d, sub_idxL = %d", rec_iter, sub_idx0, sub_idxL);
 		
 		// record signal_c.sample stored
@@ -78,6 +87,7 @@ int SSC::getCombinedSignal(int START, int STOP, DataFlow * data_flow_c)
 		}
 	
 		//EsN0
+
 		
 		// quantization
 		vector<int> quantized_combined;	

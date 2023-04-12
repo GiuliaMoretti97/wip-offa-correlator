@@ -177,8 +177,8 @@ int FSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 	signal_2.symbol_rate = init.sym_rate;
 
 	//SN0
-	signal_1.SN0 = data_flow_1.chunk_header.s_n0;
-	signal_2.SN0 = data_flow_2.chunk_header.s_n0;
+	signal_1.SN0 = pow(10, data_flow_1.chunk_header.s_n0/10);	//linear
+	signal_2.SN0 = pow(10, data_flow_2.chunk_header.s_n0/10);	//linear
 	
 	
 	return 0;	

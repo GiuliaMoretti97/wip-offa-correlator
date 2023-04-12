@@ -158,7 +158,6 @@ int main()
 		chunk_header_1.carrier_offset = {};
 		chunk_header_1.carrier_rate = {};
 		chunk_header_1.s_n0 = 72; //dBHz
-		chunk_header_1.es_n0 = {};
 
 		ChunkHeader chunk_header_2;
 		chunk_header_2.nrecords = secpc;
@@ -169,7 +168,6 @@ int main()
 		chunk_header_2.carrier_offset = {};
 		chunk_header_2.carrier_rate = {};
 		chunk_header_2.s_n0 = 70; //dBHz
-		chunk_header_2.es_n0 = {};
 		
 		//set number of records 
 		Record record_1[chunk_header_1.nrecords];

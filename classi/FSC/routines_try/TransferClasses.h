@@ -90,6 +90,7 @@ class RecordHeader
 	short int demod_lock_status[3] = {};
 	short int carrier_level;
 	float quantization_factor;
+	double es_n0;
 };
 
 //Record
@@ -116,7 +117,6 @@ class ChunkHeader
 	double carrier_offset;
 	double carrier_rate;
 	double s_n0;
-	double es_n0;
 };
 
 //--------------------------------------------------------------------------------------------------------------------------

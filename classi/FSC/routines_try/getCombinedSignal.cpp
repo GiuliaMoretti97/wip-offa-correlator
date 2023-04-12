@@ -83,8 +83,7 @@ int FSC::getCombinedSignal(int START, int STOP, DataFlow * data_flow_c)
 	data_flow_c->chunk_header.sample_rate = int(Fs);
 	data_flow_c->chunk_header.carrier_offset = {};
 	data_flow_c->chunk_header.carrier_rate = {};
-	data_flow_c->chunk_header.s_n0 = signal_c.SNR;
-	data_flow_c->chunk_header.es_n0 = {};
+	data_flow_c->chunk_header.s_n0 = 10*log10(signal_c.SNR);
 	
 	return 0;
 }
