@@ -40,7 +40,8 @@ int sum_seconds(int seconds, double pico, double dt, int &out_seconds, double &o
 
 		int sec_into_pico = floor(out_pico*pow(10,-12));
 
-		out_pico = out_pico - floor(out_pico*pow(10,-12))*pow(10,12);
+		//out_pico = out_pico - floor(out_pico*pow(10,-12))*pow(10,12);
+		out_pico = out_pico - double(sec_into_pico)*pow(10,12);
 
 		out_seconds = out_seconds + sec_into_pico;
 		

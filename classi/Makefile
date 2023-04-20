@@ -1,8 +1,13 @@
 SRC_read=./ReadFilesFunc
 SRC_pesi=./pesi
+SRC_TimeTag=./TimeTag
 SOURCES_read=$(shell find ${SRC_read} -maxdepth 1 -name '*.cpp')
 SOURCES_pesi=$(shell find ${SRC_pesi} -maxdepth 1 -name '*.cpp')
+SOURCES_TimeTag=$(shell find ${SRC_TimeTag} -maxdepth 1 -name '*.cpp')
 
+
+test_timetag:
+	g++ -Ofast -w -I./TimeTag -o  timetag timetag.cpp ${SOURCES_TimeTag} -fopenmp
 
 testpesi84:
 	g++ -Ofast -w -o main84pesi  main84pesi.cpp ${SOURCES_read} ${SOURCES_pesi} -fopenmp

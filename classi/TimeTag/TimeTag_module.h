@@ -10,6 +10,7 @@
 using namespace std;
 
 const double sec_per_day = 24.0*3600.0;
+const int monthL[12] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
 
 // ---------- TimeTag Class ----------
 
