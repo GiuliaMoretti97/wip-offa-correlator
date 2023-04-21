@@ -163,7 +163,7 @@ int main()
 			record_header_1.quantization_factor = {};
 			record_header_1.es_n0 = sqrt(2.0)/2.0;	//known from demodulator
 			record_header_1.start_index = 0;
-			record_header_2.end_index = 1;	//to be computed
+			record_header_1.end_index = 1;	//to be computed
 
 
 			//record_header_2
