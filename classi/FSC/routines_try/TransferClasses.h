@@ -55,7 +55,7 @@ class MonitorObject
 	double EsN0_1;
 	double EsN0_2;
 	double EsN0_c;
-	short int dem_lock_status;
+	short int dem_lock_status[3] = {};
 	int decoded_frames;
 	vector<double> int_doppler;
 		
@@ -91,6 +91,8 @@ class RecordHeader
 	short int carrier_level;
 	float quantization_factor;
 	double es_n0;
+	int start_index;
+	int end_index;
 };
 
 //Record
@@ -127,7 +129,7 @@ class DataFlow
 {
 	public:
 	ChunkHeader chunk_header;
-	Record * records; 		//array of Object Records 
+	vector<Record> records;
 };
 
 //---------------------------------------------------------------------------------------------------------------------------

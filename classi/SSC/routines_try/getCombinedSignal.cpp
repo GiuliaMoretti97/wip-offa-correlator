@@ -28,8 +28,8 @@ int SSC::getCombinedSignal(int START, int STOP, DataFlow * data_flow_c)
 
 	//-----------------------------------------------------------------------------------------------------
 	
-	
-	Record * record_c = new Record[processed_records];
+	vector<Record> record_c;
+	record_c.resize(processed_records);	
 	
 	TimeTag aux_time_tag; 
 	for (int rec_iter=0; rec_iter<processed_records; rec_iter++)

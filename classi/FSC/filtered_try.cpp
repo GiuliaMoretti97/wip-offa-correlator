@@ -168,9 +168,10 @@ int main()
 		chunk_header_2.s_n0 = {}; //dBHz
 		
 		//set number of records 
-		Record record_1[chunk_header_1.nrecords];
-		Record record_2[chunk_header_2.nrecords];
-
+		vector<Record> record_1;
+		vector<Record> record_2;
+		record_1.resize(chunk_header_1.nrecords);
+		record_2.resize(chunk_header_2.nrecords);
 		
 		int record_start = i*chunk_header_1.nrecords;
 		int record_end = record_start + chunk_header_1.nrecords;

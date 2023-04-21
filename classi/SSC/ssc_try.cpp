@@ -121,7 +121,6 @@ int main()
                 chunk_header_1.sample_rate = init.sym_rate; //8000000Hz
                 chunk_header_1.carrier_offset = {};
                 chunk_header_1.carrier_rate = {};
-                chunk_header_1.s_n0 = {}; //dBHz
 			
 		//chunk header_2
                 ChunkHeader chunk_header_2;
@@ -132,12 +131,13 @@ int main()
                 chunk_header_2.sample_rate = init.sym_rate; //8000000Hz
                 chunk_header_2.carrier_offset = {};
                 chunk_header_2.carrier_rate = {};
-                chunk_header_2.es_n0 = {}; 
 
                 //set number of records
-                Record record_1[chunk_header_1.nrecords];
-                Record record_2[chunk_header_2.nrecords];
-		
+		vector<Record> record_1;
+		vector<Record> record_2;
+		record_1.resize(chunk_header_1.nrecords);
+		record_2.resize(chunk_header_2.nrecords);
+	
 		int record_start = i*chunk_header_1.nrecords;
                 int record_end = record_start + chunk_header_1.nrecords;
 
@@ -162,6 +162,9 @@ int main()
 			record_header_1.carrier_level = {};
 			record_header_1.quantization_factor = {};
 			record_header_1.es_n0 = sqrt(2.0)/2.0;	//known from demodulator
+			record_header_1.start_index = 0;
+			record_header_2.end_index = 1;	//to be computed
+
 
 			//record_header_2
 			RecordHeader record_header_2;
@@ -182,7 +185,9 @@ int main()
                         record_header_2.carrier_level = {};
                         record_header_2.quantization_factor = {};
 			record_header_2.es_n0 = sqrt(2.0)/2.0;	//known from demodulator
-			
+			record_header_2.start_index = 0;
+			record_header_2.end_index = 0;
+
 			cout <<"3........................................................" <<ns1 <<", " <<ns2 <<endl;
 
 			// data.samples (to be filled with symbol stream)
