@@ -22,6 +22,7 @@ int SSC::getCombinedSignal(int START, int STOP, DataFlow * data_flow_c)
 	// ----- quantize ------------------------------------------------------------------------------------
 	
 	int nbits = init.sample_size_out;
+	int sym_per_word = 32/nbits;
 
 	double sigma_c;
 	standard_deviation(signal_c.samples, START, STOP, sigma_c);
@@ -102,6 +103,10 @@ int SSC::getCombinedSignal(int START, int STOP, DataFlow * data_flow_c)
 			record_c[rec_iter].header.demod_lock_status[j] = signal_c.dem_lock_status[rec_iter][j];
 		}
 		
+		int words = record_c[rec_iter].data.samplesI.size();
+		int diff = sym_per_word*words - record_c[rec_iter].header.nsamples;
+		record_c[rec_iter].header.start_index = 0;
+		record_c[rec_iter].header.end_index = sym_per_word - diff - 1;
 
 		printf("number of samples = %d \n", record_c[rec_iter].header.nsamples);
 		printf(" rec_iter = %d , combined size = %d \n", rec_iter, record_c[rec_iter].data.samplesI.size());

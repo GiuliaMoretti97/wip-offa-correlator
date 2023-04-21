@@ -162,8 +162,10 @@ int main()
 			record_header_1.carrier_level = {};
 			record_header_1.quantization_factor = {};
 			record_header_1.es_n0 = sqrt(2.0)/2.0;	//known from demodulator
+			int word_1 = ceil( double(record_header_1.nsamples)/double(sym_per_word));
+			int diff_1 = word_1*sym_per_word - record_header_1.nsamples;
 			record_header_1.start_index = 0;
-			record_header_1.end_index = 1;	//to be computed
+			record_header_1.end_index = sym_per_word - diff_1 - 1;	
 
 
 			//record_header_2
@@ -185,14 +187,14 @@ int main()
                         record_header_2.carrier_level = {};
                         record_header_2.quantization_factor = {};
 			record_header_2.es_n0 = sqrt(2.0)/2.0;	//known from demodulator
+			int word_2 = ceil( double(record_header_2.nsamples)/double(sym_per_word));
+			int diff_2 = word_2*sym_per_word - record_header_2.nsamples;
 			record_header_2.start_index = 0;
-			record_header_2.end_index = 0;
+			record_header_2.end_index = sym_per_word - diff_2 - 1;
 
 			cout <<"3........................................................" <<ns1 <<", " <<ns2 <<endl;
 
 			// data.samples (to be filled with symbol stream)
-			int word_1 = ceil( double(record_header_1.nsamples)/double(sym_per_word));
-			int word_2 = ceil( double(record_header_2.nsamples)/double(sym_per_word));
 			record_1[rec_iter].data.samplesI.resize(word_1);
                 	record_2[rec_iter].data.samplesI.resize(word_2);
 			for (int ind = 0; ind<word_1; ind++)
