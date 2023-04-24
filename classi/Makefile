@@ -2,10 +2,15 @@ SRC_read=./ReadFilesFunc
 SRC_pesi=./pesi
 SRC_TimeTag=./TimeTag
 SRC_AuxSer=./AuxSer
+
 SOURCES_read=$(shell find ${SRC_read} -maxdepth 1 -name '*.cpp')
 SOURCES_pesi=$(shell find ${SRC_pesi} -maxdepth 1 -name '*.cpp')
 SOURCES_TimeTag=$(shell find ${SRC_TimeTag} -maxdepth 1 -name '*.cpp')
 SOURCES_AuxSer=$(shell find ${SRC_AuxSer} -maxdepth 1 -name '*.cpp')
+
+
+test_rdef:
+	g++ -Ofast -w -I./AuxSer -o rdef rdef.cpp ${SOURCES_AuxSer} -fopenmp
 
 test_corrtime:
 	g++ -Ofast -w -I./AuxSer -o CorrTime_compute_test CorrTime_compute_test.cpp ${SOURCES_AuxSer} -fopenmp

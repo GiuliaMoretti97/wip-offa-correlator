@@ -1,0 +1,64 @@
+#include <iostream>
+#include <cmath>
+#include <fstream>
+#include <string>
+#include <cstring>
+#include <sstream>
+#include <vector>
+#include <complex>
+#include <algorithm>
+#include <ctime>
+#include <omp.h>
+#include <chrono>
+#include <stdlib.h>
+using namespace std;
+// ------------------------------------------------------------------------------
+
+// RDEF_Header ----------------------------------------------------------------
+struct RDEF_Header
+{
+	public:
+	
+	char32_t crec_label; 			//4 record label
+	int irec_length;			//4 record length
+	short int uDATAversion;			//2 record version ID
+	short int ustation_id;			//2 station ID
+	short int uSC_id;			//2 spacecraft ID
+	short int usample_size;			//2 sample size
+	int isample_rate;			//4 sample rate
+	short int uvalidity_flag;		//2 validity flag
+	short int uagency_flag;			//2 agency flag
+	double vir2if_lo;			//8 RF_to_IF 
+	double vif2ch_lo;			//8 IF_to_CH 												
+	short int uttag_year;			//2 year								
+	short int uttag_doy;			//2 doy								
+	int ittag_sod;				//4 sod
+	double vttag_pico;			//8 pico
+	double subchann_phase_accumul;		//8byte
+	double subchann_phase_pol_coeff0;	//8byte
+	double subchann_phase_pol_coeff1;	//8byte
+	double subchann_phase_pol_coeff2;	//8byte
+	double subchann_phase_pol_coeff3;	//8byte
+	
+	double empty1;				//8
+	double empty2;				//16
+	double empty3;				//24
+	double empty4;				//32
+	double empty5;				//40
+	double empty6;				//48
+	double empty7;				//56
+	double empty8;				//64
+	int iempty1;				//4byte
+	int iempty2;				//4byte
+	int iempty3;				//4byte
+
+	int iend_label;				//4byte
+};
+// RDEF_Record ----------------------------------------------------------------
+class RDEF_Record
+{	
+	public:
+	RDEF_Header header;
+	vector<int> data;
+};
+
