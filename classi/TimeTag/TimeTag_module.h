@@ -34,6 +34,14 @@ class TimeTag
 	//class constructor
 	TimeTag() {};
 	TimeTag(int y, int d, int s, double p) : year(y), doy(d), sod(s), pico(p)  {};
+
+	// operators
+	friend bool operator > (const TimeTag &t1, const TimeTag &t2);
+	friend bool operator >= (const TimeTag &t1, const TimeTag &t2);
+	friend bool operator < (const TimeTag &t1, const TimeTag &t2);
+	friend bool operator <= (const TimeTag &t1, const TimeTag &t2);
+	friend bool operator == (const TimeTag &t1, const TimeTag &t2);
+
 };
 
 // ---------- functions declarations
