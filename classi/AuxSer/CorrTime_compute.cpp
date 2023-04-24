@@ -1,5 +1,39 @@
 #include "CorrTime.h"
 
+// ---------------------------------------------------------------------------------------------------------------------
+// findTcorr
+// INPUT
+// 	double t	[s] correlation time computed 
+// OUTPUT 
+// 	double T 	[s] correlation time multiple or submultiple of 1sec
+
+double findTcorr(double t)
+{
+	double T;
+	double n = 1/t;
+	
+	// more than 1sec
+	if (n < 1)
+	{
+		// entire number of seconds
+		if ( t-floor(t) == 0)	
+		{
+			T = t;
+		}
+		else
+		{
+			T = floor(t) + 1;
+		}
+	}
+	//less than 1sec
+	else
+	{
+		T = 1/(floor(n));
+	}
+
+	return T;
+}
+
 // -----------------------------------------------------------------------------------------------------------------------
 // SNRcorr_compute
 // INPUT:
@@ -40,6 +74,7 @@ double SNRcorr_compute(double SN0_1, double SN0_2, double theta, double Rs, doub
 
 int CorrTime_compute(double EsN0, double Rs, double theta, double B, double &T, double &Loss)
 {
+	double preT;
 	// B set for PCM/PSK
 	if (sin(theta) != 1)
 	{
@@ -67,8 +102,9 @@ int CorrTime_compute(double EsN0, double Rs, double theta, double B, double &T, 
 	
 	t = B*SNRcorr_lin/(2*pd*pd);
 	
-	printf("t = %.12f s \n", t);
-	T = max(M,t);
+	//printf("t = %.12f s \n", t);
+	preT = max(M,t);
+	T = findTcorr(preT);
 
 	// Loss
 	SNRcorr_lin = pow(pd,2)*2.0*T/B;

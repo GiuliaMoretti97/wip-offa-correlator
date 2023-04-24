@@ -13,9 +13,21 @@
 #include <stdlib.h>
 using namespace std;
 
-const double pi = 3.141592653589793;    //pi
+const double pi = 2.0*asin(1);    //pi
+					
 
-// ----------------------------------------------------------------------------------------------------------------------
-double SNRcorr_compute(double SN0_1, double SN0_2, double theta, double Rs, double B, double T);
+// Main ----------------------------------------------------------------------------------------------------------------
+// INPUT
+// 	double EsN0	[dB] of the combined signal
+// 	double Rs	[sps] Symbol Rate
+// 	double theta	[rad] modulation index
+// 	double B	[Hz]  band
+// OUTPUT
+// 	double &T	[s] Correlation Time 
+// 	double &Loss	[dB] losses (auxiliary output)
+
 int CorrTime_compute(double EsN0, double Rs, double theta, double B, double &T, double &Loss);
+// ---------------------------------------------------------------------------------------------------------------------
 
+double SNRcorr_compute(double SN0_1, double SN0_2, double theta, double Rs, double B, double T);
+double findTcorr(double t);

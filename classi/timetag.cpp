@@ -19,8 +19,8 @@ int main ()
 {
 	// time tag test
 	
-        TimeTag tm_1(2020,1,0,0.0);
-        TimeTag tm_2(2020,1,0,0.0);
+        TimeTag tm_1(2022,16,5,0.0);
+        TimeTag tm_2(2021,16,0,0.0);
         
 	// diff time tag
 	int delta_seconds;
@@ -37,7 +37,7 @@ int main ()
 	
 	if (tm_1 >= tm_2)
 	{
-		printf("UGUALI\n");
+		printf("maggiore o UGUALI\n");
 	}
 	else
 	{

@@ -57,12 +57,14 @@ int main()
 	vector<double> esn0;
 	vector<double> b;
 	vector<double> T;
+	vector<double> TT;
 	vector<double> Loss;
 	vector<double> SNRcorr;
 	double sn0_1;
 	double sn0_2;
 	esn0.resize(n);
 	T.resize(n);
+	TT.resize(n);
 	Loss.resize(n);
 	b.resize(n);
 	SNRcorr.resize(n);
@@ -85,11 +87,12 @@ int main()
 		
 		// CORR TIME AND SNR COMPUTE -----------------------------------------------------------
 		CorrTime_compute(esn0[i], rs[i],  midx[i], b[i], T[i], Loss[i]);		
+
 		SNRcorr[i] = SNRcorr_compute(sn0_1, sn0_2, midx[i], rs[i], b[i], T[i]);
 		
 		// -------------------------------------------------------------------------------------
 		// output file
-		fprintf(fp, "%-10.3f\t%10.3f\t%.12f\t\t%f\t\t%.12f\t\t%.12f\t\t%.12f \n", rs[i], sn0[i], midx[i], fs[i], T[i], Loss[i], SNRcorr[i]);
+		fprintf(fp, "%-10.3f\t%10.3f\t%.12f\t\t%f\t\t%.12f\t\t%.12f\t\t%.6f\t\t%.6f  \n", rs[i], sn0[i], midx[i], fs[i], T[i], 1/T[i], Loss[i], SNRcorr[i]);
 	}
 
 	
