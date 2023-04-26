@@ -9,29 +9,23 @@ int main()
 	// open files
 	fstream file_1 (path_1, std::ios::in | std::ios::binary);
 	fstream file_2 (path_2, std::ios::in | std::ios::binary);
-	// create RDEF_Record 
-	RDEF_Record rdef_1;
-	RDEF_Record rdef_2;
-	// read RFEF_Header (from the beginning)
-	file_1.read((char*)&rdef_1.header, sizeof(RDEF_Header));
-	file_2.read((char*)&rdef_2.header, sizeof(RDEF_Header));
 
-	// seconds from midnight 
-	double t1, t2;
-	t1 = double(rdef_1.header.ittag_sod) + double(rdef_1.header.vttag_pico)*pow(10,-12);
-	t2 = double(rdef_2.header.ittag_sod) + double(rdef_2.header.vttag_pico)*pow(10,-12);
+	// outputs 
+	double B[2];
+	int s2skip[2];
+	int time_span;
+	TimeTag time_tag0;
 	
-	// sampling rate
-	int B1, B2;
-	B1 = rdef_1.header.isample_rate;
-	B2 = rdef_2.header.isample_rate;
-
+	// FUNCTION CALL 
+	rdef_align(file_1, file_2, B, s2skip, time_tag0, time_span);
 	
 
-
-
-	printf("Lettura fatta \n");
-	cout <<"size -> " <<sizeof(rdef_1.header) <<endl;
+	string s = time_tag0.printDate();
+	printf("\n CHECK: \n");
+	printf("B1 = %f B2 = %f \n", B[0], B[1]);
+	printf("s2skip_1 = %d s2skip_2 = %d \n", s2skip[0], s2skip[1]);
+	printf("TimeTag0 = %s \n", s.c_str());
+	printf("time span = %d \n", time_span);
 
 	/*
 	printf("RDEF_Header 1 >> \n");

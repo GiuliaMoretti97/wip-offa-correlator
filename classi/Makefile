@@ -10,7 +10,7 @@ SOURCES_AuxSer=$(shell find ${SRC_AuxSer} -maxdepth 1 -name '*.cpp')
 
 
 test_rdef:
-	g++ -Ofast -w -I./AuxSer -o rdef rdef.cpp ${SOURCES_AuxSer} -fopenmp
+	g++ -Ofast -w -I./AuxSer -I./TimeTag -o rdef rdef.cpp ${SOURCES_AuxSer}  ${SOURCES_TimeTag} -fopenmp
 
 test_corrtime:
 	g++ -Ofast -w -I./AuxSer -o CorrTime_compute_test CorrTime_compute_test.cpp ${SOURCES_AuxSer} -fopenmp

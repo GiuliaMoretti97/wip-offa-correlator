@@ -12,7 +12,11 @@
 #include <chrono>
 #include <stdlib.h>
 using namespace std;
+#include "TimeTag_module.h"
+
 // ------------------------------------------------------------------------------
+
+int rdef_align(fstream &file_1, fstream &file_2, double * B, int * s2skip, TimeTag &time_tag0, int &time_span);
 
 // RDEF_Header ----------------------------------------------------------------
 struct RDEF_Header
@@ -53,6 +57,7 @@ struct RDEF_Header
 	int iempty3;				//4byte
 
 	int iend_label;				//4byte
+	
 };
 // RDEF_Record ----------------------------------------------------------------
 class RDEF_Record
