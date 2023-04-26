@@ -1,16 +1,20 @@
 #include "RDEFFiles_module.h"
 // rdef_align(..)
 // INPUT
-// 	fstream &file_1		
-// 	fstream &file_2
+// 	string path_1		path to RDEF_1		
+// 	string path_2		path to RDEF_2
 // OUTPUT
-// 	double * B
-// 	int * s2skip
-// 	TimeTag &time_tag0
-// 	int &time_span
-int rdef_align(fstream &file_1, fstream &file_2, double * B, int * s2skip, TimeTag &time_tag0, int &time_span)
+// 	double * B		array B1 = B[0] B2 = B[1] (sampling rate)
+// 	int * s2skip		array seconds to skip in [1,2]
+// 	TimeTag &time_tag0	intial TimeTag (year, doy, sod, pico) 
+// 	int &time_span		number of seconds
+
+int rdef_align(string path_1, string path_2, double * B, int * s2skip, TimeTag &time_tag0, int &time_span)
 {
 		
+	fstream file_1 (path_1, std::ios::in | std::ios::binary);
+	fstream file_2 (path_2, std::ios::in | std::ios::binary);
+	
 	// create RDEF_Record 
 	RDEF_Record rdef_1;
 	RDEF_Record rdef_2;

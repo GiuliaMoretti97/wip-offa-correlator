@@ -6,9 +6,6 @@ int main()
 	// path to files
 	string path_1 = "../../RDEFFILES/SIMFn001tSsES01r00c01-17276000020.prd";
 	string path_2 = "../../RDEFFILES/SIMFn001tSsES02r00c01-17276000020.prd";
-	// open files
-	fstream file_1 (path_1, std::ios::in | std::ios::binary);
-	fstream file_2 (path_2, std::ios::in | std::ios::binary);
 
 	// outputs 
 	double B[2];
@@ -17,7 +14,7 @@ int main()
 	TimeTag time_tag0;
 	
 	// FUNCTION CALL 
-	rdef_align(file_1, file_2, B, s2skip, time_tag0, time_span);
+	rdef_align(path_1, path_2, B, s2skip, time_tag0, time_span);
 	
 
 	string s = time_tag0.printDate();

@@ -16,7 +16,16 @@ using namespace std;
 
 // ------------------------------------------------------------------------------
 
-int rdef_align(fstream &file_1, fstream &file_2, double * B, int * s2skip, TimeTag &time_tag0, int &time_span);
+// rdef_align(..)
+// INPUT
+// 	string path_1		path to RDEF_1		
+// 	string path_2		path to RDEF_2
+// OUTPUT
+// 	double * B		array B1 = B[0] B2 = B[1] (sampling rate)
+// 	int * s2skip		array seconds to skip in [1,2]
+// 	TimeTag &time_tag0	intial TimeTag (year, doy, sod, pico) 
+// 	int &time_span		number of seconds
+int rdef_align(string path_1, string path_2, double * B, int * s2skip, TimeTag &time_tag0, int &time_span);
 
 // RDEF_Header ----------------------------------------------------------------
 struct RDEF_Header
