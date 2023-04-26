@@ -25,7 +25,7 @@ using namespace std;
 // 	int * s2skip		array seconds to skip in [1,2]
 // 	TimeTag &time_tag0	intial TimeTag (year, doy, sod, pico) 
 // 	int &time_span		number of seconds
-int rdef_align(string path_1, string path_2, double * B, int * s2skip, TimeTag &time_tag0, int &time_span);
+int rdef_align(string path_1, string path_2, double &B, int * s2skip, TimeTag &time_tag0, int &time_span);
 
 // RDEF_Header ----------------------------------------------------------------
 struct RDEF_Header

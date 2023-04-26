@@ -4,12 +4,12 @@
 // 	string path_1		path to RDEF_1		
 // 	string path_2		path to RDEF_2
 // OUTPUT
-// 	double * B		array B1 = B[0] B2 = B[1] (sampling rate)
+// 	double &B		[Hz] sampling rate
 // 	int * s2skip		array seconds to skip in [1,2]
 // 	TimeTag &time_tag0	intial TimeTag (year, doy, sod, pico) 
 // 	int &time_span		number of seconds
 
-int rdef_align(string path_1, string path_2, double * B, int * s2skip, TimeTag &time_tag0, int &time_span)
+int rdef_align(string path_1, string path_2, double &B, int * s2skip, TimeTag &time_tag0, int &time_span)
 {
 		
 	fstream file_1 (path_1, std::ios::in | std::ios::binary);
@@ -26,11 +26,12 @@ int rdef_align(string path_1, string path_2, double * B, int * s2skip, TimeTag &
 	// seek end of the files and get length 
 	file_1.seekg(0, std::ios_base::end);
 	file_2.seekg(0, std::ios_base::end);
-	int FL1 = file_1.tellg() ;
-	int FL2 = file_2.tellg() ;
+	long int FL1 = file_1.tellg() ;
+	long int FL2 = file_2.tellg() ;
 	// return to top of the file
 	file_1.seekg(0);
 	file_2.seekg(0);
+	
 
 	// save timetag 
 	TimeTag T1;
@@ -63,7 +64,13 @@ int rdef_align(string path_1, string path_2, double * B, int * s2skip, TimeTag &
 	else
 	{
 		time_tag0 = T2;
+		s2skip_2 = 0;
+		diff_TimeTag(T1, T2, diffsec, diffpico);
+		s2skip_1 = int ( double(diffsec) + diffpico*pow(10,-12) );
 	}
+	
+	s2skip[0] = s2skip_1;
+	s2skip[1] = s2skip_2;
 
 	// seconds from midnight 
 	double t1, t2;
@@ -71,23 +78,9 @@ int rdef_align(string path_1, string path_2, double * B, int * s2skip, TimeTag &
 	t2 = double(rdef_2.header.ittag_sod) + double(rdef_2.header.vttag_pico)*pow(10,-12);
 	double tmax;
 	tmax = max(t1, t2);
-	if (tmax == t1)
-	{
-		s2skip_1 = 0;
-		s2skip_2 = int(t1-t2);
-	}
-	else if (tmax == t2)
-	{
-		s2skip_1 = int(t2-t1);
-		s2skip_2 = 0;
-	}
-				
-	s2skip[0] = s2skip_1;
-	s2skip[1] = s2skip_2;
 
 	// sampling rate
-	B[0] = double(rdef_1.header.isample_rate);
-	B[1] = double(rdef_2.header.isample_rate);
+	B = double(rdef_1.header.isample_rate);
 	
 	// record length
 	int RL1, RL2;
@@ -137,11 +130,58 @@ int rdef_align(string path_1, string path_2, double * B, int * s2skip, TimeTag &
 	// --------------------------------------------------------------------------------------------------------------------------------
 
 	printf(" *** info in RDEF align *** \n");
+	printf("nr1 = %d, nr2 = %d ", nr1, nr2);
 	printf("t1 = %.10f \t t2 = %.10f \n", t1, t2);
 	printf("s2skip_1 = %d \t s2skip_2 = %d \n", s2skip_1, s2skip_2);
-	printf("B1 = %f \t B2 = %f \n", B[0], B[1]);
+	printf("B = %f \n", B);
 	printf("RL1 = %d \t RL2 = %d \n", RL1, RL2);
+	printf("FL1 = %ld \t FL2 = %ld \n", FL1, FL2);
 	printf("time span = %d \n", time_span);
+	
+		
+	printf("\nRDEF_Header 1 >>\n");		
+	printf("%-10s \t %d \n", "rec_length", rdef_1.header.irec_length);
+	printf("%-10s \t %d \n", "uSC_id", rdef_1.header.uSC_id);
+	printf("%-10s \t %d \n", "uagency_flag", rdef_1.header.uagency_flag);
+	printf("%-10s \t %d \n", "ustation_id", rdef_1.header.ustation_id);		
+	printf("%-10s \t %d \n", "usample_size", rdef_1.header.usample_size);
+	printf("%-10s \t %d \n", "isample_rate", rdef_1.header.isample_rate);
+	printf("%-10s \t %d \n", "uvalidity_flag", rdef_1.header.uvalidity_flag);
+	printf("%-10s \t %d \n", "uttag_year", rdef_1.header.uttag_year);
+	printf("%-10s \t %d \n", "uttag_doy", rdef_1.header.uttag_doy);
+	printf("%-10s \t %d \n", "ittag_sod", rdef_1.header.ittag_sod);
+	printf("%-10s \t %f \n", "vttag_pico", rdef_1.header.vttag_pico);	
+	printf("%-10s \t %d \n", "uDATAversion", rdef_1.header.uDATAversion);
+	printf("%-10s \t %.10f \n", "vif2ch_lo", rdef_1.header.vif2ch_lo);
+	printf("%-10s \t %.10f \n", "vrf2if_lo", rdef_1.header.vir2if_lo);
+	printf("%-10s \t %.10f \n", "phase_acc", rdef_1.header.subchann_phase_accumul);
+	printf("%-10s \t %.10f \n", "phase_coeff0", rdef_1.header.subchann_phase_pol_coeff0);
+	printf("%-10s \t %.10f \n", "phase_coeff1", rdef_1.header.subchann_phase_pol_coeff1);
+	printf("%-10s \t %.10f \n", "phase_coeff2", rdef_1.header.subchann_phase_pol_coeff2);
+	printf("%-10s \t %.10f \n", "phase_coeff3", rdef_1.header.subchann_phase_pol_coeff3);
+	printf("%-10s \t %d \n", "iend_label", rdef_1.header.iend_label);
+
+	printf("\nRDEF_Header 2 >> \n");		
+	printf("%-10s \t %d \n", "rec_length", rdef_2.header.irec_length);
+	printf("%-10s \t %d \n", "uSC_id", rdef_2.header.uSC_id);
+	printf("%-10s \t %d \n", "uagency_flag", rdef_2.header.uagency_flag);
+	printf("%-10s \t %d \n", "ustation_id", rdef_2.header.ustation_id);		
+	printf("%-10s \t %d \n", "usample_size", rdef_2.header.usample_size);
+	printf("%-10s \t %d \n", "isample_rate", rdef_2.header.isample_rate);
+	printf("%-10s \t %d \n", "uvalidity_flag", rdef_2.header.uvalidity_flag);
+	printf("%-10s \t %d \n", "uttag_year", rdef_2.header.uttag_year);
+	printf("%-10s \t %d \n", "uttag_doy", rdef_2.header.uttag_doy);
+	printf("%-10s \t %d \n", "ittag_sod", rdef_2.header.ittag_sod);
+	printf("%-10s \t %f \n", "vttag_pico", rdef_2.header.vttag_pico);	
+	printf("%-10s \t %d \n", "uDATAversion", rdef_2.header.uDATAversion);
+	printf("%-10s \t %.10f \n", "vif2ch_lo", rdef_2.header.vif2ch_lo);
+	printf("%-10s \t %.10f \n", "vrf2if_lo", rdef_2.header.vir2if_lo);
+	printf("%-10s \t %.10f \n", "phase_acc", rdef_2.header.subchann_phase_accumul);
+	printf("%-10s \t %.10f \n", "phase_coeff0", rdef_2.header.subchann_phase_pol_coeff0);
+	printf("%-10s \t %.10f \n", "phase_coeff1", rdef_2.header.subchann_phase_pol_coeff1);
+	printf("%-10s \t %.10f \n", "phase_coeff2", rdef_2.header.subchann_phase_pol_coeff2);
+	printf("%-10s \t %.10f \n", "phase_coeff3", rdef_2.header.subchann_phase_pol_coeff3);
+	printf("%-10s \t %d \n", "iend_label", rdef_2.header.iend_label);
 	
 	return 0;
 }	
