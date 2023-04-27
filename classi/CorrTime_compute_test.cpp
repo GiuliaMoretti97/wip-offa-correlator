@@ -6,7 +6,7 @@ int main()
 	string input_path = "./input_corr.txt";
 	ifstream input_file (input_path);
 	FILE * fp;
-	fp = fopen("output_corr.txt","w");	
+	fp = fopen("./output/output_corr.txt","w");	
 	vector<double> rs;
 	vector<double> sn0;
 	vector<double> midx;

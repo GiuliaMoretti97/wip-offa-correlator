@@ -13,9 +13,27 @@
 #include <stdlib.h>
 using namespace std;
 #include "TimeTag_module.h"
+#include "TransferClasses.h"
 
 // ------------------------------------------------------------------------------
 
+// RDEF_read
+// INPUT:
+// 	fstream &file		RFED file open
+// 	int s2skip		number of seconds to skip in reading 
+// 	int T			number of seconds to read
+// INPUT/OUTPUT
+// 	DataFlow &data_flow	DataFlow object filled with data from RDEF 
+
+int RDEF_read(fstream &file, int s2skip, int T, DataFlow &data_flow);
+
+// -----------------------------------------------------------------------------
+
+// auxliary for testing
+
+int unpack_function(int nbits, vector<unsigned int> &packed_samples, vector< complex<int> >  &unpacked_samples);
+
+// -----------------------------------------------------------------------------
 // rdef_align(..)
 // INPUT
 // 	string path_1		path to RDEF_1		
@@ -25,6 +43,7 @@ using namespace std;
 // 	int * s2skip		array seconds to skip in [1,2]
 // 	TimeTag &time_tag0	intial TimeTag (year, doy, sod, pico) 
 // 	int &time_span		number of seconds
+
 int rdef_align(string path_1, string path_2, double &B, int * s2skip, TimeTag &time_tag0, int &time_span);
 
 // RDEF_Header ----------------------------------------------------------------
@@ -75,4 +94,5 @@ class RDEF_Record
 	RDEF_Header header;
 	vector<int> data;
 };
+
 

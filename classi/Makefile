@@ -2,18 +2,22 @@ SRC_read=./ReadFilesFunc
 SRC_pesi=./pesi
 SRC_TimeTag=./TimeTag
 SRC_AuxSer=./AuxSer
-
+SRC_pu=./PackUnpackTest/routines
 SOURCES_read=$(shell find ${SRC_read} -maxdepth 1 -name '*.cpp')
 SOURCES_pesi=$(shell find ${SRC_pesi} -maxdepth 1 -name '*.cpp')
 SOURCES_TimeTag=$(shell find ${SRC_TimeTag} -maxdepth 1 -name '*.cpp')
 SOURCES_AuxSer=$(shell find ${SRC_AuxSer} -maxdepth 1 -name '*.cpp')
+SOURCES_pu=$(shell find ${SRC_pu} -maxdepth 1 -name '*.cpp')
 
+
+test_rdef_reader:
+	g++ -Ofast -w -I./AuxSer -I./TimeTag -I./PackUnpackTest/routines -o rdef_reader  test_rdef_reader.cpp ${SOURCES_AuxSer}  ${SOURCES_TimeTag}  ${SOURCES_pu} -fopenmp
 
 test_rdef:
 	g++ -Ofast -w -I./AuxSer -I./TimeTag -o rdef rdef.cpp ${SOURCES_AuxSer}  ${SOURCES_TimeTag} -fopenmp
 
 test_corrtime:
-	g++ -Ofast -w -I./AuxSer -o CorrTime_compute_test CorrTime_compute_test.cpp ${SOURCES_AuxSer} -fopenmp
+	g++ -Ofast -w -I./AuxSer -I./TimeTag -o CorrTime_compute_test CorrTime_compute_test.cpp ${SOURCES_AuxSer}  ${SOURCES_TimeTag} -fopenmp
 
 test_timetag:
 	g++ -Ofast -w -I./TimeTag -o  timetag timetag.cpp ${SOURCES_TimeTag} -fopenmp
