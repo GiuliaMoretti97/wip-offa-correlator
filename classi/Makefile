@@ -3,12 +3,17 @@ SRC_pesi=./pesi
 SRC_TimeTag=./TimeTag
 SRC_AuxSer=./AuxSer
 SRC_pu=./PackUnpackTest/routines
+SRC_FD=./FD_handler
 SOURCES_read=$(shell find ${SRC_read} -maxdepth 1 -name '*.cpp')
 SOURCES_pesi=$(shell find ${SRC_pesi} -maxdepth 1 -name '*.cpp')
 SOURCES_TimeTag=$(shell find ${SRC_TimeTag} -maxdepth 1 -name '*.cpp')
 SOURCES_AuxSer=$(shell find ${SRC_AuxSer} -maxdepth 1 -name '*.cpp')
 SOURCES_pu=$(shell find ${SRC_pu} -maxdepth 1 -name '*.cpp')
+SOURCES_FD=$(shell find ${SRC_FD} -maxdepth 1 -name '*.cpp')
 
+
+rdef_handler:
+	g++ -Ofast -w -I./AuxSer -I./TimeTag -I./FD_handler -o main_rdef_handler main_rdef_handler.cpp ${SOURCES_AuxSer}  ${SOURCES_TimeTag}  ${SOURCES_FD}  -fopenmp
 
 test_rdef_reader:
 	g++ -Ofast -w -I./AuxSer -I./TimeTag -I./PackUnpackTest/routines -o rdef_reader  test_rdef_reader.cpp ${SOURCES_AuxSer}  ${SOURCES_TimeTag}  ${SOURCES_pu} -fopenmp

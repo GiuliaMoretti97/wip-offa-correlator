@@ -1,25 +1,6 @@
-#include <iostream>
-#include <cmath>
-#include <fstream>
-#include <string>
-#include <cstring>
-#include <sstream>
+#pragma once
 #include <vector>
-#include <complex>
-#include <algorithm>
-#include <ctime>
-#include <omp.h>
-#include <chrono>
-#include <stdlib.h>
-#include <bitset> 
-
-using namespace std;
-//------------------------------------------------------------------------------------------------------------------------------
-
-enum Modulation_Scheme 
-{ 
-	op1, op2, op3
-};
+#include "TimeTag_module.h"
 
 //-----------------------------------------------------------------------------------------------------------------------------
 
@@ -28,25 +9,31 @@ enum Modulation_Scheme
 class InitObject 
 {
 	public:
+	char comb_scheme;
 	short int sample_size_out;
-	Modulation_Scheme  mod_scheme; //?
+	short int mod_scheme; 
 	double mod_idx;
-	double nominal_freq;
 	double sc_freq;
        	double sym_rate;
+	int time_span;
+	double sampling_rate;
+	short int sample_size;
+	short int seconds2skip_A;
+	short int seconds2skip_B;
+	TimeTag time_tag0;
+	int total_time_span;
 	double buffer_time;
 	double corr_update_rate;
 	double corr_time;
-	int corr_shift;
+	short int corr_shift;
 	double weight_update_rate;
 	int ASM_correlation;
 	double filter_bandwidth;
 	double pll_bandwidth;
-	double initial_offset;
 	double acquisition_bw;
 	double tracking_bw;
-	short int coding_scheme; //?
-	int n_iterations;	
+	short int coding_scheme; 
+	short int n_iterations;	
 };
 
 //-------------------------------------------------------------------------------------------------------------------------------
@@ -82,7 +69,6 @@ class MonitorObject
 class RecordData 
 {
 	public:
-	vector<float> samplesF;
 	vector<unsigned int> samplesI;
 };
 
@@ -127,12 +113,9 @@ class ChunkHeader
 	public:
 	short int nrecords;
 	short int is_symbolstream;
-	short int istat;
-	short int sample_size;
 	int sample_rate;
 	double carrier_offset;
 	double carrier_rate;
-	double s_n0;
 };
 
 //--------------------------------------------------------------------------------------------------------------------------

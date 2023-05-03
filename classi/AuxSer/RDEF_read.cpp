@@ -54,7 +54,7 @@ int RDEF_read(fstream &file, int s2skip, int T, DataFlow &data_flow)
 		{
 
 			// collect info from first header
-			data_flow.chunk_header.nrecords = 0;				//to update
+			data_flow.chunk_header.nrecords = int(T);				//to update
 			data_flow.chunk_header.is_symbolstream = false;
 			data_flow.chunk_header.istat = first.header.ustation_id;
 			data_flow.chunk_header.sample_size = first.header.usample_size;
@@ -71,13 +71,17 @@ int RDEF_read(fstream &file, int s2skip, int T, DataFlow &data_flow)
 		data_flow.records[counter].header.timetag0_pico = first.header.vttag_pico;
 		data_flow.records[counter].header.nsamples = first.header.isample_rate;
 		data_flow.records[counter].header.RFtoCHfreq = first.header.vif2ch_lo + first.header.vir2if_lo;
-		data_flow.records[counter].header.phase_polynomial[0] = first.header.subchann_phase_pol_coeff0;		
+		data_flow.records[counter].header.phase_polynomial[0] = first.header.subchann_phase_pol_coeff0 + first.header.subchann_phase_accumul;
 		data_flow.records[counter].header.phase_polynomial[1] = first.header.subchann_phase_pol_coeff1;		
 		data_flow.records[counter].header.phase_polynomial[2] = first.header.subchann_phase_pol_coeff2;		
 		data_flow.records[counter].header.phase_polynomial[3] = first.header.subchann_phase_pol_coeff3;
 		// dynamics pol from FD
 		// demod lock status from demodulator
 		// quantization factor to set
+
+		// carrier rate and carrier offset comp
+		// convention t=t0;
+		//
 
 		data_flow.records[counter].data.samplesI.resize(nwords);
 		for (int i=0; i<nwords; i++)

@@ -128,7 +128,8 @@ int rdef_align(string path_1, string path_2, double &B, int * s2skip, TimeTag &t
 		exit(-1);
 	}
 	// --------------------------------------------------------------------------------------------------------------------------------
-
+	
+	/*
 	printf(" *** info in RDEF align *** \n");
 	printf("nr1 = %d, nr2 = %d ", nr1, nr2);
 	printf("t1 = %.10f \t t2 = %.10f \n", t1, t2);
@@ -182,6 +183,7 @@ int rdef_align(string path_1, string path_2, double &B, int * s2skip, TimeTag &t
 	printf("%-10s \t %.10f \n", "phase_coeff2", rdef_2.header.subchann_phase_pol_coeff2);
 	printf("%-10s \t %.10f \n", "phase_coeff3", rdef_2.header.subchann_phase_pol_coeff3);
 	printf("%-10s \t %d \n", "iend_label", rdef_2.header.iend_label);
-	
+	*/
+
 	return 0;
 }	

@@ -1,0 +1,220 @@
+#include "FDD_classes.h"
+#include "spline.h"
+
+const double clight = 299792.458; //Km/s
+
+// FDFile_interpolator
+// INPUT:
+// 	string file_1				FD_file_1 name
+// 	string file_2				FD_file_1 name
+// 	TimeTag timetag0			Initial TimeTag of the RDEF files
+//	int numseconds				num of seconds to return 
+// OUTPUT:	
+// 	vector< vector<double> > &dyn_coeff	list of the dynamics coefficients
+
+int FDFile_interpolator_bis(Combination_Scheme comb_scheme, FDD_File &FD1, FDD_File &FD2, TimeTag timetag0, int numseconds, DataFlow &data_flow_1, DataFlow &data_flow_2)
+{
+	
+	vector<double> epochs;
+	int pps = 20;
+	int nn = pps*numseconds;
+
+	// read files
+	FD1.read();
+	FD2.read();
+	printf("FD read t0 = %.10f s \n", FD1.data.timetag[0]);
+	// make spline 
+	FD1.make_spline();
+	FD2.make_spline();
+
+
+	// intial time tag
+	int yy_1, month_1, dd_1, hh_1, mm_1;
+        int yy_2, month_2, dd_2, hh_2, mm_2;
+        double ss_1, ss_2;
+	int loy;
+        TimeTag tt1;
+        TimeTag tt2;
+	sscanf(FD1.header.initial_timetag, "%d/%d/%d %d:%d:%.3f", &yy_1, &month_1, &dd_1, &hh_1, &mm_1, &ss_1);
+        sscanf(FD2.header.initial_timetag, "%d/%d/%d %d:%d:%.3f", &yy_2, &month_2, &dd_2, &hh_2, &mm_2, &ss_2);
+	
+	// Initial TimeTag of the FD (FD1 = FD2)
+	tt1.year = yy_1;
+	tt1.doy = dd_1;
+	for (int m=0; m<month_1-1; m++)
+	{
+		tt1.doy += monthL[m];
+	}
+	if (is_leap_year(yy_1, loy) && month_1>2)
+	{
+		tt1.doy = tt1.doy + 1;
+	}
+	tt1.sod = (hh_1*3600) + (mm_1*60) + floor(ss_1);
+	tt1.pico = (ss_1 - floor(ss_1))*pow(10,12);
+
+	// diff from TimeTag_FD and TimeTag_RDEF
+	int diffsec;
+	double diffpico;
+	diff_TimeTag(tt1, timetag0, diffsec, diffpico);
+	
+	double t0 = double(tt1.sod) + double(diffsec) + double(tt1.pico)*pow(10,-12) + double(diffpico)*pow(10,-12);
+	double dt = double(diffsec) + double(diffpico)*pow(10,-12);
+	
+	int idx0 = round((dt)/0.1);
+	int idxL = idx0 + round(numseconds/0.1);
+		
+	// Interpolation ---------------------------------------------------------------------------------------------------------------- 
+	
+	double ti;
+	double rho_a;
+	double rho_b;
+	double tau;
+	double dtau;
+	vector<double> tau_stream;
+	
+	for (int ind=0; ind<nn; ind++)
+        {
+           
+                ti = t0 + double(ind)/double(pps);
+                rho_a = ( FD1.SPLINE(ti) );
+		epochs.push_back(ti);
+
+
+                tau = 0.0;
+                dtau = 1.3;
+                while ( abs(dtau) > 10e-13)
+                {
+                        rho_b = FD2.SPLINE(ti+tau);
+                        dtau = (rho_b-rho_a)/clight - tau;
+                        tau += dtau;
+                }
+
+                        tau_stream.push_back(tau);
+
+        }
+	
+	vector< vector<double> > dyn_coeff;
+	dyn_coeff.resize(numseconds, vector<double>(4));
+	vector<double> x;
+        vector<double> y;
+        int i0, iL;
+        for (int sec=0; sec<numseconds; sec++)
+        {
+                x = {};
+                y = {};
+                i0 = sec*pps;
+                iL = i0 + pps;
+
+                for (int i=i0; i<iL; i++)
+                {
+                        x.push_back(epochs[i]);
+                        y.push_back(tau_stream[i]);
+                }
+
+                double a, b, c;
+                parabola_coefficients(y, x, a, b, c);
+                dyn_coeff[sec][0] = epochs[i0];
+		dyn_coeff[sec][1] = a;
+                dyn_coeff[sec][2] = b;
+                dyn_coeff[sec][3] = c;
+        }
+	
+	// set DATA FLOW ----------------------------------------------------------------------------------------------------------------
+	
+	data_flow_1.records.resize(numseconds);
+	data_flow_2.records.resize(numseconds);
+	for (int sec=0; sec<numseconds; sec++)
+	{
+		data_flow_1.records[sec].header.dynamics_polynomial[0] = 0.0;	
+		data_flow_1.records[sec].header.dynamics_polynomial[1] = 0.0;	
+		data_flow_1.records[sec].header.dynamics_polynomial[2] = 0.0;
+
+		data_flow_2.records[sec].header.dynamics_polynomial[0] = dyn_coeff[sec][3];	
+		data_flow_2.records[sec].header.dynamics_polynomial[1] = dyn_coeff[sec][2];	
+		data_flow_2.records[sec].header.dynamics_polynomial[2] = dyn_coeff[sec][1];
+	}	
+	double FLO_1, FLO_2, dFLO_1, dFLO_2, Ft;
+	
+	FLO_1 = data_flow_1.records[0].header.RFtoCHfreq + data_flow_1.records[0].header.phase_polynomial[1];
+	FLO_2 = data_flow_2.records[0].header.RFtoCHfreq + data_flow_2.records[0].header.phase_polynomial[1];
+	dFLO_1 = 2*data_flow_1.records[0].header.phase_polynomial[2];
+	dFLO_2 = 2*data_flow_2.records[0].header.phase_polynomial[2];
+	Ft = FLO_1/(1.0 - (FD1.data.SC_1W_RR[idx0]/clight));
+	
+	if (comb_scheme == SSC)
+	{
+		data_flow_1.chunk_header.carrier_offset = 0.0;
+		data_flow_1.chunk_header.carrier_rate  = -Ft*FD1.data.SC_1W_RRR[idx0]/(clight*1000.0) - dFLO_1;
+		data_flow_2.chunk_header.carrier_offset = Ft*(1 - (FD2.data.SC_1W_RR[idx0]/clight)) - FLO_2;
+		data_flow_2.chunk_header.carrier_rate  = -Ft*FD2.data.SC_1W_RRR[idx0]/(clight*1000.0) - dFLO_2;
+	}
+	else if ( comb_scheme == FFSC)
+	{
+		data_flow_1.chunk_header.carrier_offset = 0.0;	
+		data_flow_1.chunk_header.carrier_rate = 0.0;	
+		data_flow_2.chunk_header.carrier_offset = 0.0;	
+		data_flow_2.chunk_header.carrier_rate = 0.0;
+	}
+	else if ( comb_scheme == SFSC)
+	{
+		data_flow_1.chunk_header.carrier_rate = -Ft*FD1.data.SC_1W_RRR[idx0]/(clight*1000.0) - dFLO_1;
+		data_flow_2.chunk_header.carrier_rate = -Ft*FD2.data.SC_1W_RRR[idx0]/(clight*1000.0) - dFLO_2;
+	}
+
+	
+	printf("\n *** Check FREQUENCIES *** \n");
+	printf("dt and idx0 = %f, %d \n", dt, idx0);
+	printf("rho_dot_1 =  \t %.6f Km/s\n", FD1.data.SC_1W_RR[idx0]);
+	printf("rho_dot_2 =  \t %.6f Km/s\n", FD2.data.SC_1W_RR[idx0]);
+	printf("rho_ddot_1 = \t %.6f m/s/s\n", FD1.data.SC_1W_RRR[idx0]);
+	printf("rho_ddot_2 = \t %.6f m/s/s\n", FD2.data.SC_1W_RRR[idx0]);
+	printf("Ft = 	     \t %.6f Hz\n", Ft);
+	printf("FLO_1 =      \t %.6f Hz\n", FLO_1);	
+	printf("dFLO_1 =     \t %.6f Hz/s\n", dFLO_1);	
+	printf("FLO_2 =      \t %.6f Hz\n", FLO_2);	
+	printf("dFLO_2 =     \t %.6f Hz/s\n", dFLO_2);	
+	
+	// ------------------------------------------------------------------------------------------------------------------------------
+	
+	/*
+	int n = FD1.data.timetag.size();
+
+	// intial time tag
+	int yy_1, month_1, dd_1, hh_1, mm_1;
+        int yy_2, month_2, dd_2, hh_2, mm_2;
+        double ss_1, ss_2;
+        sscanf(FD1.header.initial_timetag, "%d/%d/%d %d:%d:%.3f", &yy_1, &month_1, &dd_1, &hh_1, &mm_1, &ss_1);
+        sscanf(FD2.header.initial_timetag, "%d/%d/%d %d:%d:%.3f", &yy_2, &month_2, &dd_2, &hh_2, &mm_2, &ss_2);
+
+
+	printf("\n ********** print check ********** \n");
+	
+	printf("SPACECRAFT ID 1 AND 2 \n");
+	cout<< FD1.header.spacecraft_ID[0] <<FD1.header.spacecraft_ID[1] <<FD1.header.spacecraft_ID[2] <<FD1.header.spacecraft_ID[3] <<endl; 
+	cout<< FD2.header.spacecraft_ID[0] <<FD2.header.spacecraft_ID[1] <<FD2.header.spacecraft_ID[2] <<FD2.header.spacecraft_ID[3] <<endl; 
+	
+	printf("FD1 stations 1 and 2 = %d, %d \n", FD1.header.station_id, FD1.header.station2_id);
+	printf("FD2 stations 1 and 2 = %d, %d \n", FD2.header.station_id, FD2.header.station2_id);
+	
+	printf("quasar_ID 1 and 2 : \n");
+	cout<< FD1.header.quasar_ID[0] <<FD1.header.quasar_ID[1] <<FD1.header.quasar_ID[2] <<FD1.header.quasar_ID[3] <<FD1.header.quasar_ID[4] <<endl;
+	cout<< FD2.header.quasar_ID[0] <<FD2.header.quasar_ID[1] <<FD2.header.quasar_ID[2] <<FD2.header.quasar_ID[3] <<FD2.header.quasar_ID[4] <<endl;
+
+	printf("Quasar RA :			fd1 = %f, fd2 = %f \n", FD1.header.quasar_RA, FD2.header.quasar_RA);
+	printf("Quasar DEC :			fd1 = %f, fd2 = %f \n", FD1.header.quasar_DEC, FD2.header.quasar_DEC);
+	printf("Quasar RA_sigma :		fd1 = %f, fd2 = %f \n", FD1.header.quasar_RA_sigma, FD2.header.quasar_RA_sigma);
+	printf("Quasar DEC_sigma :		fd1 = %f, fd2 = %f \n", FD1.header.quasar_DEC_sigma, FD2.header.quasar_DEC_sigma);
+	printf("Quasar unc_corr :		fd1 = %f, fd2 = %f \n", FD1.header.quasar_unc_corr, FD2.header.quasar_unc_corr);
+	printf("Quasar SC_ST_QUA_angle :	fd1 = %f, fd2 = %f \n", FD1.header.SC_ST_QUA_angle, FD2.header.SC_ST_QUA_angle);
+	printf("Quasar SUN_ST_SC_angle :	fd1 = %f, fd2 = %f \n", FD1.header.SUN_ST_SC_angle, FD2.header.SUN_ST_SC_angle);
+	printf("MAX_D_1W_Delay_Error :		fd1 = %f, fd2 = %f \n", FD1.header.MAX_D_1W_Delay_Error, FD2.header.MAX_D_1W_Delay_Error);
+	printf("Tropospheric moedel :		fd1 = %d, fd2 = %d \n", FD1.header.tropo_model, FD2.header.tropo_model);
+	
+	printf("Initial DATE 1 : %d/%d/%d %d:%d:%.3f \n", yy_1, month_1, dd_1, hh_1, mm_1, ss_1);
+	printf("Initial DATE 2 : %d/%d/%d %d:%d:%.3f \n", yy_2, month_2, dd_2, hh_2, mm_2, ss_2);
+	
+	printf("Check vector size = %d , %d \n", FD1.data.timetag.size(), FD2.data.timetag.size());
+	*/
+
+	return 0;
+}
