@@ -88,8 +88,8 @@ int main()
 	settings.C_polyphase = Fvec;
 	settings.tau_pre = 0;
 	settings.phi_pre = 0;		
-	settings.w1_pre = sqrt(2)/2;
-	settings.w2_pre = sqrt(2)/2;
+	settings.w1_pre = 0.5;
+	settings.w2_pre = 0.5;
 	
 	//init FSC
 	FSC myFSC;
