@@ -83,5 +83,6 @@ class FDD_File
 };
 
 
-int FDFile_interpolator_bis(Combination_Scheme comb_scheme, FDD_File &FD1, FDD_File &FD2, TimeTag timetag0, int numseconds, DataFlow &data_flow_1, DataFlow &data_flow_2);
+//int FDFile_interpolator_bis(Combination_Scheme comb_scheme, FDD_File &FD1, FDD_File &FD2, TimeTag timetag0, int numseconds, DataFlow &data_flow_1, DataFlow &data_flow_2);
 
+int FDFile_interpolator_bis(FDD_File &FD1, FDD_File &FD2, InitObject &init, DataFlow &data_flow_1, DataFlow &data_flow_2);

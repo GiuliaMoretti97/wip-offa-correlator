@@ -27,7 +27,9 @@ int RDEF_read(fstream &file, int s2skip, int T, DataFlow &data_flow)
 		file.seekg(read_pos, ios::beg);
 	}
 
-	data_flow.records.resize(T);
+	//data_flow.records.resize(T);
+	
+	data_flow.chunk_header.nrecords = int(T);				//to update
 	int nwords;
 	int counter = 0;			
 	while (counter < T)
@@ -50,19 +52,6 @@ int RDEF_read(fstream &file, int s2skip, int T, DataFlow &data_flow)
 		samples.resize(nwords);
 		file.read((char*)&samples[0], nwords*sizeof(unsigned int));
 
-		if (counter == 0)
-		{
-
-			// collect info from first header
-			data_flow.chunk_header.nrecords = int(T);				//to update
-			data_flow.chunk_header.is_symbolstream = false;
-			data_flow.chunk_header.istat = first.header.ustation_id;
-			data_flow.chunk_header.sample_size = first.header.usample_size;
-			data_flow.chunk_header.sample_rate = first.header.isample_rate;
-			data_flow.chunk_header.carrier_offset = 0; 			//to update
-			data_flow.chunk_header.carrier_rate = 0; 			//to update
-
-		}
 
 		// data_flow.record[counter]
 		data_flow.records[counter].header.timetag0_year = first.header.uttag_year;

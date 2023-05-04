@@ -12,9 +12,13 @@ const double clight = 299792.458; //Km/s
 // OUTPUT:	
 // 	vector< vector<double> > &dyn_coeff	list of the dynamics coefficients
 
-int FDFile_interpolator_bis(Combination_Scheme comb_scheme, FDD_File &FD1, FDD_File &FD2, TimeTag timetag0, int numseconds, DataFlow &data_flow_1, DataFlow &data_flow_2)
+int FDFile_interpolator_bis(FDD_File &FD1, FDD_File &FD2, InitObject &init, DataFlow &data_flow_1, DataFlow &data_flow_2)
 {
+	TimeTag timetag0;
+	timetag0 = init.time_tag0;
 	
+	int numseconds = init.time_span;
+
 	vector<double> epochs;
 	int pps = 20;
 	int nn = pps*numseconds;
@@ -141,21 +145,21 @@ int FDFile_interpolator_bis(Combination_Scheme comb_scheme, FDD_File &FD1, FDD_F
 	dFLO_2 = 2*data_flow_2.records[0].header.phase_polynomial[2];
 	Ft = FLO_1/(1.0 - (FD1.data.SC_1W_RR[idx0]/clight));
 	
-	if (comb_scheme == SSC)
+	if (init.comb_scheme == SSC)
 	{
 		data_flow_1.chunk_header.carrier_offset = 0.0;
 		data_flow_1.chunk_header.carrier_rate  = -Ft*FD1.data.SC_1W_RRR[idx0]/(clight*1000.0) - dFLO_1;
 		data_flow_2.chunk_header.carrier_offset = Ft*(1 - (FD2.data.SC_1W_RR[idx0]/clight)) - FLO_2;
 		data_flow_2.chunk_header.carrier_rate  = -Ft*FD2.data.SC_1W_RRR[idx0]/(clight*1000.0) - dFLO_2;
 	}
-	else if ( comb_scheme == FFSC)
+	else if ( init.comb_scheme == FFSC)
 	{
 		data_flow_1.chunk_header.carrier_offset = 0.0;	
 		data_flow_1.chunk_header.carrier_rate = 0.0;	
 		data_flow_2.chunk_header.carrier_offset = 0.0;	
 		data_flow_2.chunk_header.carrier_rate = 0.0;
 	}
-	else if ( comb_scheme == SFSC)
+	else if ( init.comb_scheme == SFSC)
 	{
 		data_flow_1.chunk_header.carrier_rate = -Ft*FD1.data.SC_1W_RRR[idx0]/(clight*1000.0) - dFLO_1;
 		data_flow_2.chunk_header.carrier_rate = -Ft*FD2.data.SC_1W_RRR[idx0]/(clight*1000.0) - dFLO_2;

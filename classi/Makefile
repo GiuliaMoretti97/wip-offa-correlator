@@ -12,6 +12,10 @@ SOURCES_pu=$(shell find ${SRC_pu} -maxdepth 1 -name '*.cpp')
 SOURCES_FD=$(shell find ${SRC_FD} -maxdepth 1 -name '*.cpp')
 
 
+
+inputhandler:
+	g++ -Ofast -w -I./AuxSer -I./TimeTag  -I./FD_handler -o input_handler input_handler.cpp ${SOURCES_AuxSer}  ${SOURCES_TimeTag} ${SOURCES_FD}  -fopenmp
+
 rdef_handler:
 	g++ -Ofast -w -I./AuxSer -I./TimeTag -I./FD_handler -o main_rdef_handler main_rdef_handler.cpp ${SOURCES_AuxSer}  ${SOURCES_TimeTag}  ${SOURCES_FD}  -fopenmp
 

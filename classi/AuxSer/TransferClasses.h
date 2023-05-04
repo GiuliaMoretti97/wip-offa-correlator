@@ -2,6 +2,7 @@
 #include <vector>
 #include "TimeTag_module.h"
 
+enum COMB_SCHEME : char { SFSC, FFSC, SSC, SSCTTCP };
 //-----------------------------------------------------------------------------------------------------------------------------
 
 //InitObject
@@ -113,7 +114,6 @@ class ChunkHeader
 	public:
 	short int nrecords;
 	short int is_symbolstream;
-	int sample_rate;
 	double carrier_offset;
 	double carrier_rate;
 };

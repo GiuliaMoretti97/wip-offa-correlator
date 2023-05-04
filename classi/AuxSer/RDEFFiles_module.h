@@ -47,6 +47,8 @@ int unpack_function(int nbits, vector<unsigned int> &packed_samples, vector< com
 
 int rdef_align(string path_1, string path_2, double &B, int * s2skip, TimeTag &time_tag0, int &time_span);
 
+int RDEF_align(fstream &file_1, fstream &file_2, InitObject &init, DataFlow &data_flow_1, DataFlow &data_flow_2);
+
 // RDEF_Header ----------------------------------------------------------------
 struct RDEF_Header
 {

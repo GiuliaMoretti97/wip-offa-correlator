@@ -37,7 +37,6 @@ int main()
 
 	// INPUT SETTING -------------------------------------------------------------------------------------------- 
 		
-	int T = 5;	//chunk length [seconds]
 	
 	// RDEF path
 	string rdef_1 = "/home/off-a/OFF-A-input-files/rdef/EXMO/18157/EXMOn001tSsMG11rOPc01-18157073903.prd";
@@ -45,14 +44,20 @@ int main()
 	// FD paht
 	string fd_1 = "/home/giulia/FDFILES/MG11_EXMO_S0542_2018_157_073800_FD";
 	string fd_2 = "/home/giulia/FDFILES/CB11_EXMO_S0542_2018_157_073800_FD";
-	
+		
 	// RDEF align function --------------------------------------------------------------------------------------
-	double B;
-	int s2skip[2];
-	int time_span;
-	TimeTag time_tag0;
+	
+	fstream rdef_file_1 (rdef_1, std::ios::in | std::ios::binary);
+	fstream rdef_file_2 (rdef_2, std::ios::in | std::ios::binary);
+	
 	//rdef_align(rdef_1, rdef_2, B, s2skip, time_tag0, time_span);
 	
+	RDEF_align(rdef_file_1, rdef_file_2, init);
+
+	rdef_file_1.close();
+	rdef_file_2.close();
+	
+	/*
 	// RDEF reader --------------------------------------------------------------------------------------------------------
 	
 	fstream rdef_file_1 (rdef_1, std::ios::in | std::ios::binary);
@@ -164,6 +169,8 @@ int main()
 		fprintf(out_2, "%-s \t %.6e \n", "dyn coeff2", data_flow_2.records[i].header.dynamics_polynomial[2]);
 
 	}
+	
+	*/
 
 	return 0;
 }
