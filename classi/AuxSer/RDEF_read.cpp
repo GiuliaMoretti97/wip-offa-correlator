@@ -30,6 +30,8 @@ int RDEF_read(fstream &file, int s2skip, int T, DataFlow &data_flow)
 	//data_flow.records.resize(T);
 	
 	data_flow.chunk_header.nrecords = int(T);				//to update
+	data_flow.records.resize(data_flow.chunk_header.nrecords);
+
 	int nwords;
 	int counter = 0;			
 	while (counter < T)

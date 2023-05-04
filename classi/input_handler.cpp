@@ -4,7 +4,7 @@
 
 int main()
 {
-	int T = 5;
+	int T;
 
 	InitObject init;
 	init.comb_scheme = COMB_SCHEME::SFSC;	 //input 
@@ -13,35 +13,30 @@ int main()
 	init.mod_idx = asin(1);			 //input
 	init.sc_freq = {};			 // ??
 	init.sym_rate = 3333333;		 //input
-	init.time_span = T;			 //input
+	init.time_span = {};			 //computed in RDEF_align (100*Tcorr)
 	init.sampling_rate = {};		 //filled in RDEF_align
 	init.sample_size = {};			 //filled in RDEF_align
 	init.seconds2skip_A = {};		 //computed by RDEF_align
 	init.seconds2skip_B = {};		 //computed by RDEF_align
 	init.time_tag0 = {};			 //computed by RDEF_align
 	init.total_time_span = {};		 //computed by RDEF_align
-	init.buffer_time = 1.0;			 //input
-	init.corr_update_rate = 1.0;		 //input
-	init.corr_time = {};			 //computed in RDEF_align
-	init.corr_shift = {};			 //computed in RDEF_align (4E-06/sampling_rate to check)
-	init.weight_update_rate = 60.0*5;	 //input
+	init.buffer_time = 1.0;			 //input (1s)
+	init.corr_update_rate = {};		 //computed in RDEF_align (min(1,Tcorr))
+	init.corr_time = {};			 //computed in RDEF_align (SNRcomb>11dB)
+	init.corr_shift = {};			 //computed in RDEF_align (4E-06*sampling_rate to check)
+	init.weight_update_rate = {};	 	 //computed in RDEF_align (300s)
 	init.ASM_correlation = {};		 //
-	init.filter_bandwidth = 2*init.sym_rate; //input (X2 to check)
+	init.filter_bandwidth = {};              //computed in RDEF_align (RsX2)
 	init.acquisition_bw = {};		 //input
 	init.tracking_bw = {};			 //input
 	init.coding_scheme = {};		 //input  [1/2 1/4 1/6]
 	init.n_iterations = {};			 //input
+	init.ES_N0_t = 0.26; 			 //input [1.34 0.26 -0.03]
 	
 	// Inizialize DataFlow (1 and 2)
 	
 	DataFlow data_flow_1;
 	DataFlow data_flow_2;
-	data_flow_1.records.resize(init.time_span);
-	data_flow_2.records.resize(init.time_span);
-	data_flow_1.chunk_header.is_symbolstream = false;
-	data_flow_2.chunk_header.is_symbolstream = false;
-	data_flow_1.records[0].header.es_n0 = 0.26; //[1.34 0.26 -0.03]
-	data_flow_2.records[0].header.es_n0 = 0.26; //[1.34 0.26 -0.03]
 
 	// INPUT SETTING -------------------------------------------------------------------------------------------- 
 		
@@ -124,6 +119,7 @@ int main()
 	fprintf(out_3, "%-27s\t\t%.6f \n", "Corr. Time [s]", init.corr_time);
 	fprintf(out_3, "%-27s\t\t%d \n", "Corr. shifts", init.corr_shift);
 	fprintf(out_3, "%-27s\t\t%.6f \n", "Weight update rate [s]", init.weight_update_rate);
+	fprintf(out_3, "%-27s\t\t%.6f \n", "Es/N0 th. [dB]", init.ES_N0_t);
 
 	
 
@@ -141,7 +137,7 @@ int main()
 	fprintf(out_2, "%-22s \t %.6f \n", "carrier offset", data_flow_2.chunk_header.carrier_offset);	
 	fprintf(out_2, "%-22s \t %.6f \n", "carrier rate", data_flow_2.chunk_header.carrier_rate);	
 	
-	
+	T = init.time_span;
 	for (int i=0; i<int(T); i++)
 	{
 		fprintf(out_1, "\n----- Record %d Header -----\n", i+1);

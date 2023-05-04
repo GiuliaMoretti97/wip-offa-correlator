@@ -89,7 +89,7 @@ int RDEF_align(fstream &file_1, fstream &file_2, InitObject &init, DataFlow &dat
 	s2do_1 = nr1 - s2skip_1;
 	s2do_2 = nr2 - s2skip_2;
 
-	double EsN0 = data_flow_1.records[0].header.es_n0;
+	double EsN0 = init.ES_N0_t;
 	double Rs = init.sym_rate;
 	double theta = init.mod_idx;
 	double B = double(rdef_1.header.isample_rate);
@@ -109,6 +109,10 @@ int RDEF_align(fstream &file_1, fstream &file_2, InitObject &init, DataFlow &dat
 	init.total_time_span = min(s2do_1, s2do_2);
 	init.corr_shift= int(4e-06*init.sampling_rate/2.0);
 	init.corr_time = Tcorr;
+	init.corr_update_rate = max(1.0, Tcorr);
+	init.weight_update_rate = 60.0*5;
+	init.filter_bandwidth = 2*init.sym_rate;
+	init.time_span = int(100*Tcorr);
 	
 	
 	// ---------- ERRORS ------------------------------------------------------------------------------------------------------------

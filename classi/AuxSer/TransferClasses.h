@@ -35,6 +35,7 @@ class InitObject
 	double tracking_bw;
 	short int coding_scheme; 
 	short int n_iterations;	
+	double ES_N0_t;
 };
 
 //-------------------------------------------------------------------------------------------------------------------------------
