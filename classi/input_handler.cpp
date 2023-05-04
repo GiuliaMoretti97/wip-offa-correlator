@@ -5,7 +5,9 @@
 int main()
 {
 	int T;
-
+	
+	// Inizialize Init Object 
+	
 	InitObject init;
 	init.comb_scheme = COMB_SCHEME::SFSC;	 //input 
 	init.sample_size_out = {};		 //from RDEF
@@ -32,14 +34,14 @@ int main()
 	init.coding_scheme = {};		 //input  [1/2 1/4 1/6]
 	init.n_iterations = {};			 //input
 	init.ES_N0_t = 0.26; 			 //input [1.34 0.26 -0.03]
+	init.Frequency_Band = {};		 //computed [X-Ka]	
 	
 	// Inizialize DataFlow (1 and 2)
 	
 	DataFlow data_flow_1;
 	DataFlow data_flow_2;
 
-	// INPUT SETTING -------------------------------------------------------------------------------------------- 
-		
+	// INPUT Files-------------------------------------------------------------------------------------------- 
 	
 	// RDEF path
 	string rdef_1 = "/home/off-a/OFF-A-input-files/rdef/EXMO/18157/EXMOn001tSsMG11rOPc01-18157073903.prd";
@@ -120,7 +122,7 @@ int main()
 	fprintf(out_3, "%-27s\t\t%d \n", "Corr. shifts", init.corr_shift);
 	fprintf(out_3, "%-27s\t\t%.6f \n", "Weight update rate [s]", init.weight_update_rate);
 	fprintf(out_3, "%-27s\t\t%.6f \n", "Es/N0 th. [dB]", init.ES_N0_t);
-
+	fprintf(out_3, "%-27s\t\t%c \n", "Freq. Band [X/Ka]:", init.Frequency_Band);
 	
 
 

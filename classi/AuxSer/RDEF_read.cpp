@@ -4,8 +4,8 @@
 // RDEF_read
 // INPUT:
 // 	fstream &file		opened RDEF file
-// 	int s2skip		number of seconds to skip in reading 
-// 	int T			number of seconds to read
+// 	int s2skip		number of seconds to skip in reading (from init obj) 
+// 	int T			number of seconds to read (from inti obj)
 // INPUT/OUTPUT
 // 	DataFlow &data_flow	DataFlow object filled with data from RDEF 
 
@@ -27,7 +27,6 @@ int RDEF_read(fstream &file, int s2skip, int T, DataFlow &data_flow)
 		file.seekg(read_pos, ios::beg);
 	}
 
-	//data_flow.records.resize(T);
 	
 	data_flow.chunk_header.nrecords = int(T);				//to update
 	data_flow.records.resize(data_flow.chunk_header.nrecords);

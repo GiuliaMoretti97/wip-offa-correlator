@@ -1,15 +1,14 @@
 #include "RDEFFiles_module.h"
 #include "CorrTime.h"
 
-// rdef_align(..)
+// RDEF_align() function
 // INPUT
-// 	string path_1		path to RDEF_1		
-// 	string path_2		path to RDEF_2
-// OUTPUT
-// 	double &B		[Hz] sampling rate
-// 	int * s2skip		array seconds to skip in [1,2]
-// 	TimeTag &time_tag0	intial TimeTag (year, doy, sod, pico) 
-// 	int &time_span		number of seconds
+// 	fstream &file_1		open file RDEF_1		
+// 	fstream &file_2		open file RDEF_2		
+// INPUT/OUTPUT
+//	InitObject &init	init object 
+//	DataFlow &data_flow_1	object associated to RDEF_1
+//	DataFlow &data_flow_2	object associated to REDF_2
 
 int RDEF_align(fstream &file_1, fstream &file_2, InitObject &init, DataFlow &data_flow_1, DataFlow &data_flow_2)
 {

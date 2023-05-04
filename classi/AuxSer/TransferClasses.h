@@ -36,6 +36,7 @@ class InitObject
 	short int coding_scheme; 
 	short int n_iterations;	
 	double ES_N0_t;
+	char Frequency_Band;
 };
 
 //-------------------------------------------------------------------------------------------------------------------------------

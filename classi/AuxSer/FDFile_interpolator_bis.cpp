@@ -158,6 +158,10 @@ int FDFile_interpolator_bis(FDD_File &FD1, FDD_File &FD2, InitObject &init, Data
 		data_flow_1.chunk_header.carrier_rate = 0.0;	
 		data_flow_2.chunk_header.carrier_offset = 0.0;	
 		data_flow_2.chunk_header.carrier_rate = 0.0;
+		
+		if ( FLO_1 >= 8*10e+09 && FLO_2 <= 12*10e+09)  
+			init.Frequency_Band = 1; //X band
+		else 	init.Frequency_Band = 0; //Ka band
 	}
 	else if ( init.comb_scheme == SFSC)
 	{

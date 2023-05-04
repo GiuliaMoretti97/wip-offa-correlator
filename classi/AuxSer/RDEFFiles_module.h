@@ -34,7 +34,6 @@ int RDEF_read(fstream &file, int s2skip, int T, DataFlow &data_flow);
 
 int unpack_function(int nbits, vector<unsigned int> &packed_samples, vector< complex<int> >  &unpacked_samples);
 
-// -----------------------------------------------------------------------------
 // rdef_align(..)
 // INPUT
 // 	string path_1		path to RDEF_1		
@@ -47,9 +46,20 @@ int unpack_function(int nbits, vector<unsigned int> &packed_samples, vector< com
 
 int rdef_align(string path_1, string path_2, double &B, int * s2skip, TimeTag &time_tag0, int &time_span);
 
+// --------------------------------------------------------------------------------------------------------------------------
+// RDEF_align() function
+// INPUT
+// 	fstream &file_1		open file RDEF_1		
+// 	fstream &file_2		open file RDEF_2		
+// INPUT/OUTPUT
+//	InitObject &init	init object 
+//	DataFlow &data_flow_1	object associated to RDEF_1
+//	DataFlow &data_flow_2	object associated to REDF_2
+
 int RDEF_align(fstream &file_1, fstream &file_2, InitObject &init, DataFlow &data_flow_1, DataFlow &data_flow_2);
 
 // RDEF_Header ----------------------------------------------------------------
+// !!! DO NOT MODIFY of istances in this calss !!!
 struct RDEF_Header
 {
 	public:
