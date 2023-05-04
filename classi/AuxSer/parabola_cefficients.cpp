@@ -1,4 +1,4 @@
-#include "utils.h"
+#include "aux_utils.h"
 
 //Parabolic fitting 
 //y = a(x-x0)^2 + b(x-x0) +c

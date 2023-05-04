@@ -1,4 +1,4 @@
-#include "utils.h"
+#include "aux_utils.h"
 
 //Determinant 3nt Determinant( vector 3x3 = 9, Det )
 //INPUT

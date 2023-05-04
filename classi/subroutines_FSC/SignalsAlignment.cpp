@@ -1,0 +1,45 @@
+#include "module_FSC.h"
+
+//Method of Subchunk class
+//
+//Aligmnet of 'signal_2.samples' with respect to 'signal_1.samples'
+//
+//compute_delay()  	compute the A Priori delay according to FD files
+//timeInterpolation() 	delay compensation with samples interpolation (polyphase filter) and clock offset 
+//fringeRotation()  	phase alignment according to PLO files and phase offset 
+
+int  Subchunk::signalsAlignment()
+{	
+	auto t1 = chrono::steady_clock::now();
+	//compute AP_delay
+	compute_delay();
+	auto t2 = chrono::steady_clock::now();
+	//printf("... delay computed \n");
+	auto elapsed_21 = std::chrono::duration_cast<std::chrono::microseconds>(t2- t1).count();
+
+	
+	//time interpolation with polyphase filter
+	timeInterpolation();
+	auto t3 = chrono::steady_clock::now();
+	//printf("... time interpolation done\n");
+		
+	auto elapsed_32 = std::chrono::duration_cast<std::chrono::microseconds>(t3- t2).count();
+
+	//finge rotation
+	fringeRotation();
+	auto t4 = chrono::steady_clock::now();
+	//printf("... fringe rotation done\n");
+	
+	auto elapsed_43 = std::chrono::duration_cast<std::chrono::microseconds>(t4- t3).count();
+
+	if (start == 0)
+	{
+		printf(" \n **** Signals Alignment Functions 50 ms **** \n");
+		printf(" compute_delay = 		%.6f \n", double(elapsed_21));
+		printf(" time interpolation  = 		%.6f \n", double(elapsed_32));
+		printf(" fringe rotationm  = 		%.6f \n", double(elapsed_43));
+
+	}
+	
+	return 0;
+}

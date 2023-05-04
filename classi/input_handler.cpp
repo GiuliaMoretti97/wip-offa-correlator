@@ -62,7 +62,7 @@ int main()
 	// RDEF read function --------------------------------------------------------------------------------------
 
 	RDEF_read(rdef_file_1, init.seconds2skip_A, init.time_span, data_flow_1);	
-	RDEF_read(rdef_file_2, init.seconds2skip_A, init.time_span, data_flow_2);	
+	RDEF_read(rdef_file_2, init.seconds2skip_B, init.time_span, data_flow_2);	
 	
 	// FD handler ---------------------------------------------------------------------------------------------
 	
