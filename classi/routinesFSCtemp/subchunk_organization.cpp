@@ -1,5 +1,3 @@
-// 	TO BE DELETED
-
 #include "correlator_utils.h"
 
 //INPUT:

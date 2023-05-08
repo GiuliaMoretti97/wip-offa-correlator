@@ -19,23 +19,23 @@
 //	getCombinedSignal(...)
 
 
-int FSC::RUN(DataFlow data_flow_1, DataFlow data_flow_2, DataFlow &data_flow_c, MonitorObject *&monitoring)
+int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c, MonitorObject *&monitoring)
 {	
 
 	auto t1 = chrono::steady_clock::now();	
 	//set signals according to chunks
 	set_signals(data_flow_1, data_flow_2);
 	printf("--- set signals done ---\n");
-	printf("signal_1 sample size = %d, signal 2 sample size = %d \n", signal_1.samples.size(), signal_2.samples.size());
-	printf("signal 1 T0 = %.10f, signal 2 T0 = %.10f \n", signal_1.T0, signal_2.T0);
+	//printf("signal_1 sample size = %d, signal 2 sample size = %d \n", signal_1.samples.size(), signal_2.samples.size());
+	//printf("signal 1 T0 = %.10f, signal 2 T0 = %.10f \n", signal_1.T0, signal_2.T0);
 	auto t2 = chrono::steady_clock::now();
 	
 	//merge buffers and update buffers for next step
 	merge_buffers();
 	printf("--- merge buffer done ---\n");
-	printf("signal_1 + buffer sample size = %d, signal 2 + buffer  sample size = %d \n", signal_1.samples.size(), signal_2.samples.size());
-	printf("fd records + buffer size = %d \n", fd.T0.size());
-	printf("phase records + buffer size = %d , %d \n", signal_1.phaseLO_T0.size(), signal_2.phaseLO_T0.size());
+	//printf("signal_1 + buffer sample size = %d, signal 2 + buffer  sample size = %d \n", signal_1.samples.size(), signal_2.samples.size());
+	//printf("fd records + buffer size = %d \n", fd.T0.size());
+	//printf("phase records + buffer size = %d , %d \n", signal_1.phaseLO_T0.size(), signal_2.phaseLO_T0.size());
 	auto t3 = chrono::steady_clock::now();
 	
 	
@@ -63,8 +63,7 @@ int FSC::RUN(DataFlow data_flow_1, DataFlow data_flow_2, DataFlow &data_flow_c, 
 	int num_subchunks = process_length/subchunk_length;
 	//subchunk_organization(init.corr_time, Fs, process_length, subchunk_length, num_subchunks);
 		
-	printf("START = %d, STOP = %d \n", START, STOP);
-	printf(" num_subchunks = %d \n", num_subchunks);
+	printf("START = %d, STOP = %d, num_subchunks = %d \n", START, STOP, num_subchunks);
 
 	
 	//-------------------------------------------------------------------------------------------------------------------------
@@ -73,7 +72,7 @@ int FSC::RUN(DataFlow data_flow_1, DataFlow data_flow_2, DataFlow &data_flow_c, 
 	//initSubchunks 
 	initSubChunks(START, STOP);
 	printf("--- init Sub Chunks done ---\n");
-	printf("list of %d subchunks of %d length inizialized into FSC class\n", num_subchunks, subchunk_length);
+	//printf("list of %d subchunks of %d length inizialized into FSC class\n", num_subchunks, subchunk_length);
 	auto t5 = chrono::steady_clock::now();
 	
 	//inizialize processSuchunk outputs
@@ -139,11 +138,11 @@ int FSC::RUN(DataFlow data_flow_1, DataFlow data_flow_2, DataFlow &data_flow_c, 
 	//ofstream weights ("./weights.txt");
 	//ofstream fft_1_filtered ("./output_txt/fft_1_filtered");
 	//ofstream fft_2_filtered ("./output_txt/fft_2_filtered");
-	ofstream snr1_file ("./output_txt/snr1");
-	ofstream pn1_file ("./output_txt/pn1");
-	ofstream snr2_file ("./output_txt/snr2");
-	ofstream pn2_file ("./output_txt/pn22");
-	ofstream snrc_file ("./output_txt/snrc");
+	//ofstream snr1_file ("./output_txt/snr1");
+	//ofstream pn1_file ("./output_txt/pn1");
+	//ofstream snr2_file ("./output_txt/snr2");
+	//ofstream pn2_file ("./output_txt/pn22");
+	//ofstream snrc_file ("./output_txt/snrc");
 	//s_interpolated.precision(10);
 	//s_rotated.precision(10);
 	//s_combined.precision(10);
@@ -152,11 +151,11 @@ int FSC::RUN(DataFlow data_flow_1, DataFlow data_flow_2, DataFlow &data_flow_c, 
 	//weights.precision(8);
 	//fft_1_filtered.precision(6);
 	//fft_2_filtered.precision(6);
-	snr1_file.precision(6);
-	snr2_file.precision(6);
-	snrc_file.precision(6);
-	pn1_file.precision(6);
-	pn2_file.precision(6);
+	//snr1_file.precision(6);
+	//snr2_file.precision(6);
+	//snrc_file.precision(6);
+	//pn1_file.precision(6);
+	//pn2_file.precision(6);
 	
 	
 	/*	

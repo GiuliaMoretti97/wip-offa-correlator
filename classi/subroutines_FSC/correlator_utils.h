@@ -6,7 +6,7 @@
 
 // ---------- Number of Threads for OpenMP --------------------------------------------------------------------------------------------------------
 
-const int nthreads = 16;
+const int nthreads = 1;
 
 // ---------- Constant definition ----------------------------------------------------------------------------------------------------------------
 
@@ -92,8 +92,6 @@ int cmplxData_quantize(vector< complex<float> > &sig, complex<double> sigma, int
 int cmplxData_unpacker(DataFlow &input_data_flow, vector< complex<float> > &sig );
 
 int evaluate_START(FD fd, Signal sig, int bL);
-
-int subchunk_organization(double corr_time, double f, int process_length, int &subchunk_length, int &num_subchunks);
 
 int weighted_sum(complex<double> w1, complex<double> w2, vector< complex<float> > &s1, vector< complex<float> > &s2, int start, int end, vector< complex<float> > &s_comb);
 

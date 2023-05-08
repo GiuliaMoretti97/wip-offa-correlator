@@ -7,14 +7,14 @@ int FSC::processSubChunks(int START, int STOP)
 {
 	// ---- initial usefull variables ----------------------------------------------------------------------
 	
-       	printf(" DENTRO PROCESS SUBCHUNK \n");
+       	//printf(" DENTRO PROCESS SUBCHUNK \n");
 
         double Fs = signal_1.Fsampling;
 	int process_length = STOP - START;
 	int subchunk_length = int(init.corr_time*Fs);
 	int num_subchunks = process_length/subchunk_length;
 	
-	printf(" START = %d, STOP = %d , subchunk_length = %d, num_subchunks = %d \n", START, STOP, subchunk_length, num_subchunks);
+	//printf(" START = %d, STOP = %d , subchunk_length = %d, num_subchunks = %d \n", START, STOP, subchunk_length, num_subchunks);
 
 	//-------------------------------------------------------------------------------------------------------
 	// ----- cycle on subchunks ------------------------------------------------------------------------------

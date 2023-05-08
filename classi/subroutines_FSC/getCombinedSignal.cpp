@@ -9,12 +9,9 @@ int FSC::getCombinedSignal(int START, int STOP, DataFlow * data_flow_c)
 	double Fs = signal_1.Fsampling;
         int SL = signal_1.samples.size();
         int bL = int(init.buffer_time*Fs);
-
         int process_length = STOP - START;
-	int subchunk_length, num_subchunks;
-
-	subchunk_organization(init.corr_time, Fs, process_length, subchunk_length, num_subchunks);
-
+	int subchunk_length = int(init.corr_time*Fs);
+	int num_subchunks = process_length/subchunk_length;
 	int processed_records = ceil(double(process_length)/Fs);
 
 	// ----- quantization info  --------------------------------------------------------------------------------------

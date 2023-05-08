@@ -1,0 +1,80 @@
+//#include "module_FSC.h"
+#include "correlator_utils.h"
+// Method of Subchunk class
+//
+// It time aligns signal_2.samples with signal_1.samples
+// It calculates 'signal_2.sample_interpolated'
+// sample_interpolated has signal_1 size with zero for not processed samples 
+
+int Subchunk::timeInterpolation()
+{
+	double Fs = signal_1->Fsampling;
+
+	//buffer_offset is due to the fact that buffer_2 = 2*buffer_1
+	int bo;
+	if (ichunk == 0)
+	{
+		bo = 0;
+	}
+	else
+	{
+		
+		bo =  int(init->buffer_time*Fs);
+	}
+	
+	//polyphase filter	
+	
+	//OpenMP use
+        omp_set_num_threads(nthreads);
+	#pragma omp parallel for
+	for (int samp=start; samp<end; samp++)
+	{
+		
+		int ind2 = samp + bo;			
+		double tau = AP_delay[samp-start] + (set->tau_pre);	//positive or negative 
+		int intsamp = floor((double)tau*Fs);		 	//positive or negative           
+		double frac_delay = (double)tau*Fs - double(intsamp);	//positive (distance from point of  intsamp and point of tau)
+		
+		if (ind2+intsamp > signal_2->samples.size())
+		{
+			printf("PROBLEMA QUI %d \n", samp);
+			printf("clock offset = %f \n", set->tau_pre);
+			printf(" delay =  %f \n", AP_delay[samp-start]);
+		}	
+
+		if ( abs(frac_delay) >=  numeric_limits<double>::epsilon() )
+		{
+			//large frac delay
+			int Row = round(frac_delay*128);
+			if (Row == 128)
+			{
+				//next sample
+				signal_2->samples_interpolated[samp] = signal_2->samples[ind2+intsamp+1];
+			}
+			else
+			{
+				//interpolate
+				complex<float> sum = 0;
+				for (int col=0; col<64; col++)
+				{
+					sum += (signal_2->samples[ind2+intsamp-31+col])*(set->C_polyphase[Row*64+63-col]);
+				}
+				signal_2->samples_interpolated[samp] = sum;
+			}
+
+		}
+		else
+		{
+			//same sample
+			signal_2->samples_interpolated[samp] = signal_2->samples[ind2+intsamp];
+		}
+
+
+		
+	}
+
+
+	
+	return 0;	
+}
+

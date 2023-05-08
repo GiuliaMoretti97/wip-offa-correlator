@@ -15,14 +15,10 @@ int FSC::getMonitor(int START, int STOP, MonitorObject * monitoring)
 	double Fs = signal_1.Fsampling;
         int SL = signal_1.samples.size();
         int bL = int(init.buffer_time*Fs);
-
-        int  subchunk_length, num_subchunks;
-
         int process_length = STOP - START;
-
-	subchunk_organization(init.corr_time, Fs, process_length, subchunk_length, num_subchunks);	
-	
-	
+	int subchunk_length = int(init.corr_time*Fs);
+	int num_subchunks = process_length/subchunk_length;
+		
 	//-------------------------------------------------------------------------------------------------------
 	//cycle on subchunks ------------------------------------------------------------------------------
 	
