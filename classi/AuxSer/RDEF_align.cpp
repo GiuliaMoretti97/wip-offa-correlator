@@ -95,6 +95,16 @@ int RDEF_align(fstream &file_1, fstream &file_2, InitObject &init, DataFlow &dat
 	double Tcorr;
 	double Loss;	
 	CorrTime_compute(EsN0, Rs, theta, B, Tcorr, Loss);
+
+	// frequency band
+	
+	double RF2CH = rdef_1.header.vif2ch_lo + rdef_1.header.vir2if_lo;
+	double C1 = rdef_1.header.subchann_phase_pol_coeff0 + rdef_1.header.subchann_phase_accumul;
+	double FLO = RF2CH + C1;
+	// calcola FLO
+	if ( FLO >= 8*10e+09 && FLO <= 12*10e+09)  
+		init.Frequency_Band = FBAND::X; 	//X band
+	else 	init.Frequency_Band = FBAND::Ka; 	//Ka band
 	
 	
 	// INIT OBJECT -------------------------------------------	
@@ -112,7 +122,7 @@ int RDEF_align(fstream &file_1, fstream &file_2, InitObject &init, DataFlow &dat
 	init.weight_update_rate = 60.0*5;
 	init.filter_bandwidth = 2*init.sym_rate;
 	//init.time_span = int(100*Tcorr);
-	init.time_span = 5.0;
+	init.time_span = 20.0;
 	
 	// ---------- ERRORS ------------------------------------------------------------------------------------------------------------
 	bool errors[4] = {false, false, false, false};

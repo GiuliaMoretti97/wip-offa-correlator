@@ -14,7 +14,6 @@ int RDEF_read(fstream &file, int s2skip, int T, DataFlow &data_flow)
 		
 
 	auto read_pos = file.tellg();
-	cout <<"READ POS IN RDEF = " <<read_pos <<endl;
 
 	RDEF_Record temp;
 	file.read((char*)&temp.header, sizeof(RDEF_Header));
@@ -64,7 +63,7 @@ int RDEF_read(fstream &file, int s2skip, int T, DataFlow &data_flow)
 		data_flow.records[counter].header.timetag0_pico = first.header.vttag_pico;
 		data_flow.records[counter].header.nsamples = first.header.isample_rate;
 		data_flow.records[counter].header.RFtoCHfreq = first.header.vif2ch_lo + first.header.vir2if_lo;
-		data_flow.records[counter].header.phase_polynomial[0] = first.header.subchann_phase_pol_coeff0;
+		data_flow.records[counter].header.phase_polynomial[0] = first.header.subchann_phase_pol_coeff0 + first.header.subchann_phase_accumul;
 		data_flow.records[counter].header.phase_polynomial[1] = first.header.subchann_phase_pol_coeff1;		
 		data_flow.records[counter].header.phase_polynomial[2] = first.header.subchann_phase_pol_coeff2;		
 		data_flow.records[counter].header.phase_polynomial[3] = first.header.subchann_phase_pol_coeff3;

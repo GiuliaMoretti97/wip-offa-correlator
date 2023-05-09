@@ -36,19 +36,6 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 	//printf("signal_1 + buffer sample size = %d, signal 2 + buffer  sample size = %d \n", signal_1.samples.size(), signal_2.samples.size());
 	//printf("fd records + buffer size = %d \n", fd.T0.size());
 	//printf("phase records + buffer size = %d , %d \n", signal_1.phaseLO_T0.size(), signal_2.phaseLO_T0.size());
-	/*
-	printf("Phase in s1: \n");
-	for (int i=0; i<signal_1.phaseLO_T0.size(); i++)
-	{
-			printf("%f \t %.6f \t %.6f \t %.6f \t %.6f \t %.6f \n", signal_1.phaseLO_T0[i], signal_1.phaseLO_polynomial[i][0], signal_1.phaseLO_polynomial[i][1], signal_1.phaseLO_polynomial[i][2], signal_1.phaseLO_polynomial[i][3], signal_1.phaseLO_polynomial[i][4]);
-	}
-		
-	printf("Phase in s2: \n");
-	for (int i=0; i<signal_2.phaseLO_T0.size(); i++)
-	{
-			printf("%f \t %.6f \t %.6f \t %.6f \t %.6f \t %.6f \n", signal_2.phaseLO_T0[i], signal_2.phaseLO_polynomial[i][0], signal_2.phaseLO_polynomial[i][1], signal_2.phaseLO_polynomial[i][2], signal_2.phaseLO_polynomial[i][3], signal_2.phaseLO_polynomial[i][4]);
-	}
-	*/		
 	auto t3 = chrono::steady_clock::now();
 	
 	
@@ -74,7 +61,6 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
         int process_length = STOP - START;
 	int subchunk_length = int(init.corr_time*Fs);
 	int num_subchunks = process_length/subchunk_length;
-	//subchunk_organization(init.corr_time, Fs, process_length, subchunk_length, num_subchunks);
 		
 	printf("START = %d, STOP = %d, num_subchunks = %d \n", START, STOP, num_subchunks);
 
@@ -97,14 +83,13 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 	processSubChunks(START, STOP);
 	printf("--- process sub chunks done ---\n");
  	auto t6 = chrono::steady_clock::now();
-	/*	
+		
 	//getMonitor
         MonitorObject * tm = new MonitorObject[num_subchunks];
        	getMonitor(START, STOP, tm);
         monitoring = tm;
 	printf("--- get Monitor done ---\n");
 	auto t7 = chrono::steady_clock::now();
-
 
 	//getCombinedSignal
 	DataFlow * dfc = new DataFlow;
@@ -125,29 +110,26 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 	auto core_time =   std::chrono::duration_cast<std::chrono::microseconds>(t7- t2).count();
 	auto internal_tot =  std::chrono::duration_cast<std::chrono::microseconds>(t8- t1).count();
 	
-
-	printf(" \n **** Elapsed Time distributiuon **** \n");
-	printf(" set signals + unpacking time = 	%.6f micros\n", double(set_signals_time)); 
-	printf(" merge_buffer_time = 			%.6f micros\n", double(merge_buffer_time));
-        printf(" auxiliary time = 			%.6f micros\n",	double(auxiliary_time));
-	printf(" init_sub_time = 			%.6f micros\n", double(init_sub_time));
-	printf(" process_time = 			%.6f micros\n", double(process_time));
-	printf(" monitor_time = 			%.6f micros\n", double(monitor_time));
-	printf(" getCombiend signal + packing  = 	%.6f micros\n", double(combined_time));
-	printf(" Core time   = 				%.6f micros\n", double(core_time));
-	printf(" Internal TOT time = 			%.6f micros \n", double(internal_tot));
-	*/
+	// print elapsed times only for second chunk (as reference)
+	if (ichunk == 1)
+	{
+		printf(" \n ****Elapsed Time distributiuon **** \n");
+		printf(" set signals + unpacking time = 	%.6f micros\n", double(set_signals_time)); 
+		printf(" merge_buffer_time = 			%.6f micros\n", double(merge_buffer_time));
+        	printf(" auxiliary time = 			%.6f micros\n",	double(auxiliary_time));
+		printf(" init_sub_time = 			%.6f micros\n", double(init_sub_time));
+		printf(" process_time = 			%.6f micros\n", double(process_time));
+		printf(" monitor_time = 			%.6f micros\n", double(monitor_time));
+		printf(" getCombiend signal + packing  = 	%.6f micros\n", double(combined_time));
+		printf(" Core time   = 				%.6f micros\n", double(core_time));
+		printf(" Internal TOT time = 			%.6f micros \n", double(internal_tot));
+	}
 	
 	//	 Check files and variables  //////////////////////////////////////////////////////////////////////////////
 	
 	
 
 	//inizialize output files 
-	//ofstream s_interpolated ("./s_interpolated.txt");
-	//ofstream s_rotated ("./s_rotated.txt");
-	//ofstream s_combined ("./s_combined.txt");
-	//ofstream chunk_d ("./chunk_delay.txt");
-	//ofstream phi_check ("./phi_check");
 	//ofstream weights ("./weights.txt");
 	//ofstream fft_1_filtered ("./output_txt/fft_1_filtered");
 	//ofstream fft_2_filtered ("./output_txt/fft_2_filtered");
@@ -156,11 +138,6 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 	//ofstream snr2_file ("./output_txt/snr2");
 	//ofstream pn2_file ("./output_txt/pn22");
 	//ofstream snrc_file ("./output_txt/snrc");
-	//s_interpolated.precision(10);
-	//s_rotated.precision(10);
-	//s_combined.precision(10);
-	//chunk_d.precision(16);
-	//phi_check.precision(16);
 	//weights.precision(8);
 	//fft_1_filtered.precision(6);
 	//fft_2_filtered.precision(6);
@@ -211,25 +188,8 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 			//weights file
 			//weights <<subchunk[sub_iter].w1 <<"          " <<subchunk[sub_iter].w2 <<endl;
 
-			//usefull arrays
-			for (int ind= subchunk[sub_iter].start; ind<subchunk[sub_iter].end; ind++)
-			{
-				chunk_delay[ind] = subchunk[sub_iter].AP_delay[ind-subchunk[sub_iter].start];
-				int_delay[ind] = floor((double)chunk_delay[ind]*Fs);
-				frac_delay[ind] = (double)chunk_delay[ind]*Fs - double(int_delay[ind]);
-			}
 		}
 		
-		for (int ind=0; ind<signal_1.samples.size(); ind++)
-
-		{
-			//s_interpolated<<signal_2.samples[ind+8000000] <<"          " <<signal_2.samples_interpolated[ind] <<endl;
-			//chunk_d <<floor(double(ind)/Fs)+ fd.T0[0]  <<"     "   <<chunk_delay[ind] <<"          " <<int_delay[ind] <<"          " <<frac_delay[ind] <<"          " <<frac_delay[ind]*128 <<endl;
-			s_rotated <<signal_2.samples_rotated[ind]  <<endl;
-			//s_combined <<signal_c.samples[ind]  <<endl;
-			
-			//phi_check<<signal_1.Phi[ind] <<"          " <<signal_2.Phi[ind] <<"          "  <<(signal_2.Phi[ind]-signal_1.Phi[ind]) <<endl;
-		}
 		
 		
 	}	

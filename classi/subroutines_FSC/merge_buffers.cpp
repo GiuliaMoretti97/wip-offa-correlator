@@ -16,8 +16,8 @@ int FSC::merge_buffers()
 	//stationID (keep the same)
 	//station (keep the same)	
 	
-	printf(" buffer 1 size = %d \n", buffer_1.samples.size());	
-	printf(" buffer 2 size = %d \n", buffer_2.samples.size());
+	//printf(" buffer 1 size = %d \n", buffer_1.samples.size());	
+	//printf(" buffer 2 size = %d \n", buffer_2.samples.size());
 	
 	//samples
 	signal_1.samples.insert(signal_1.samples.begin(), buffer_1.samples.begin(), buffer_1.samples.end());
@@ -67,37 +67,12 @@ int FSC::merge_buffers()
 	int buffer_records_2 = ceil(2*init.buffer_time);
 	
 	/*
-	// entire records in a buffer
-	int buffer_records_1 = 0; 
-	int buffer_records_2 = 0; 
-	
-        // count number of records in buffer_1
-        int k = 0;
-        int R = buffer_length;
-        while (R > 0)
-        {
-                R = R - signal_1._recordsize[signal_1._recordsize.size() - 1 - k];
-                k ++;
-                buffer_records_1 ++;
-        }
-
-        // count number of records in buffer_2
-        k = 0;
-        R = 2*buffer_length;
-        while (R > 0)
-        {
-                R = R - signal_2._recordsize[signal_2._recordsize.size() - 1 - k];
-                k ++;
-                buffer_records_2 ++;
-        }
-	*/
-
-	
 	printf("buffer time = %f \n", init.buffer_time);
 	printf("buffer length = %d \n", buffer_length);
 	printf("buffer_records_1 = %d \n", buffer_records_1);
 	printf("buffer_records_2 = %d \n", buffer_records_2);
-	
+	*/
+
 	buffer_1.samples = {};
 	buffer_2.samples = {};
 	

@@ -68,18 +68,15 @@ int main()
 	FILE * out_2;
 	FILE * out_3;
 	FILE * out_4;
-	FILE * out_5;
-	FILE * out_6;
-	FILE * out_7;
+
 	FILE * out_8;
 	FILE * out_9;
+	
 	out_1 = fopen("./output/MG_DF.txt","w");	
 	out_2 = fopen("./output/CB_DF.txt","w");
 	out_3 = fopen("./output/InitObj.txt","w");
-	out_4 = fopen("./output/s1_ascii.txt","w");
-	out_5 = fopen("./output/s2_ascii.txt","w");
-	out_6 = fopen("./output/signal_1.txt", "w");
-	out_7 = fopen("./output/signal_2.txt", "w");
+	out_4 = fopen("./output/elapsed.txt","w");
+	
 	out_8 = fopen("./output/s2_interpolated_bis.txt", "w");
 	out_9 = fopen("./output/s2_rotated_bis.txt", "w");
 	
@@ -148,11 +145,16 @@ int main()
 	myFSC.set = settings;
 	myFSC.time0 = init.time_tag0;
 	
-	int TOT = init.total_time_span - 1; //per sicurezza
-	
+	int TOT = 600; //per sicurezza
+	int chunks = int(TOT/init.time_span);
+	printf("NUMBER OF CHUNSK: %d \n", chunks);
+
+	double Elapsed_time[chunks] = {};
+	double tot_elapsed_time = 0.0;
+
 	// CICLO SUI CHUNK ------------------------------------------------------------------------------------------------- 	
 	
-	for (int j=0; j<10; j++)
+	for (int j=0; j<chunks; j++)
 	{
 		
 		DataFlow data_flow_1;
@@ -176,14 +178,25 @@ int main()
 		myFSC.signal_1.T0 = 0.0; //zero
 		myFSC.signal_2.T0 = 0.0; //zero
 		
-		// FSC RUN 
-	
+		// FSC RUN
+		
 		printf("**************** RUN CHUNK %d *****************\n", j);
-	
+	  
+		auto T1 = chrono::steady_clock::now(); 
+		
 		myFSC.RUN(data_flow_1, data_flow_2, data_flow_c, monitoring);
-	
+		
+		auto T2 = chrono::steady_clock::now();
+		
+		auto elapsed_21 = std::chrono::duration_cast<std::chrono::microseconds>(T2- T1).count();
+		
+		Elapsed_time[j] = elapsed_21;
+		tot_elapsed_time += elapsed_21;
+
 		printf("************************************************\n");
 		
+		fprintf(out_4, "%-3d\t\t%.6f \n", j, Elapsed_time[j]);
+
 		/*	
 		for (int ind=0; ind<myFSC.signal_2.samples_interpolated.size(); ind++)
 		{		
@@ -247,7 +260,8 @@ int main()
 		}
 		*/
 	}
-	
+	fprintf(out_4, "%-3s\t\t%.6f \n", "TOT", tot_elapsed_time);
+
 	rdef_file_1.close();
 	rdef_file_2.close();	
 

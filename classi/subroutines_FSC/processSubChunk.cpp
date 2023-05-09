@@ -141,7 +141,8 @@ int FSC::processSubChunks(int START, int STOP)
 	
 	
 	}
-	/*		
+	
+	/*
 	printf(" \n ***** ELAPSED TIME IN PROCESS SUBCHUNK ***** \n");
 	printf("alignment time -> 	%.6f \n", align_time);
 	printf("combine time   -> 	%.6f \n", combine_time);

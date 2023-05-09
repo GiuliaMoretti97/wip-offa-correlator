@@ -6,13 +6,13 @@ int FDD_File::read()
 	fstream file;
 	file.open(filename, std::ios::in);
 
-	// check
-	printf("Into read() function !\n");
 	
+	/*
 	if (file.is_open())
 	{
 		cout <<"FD file pos = " << file.tellg() <<endl;
 	}
+	*/
 
 	// READING 
 	

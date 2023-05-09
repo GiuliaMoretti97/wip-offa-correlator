@@ -29,7 +29,7 @@ int FDFile_interpolator_bis(FDD_File &FD1, FDD_File &FD2, InitObject &init, Data
 	// read files
 	FD1.read();
 	FD2.read();
-	printf("FD read t0 = %.10f s \n", FD1.data.timetag[0]);
+	
 	// make spline 
 	FD1.make_spline();
 	FD2.make_spline();
@@ -163,9 +163,6 @@ int FDFile_interpolator_bis(FDD_File &FD1, FDD_File &FD2, InitObject &init, Data
 		data_flow_2.chunk_header.carrier_offset = 0.0;	
 		data_flow_2.chunk_header.carrier_rate = 0.0;
 		
-		if ( FLO_1 >= 8*10e+09 && FLO_2 <= 12*10e+09)  
-			init.Frequency_Band = FBAND::X; 	//X band
-		else 	init.Frequency_Band = FBAND::Ka; 	//Ka band
 	}
 	else if ( init.comb_scheme == SFSC)
 	{
@@ -173,7 +170,7 @@ int FDFile_interpolator_bis(FDD_File &FD1, FDD_File &FD2, InitObject &init, Data
 		data_flow_2.chunk_header.carrier_rate = -Ft*FD2.data.SC_1W_RRR[idx0]/(clight*1000.0) - dFLO_2;
 	}
 
-	
+	/*	
 	printf("\n *** Check FREQUENCIES *** \n");
 	printf("dt and idx0 = %f, %d \n", dt, idx0);
 	printf("rho_dot_1 =  \t %.6f Km/s\n", FD1.data.SC_1W_RR[idx0]);
@@ -185,7 +182,8 @@ int FDFile_interpolator_bis(FDD_File &FD1, FDD_File &FD2, InitObject &init, Data
 	printf("dFLO_1 =     \t %.6f Hz/s\n", dFLO_1);	
 	printf("FLO_2 =      \t %.6f Hz\n", FLO_2);	
 	printf("dFLO_2 =     \t %.6f Hz/s\n", dFLO_2);	
-	
+	*/
+
 	// ------------------------------------------------------------------------------------------------------------------------------
 	
 	/*	

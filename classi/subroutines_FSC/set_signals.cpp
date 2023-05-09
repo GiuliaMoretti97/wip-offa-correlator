@@ -133,12 +133,15 @@ int FSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 	}
 
 
+	
+	// non seerve qui
 	// x made of sign of s
 	signal_2.x.resize(signal_2.samples.size());
 	for (int ind=0; ind<signal_2.samples.size(); ind++)
 	{
 		signal_2.x[ind] = complex<float> ( sign(real(signal_2.samples[ind])), sign(imag(signal_2.samples[ind])) );
 	}
+	
 
 	//Fsampling
 	signal_1.Fsampling = init.sampling_rate;

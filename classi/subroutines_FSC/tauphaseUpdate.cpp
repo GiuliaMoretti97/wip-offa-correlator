@@ -36,11 +36,6 @@ int Subchunk::tauphaseUpdate()
 	vector<int> nc;
 	cross_correlation(nthreads, ampcorr, signal_1->samples, signal_2->samples_rotated, start, end, CC, nc);
 	
-
-	//printf("\ PRINT DEL PRIMO E ULTIMO CAMPIONE CROSS CORRELATO \n");
-	//printf("start = %d , s2 = (%f, %f) \n", start, real(signal_2->samples_rotated[start]), imag(signal_2->samples_rotated[start]));	
-	//printf("end  =  %d , s2 = (%f, %f) \n", end, real(signal_2->samples_rotated[end-1]), imag(signal_2->samples_rotated[end-1]));
-
 	vector<double> CCnorm;
 	CCnorm.resize(CC.size());
 	for (int i=0; i<CC.size(); i++)
@@ -88,14 +83,14 @@ int Subchunk::tauphaseUpdate()
 	set->phi_pre = phase_res;	
 	
 
-		
+	/*	
 	printf("\n ***** info int tau and phase update %d ***** \n", start);	
 	printf("max_corr interpolated = %f \n", maxcorr);
 	//printf("max_corr not interpolated = %f  \n", sqrt(norm(CC[ind_max])));
 	//printf("max_corr complex not interpolated not normalized  = (%f, %f)  \n", real(maxcorr_complex), imag(maxcorr_complex) );
 	printf("delay_res= %.6e \n", delay_res);
 	printf("phase_res= %.6e \n", phase_res);
-		
+	*/	
 		
 	return 0;
 

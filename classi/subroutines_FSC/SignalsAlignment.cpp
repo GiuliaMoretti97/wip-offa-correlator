@@ -31,13 +31,14 @@ int  Subchunk::signalsAlignment()
 	//printf("... fringe rotation done\n");
 	
 	auto elapsed_43 = std::chrono::duration_cast<std::chrono::microseconds>(t4- t3).count();
-
-	if (start == 0)
+	
+	// chunk_1 as referemce 
+	if (start == 0 && ichunk == 1)
 	{
 		printf(" \n **** Signals Alignment Functions 50 ms **** \n");
 		printf(" compute_delay = 		%.6f \n", double(elapsed_21));
 		printf(" time interpolation  = 		%.6f \n", double(elapsed_32));
-		printf(" fringe rotationm  = 		%.6f \n", double(elapsed_43));
+		printf(" fringe rotation = 		%.6f \n", double(elapsed_43));
 
 	}
 	

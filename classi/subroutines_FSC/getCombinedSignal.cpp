@@ -24,7 +24,6 @@ int FSC::getCombinedSignal(int START, int STOP, DataFlow * data_flow_c)
 	//-----------------------------------------------------------------------------------------------------
 	
 	
-	//Record * record_c = new Record[processed_records];
 	vector<Record> record_c;
 	record_c.resize(processed_records);
 
@@ -69,7 +68,7 @@ int FSC::getCombinedSignal(int START, int STOP, DataFlow * data_flow_c)
 		cmplxData_packer(nbits, quantized_combined, record_c[rec_iter].data.samplesI);	
 		
 
-		printf(" rec_ind = %d, samples into data_flow_combined = %d \n", rec_iter, record_c[rec_iter].data.samplesI.size());
+		//printf(" rec_ind = %d, samples into data_flow_combined = %d \n", rec_iter, record_c[rec_iter].data.samplesI.size());
 	}	
 
 
@@ -77,12 +76,8 @@ int FSC::getCombinedSignal(int START, int STOP, DataFlow * data_flow_c)
 	
 	data_flow_c->chunk_header.nrecords = processed_records;
 	data_flow_c->chunk_header.is_symbolstream = false;
-	//data_flow_c->chunk_header.istat = {};
-	//data_flow_c->chunk_header.sample_size = init.sample_size_out;
-	//data_flow_c->chunk_header.sample_rate = int(Fs);
 	data_flow_c->chunk_header.carrier_offset = {};
 	data_flow_c->chunk_header.carrier_rate = {};
-	//data_flow_c->chunk_header.s_n0 = 10*log10(signal_c.SNR);
 	
 	return 0;
 }
