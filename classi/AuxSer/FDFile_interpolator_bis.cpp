@@ -15,8 +15,11 @@ const double clight = 299792.458; //Km/s
 int FDFile_interpolator_bis(FDD_File &FD1, FDD_File &FD2, InitObject &init, DataFlow &data_flow_1, DataFlow &data_flow_2)
 {
 	TimeTag timetag0;
-	timetag0 = init.time_tag0;
-	
+	timetag0.year = data_flow_1.records[0].header.timetag0_year;
+	timetag0.doy = data_flow_1.records[0].header.timetag0_doy;
+	timetag0.sod = data_flow_1.records[0].header.timetag0_sod;
+	timetag0.pico = data_flow_1.records[0].header.timetag0_pico;
+
 	int numseconds = init.time_span;
 
 	vector<double> epochs;
@@ -75,7 +78,8 @@ int FDFile_interpolator_bis(FDD_File &FD1, FDD_File &FD2, InitObject &init, Data
 	double tau;
 	double dtau;
 	vector<double> tau_stream;
-	
+	epochs = {};
+	tau_stream = {};	
 	for (int ind=0; ind<nn; ind++)
         {
            
@@ -160,8 +164,8 @@ int FDFile_interpolator_bis(FDD_File &FD1, FDD_File &FD2, InitObject &init, Data
 		data_flow_2.chunk_header.carrier_rate = 0.0;
 		
 		if ( FLO_1 >= 8*10e+09 && FLO_2 <= 12*10e+09)  
-			init.Frequency_Band = 1; //X band
-		else 	init.Frequency_Band = 0; //Ka band
+			init.Frequency_Band = FBAND::X; 	//X band
+		else 	init.Frequency_Band = FBAND::Ka; 	//Ka band
 	}
 	else if ( init.comb_scheme == SFSC)
 	{
@@ -184,13 +188,10 @@ int FDFile_interpolator_bis(FDD_File &FD1, FDD_File &FD2, InitObject &init, Data
 	
 	// ------------------------------------------------------------------------------------------------------------------------------
 	
-	/*
+	/*	
 	int n = FD1.data.timetag.size();
 
 	// intial time tag
-	int yy_1, month_1, dd_1, hh_1, mm_1;
-        int yy_2, month_2, dd_2, hh_2, mm_2;
-        double ss_1, ss_2;
         sscanf(FD1.header.initial_timetag, "%d/%d/%d %d:%d:%.3f", &yy_1, &month_1, &dd_1, &hh_1, &mm_1, &ss_1);
         sscanf(FD2.header.initial_timetag, "%d/%d/%d %d:%d:%.3f", &yy_2, &month_2, &dd_2, &hh_2, &mm_2, &ss_2);
 

@@ -69,7 +69,7 @@ int FSC::merge_buffers()
 	
 	int buffer_length = int(init.buffer_time*signal_1.Fsampling); 	//sample per buffer
 	int buffer_records_1 = ceil(init.buffer_time);
-	int buffer_records_2 = ceil(init.buffer_time);
+	int buffer_records_2 = ceil(2*init.buffer_time);
 	
 	/*
 	// entire records in a buffer

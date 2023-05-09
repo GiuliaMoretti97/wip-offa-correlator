@@ -3,6 +3,8 @@
 #include "TimeTag_module.h"
 
 enum COMB_SCHEME : char { SFSC, FFSC, SSC, SSCTTCP };
+enum FBAND : char {X, Ka};
+
 //-----------------------------------------------------------------------------------------------------------------------------
 
 //InitObject
@@ -118,6 +120,7 @@ class ChunkHeader
 	short int is_symbolstream;
 	double carrier_offset;
 	double carrier_rate;
+	double weight; 
 };
 
 //--------------------------------------------------------------------------------------------------------------------------

@@ -90,11 +90,11 @@ int main()
 	init.mod_idx = {};
 	init.nominal_freq = {};
 	init.sc_freq = {};
-	init.sym_rate = {};
+	init.sym_rate = 3333333;
 	init.buffer_time = 1; //1sec
-	init.corr_update_rate = 0.05; //50ms
+	init.corr_update_rate = 1; //50ms
 	init.corr_time = 0.05; //50ms
-	init.corr_shift = 15;
+	init.corr_shift = 16;
 	init.weight_update_rate = 0.05; //1sec
 	init.ASM_correlation = {};
 	init.filter_bandwidth = {};
@@ -118,7 +118,7 @@ int main()
 	myFSC.set = settings;
 	myFSC.time0.year_zero  = 2015;
 	myFSC.time0.year = 2018;
-	myFSC.time0.doy = 1;
+	myFSC.time0.doy = 157;
 	myFSC.time0.sod =  floor( dt0[0]- ((myFSC.time0.doy-1)*24*3600));
 	myFSC.time0.pico = pow(10,12)*(dt0[0] - double(myFSC.time0.sod)); 
 		
@@ -136,7 +136,7 @@ int main()
 		int wcount_2 = 0;
 
 	//-------------------------------------- cycle con chunks -------------------------------------------------------------------------------
-	for (int i=0; i<1; i++)
+	for (int i=0; i<2; i++)
 	{	
 
 
@@ -191,7 +191,7 @@ int main()
 			//record header_1
 			RecordHeader record_header_1;
 			record_header_1.timetag0_year = 2018; 
-			record_header_1.timetag0_doy = 1; 
+			record_header_1.timetag0_doy = 157; 
 			record_header_1.timetag0_sod = floor( dt0[record_start+rec_iter]- ((record_header_1.timetag0_doy-1)*24*3600)) ;
 			record_header_1.timetag0_pico = (dt0[record_start+rec_iter] - double(record_header_1.timetag0_sod))*(pow(10,12)); 
 			record_header_1.nsamples = fs;
@@ -204,7 +204,7 @@ int main()
 			//record header_1
 			RecordHeader record_header_2;
 			record_header_2.timetag0_year = 2018;
-			record_header_2.timetag0_doy = 1;
+			record_header_2.timetag0_doy = 157;
 			record_header_2.timetag0_sod = record_header_1.timetag0_sod;
 			record_header_2.timetag0_pico = record_header_1.timetag0_pico;
 			record_header_2.nsamples = fs;						

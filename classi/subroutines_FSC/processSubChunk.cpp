@@ -14,7 +14,14 @@ int FSC::processSubChunks(int START, int STOP)
 	int subchunk_length = int(init.corr_time*Fs);
 	int num_subchunks = process_length/subchunk_length;
 	
-	//printf(" START = %d, STOP = %d , subchunk_length = %d, num_subchunks = %d \n", START, STOP, subchunk_length, num_subchunks);
+	/*
+	//printf(" START = %d, STOP = %d , subchunk_length = %d, num_subchunks = %d \n", START, STOP, subchunk_length, num_subchunks);	
+	printf("POL DINAMICA: \n");
+	for (int i=0; i<fd.T0.size(); i++)
+	{
+		printf("%f, %.6f, %.6f, %.6f \n", fd.T0[i], fd.polynomial[i][0], fd.polynomial[i][1], fd.polynomial[i][2]);
+	}
+	*/
 
 	//-------------------------------------------------------------------------------------------------------
 	// ----- cycle on subchunks ------------------------------------------------------------------------------
@@ -33,7 +40,7 @@ int FSC::processSubChunks(int START, int STOP)
 	{	
 		
 		//printf("sub_iter = %d, start = %d, stop = %d  \n", sub_iter, subchunk[sub_iter].start, subchunk[sub_iter].end);
-
+		
 		auto t1  = chrono::steady_clock::now();
 		// time alignment
 		subchunk[sub_iter].signalsAlignment();
@@ -134,13 +141,13 @@ int FSC::processSubChunks(int START, int STOP)
 	
 	
 	}
-		
+	/*		
 	printf(" \n ***** ELAPSED TIME IN PROCESS SUBCHUNK ***** \n");
 	printf("alignment time -> 	%.6f \n", align_time);
 	printf("combine time   -> 	%.6f \n", combine_time);
 	printf("correlate time -> 	%.6f \n", correlate_time);
 	printf("weight time    -> 	%.6f \n", weight_time);
-
+	*/
 
 	return 0;
 

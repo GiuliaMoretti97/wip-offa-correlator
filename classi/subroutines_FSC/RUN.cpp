@@ -21,7 +21,7 @@
 
 int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c, MonitorObject *&monitoring)
 {	
-
+	
 	auto t1 = chrono::steady_clock::now();	
 	//set signals according to chunks
 	set_signals(data_flow_1, data_flow_2);
@@ -36,6 +36,19 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 	//printf("signal_1 + buffer sample size = %d, signal 2 + buffer  sample size = %d \n", signal_1.samples.size(), signal_2.samples.size());
 	//printf("fd records + buffer size = %d \n", fd.T0.size());
 	//printf("phase records + buffer size = %d , %d \n", signal_1.phaseLO_T0.size(), signal_2.phaseLO_T0.size());
+	/*
+	printf("Phase in s1: \n");
+	for (int i=0; i<signal_1.phaseLO_T0.size(); i++)
+	{
+			printf("%f \t %.6f \t %.6f \t %.6f \t %.6f \t %.6f \n", signal_1.phaseLO_T0[i], signal_1.phaseLO_polynomial[i][0], signal_1.phaseLO_polynomial[i][1], signal_1.phaseLO_polynomial[i][2], signal_1.phaseLO_polynomial[i][3], signal_1.phaseLO_polynomial[i][4]);
+	}
+		
+	printf("Phase in s2: \n");
+	for (int i=0; i<signal_2.phaseLO_T0.size(); i++)
+	{
+			printf("%f \t %.6f \t %.6f \t %.6f \t %.6f \t %.6f \n", signal_2.phaseLO_T0[i], signal_2.phaseLO_polynomial[i][0], signal_2.phaseLO_polynomial[i][1], signal_2.phaseLO_polynomial[i][2], signal_2.phaseLO_polynomial[i][3], signal_2.phaseLO_polynomial[i][4]);
+	}
+	*/		
 	auto t3 = chrono::steady_clock::now();
 	
 	
@@ -84,7 +97,7 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 	processSubChunks(START, STOP);
 	printf("--- process sub chunks done ---\n");
  	auto t6 = chrono::steady_clock::now();
-	/*
+	/*	
 	//getMonitor
         MonitorObject * tm = new MonitorObject[num_subchunks];
        	getMonitor(START, STOP, tm);
