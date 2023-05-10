@@ -74,7 +74,8 @@ class MonitorObject
 class RecordData 
 {
 	public:
-	vector<unsigned int> samplesI;
+	//vector<unsigned int> samplesI;
+	vector<int8_t> samples;
 };
 
 

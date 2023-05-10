@@ -49,10 +49,10 @@ int main()
 	// INPUT Files-------------------------------------------------------------------------------------------- 
 	
 	// RDEF path
-	//string rdef_1 = "/home/off-a/OFF-A-input-files/rdef/EXMO/18157/EXMOn001tSsMG11rOPc01-18157073903.prd"; //8Mhz
-	//string rdef_2 = "/home/off-a/OFF-A-input-files/rdef/EXMO/18157/EXMOn001tSsCB11rOPc01-18157073905.prd"; //8Mhz
-	string rdef_1 = "/home/giulia/RDEFFILES/EXMO32MHZ/EXMOn001tSsMG11rOPc01-18157073903.prd";		 //32Mhz
-	string rdef_2 = "/home/giulia/RDEFFILES/EXMO32MHZ/EXMOn001tSsCB11rOPc01-18157073905.prd";		 //32Mhz
+	string rdef_1 = "/home/off-a/OFF-A-input-files/rdef/EXMO/18157/EXMOn001tSsMG11rOPc01-18157073903.prd"; 	  //8Mhz
+	string rdef_2 = "/home/off-a/OFF-A-input-files/rdef/EXMO/18157/EXMOn001tSsCB11rOPc01-18157073905.prd"; 	 //8Mhz
+	//string rdef_1 = "/home/giulia/RDEFFILES/EXMO32MHZ/EXMOn001tSsMG11rOPc01-18157073903.prd";		 //32Mhz
+	//string rdef_2 = "/home/giulia/RDEFFILES/EXMO32MHZ/EXMOn001tSsCB11rOPc01-18157073905.prd";		 //32Mhz
 
 	// FD paht
 	string fd_1 = "/home/giulia/FDFILES/MG11_EXMO_S0542_2018_157_073800_FD";
@@ -72,18 +72,24 @@ int main()
 	FILE * out_3;
 	FILE * out_4;
 	FILE * out_5;
-
+	FILE * out_6;
+	FILE * out_7;
 	FILE * out_8;
 	FILE * out_9;
+	FILE * out_10;
+	FILE * out_11;
 	
 	out_1 = fopen("./output/MG_DF.txt","w");	
 	out_2 = fopen("./output/CB_DF.txt","w");
 	out_3 = fopen("./output/InitObj.txt","w");
 	out_4 = fopen("./output/elapsed.txt","w");
 	out_5 = fopen("./output/latency.txt","w");
-	
+	out_6 = fopen("./output/signal_1.txt","w");
+	out_7 = fopen("./output/signal_2.txt","w");
 	out_8 = fopen("./output/s2_interpolated_bis.txt", "w");
 	out_9 = fopen("./output/s2_rotated_bis.txt", "w");
+	out_10 = fopen("./output/s1ok.txt", "w");
+	out_11 = fopen("./output/s2ok.txt", "w");
 	
 	// RDEF align function --------------------------------------------------------------------------------------
 	
@@ -150,7 +156,7 @@ int main()
 	myFSC.set = settings;
 	myFSC.time0 = init.time_tag0;
 	
-	int TOT = 10; //per sicurezza
+	int TOT = 60; //per sicurezza
 	int chunks = int(TOT/init.time_span);
 	printf("NUMBER OF CHUNSK: %d \n", chunks);
 
@@ -210,8 +216,19 @@ int main()
 		printf("************************************************\n");
 		
 		fprintf(out_4, "%-3d\t\t%.6f \n", j, Elapsed_time[j]);
+		
+		/*
+		for (int ind=0; ind<myFSC.signal_1.samples.size(); ind++)
+		{		
+			fprintf(out_6, "%-3.4f\t%3.4f \n", 2.0*real(myFSC.signal_1.samples[ind]), 2.0*imag(myFSC.signal_1.samples[ind]));
+		}
+		
 
-		/*	
+		for (int ind=0; ind<myFSC.signal_2.samples.size(); ind++)
+		{		
+			fprintf(out_7, "%-3.4f\t%3.4f \n", 2.0*real(myFSC.signal_2.samples[ind]), 2.0*imag(myFSC.signal_2.samples[ind]));
+		}
+		
 		for (int ind=0; ind<myFSC.signal_2.samples_interpolated.size(); ind++)
 		{		
 			fprintf(out_8, "%-3.4f\t%3.4f \n", real(myFSC.signal_2.samples_interpolated[ind]), imag(myFSC.signal_2.samples_interpolated[ind]));
@@ -281,6 +298,27 @@ int main()
 	rdef_file_2.close();	
 
 	// OUTPUT SETTING ------------------------------------------------------------------------------------------
-			
+				
+	//read all samples 
+	
+	/*	
+	ifstream i1_file ("/home/giulia/correlatore_nuovo/TESTREAL_INPUT/TESTREALDATA_60SEC/stationI_1");
+	ifstream i2_file ("/home/giulia/correlatore_nuovo/TESTREAL_INPUT/TESTREALDATA_60SEC/stationI_2" );
+	ifstream q1_file ("/home/giulia/correlatore_nuovo/TESTREAL_INPUT/TESTREALDATA_60SEC/stationQ_1" );
+	ifstream q2_file ("/home/giulia/correlatore_nuovo/TESTREAL_INPUT/TESTREALDATA_60SEC/stationQ_2" );
+	
+	vector<int> i1, i2, q1, q2;
+	read_2byte_vect(i1_file, i1);	
+	read_2byte_vect(i2_file, i2);	
+	read_2byte_vect(q1_file, q1);	
+	read_2byte_vect(q2_file, q2);
+	
+	for (int ind=0; ind<56000000; ind++)
+	{
+		fprintf(out_10, "%-3.4f\t%3.4f \n", float(i1[ind]), float(q1[ind]));
+		fprintf(out_11, "%-3.4f\t%3.4f \n", float(i2[ind]), float(q2[ind]));
+	}	
+	*/
+
 	return 0;
 }

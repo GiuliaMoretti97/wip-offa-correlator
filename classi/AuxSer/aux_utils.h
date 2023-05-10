@@ -15,6 +15,9 @@
 
 using namespace std;
 
+
+int unpack_data(int nbits, vector<unsigned int> &packed_samples, vector<int8_t> &unpacked_samples);
+
 int Det3x3(vector<double> &M, double &Det);
 
 int parabola_coefficients(vector<double> &y, vector<double> &x, double &a, double &b, double &c);

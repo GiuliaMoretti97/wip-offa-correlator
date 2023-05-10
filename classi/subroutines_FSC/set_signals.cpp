@@ -54,12 +54,14 @@ int FSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 	for (int rec_ind = 0;  rec_ind < records_1; rec_ind++) 
 	{	
 		// unpack data 
-		vector< complex<int> > sig_record;
-		unpack_function(nbits, data_flow_1.records[rec_ind].data.samplesI, sig_record);
+		//vector< complex<int> > sig_record;
+		//unpack_function(nbits, data_flow_1.records[rec_ind].data.samplesI, sig_record);
 	
-		for (int ind=0; ind<data_flow_1.records[rec_ind].header.nsamples; ind++)
+		for (int ind=0; ind<(2*data_flow_1.records[rec_ind].header.nsamples); ind+=2 )
 		{
-			signal_1.samples.push_back( complex<float>( float(real(sig_record[ind]))+0.5, float(imag(sig_record[ind]))+0.5 )  );
+			float isamp = float(data_flow_1.records[rec_ind].data.samples[ind]) + 0.5; 
+			float qsamp = float(data_flow_1.records[rec_ind].data.samples[ind+1]) + 0.5; 
+			signal_1.samples.push_back( complex<float>(isamp, qsamp) );
 		}
 		
 		//TimeTag of the current record 
@@ -119,12 +121,14 @@ int FSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 		}
 		
 		// unpack data
-		vector< complex<int> > sig_record;
-		unpack_function(nbits, data_flow_2.records[rec_ind].data.samplesI, sig_record);
+		//vector< complex<int> > sig_record;
+		//unpack_function(nbits, data_flow_2.records[rec_ind].data.samplesI, sig_record);
 			
-		for (int ind=0; ind<data_flow_2.records[rec_ind].header.nsamples; ind++)
+		for (int ind=0; ind<(2*data_flow_2.records[rec_ind].header.nsamples); ind+=2 )
 		{
-			signal_2.samples.push_back( complex<float>( float(real(sig_record[ind]))+0.5, float(imag(sig_record[ind]))+0.5 ) );
+			float isamp = float(data_flow_2.records[rec_ind].data.samples[ind]) + 0.5; 
+			float qsamp = float(data_flow_2.records[rec_ind].data.samples[ind+1]) + 0.5; 
+			signal_2.samples.push_back( complex<float>(isamp, qsamp) );
 		}
 
 		//phaseLO

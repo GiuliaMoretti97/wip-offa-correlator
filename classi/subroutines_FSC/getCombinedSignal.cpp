@@ -65,8 +65,13 @@ int FSC::getCombinedSignal(int START, int STOP, DataFlow * data_flow_c)
 
 
 		// pack record samples into 32bit words
-		cmplxData_packer(nbits, quantized_combined, record_c[rec_iter].data.samplesI);	
-		
+		//cmplxData_packer(nbits, quantized_combined, record_c[rec_iter].data.samplesI);
+		record_c[rec_iter].data.samples.reserve(2*record_c[rec_iter].header.nsamples);	
+		for (int ind=0; ind<record_c[rec_iter].header.nsamples; ind++)
+		{
+			record_c[rec_iter].data.samples.push_back(int8_t(real(quantized_combined[ind])));
+			record_c[rec_iter].data.samples.push_back(int8_t(imag(quantized_combined[ind])));
+		}
 
 		//printf(" rec_ind = %d, samples into data_flow_combined = %d \n", rec_iter, record_c[rec_iter].data.samplesI.size());
 	}	

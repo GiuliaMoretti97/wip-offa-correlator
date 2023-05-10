@@ -1,5 +1,6 @@
 #include "RDEFFiles_module.h"
 #include <stdexcept>
+#include "aux_utils.h"
 
 // RDEF_read
 // INPUT:
@@ -75,12 +76,17 @@ int RDEF_read(fstream &file, int s2skip, int T, DataFlow &data_flow)
 		// convention t=t0;
 		//
 
+		// unpack data into data_flow.records[counter].data.samples
+		data_flow.records[counter].data.samples = {};
+		unpack_data(first.header.usample_size, samples, data_flow.records[counter].data.samples);
+		
+		/*
 		data_flow.records[counter].data.samplesI.resize(nwords);
 		for (int i=0; i<nwords; i++)
 		{
 			data_flow.records[counter].data.samplesI[i] = samples[i];
 		}
-		
+		*/
 
 		counter++;
 	}
