@@ -43,9 +43,6 @@ struct PowerData {
 
 //--------------------------------------------------------- FUNCTIONS DECLARATIONS -------------------------------------------------------------------
 
-// ---------- Read Functions 
-int read_input_path(ifstream& input_path_file, PATHS &paths);
-
 // ---------- Cross correlation use Functions 
 
 int standard_deviation( vector< complex<float> >  &v, int start, int end, complex<double> &sigma);

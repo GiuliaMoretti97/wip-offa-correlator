@@ -13,6 +13,8 @@ int FSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 	int records_1 = data_flow_1.chunk_header.nrecords;
 	int records_2 = data_flow_2.chunk_header.nrecords;
 	int nbits = init.sample_size;
+	int n1 = data_flow_1.chunk_header.nrecords*int(init.sampling_rate);
+	int n2 = data_flow_2.chunk_header.nrecords*int(init.sampling_rate);
 
 	//station id
 	//signal_1.station_id = data_flow_1.chunk_header.istat;
@@ -29,42 +31,25 @@ int FSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 	// samples
 	signal_1.samples = {};
 	signal_2.samples = {};
+	signal_1.samples.reserve(n1);
+	signal_2.samples.reserve(n1);
 	
-	// resize 	
-	signal_1.phaseLO_polynomial.resize( records_1, vector<double>(5) );
-	signal_2.phaseLO_polynomial.resize( records_2, vector<double>(5) );
-	signal_1.phaseLO_T0.resize(records_1);
-	signal_2.phaseLO_T0.resize(records_2);
-	fd.T0.resize(records_2);
-	fd.polynomial.resize(records_2, vector<double>(3));
-
-	// Fill FD from data_flow_2
-	for (int rec_ind = 0; rec_ind< records_2; rec_ind++)
+	// resize only if size is different, else subscribe
+	if (fd.T0.size() != records_2)
 	{
-
-		//TimeTag of the current record 
-		TimeTag rtt;
-		rtt.year = data_flow_2.records[rec_ind].header.timetag0_year;
-		rtt.doy = data_flow_2.records[rec_ind].header.timetag0_doy;
-		rtt.sod = data_flow_2.records[rec_ind].header.timetag0_sod;
-		rtt.pico = data_flow_2.records[rec_ind].header.timetag0_pico;
-		
-		//Difference between TimeTag of current record and TimeTag0
-		int dt;
-		double dpico;
-		diff_TimeTag(time0, rtt, dt, dpico);
-			
-		//FD
-		fd.T0[rec_ind] = signal_1.T0 + double(dt) + dpico*pow(10,-12);
-
-
-		for (int k=0; k<3; k++) 		
-		{	
-			fd.polynomial[rec_ind][k] = data_flow_2.records[rec_ind].header.dynamics_polynomial[k];
-		}
-
+		signal_2.phaseLO_polynomial.resize( records_2, vector<double>(5) );
+		signal_2.phaseLO_T0.resize(records_2);
+		fd.T0.resize(records_2);
+		fd.polynomial.resize(records_2, vector<double>(3));
 	}
 	
+	if (signal_1.phaseLO_T0.size() != records_1)
+	{
+		signal_1.phaseLO_polynomial.resize( records_1, vector<double>(5) );
+		signal_1.phaseLO_T0.resize(records_1);
+	}
+
+
 	// Fill Signal_1
 	for (int rec_ind = 0;  rec_ind < records_1; rec_ind++) 
 	{	
@@ -112,6 +97,27 @@ int FSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 	for (int rec_ind = 0;  rec_ind < records_2; rec_ind++) 
 	{	
 		
+		
+		//TimeTag of the current record 
+		TimeTag rtt;
+		rtt.year = data_flow_2.records[rec_ind].header.timetag0_year;
+		rtt.doy = data_flow_2.records[rec_ind].header.timetag0_doy;
+		rtt.sod = data_flow_2.records[rec_ind].header.timetag0_sod;
+		rtt.pico = data_flow_2.records[rec_ind].header.timetag0_pico;
+		
+		//Difference between TimeTag of current record and TimeTag0
+		int dt;
+		double dpico;
+		diff_TimeTag(time0, rtt, dt, dpico);
+			
+		//FD
+		fd.T0[rec_ind] = signal_1.T0 + double(dt) + dpico*pow(10,-12);
+
+		for (int k=0; k<3; k++) 		
+		{	
+			fd.polynomial[rec_ind][k] = data_flow_2.records[rec_ind].header.dynamics_polynomial[k];
+		}
+		
 		// unpack data
 		vector< complex<int> > sig_record;
 		unpack_function(nbits, data_flow_2.records[rec_ind].data.samplesI, sig_record);
@@ -134,13 +140,6 @@ int FSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 
 
 	
-	// non seerve qui
-	// x made of sign of s
-	signal_2.x.resize(signal_2.samples.size());
-	for (int ind=0; ind<signal_2.samples.size(); ind++)
-	{
-		signal_2.x[ind] = complex<float> ( sign(real(signal_2.samples[ind])), sign(imag(signal_2.samples[ind])) );
-	}
 	
 
 	//Fsampling

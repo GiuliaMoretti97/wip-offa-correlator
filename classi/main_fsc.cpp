@@ -68,6 +68,7 @@ int main()
 	FILE * out_2;
 	FILE * out_3;
 	FILE * out_4;
+	FILE * out_5;
 
 	FILE * out_8;
 	FILE * out_9;
@@ -76,6 +77,7 @@ int main()
 	out_2 = fopen("./output/CB_DF.txt","w");
 	out_3 = fopen("./output/InitObj.txt","w");
 	out_4 = fopen("./output/elapsed.txt","w");
+	out_5 = fopen("./output/latency.txt","w");
 	
 	out_8 = fopen("./output/s2_interpolated_bis.txt", "w");
 	out_9 = fopen("./output/s2_rotated_bis.txt", "w");
@@ -145,12 +147,14 @@ int main()
 	myFSC.set = settings;
 	myFSC.time0 = init.time_tag0;
 	
-	int TOT = 600; //per sicurezza
+	int TOT = 60; //per sicurezza
 	int chunks = int(TOT/init.time_span);
 	printf("NUMBER OF CHUNSK: %d \n", chunks);
 
 	double Elapsed_time[chunks] = {};
+	double Lat_time[chunks] = {};
 	double tot_elapsed_time = 0.0;
+	double tot_latency = 0.0;
 
 	// CICLO SUI CHUNK ------------------------------------------------------------------------------------------------- 	
 	
@@ -160,6 +164,7 @@ int main()
 		DataFlow data_flow_1;
 		DataFlow data_flow_2;
 
+		auto T01 = chrono::steady_clock::now();
 		// RDEF read function --------------------------------------------------------------------------------------
 	
 		RDEF_read(rdef_file_1, init.seconds2skip_A, init.time_span, data_flow_1);	
@@ -172,6 +177,12 @@ int main()
 		FDFile_interpolator_bis(FD1, FD2, init, data_flow_1, data_flow_2);
 	
 		// -------------------------------------------------------------------------------------------------------
+			
+		auto T02 = chrono::steady_clock::now();
+		auto elapsed_0 = std::chrono::duration_cast<std::chrono::microseconds>(T02- T01).count();
+		Lat_time[j] = elapsed_0;
+		tot_latency += elapsed_0;
+		fprintf(out_5, "%-3d\t\t%.6f \n", j, Lat_time[j]);
 		
 		//FSC class update
 		myFSC.ichunk = j;
@@ -261,6 +272,7 @@ int main()
 		*/
 	}
 	fprintf(out_4, "%-3s\t\t%.6f \n", "TOT", tot_elapsed_time);
+	fprintf(out_5, "%-3s\t\t%.6f \n", "MEAN", tot_latency/double(chunks));
 
 	rdef_file_1.close();
 	rdef_file_2.close();	
