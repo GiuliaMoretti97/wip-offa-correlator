@@ -49,8 +49,11 @@ int main()
 	// INPUT Files-------------------------------------------------------------------------------------------- 
 	
 	// RDEF path
-	string rdef_1 = "/home/off-a/OFF-A-input-files/rdef/EXMO/18157/EXMOn001tSsMG11rOPc01-18157073903.prd";
-	string rdef_2 = "/home/off-a/OFF-A-input-files/rdef/EXMO/18157/EXMOn001tSsCB11rOPc01-18157073905.prd";
+	//string rdef_1 = "/home/off-a/OFF-A-input-files/rdef/EXMO/18157/EXMOn001tSsMG11rOPc01-18157073903.prd"; //8Mhz
+	//string rdef_2 = "/home/off-a/OFF-A-input-files/rdef/EXMO/18157/EXMOn001tSsCB11rOPc01-18157073905.prd"; //8Mhz
+	string rdef_1 = "/home/giulia/RDEFFILES/EXMO32MHZ/EXMOn001tSsMG11rOPc01-18157073903.prd";		 //32Mhz
+	string rdef_2 = "/home/giulia/RDEFFILES/EXMO32MHZ/EXMOn001tSsCB11rOPc01-18157073905.prd";		 //32Mhz
+
 	// FD paht
 	string fd_1 = "/home/giulia/FDFILES/MG11_EXMO_S0542_2018_157_073800_FD";
 	string fd_2 = "/home/giulia/FDFILES/CB11_EXMO_S0542_2018_157_073800_FD";
@@ -147,7 +150,7 @@ int main()
 	myFSC.set = settings;
 	myFSC.time0 = init.time_tag0;
 	
-	int TOT = 60; //per sicurezza
+	int TOT = 10; //per sicurezza
 	int chunks = int(TOT/init.time_span);
 	printf("NUMBER OF CHUNSK: %d \n", chunks);
 
