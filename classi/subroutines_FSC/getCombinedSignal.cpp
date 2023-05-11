@@ -20,6 +20,11 @@ int FSC::getCombinedSignal(int START, int STOP, DataFlow * data_flow_c)
 	
 	complex<double> sigma_c;
 	standard_deviation(signal_c.samples, START, STOP, sigma_c);
+
+
+        // quantize data
+        vector< complex<int> >  quantized_combined;
+        cmplxData_quantize(signal_c.samples, sigma_c, nbits, quantized_combined);
 	
 	//-----------------------------------------------------------------------------------------------------
 	
@@ -51,30 +56,15 @@ int FSC::getCombinedSignal(int START, int STOP, DataFlow * data_flow_c)
 		int rec_end = min(rec_start + int(Fs), STOP);
 		record_c[rec_iter].header.nsamples = rec_end - rec_start;
 		
-		// select record from signal_c.samples
-		vector< complex<float> >  record_signal;
-		record_signal.reserve(record_c[rec_iter].header.nsamples);
-		for (int ind=rec_start; ind<rec_end; ind++)
-		{
-			record_signal.push_back(signal_c.samples[ind]);
-		}
-		
-
-        	// quantize data
-        	vector< complex<int> >  quantized_combined;
-        	cmplxData_quantize(record_signal, sigma_c, nbits, quantized_combined);
-
-
-		// pack record samples into 32bit words
-		//cmplxData_packer(nbits, quantized_combined, record_c[rec_iter].data.samplesI);
+		record_c[rec_iter].data.samples = {};
 		record_c[rec_iter].data.samples.reserve(2*record_c[rec_iter].header.nsamples);	
-		for (int ind=0; ind<record_c[rec_iter].header.nsamples; ind++)
+		for (int ind=rec_start; ind<rec_end; ind++)
 		{
 			record_c[rec_iter].data.samples.push_back(int8_t(real(quantized_combined[ind])));
 			record_c[rec_iter].data.samples.push_back(int8_t(imag(quantized_combined[ind])));
 		}
 
-		//printf(" rec_ind = %d, samples into data_flow_combined = %d \n", rec_iter, record_c[rec_iter].data.samplesI.size());
+		//printf(" rec_ind = %d, samples into data_flow_combined = %d \n", rec_iter, record_c[rec_iter].header.nsamples);
 	}	
 
 

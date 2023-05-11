@@ -12,12 +12,9 @@ int main()
 		
 	omp_set_num_threads(nthreads);
 	
-	string path_s1 = "../../TESTWEIGHT2bit/station1";
-	string path_s2 = "../../TESTWEIGHT2bit/station2";
-	
-	//string path_s1 = "../../station1mid1008bit";
-	//string path_s2 = "../../station2mid1008bit";
-	
+	string path_s1 = "/home/giulia//TESTWEIGHT2bit/station1";
+	string path_s2 = "/home/giulia//TESTWEIGHT2bit/station2";
+		
 	ifstream s1_file (path_s1);
        	ifstream s2_file (path_s2);
 

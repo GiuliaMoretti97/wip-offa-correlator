@@ -35,7 +35,7 @@ int main()
 	init.tracking_bw = {};			 //input
 	init.coding_scheme = {};		 //input  [1/2 1/4 1/6]
 	init.n_iterations = {};			 //input
-	init.ES_N0_t = 0.26; 			 //input [1.34 0.26 -0.03]
+	init.ES_N0_t = -5.74; 			 //input [-1.66 -5.74 -7.81]
 	init.Frequency_Band = {};		 //computed [X-Ka]	
 	
 	// Inizialize DataFlow (1 and 2)
