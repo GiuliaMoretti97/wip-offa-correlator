@@ -49,10 +49,10 @@ int main()
 	// INPUT Files-------------------------------------------------------------------------------------------- 
 	
 	// RDEF path
-	string rdef_1 = "/home/off-a/OFF-A-input-files/rdef/EXMO/18157/EXMOn001tSsMG11rOPc01-18157073903.prd"; 	  //8Mhz
-	string rdef_2 = "/home/off-a/OFF-A-input-files/rdef/EXMO/18157/EXMOn001tSsCB11rOPc01-18157073905.prd"; 	 //8Mhz
-	//string rdef_1 = "/home/giulia/RDEFFILES/EXMO32MHZ/EXMOn001tSsMG11rOPc01-18157073903.prd";		 //32Mhz
-	//string rdef_2 = "/home/giulia/RDEFFILES/EXMO32MHZ/EXMOn001tSsCB11rOPc01-18157073905.prd";		 //32Mhz
+	//string rdef_1 = "/home/off-a/OFF-A-input-files/rdef/EXMO/18157/EXMOn001tSsMG11rOPc01-18157073903.prd"; 	  //8Mhz
+	//string rdef_2 = "/home/off-a/OFF-A-input-files/rdef/EXMO/18157/EXMOn001tSsCB11rOPc01-18157073905.prd"; 	 //8Mhz
+	string rdef_1 = "/home/giulia/RDEFFILES/EXMO32MHZ_65s/EXMOn001tSsMG11rOPc01-18157073903.prd";		 //32Mhz
+	string rdef_2 = "/home/giulia/RDEFFILES/EXMO32MHZ_65s/EXMOn001tSsCB11rOPc01-18157073905.prd";		 //32Mhz
 
 	// FD paht
 	string fd_1 = "/home/giulia/FDFILES/MG11_EXMO_S0542_2018_157_073800_FD";

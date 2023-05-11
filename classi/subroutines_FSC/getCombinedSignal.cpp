@@ -53,6 +53,7 @@ int FSC::getCombinedSignal(int START, int STOP, DataFlow * data_flow_c)
 		
 		// select record from signal_c.samples
 		vector< complex<float> >  record_signal;
+		record_signal.reserve(record_c[rec_iter].header.nsamples);
 		for (int ind=rec_start; ind<rec_end; ind++)
 		{
 			record_signal.push_back(signal_c.samples[ind]);
