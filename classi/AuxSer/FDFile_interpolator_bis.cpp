@@ -131,6 +131,8 @@ int FDFile_interpolator_bis(FDD_File &FD1, FDD_File &FD2, InitObject &init, Data
 	
 	data_flow_1.records.resize(numseconds);
 	data_flow_2.records.resize(numseconds);
+	
+	// dynamics
 	for (int sec=0; sec<numseconds; sec++)
 	{
 		data_flow_1.records[sec].header.dynamics_polynomial[0] = 0.0;	
@@ -141,8 +143,9 @@ int FDFile_interpolator_bis(FDD_File &FD1, FDD_File &FD2, InitObject &init, Data
 		data_flow_2.records[sec].header.dynamics_polynomial[1] = dyn_coeff[sec][2];	
 		data_flow_2.records[sec].header.dynamics_polynomial[2] = dyn_coeff[sec][1];
 	}	
-	double FLO_1, FLO_2, dFLO_1, dFLO_2, Ft;
 	
+	// carrier offset and carrier rate
+	double FLO_1, FLO_2, dFLO_1, dFLO_2, Ft;
 	FLO_1 = data_flow_1.records[0].header.RFtoCHfreq + data_flow_1.records[0].header.phase_polynomial[1];
 	FLO_2 = data_flow_2.records[0].header.RFtoCHfreq + data_flow_2.records[0].header.phase_polynomial[1];
 	dFLO_1 = 2*data_flow_1.records[0].header.phase_polynomial[2];
@@ -169,7 +172,12 @@ int FDFile_interpolator_bis(FDD_File &FD1, FDD_File &FD2, InitObject &init, Data
 		data_flow_1.chunk_header.carrier_rate = -Ft*FD1.data.SC_1W_RRR[idx0]/(clight*1000.0) - dFLO_1;
 		data_flow_2.chunk_header.carrier_rate = -Ft*FD2.data.SC_1W_RRR[idx0]/(clight*1000.0) - dFLO_2;
 	}
-
+	
+	// weights by G/T table
+	// TO DO
+	data_flow_1.chunk_header.weight = 0.5; 
+	data_flow_2.chunk_header.weight = 0.5; 
+	
 	/*	
 	printf("\n *** Check FREQUENCIES *** \n");
 	printf("dt and idx0 = %f, %d \n", dt, idx0);

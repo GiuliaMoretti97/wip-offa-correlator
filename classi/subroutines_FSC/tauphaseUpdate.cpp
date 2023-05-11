@@ -82,8 +82,7 @@ int Subchunk::tauphaseUpdate()
 	set->tau_pre = delay_res;	
 	set->phi_pre = phase_res;	
 	
-
-		
+	
 	printf("\n ***** info int tau and phase update %d ***** \n", start);	
 	printf("max_corr interpolated = %f \n", maxcorr);
 	//printf("max_corr not interpolated = %f  \n", sqrt(norm(CC[ind_max])));

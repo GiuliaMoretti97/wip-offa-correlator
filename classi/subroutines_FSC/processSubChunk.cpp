@@ -89,8 +89,6 @@ int FSC::processSubChunks(int START, int STOP)
 			//compute SNR
                         subchunk[sub_iter].computeSNRs();
                         signal_c.SNR =  subchunk[sub_iter].SNR_c;
-
-
 			
 		}
 		

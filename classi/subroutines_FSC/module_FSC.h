@@ -157,6 +157,7 @@ class FSC
 	int merge_buffers();
 	int initSubChunks(int START, int STOP);
 	int processSubChunks(int START, int STOP);
+	int process(int START, int STOP);
 	int getCombinedSignal(int START, int STOP, DataFlow * data_flow_c);
 	int getMonitor(int START, int STOP , MonitorObject * monitoring);
 

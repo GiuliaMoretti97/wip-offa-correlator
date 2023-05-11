@@ -111,6 +111,7 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 	auto core_time =   std::chrono::duration_cast<std::chrono::microseconds>(t7- t2).count();
 	auto internal_tot =  std::chrono::duration_cast<std::chrono::microseconds>(t8- t1).count();
 	
+	/*	
 	// print elapsed times only for second chunk (as reference)
 	if (ichunk == 1)
 	{
@@ -125,7 +126,7 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 		printf(" Core time   = 				%.6f micros\n", double(core_time));
 		printf(" Internal TOT time = 			%.6f micros \n", double(internal_tot));
 	}
-	
+	*/
 	//	 Check files and variables  //////////////////////////////////////////////////////////////////////////////
 	
 	

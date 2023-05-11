@@ -4,6 +4,7 @@
 
 enum COMB_SCHEME : char { SFSC, FFSC, SSC, SSCTTCP };
 enum FBAND : char {X, Ka};
+enum Wmode : char {Tables, Tool};
 
 //-----------------------------------------------------------------------------------------------------------------------------
 
@@ -12,6 +13,7 @@ enum FBAND : char {X, Ka};
 class InitObject 
 {
 	public:
+	char weights_mode;
 	char comb_scheme;
 	short int sample_size_out;
 	short int mod_scheme; 

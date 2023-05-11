@@ -32,6 +32,7 @@ int  Subchunk::signalsAlignment()
 	
 	auto elapsed_43 = std::chrono::duration_cast<std::chrono::microseconds>(t4- t3).count();
 	
+	/*	
 	// chunk_1 as referemce 
 	if (start == 0 && ichunk == 1)
 	{
@@ -41,6 +42,7 @@ int  Subchunk::signalsAlignment()
 		printf(" fringe rotation = 		%.6f \n", double(elapsed_43));
 
 	}
-	
+	*/
+
 	return 0;
 }

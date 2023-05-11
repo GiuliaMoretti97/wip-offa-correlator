@@ -11,6 +11,7 @@ int main()
 	// Inizialize Init Object 
 	
 	InitObject init;
+	init.weights_mode = Wmode::Tables;	 //input
 	init.comb_scheme = COMB_SCHEME::SFSC;	 //input 
 	init.sample_size_out = 2;		 //from RDEF
 	init.mod_scheme = {};			 //input
@@ -36,8 +37,8 @@ int main()
 	init.coding_scheme = {};		 //input  [1/2 1/4 1/6]
 	init.n_iterations = {};			 //input
 	init.ES_N0_t = -5.74; 			 //input [-1.66 -5.74 -7.81]
-	init.Frequency_Band = {};		 //computed [X-Ka]	
-	
+	init.Frequency_Band = {};		 //computed [X-Ka]
+		
 	// Inizialize DataFlow (1 and 2)
 	DataFlow data_flow_1;
 	DataFlow data_flow_2;
@@ -216,6 +217,8 @@ int main()
 		printf("************************************************\n");
 		
 		fprintf(out_4, "%-3d\t\t%.6f \n", j, Elapsed_time[j]);
+		
+		
 		
 		/*
 		for (int ind=0; ind<myFSC.signal_1.samples.size(); ind++)
