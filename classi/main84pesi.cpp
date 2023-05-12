@@ -8,23 +8,20 @@ int ampcorr = 0;
 int main()
 {	
 	
-	auto T1 = chrono::steady_clock::now();	
 		
 	omp_set_num_threads(nthreads);
-	
-	string path_s1 = "../../TESTWEIGHT8bit/station1";
-	string path_s2 = "../../TESTWEIGHT8bit/station2";
-	
-	//string path_s1 = "../../station1low1008bit";
-	//string path_s2 = "../../station2low1008bit";
+		
+	string path_s1 = "/home/giulia/TESTWEIGHT/station_1";
+	string path_s2 = "/home/giulia/TESTWEIGHT/station_2";
 	
 	ifstream s1_file (path_s1);
        	ifstream s2_file (path_s2);
 
-	int Fs = 50000 ;
-	int nsamples = Fs*100;
+	int Fs = 8000000;
+	int nsamples = Fs;
 	int nintervals = 100;
-	int samples_per_interval = nsamples/100;
+	double Tcorr = 0.01;
+	int samples_per_interval = Tcorr*double(Fs);
 
 	// read s1 and s2
 	vector<double> i1;
@@ -54,7 +51,7 @@ int main()
 
 	}
 	
-	printf(" ... s1, s2, x1, x2 creati \n");
+	//printf(" ... s1, s2, x1, x2 creati \n");
 
 	vector<double> SNR1;
 	vector<double> SNR2;
@@ -83,6 +80,8 @@ int main()
 	W1.resize(nintervals);
 	W2.resize(nintervals);
 	
+
+	auto T1 = chrono::steady_clock::now();	
 	int start;
 	int end;
 	double ac1, ac2;
@@ -90,7 +89,7 @@ int main()
 	double w1, w2;
 	for (int ind=0; ind<nintervals; ind++)
 	{
-		printf(" >>> doing Interval num %d \n", ind);
+		//printf(" >>> doing Interval num %d \n", ind);
 
 		start = ind*samples_per_interval;
 		end = start + samples_per_interval;
@@ -145,7 +144,7 @@ int main()
 		W1[ind] = sqrt(snr1/pn1)/sqrt( snr1/pn1 + snr2/pn2 );
 		W2[ind] = sqrt(snr2/pn2)/sqrt( snr1/pn1 + snr2/pn2 );
 
-		printf("snr_1 = %.6f, snr_2 = %.6f \n", snr1, snr2);
+		//printf("snr_1 = %.6f, snr_2 = %.6f \n", snr1, snr2);
 		
 		// weights
 		
