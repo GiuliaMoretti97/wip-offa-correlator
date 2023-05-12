@@ -170,6 +170,10 @@ int FSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 	signal_1.symbol_rate = init.sym_rate;
 	signal_2.symbol_rate = init.sym_rate;
 
+	// w by G/T Tables
+	signal_1.wGT = data_flow_1.chunk_header.weight;
+	signal_2.wGT = data_flow_2.chunk_header.weight;
+	
 	//SN0
 	//signal_1.SN0 = pow(10, data_flow_1.chunk_header.s_n0/10);	//linear
 	//signal_2.SN0 = pow(10, data_flow_2.chunk_header.s_n0/10);	//linear

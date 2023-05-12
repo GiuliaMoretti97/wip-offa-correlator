@@ -199,6 +199,9 @@ int main()
 		myFSC.signal_1.T0 = 0.0; //zero
 		myFSC.signal_2.T0 = 0.0; //zero
 		
+		data_flow_1.chunk_header.weight += j*0.0001;	
+		data_flow_2.chunk_header.weight =  sqrt( 1.0 - data_flow_1.chunk_header.weight*data_flow_1.chunk_header.weight); 	
+		
 		// FSC RUN
 		
 		printf("**************** RUN CHUNK %d *****************\n", j);

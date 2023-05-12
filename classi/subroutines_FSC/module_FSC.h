@@ -58,6 +58,7 @@ class Signal
 	double subcarrier_frequency;
 	double symbol_rate;
 	double SN0;
+	double wGT;						// not in the diagtram (weight by G/T)
 	int buffer_offset = 0;					// not in the diagramm 
 	
 	//input-output
@@ -149,7 +150,8 @@ class FSC
 	Settings set;
 	TimeTag time0; //TimeTag0
 
-	Subchunk * subchunk; //array of objects Subchunks
+	//Subchunk * subchunk; 		//array of objects Subchunks
+	vector<Subchunk> subchunk; 
 	Signal signal_c;
 
 	int RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c, MonitorObject *&monitoring);

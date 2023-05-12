@@ -175,8 +175,8 @@ int FDFile_interpolator_bis(FDD_File &FD1, FDD_File &FD2, InitObject &init, Data
 	
 	// weights by G/T table
 	// TO DO
-	data_flow_1.chunk_header.weight = 0.5; 
-	data_flow_2.chunk_header.weight = 0.5; 
+	data_flow_1.chunk_header.weight = sqrt(2.0)/2.0; 
+	data_flow_2.chunk_header.weight = sqrt(2.0)/2.0; 
 	
 	/*	
 	printf("\n *** Check FREQUENCIES *** \n");
