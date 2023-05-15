@@ -11,26 +11,31 @@ int main()
 		
 	omp_set_num_threads(nthreads);
 		
-	string path_s1 = "/home/giulia/TESTWEIGHT/station_1";
-	string path_s2 = "/home/giulia/TESTWEIGHT/station_2";
+	// INPUT SET -------------------------------------------------------------------------------------------------------------
+	
+	string path_s1 = "/home/giulia/TESTCORRWEIGHT2/station_1";
+	string path_s2 = "/home/giulia/TESTCORRWEIGHT2/station_2";
 	
 	ifstream s1_file (path_s1);
        	ifstream s2_file (path_s2);
-
-	int Fs = 8000000;
-	int nsamples = Fs;
-	int nintervals = 100;
-	double Tcorr = 0.01;
+	
+	int nbits = 8;
+	int Fs = 30000;
+	int nsamples = Fs*6000;
+	int nintervals = 50;
+	double Tcorr = 120;
 	int samples_per_interval = Tcorr*double(Fs);
 
-	// read s1 and s2
+
 	vector<double> i1;
 	vector<double> q1;
 	read_signal(s1_file, nsamples, i1, q1);
+
 	vector<double> i2;
 	vector<double> q2;
 	read_signal(s2_file, nsamples, i2, q2);
-	
+		
+
 	// create
 	vector< complex<float> > s1;
 	vector< complex<float> > s2;
@@ -41,17 +46,17 @@ int main()
 	x1.resize(nsamples);
 	x2.resize(nsamples);
 
-	#pragma omp parallel for
-	for (int samp=0; samp<nsamples; samp++)
-	{
-		s1[samp] = complex<float> (float(i1[samp])/2.0, float(q1[samp])/2.0);
-		s2[samp] = complex<float> (float(i2[samp])/2.0, float(q2[samp])/2.0);
-		x1[samp] = complex<float> (sign( float(i1[samp])), sign( float(q1[samp])));
-		x2[samp] = complex<float> (sign( float(i2[samp])), sign( float(q2[samp])));
+		#pragma omp parallel for
+		for (int samp=0; samp<nsamples; samp++)
+		{
+			s1[samp] = complex<float> (float(i1[samp])/2.0, float(q1[samp])/2.0);
+			s2[samp] = complex<float> (float(i2[samp])/2.0, float(q2[samp])/2.0);
+			x1[samp] = complex<float> (sign( float(i1[samp])), sign( float(q1[samp])));
+			x2[samp] = complex<float> (sign( float(i2[samp])), sign( float(q2[samp])));
 
-	}
+		}
 	
-	//printf(" ... s1, s2, x1, x2 creati \n");
+	// ----------------------------------------------------------------------------------------------------------------------
 
 	vector<double> SNR1;
 	vector<double> SNR2;
@@ -87,9 +92,12 @@ int main()
 	double ac1, ac2;
 	double p11, p22, p12, p21;
 	double w1, w2;
+	int spi = samples_per_interval;
 	for (int ind=0; ind<nintervals; ind++)
 	{
-		//printf(" >>> doing Interval num %d \n", ind);
+		
+		
+		printf(" >>> doing Interval num %d \n", ind);
 
 		start = ind*samples_per_interval;
 		end = start + samples_per_interval;
@@ -132,9 +140,18 @@ int main()
 		//printf("p11 = %.6f, p22 = %.6f \n", p11, p22);
 		//printf("p12 = %.6f, p21 = %.6f \n", p12, p21);
 		
-		// minimize function 
+		// minimize function --------------------------------------------------------------
 		double snr1, snr2, pn1, pn2;
-		pesi(ac1, ac2, p11, p22, p12, p21, snr1, snr2, pn1, pn2);
+		if (nbits == 8)
+		{
+			weights_8bit(ac1, ac2, p11, p22, p12, p21, snr1, snr2, pn1, pn2);
+		}
+		else
+		{
+			//weights_8bit(ac1, ac2, p11, p22, p12, p21, snr1, snr2, pn1, pn2);
+		}
+		// --------------------------------------------------------------------------------
+
 		SNR1[ind] = snr1;
 		SNR2[ind] = snr2;
 		PN1[ind] = pn1;

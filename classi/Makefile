@@ -29,8 +29,8 @@ test_corrtime:
 test_timetag:
 	g++ -Ofast -w -I./TimeTag -o  timetag timetag.cpp ${SOURCES_TimeTag} -fopenmp
 
-testpesi84:
-	g++ -Ofast -w -o main84pesi  main84pesi.cpp ${SOURCES_read} ${SOURCES_pesi} -fopenmp
+pesitest:
+	g++ -Ofast -w -o pesi_test pesi_test.cpp ${SOURCES_read} ${SOURCES_pesi} -fopenmp
 
 testpesi:
 	g++ -Ofast -w -o main_pesi  main_pesi.cpp ${SOURCES_read} ${SOURCES_pesi} -fopenmp

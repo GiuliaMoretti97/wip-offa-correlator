@@ -137,7 +137,8 @@ int main()
 		
 		// minimize function 
 		double snr1, snr2, pn1, pn2;
-		myfunction_pesi(ac1, ac2, p11, p22, p12, p21, snr1, snr2, pn1, pn2);
+		weights_2bit(ac1, ac2, p11, p22, p12, p21, snr1, snr2, pn1, pn2);
+		
 		//function_pesi(ac1, ac2, p11, p22, p12, p21, snr1, snr2, pn1, pn2);
 		SNR1[ind] = snr1;
 		SNR2[ind] = snr2;

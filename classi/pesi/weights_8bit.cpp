@@ -1,19 +1,20 @@
 #include "pesi_utils.h"
 
 // Function Pesi
+// 8 bit use
 
-int pesi(double ac1, double ac2, double p11, double p22, double p12, double p21, double &SNR_1, double &SNR_2, double &Pn_1, double &Pn_2)
+int weights_8bit(double ac1, double ac2, double p11, double p22, double p12, double p21, double &SNR_1, double &SNR_2, double &Pn_1, double &Pn_2)
 {
 
 	omp_set_num_threads(1); // it does not work with multithreads
 		
 	double xmin_i = 0.0;
-	double xmax_i = 5.0;
-	double xstep_i = 0.005;
+	double xmax_i = 0.1;
+	double xstep_i = 0.0001;
 	
 	double xmin_k = 0.0;
-	double xmax_k = 5.0;
-	double xstep_k = 0.005;
+	double xmax_k = 0.1;
+	double xstep_k = 0.0001;
 		
 	double rmintemp;
 	

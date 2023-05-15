@@ -2,20 +2,20 @@
 
 // Function Pesi
 
-int myfunction_pesi(double ac1, double ac2, double p11, double p22, double p12, double p21, double &SNR_1, double &SNR_2, double &Pn_1, double &Pn_2)
+int weights_2bit(double ac1, double ac2, double p11, double p22, double p12, double p21, double &SNR_1, double &SNR_2, double &Pn_1, double &Pn_2)
 {
 	
 	omp_set_num_threads(1);
 	
 	double xmin_i = 0.0;
-	double xmax_i = 2.0;
-	double xstep_i = 0.005;
+	double xmax_i = 0.1;
+	double xstep_i = 0.0001/2.0;
 	int nlength_i = int((xmax_i-xmin_i)/xstep_i);
 	double pn_ref_i;
 		
 	double xmin_k = 0.0;
-	double xmax_k = 2.0;
-	double xstep_k = 0.005;
+	double xmax_k = 0.1;
+	double xstep_k = 0.0001/2.0;
 	int nlength_k = int((xmax_k-xmin_k)/xstep_k);
 	double pn_ref_k;
 	
@@ -31,16 +31,16 @@ int myfunction_pesi(double ac1, double ac2, double p11, double p22, double p12, 
 
 		double Lac1 = ac1;	
 		double xmin_i = 0.0;
-		double xmax_i = 2.0;
-		double xstep_i = 0.005;
+		double xmax_i = 0.1;
+		double xstep_i = 0.0001/2.0;
 		double xspan_i;
 		double pn_ref_i;
 		int nlength_i = int((xmax_i-xmin_i)/xstep_i);
 
 		double Lac2 = ac2;
 		double xmin_k = 0.0;
-		double xmax_k = 2.0;
-		double xstep_k = 0.005;
+		double xmax_k = 0.1;
+		double xstep_k = 0.0001/2.0;
 		double xspan_k;
 		double pn_ref_k;
 		int nlength_k = int((xmax_k-xmin_k)/xstep_k);
@@ -51,8 +51,8 @@ int myfunction_pesi(double ac1, double ac2, double p11, double p22, double p12, 
 		double r1, r2, r3, r4;
 		double rmintemp;
 
-		double xmin_pn = 0.60;
-		double xmax_pn = 1.40;
+		double xmin_pn = 0.80;
+		double xmax_pn = 1.20;
 		double xstep_pn = 0.1;
 		int nlength_pn = int((xmax_pn-xmin_pn)/xstep_pn);
 	
