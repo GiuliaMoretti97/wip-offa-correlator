@@ -93,7 +93,8 @@ int Subchunk::computeSNRs()
 
 	//Gain_1 = SNR_c/SNR_1;
 	//Gain_2 = SNR_c/SNR_2;
-
+	
+	/*
 	printf(" \n ***** into compute SNR ***** \n ");
 	printf("SNR_min = %.6e \n", SNR_min);
 	printf("p11 = 	%.6f \n", p11);
@@ -114,7 +115,7 @@ int Subchunk::computeSNRs()
 	printf("w2 = 	%.6e \n", w2);
 	//printf("G1 = 	%.6f dB \n", 10*log10(Gain_1));
 	//printf("G2 = 	%.6f dB \n", 10*log10(Gain_2));
-	
+	*/
 
 	return 0;
 }

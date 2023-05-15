@@ -13,7 +13,15 @@ int FSC::process(int START, int STOP)
 	int process_length = STOP - START;
 	int subchunk_length = int(init.corr_time*Fs);
 	int num_subchunks = process_length/subchunk_length;
-	
+		
+	double tchunk = double(ichunk)*init.time_span;
+	int nintervals = 100;
+
+
+	vector<double> W1(nintervals);
+	vector<double> W2(nintervals);
+	vector<double> SNR1(nintervals);
+	vector<double> SNR2(nintervals);
 
 	//-------------------------------------------------------------------------------------------------------
 	// ----- cycle on subchunks ------------------------------------------------------------------------------
@@ -22,7 +30,8 @@ int FSC::process(int START, int STOP)
 	for (int sub_iter=0; sub_iter<num_subchunks; sub_iter++)
 	{	
 		
-		
+		printf(".......... SUB ITER= %d \n", sub_iter);
+
 		// COMPUTE DELAY + POLY FILTER + FRINGE ROTATION
 		subchunk[sub_iter].signalsAlignment();
 		
@@ -61,8 +70,6 @@ int FSC::process(int START, int STOP)
 
 		}
 		
-		
-		
 		// STANDARD
 		if (type == standard)
 		{
@@ -79,57 +86,48 @@ int FSC::process(int START, int STOP)
 				subchunk[sub_iter+1].phase_res = subchunk[sub_iter].phase_res;	
 			}
 			
+			// WEIGHTS UPDATE
+			if ( init.weights_mode == Tool && tchunk/init.weight_update_rate == floor(tchunk/init.weight_update_rate) )
+			{
+				if (sub_iter < nintervals)
+				{
+					subchunk[sub_iter].computeSNRs();
+					W1[sub_iter] = subchunk[sub_iter].w1;
+					W2[sub_iter] = subchunk[sub_iter].w2;
+					SNR1[sub_iter] = subchunk[sub_iter].SNR_1;
+					SNR2[sub_iter] = subchunk[sub_iter].SNR_2;
+
+					if (sub_iter == nintervals-1)
+					{
+						
+						double SNR1_median, SNR2_median;
+						double w1_median, w2_median;
+						double PN1_median, PN2_median;
+						sort(SNR1.begin(), SNR1.end());
+						sort(SNR2.begin(), SNR2.end());
+						sort(W1.begin(), W1.end());
+						sort(W2.begin(), W2.end());
+						SNR1_median = (SNR1[nintervals/2 - 1] + SNR1[nintervals/2])/2.0;
+						SNR2_median = (SNR2[nintervals/2 - 1] + SNR2[nintervals/2])/2.0;
+						w1_median = (W1[nintervals/2 - 1] + W1[nintervals/2])/2.0;
+						w2_median = (W2[nintervals/2 - 1] + W2[nintervals/2])/2.0;
+
+						set.w1_pre = w1_median;
+						set.w2_pre = w2_median;
+						signal_1.w = w1_median;
+						signal_2.w = w2_median;
+					}
+					printf(".. compute SNRs done ... \n");
+				}
+
+
+			}
+
 		}                       
 		
 	}
 	
 		
-		// WEIGHTS UPDATE
-		double tchunk = double(ichunk)*init.time_span;
-		int nintervals = 100;
-		if ( init.weights_mode == Tool && tchunk/init.weight_update_rate == floor(tchunk/init.weight_update_rate) )
-		{
-			
-			vector<double> W1(100);
-			vector<double> W2(100);
-			vector<double> SNR1(100);
-			vector<double> SNR2(100);
-			for (int sub_iter=0; sub_iter<100; sub_iter++)
-			{
-				subchunk[sub_iter].computeSNRs();	// estimate SNR1,SNR2
-				W1[sub_iter] = subchunk[sub_iter].w1;
-				W2[sub_iter] = subchunk[sub_iter].w2;
-				SNR1[sub_iter] = subchunk[sub_iter].SNR_1;
-				SNR2[sub_iter] = subchunk[sub_iter].SNR_2;
-			}			
-					
-			double SNR1_median, SNR2_median;
-			double w1_median, w2_median;
-			double PN1_median, PN2_median;
-			sort(SNR1.begin(), SNR1.end());
-			sort(SNR2.begin(), SNR2.end());
-			sort(W1.begin(), W1.end());
-			sort(W2.begin(), W2.end());
-			SNR1_median = (SNR1[nintervals/2 - 1] + SNR1[nintervals/2])/2.0;
-			SNR2_median = (SNR2[nintervals/2 - 1] + SNR2[nintervals/2])/2.0;
-			w1_median = (W1[nintervals/2 - 1] + W1[nintervals/2])/2.0;
-			w2_median = (W2[nintervals/2 - 1] + W2[nintervals/2])/2.0;
-			printf("MEDIAN OF SNR AND W: \n");
-			printf("SNR1 = %.6f, SNR2 = %.6f \n", SNR1_median, SNR2_median);	
-			printf("w1 = %.6f, w2 = %.6f \n", w1_median, w2_median);
-
-			set.w1_pre = w1_median;	
-			set.w2_pre = w2_median;
-			signal_1.w = w1_median;	
-			signal_2.w = w2_median;	
-		}
-		
-		for (int sub_iter=0; sub_iter<num_subchunks; sub_iter++)
-		{
-			subchunk[sub_iter].combination();
-
-		}
-
 	
 	return 0;
 

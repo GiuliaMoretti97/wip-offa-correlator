@@ -2,13 +2,18 @@
 
 //Method of Subchunk class
 //
-//It combines samples of s1 with the aligned samples of s2
-//it combines only samples from 'start' to 'end' (processed)
-//where samples are not processed it puts zero
+// It combines samples of s1 with the aligned samples of s2
+// it combines only samples from 'start' to 'end' (processed)
+// where samples are not processed it puts zero
+// 	w1 = signal_1.w1
+// 	w2 = signal_2.w2
+// 	if BY TABLES	-> w1 and w2 comes from chunk header
+// 	if BY TOOL 	-> w1 and w2 are computed and taken from set
 
 int Subchunk::combination()
 {
 	
+	printf("combination => w1 = %.6e, w2 = %.6e \n", signal_1->w, signal_2->w);
 	//OpenMP use
         omp_set_num_threads(nthreads);
 	
