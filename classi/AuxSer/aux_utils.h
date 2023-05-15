@@ -15,6 +15,7 @@
 
 using namespace std;
 
+double linear_fit(vector<double> X, vector<double> Y, double xp);
 
 int unpack_data(int nbits, vector<unsigned int> &packed_samples, vector<int8_t> &unpacked_samples);
 

@@ -15,11 +15,8 @@ int Subchunk::combination()
 	#pragma omp parallel
 	{
 		
-		//float w1a = float(set->w1_pre);
-		//float w2a = float(set->w2_pre);
-		
-		float w1a = float(w1);
-		float w2a = float(w2);
+		float w1a = float(signal_1->w);
+		float w2a = float(signal_2->w);
 	
 		#pragma omp parallel for
 		for (int samp=start; samp<end; samp++)

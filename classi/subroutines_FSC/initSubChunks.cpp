@@ -38,7 +38,7 @@ int FSC::initSubChunks(int START, int STOP)
 		// sub_iter=0 of ichunk=0 must always be updated
 		double t_sub = double(subchunk[sub_iter].start)/Fs + fd.T0[0] - double(START)/Fs;	
 		
-		//printf("Init Subchunk, sub_iter = %d , Time = %.6f s, Corr. = %.6f, W = %.6f\n", sub_iter, fd.T0[0],  t_sub/init.corr_update_rate, t_sub/init.weight_update_rate);		
+		//printf("Init Subchunk, sub_iter = %d , Time = %.6f s, Corr. = %.6f, W = %.6f\n", sub_iter, t_sub,  t_sub/init.corr_update_rate, t_sub/init.weight_update_rate);		
 
 
 		subchunk[sub_iter].save_monitor[0] = true;
@@ -65,18 +65,6 @@ int FSC::initSubChunks(int START, int STOP)
 			subchunk[sub_iter].save_monitor[2] = false;
 		}
 	
-		if (init.weights_mode == Tables )
-		{	
-			subchunk[sub_iter].w1 = signal_1.wGT;	// w by G/T
-			subchunk[sub_iter].w2 = signal_2.wGT;	// w by G/T
-		}
-		else
-		{
-			subchunk[0].w1 = set.w1_pre;		//allocate only for 1st subchunk		
-			subchunk[0].w2 = set.w2_pre;		//allocate only for 1st subchunk
-		}
-
-		
 	
 	}	
 		//delay and phase res

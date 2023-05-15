@@ -18,38 +18,16 @@ int FSC::process(int START, int STOP)
 	//-------------------------------------------------------------------------------------------------------
 	// ----- cycle on subchunks ------------------------------------------------------------------------------
 	
-	double align_time = 0.0;
-	double combine_time = 0.0;
-	double correlate_time = 0.0;
-	double weight_time = 0.0 ;
-
-	double w1_mean;
-	double w2_mean;
-	vector<double> w1_vec;
-	vector<double> w2_vec;
 	
 	for (int sub_iter=0; sub_iter<num_subchunks; sub_iter++)
 	{	
 		
 		
-		auto t1  = chrono::steady_clock::now();
-		
 		// COMPUTE DELAY + POLY FILTER + FRINGE ROTATION
 		subchunk[sub_iter].signalsAlignment();
-		//printf("... signals alignemnt with AP_delay done \n");
 		
-		auto t2  = chrono::steady_clock::now();
-		auto elapsed_21 = std::chrono::duration_cast<std::chrono::microseconds>(t2- t1).count();
-		align_time += double(elapsed_21);
-
-                /*
-		//combine
-                subchunk[sub_iter].combination();
-		//printf("... combination done \n");
-		auto t3  = chrono::steady_clock::now();
-		auto elapsed_32 = std::chrono::duration_cast<std::chrono::microseconds>(t3- t2).count();
-		combine_time += double(elapsed_32);
-		*/
+		//printf("... signals alignemnt with AP_delay done \n");
+		subchunk[sub_iter].combination();
 
 		// FILTERDE FSC
 		if (type == filtered)
@@ -81,14 +59,9 @@ int FSC::process(int START, int STOP)
                         }
 
 
-			//compute SNR
-                        //subchunk[sub_iter].computeSNRs();
-                        //signal_c.SNR =  subchunk[sub_iter].SNR_c;
-			
 		}
 		
 		
-		auto t4  = chrono::steady_clock::now();
 		
 		// STANDARD
 		if (type == standard)
@@ -105,36 +78,58 @@ int FSC::process(int START, int STOP)
 				subchunk[sub_iter+1].delay_res = subchunk[sub_iter].delay_res;	
 				subchunk[sub_iter+1].phase_res = subchunk[sub_iter].phase_res;	
 			}
-
-			//compute SNR
-                	//subchunk[sub_iter].computeSNRs();
-                	//signal_c.SNR =  subchunk[sub_iter].SNR_c;
-                	//printf("... compute SNRs done \n");
+			
 		}                       
-		auto t5  = chrono::steady_clock::now();
-		auto elapsed_54 = std::chrono::duration_cast<std::chrono::microseconds>(t5 - t4).count();
-		correlate_time += double(elapsed_54);
-	
-		//update weights
-		if (subchunk[sub_iter].update_w_TF)
-		{
-			//subchunk[sub_iter].weightsUpdate();
-			//printf("... weights updated \n");
-		}
-		if (sub_iter < num_subchunks -1)
-		{
-			subchunk[sub_iter+1].w1 = subchunk[sub_iter].w1;
-			subchunk[sub_iter+1].w2 = subchunk[sub_iter].w2;
-		}
-		w1_mean += subchunk[sub_iter].w1;
-		w2_mean += subchunk[sub_iter].w2;
 		
-		auto t6  = chrono::steady_clock::now();
-		auto elapsed_65 = std::chrono::duration_cast<std::chrono::microseconds>(t6 - t5).count();
-		weight_time += double(elapsed_65);
-	
-	
 	}
+	
+		
+		// WEIGHTS UPDATE
+		double tchunk = double(ichunk)*init.time_span;
+		int nintervals = 100;
+		if ( init.weights_mode == Tool && tchunk/init.weight_update_rate == floor(tchunk/init.weight_update_rate) )
+		{
+			
+			vector<double> W1(100);
+			vector<double> W2(100);
+			vector<double> SNR1(100);
+			vector<double> SNR2(100);
+			for (int sub_iter=0; sub_iter<100; sub_iter++)
+			{
+				subchunk[sub_iter].computeSNRs();	// estimate SNR1,SNR2
+				W1[sub_iter] = subchunk[sub_iter].w1;
+				W2[sub_iter] = subchunk[sub_iter].w2;
+				SNR1[sub_iter] = subchunk[sub_iter].SNR_1;
+				SNR2[sub_iter] = subchunk[sub_iter].SNR_2;
+			}			
+					
+			double SNR1_median, SNR2_median;
+			double w1_median, w2_median;
+			double PN1_median, PN2_median;
+			sort(SNR1.begin(), SNR1.end());
+			sort(SNR2.begin(), SNR2.end());
+			sort(W1.begin(), W1.end());
+			sort(W2.begin(), W2.end());
+			SNR1_median = (SNR1[nintervals/2 - 1] + SNR1[nintervals/2])/2.0;
+			SNR2_median = (SNR2[nintervals/2 - 1] + SNR2[nintervals/2])/2.0;
+			w1_median = (W1[nintervals/2 - 1] + W1[nintervals/2])/2.0;
+			w2_median = (W2[nintervals/2 - 1] + W2[nintervals/2])/2.0;
+			printf("MEDIAN OF SNR AND W: \n");
+			printf("SNR1 = %.6f, SNR2 = %.6f \n", SNR1_median, SNR2_median);	
+			printf("w1 = %.6f, w2 = %.6f \n", w1_median, w2_median);
+
+			set.w1_pre = w1_median;	
+			set.w2_pre = w2_median;
+			signal_1.w = w1_median;	
+			signal_2.w = w2_median;	
+		}
+		
+		for (int sub_iter=0; sub_iter<num_subchunks; sub_iter++)
+		{
+			subchunk[sub_iter].combination();
+
+		}
+
 	
 	return 0;
 

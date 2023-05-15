@@ -69,7 +69,19 @@ int FDFile_interpolator_bis(FDD_File &FD1, FDD_File &FD2, InitObject &init, Data
 	
 	int idx0 = round((dt)/0.1);
 	int idxL = idx0 + round(numseconds/0.1);
-		
+			
+	// MEAN ELEVATION IN THE CHUNK
+	double mean_EL_1 = 0.0;
+	double mean_EL_2 = 0.0;
+	for (int i=idx0; i<idxL; i++)
+	{	
+		mean_EL_1 += FD1.data.SC_EL[i];
+		mean_EL_2 += FD2.data.SC_EL[i];
+	}
+	mean_EL_1 = mean_EL_1/double(idxL-idx0); 
+	mean_EL_2 = mean_EL_2/double(idxL-idx0); 
+	printf("MEAN ELEVATION FROM FD: %.6f, %.6f \n", mean_EL_1, mean_EL_2);
+
 	// Interpolation ---------------------------------------------------------------------------------------------------------------- 
 	
 	double ti;
@@ -176,7 +188,23 @@ int FDFile_interpolator_bis(FDD_File &FD1, FDD_File &FD2, InitObject &init, Data
 	// weights by G/T table
 	// TO DO
 	data_flow_1.chunk_header.weight = sqrt(2.0)/2.0; 
-	data_flow_2.chunk_header.weight = sqrt(2.0)/2.0; 
+	data_flow_2.chunk_header.weight = sqrt(2.0)/2.0;
+       	
+	// implementation of G/T table
+	// G1, G2 known from STID and Band(X,Ka)
+	// EL_Loss[6]; EL_T[6] (hp)
+	// Loss[6]; T[6] (hp)
+	// Loss_1 = linear_fit(EL_Loss, Loss, mean_EL_1);
+	// Loss_2 = linear_fit(EL_Loss, Loss, mean_EL_2);
+	// T1 = linear_fit(EL_T, T, mean_EL_1);
+	// T2 = linear_fit(EL_T, T, mean_EL_2);
+	// double G1 = G1 - Loss_1;				//dB
+	// double G2 = G2 - Loss_2;				//dB
+	// double G1_lin = pow(10.0, G1/10.0);			//linear
+	// double G2_lin = pow(10.0, G2/10.0);			//linear
+	// data_flow_1.chunk_header.weight = sqrt(G1_lin)/T1;	//w1
+	// data_flow_2.chunk_header.weight = sqrt(G2_lin)/T2;	//w2
+		
 	
 	/*	
 	printf("\n *** Check FREQUENCIES *** \n");

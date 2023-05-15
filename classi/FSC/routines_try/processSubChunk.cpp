@@ -109,7 +109,7 @@ int FSC::processSubChunks(int START, int STOP)
 			}
 
 			//compute SNR
-                	//subchunk[sub_iter].computeSNRs();
+                	subchunk[sub_iter].computeSNRs();
                 	signal_c.SNR =  subchunk[sub_iter].SNR_c;
                 	//printf("... compute SNRs done \n");
 		}                       
@@ -120,7 +120,7 @@ int FSC::processSubChunks(int START, int STOP)
 		//update weights
 		if (subchunk[sub_iter].update_w_TF)
 		{
-			//subchunk[sub_iter].weightsUpdate();
+			subchunk[sub_iter].weightsUpdate();
 			//printf("... weights updated \n");
 		}
 		if (sub_iter < num_subchunks -1)

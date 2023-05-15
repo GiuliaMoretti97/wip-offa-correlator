@@ -81,7 +81,8 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 	signal_2.x.resize(signal_1.samples.size());			//dove non processa mette zeri
 	
 	//processSubChunks
-	processSubChunks(START, STOP);
+	//processSubChunks(START, STOP);
+	process(START, STOP);
 	printf("--- process sub chunks done ---\n");
  	auto t6 = chrono::steady_clock::now();
 		

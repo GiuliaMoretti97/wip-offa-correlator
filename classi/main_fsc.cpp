@@ -11,7 +11,7 @@ int main()
 	// Inizialize Init Object 
 	
 	InitObject init;
-	init.weights_mode = Wmode::Tables;	 //input
+	init.weights_mode = Wmode::Tool;	 //input
 	init.comb_scheme = COMB_SCHEME::SFSC;	 //input 
 	init.sample_size_out = 2;		 //from RDEF
 	init.mod_scheme = {};			 //input
@@ -36,7 +36,7 @@ int main()
 	init.tracking_bw = {};			 //input
 	init.coding_scheme = {};		 //input  [1/2 1/4 1/6]
 	init.n_iterations = {};			 //input
-	init.ES_N0_t = -5.74; 			 //input [-1.66 -5.74 -7.81]
+	init.ES_N0_t = -1.3; 			 //input [-1.66 -5.74 -7.81] //RS+CC -1.3
 	init.Frequency_Band = {};		 //computed [X-Ka]
 		
 	// Inizialize DataFlow (1 and 2)
@@ -50,10 +50,10 @@ int main()
 	// INPUT Files-------------------------------------------------------------------------------------------- 
 	
 	// RDEF path
-	//string rdef_1 = "/home/off-a/OFF-A-input-files/rdef/EXMO/18157/EXMOn001tSsMG11rOPc01-18157073903.prd"; 	  //8Mhz
-	//string rdef_2 = "/home/off-a/OFF-A-input-files/rdef/EXMO/18157/EXMOn001tSsCB11rOPc01-18157073905.prd"; 	 //8Mhz
-	string rdef_1 = "/home/giulia/RDEFFILES/EXMO32MHZ_65s/EXMOn001tSsMG11rOPc01-18157073903.prd";		 //32Mhz
-	string rdef_2 = "/home/giulia/RDEFFILES/EXMO32MHZ_65s/EXMOn001tSsCB11rOPc01-18157073905.prd";		 //32Mhz
+	string rdef_1 = "/home/off-a/OFF-A-input-files/rdef/EXMO/18157/EXMOn001tSsMG11rOPc01-18157073903.prd"; 	  //8Mhz
+	string rdef_2 = "/home/off-a/OFF-A-input-files/rdef/EXMO/18157/EXMOn001tSsCB11rOPc01-18157073905.prd"; 	 //8Mhz
+	//string rdef_1 = "/home/giulia/RDEFFILES/EXMO32MHZ_65s/EXMOn001tSsMG11rOPc01-18157073903.prd";		 //32Mhz
+	//string rdef_2 = "/home/giulia/RDEFFILES/EXMO32MHZ_65s/EXMOn001tSsCB11rOPc01-18157073905.prd";		 //32Mhz
 
 	// FD paht
 	string fd_1 = "/home/giulia/FDFILES/MG11_EXMO_S0542_2018_157_073800_FD";
@@ -157,7 +157,7 @@ int main()
 	myFSC.set = settings;
 	myFSC.time0 = init.time_tag0;
 	
-	int TOT = 60; //per sicurezza
+	int TOT = 25; //per sicurezza
 	int chunks = int(TOT/init.time_span);
 	printf("NUMBER OF CHUNSK: %d \n", chunks);
 
