@@ -82,7 +82,6 @@ int Subchunk::computeSNRs()
 	amp1 = sqrt(ac_1 - pn1);
 	amp2 = sqrt(ac_2 - pn2);
 
-	
 	double normW = sqrt( SNR_1/N1+ SNR_2/N2);  
 	w1=sqrt(SNR_1/N1)/normW;
  	w2=sqrt(SNR_2/N2)/normW;

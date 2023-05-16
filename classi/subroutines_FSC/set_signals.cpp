@@ -16,6 +16,13 @@ int FSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 	int n1 = data_flow_1.chunk_header.nrecords*int(init.sampling_rate);
 	int n2 = data_flow_2.chunk_header.nrecords*int(init.sampling_rate);
 
+	//preallocated weights are computed by Tables
+	if (ichunk == 0)
+	{
+		set.w1_pre = data_flow_1.chunk_header.weight;
+		set.w2_pre = data_flow_2.chunk_header.weight;
+	}
+
 	//station id
 	//signal_1.station_id = data_flow_1.chunk_header.istat;
 	//signal_2.station_id = data_flow_2.chunk_header.istat;

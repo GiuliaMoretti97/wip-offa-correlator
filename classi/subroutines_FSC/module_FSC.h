@@ -150,7 +150,6 @@ class FSC
 	Settings set;
 	TimeTag time0; //TimeTag0
 
-	//Subchunk * subchunk; 		//array of objects Subchunks
 	vector<Subchunk> subchunk; 
 	Signal signal_c;
 

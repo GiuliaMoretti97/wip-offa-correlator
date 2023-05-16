@@ -194,18 +194,18 @@ int FDFile_interpolator_bis(FDD_File &FD1, FDD_File &FD2, InitObject &init, Data
 	// G1, G2 known from STID and Band(X,Ka)
 	// EL_Loss[6]; EL_T[6] (hp)
 	// Loss[6]; T[6] (hp)
-	// Loss_1 = linear_fit(EL_Loss, Loss, mean_EL_1);
-	// Loss_2 = linear_fit(EL_Loss, Loss, mean_EL_2);
-	// T1 = linear_fit(EL_T, T, mean_EL_1);
-	// T2 = linear_fit(EL_T, T, mean_EL_2);
-	// double G1 = G1 - Loss_1;				//dB
-	// double G2 = G2 - Loss_2;				//dB
-	// double G1_lin = pow(10.0, G1/10.0);			//linear
-	// double G2_lin = pow(10.0, G2/10.0);			//linear
-	// data_flow_1.chunk_header.weight = sqrt(G1_lin)/T1;	//w1
-	// data_flow_2.chunk_header.weight = sqrt(G2_lin)/T2;	//w2
+	// Loss_1 = linear_fit(EL_Loss, Loss, mean_EL_1);		//dB
+	// Loss_2 = linear_fit(EL_Loss, Loss, mean_EL_2);		//dB
+	// T1 = linear_fit(EL_T, T, mean_EL_1);				//K
+	// T2 = linear_fit(EL_T, T, mean_EL_2);				//K
+	// double G1 = G1 - Loss_1;					//dB
+	// double G2 = G2 - Loss_2;					//dB
+	// double G1_lin = pow(10.0, G1/10.0);				//linear
+	// double G2_lin = pow(10.0, G2/10.0);				//linear
+	// double Wnorm = sqrt( G1_lin)/T1/T1 + G2_lin/T2/T2);	
+	// data_flow_1.chunk_header.weight = sqrt(G1_lin)/T1/Wnorm;	//w1
+	// data_flow_2.chunk_header.weight = sqrt(G2_lin)/T2/Wnorm;	//w2
 		
-	
 	/*	
 	printf("\n *** Check FREQUENCIES *** \n");
 	printf("dt and idx0 = %f, %d \n", dt, idx0);

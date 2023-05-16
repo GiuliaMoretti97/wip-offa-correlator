@@ -13,8 +13,8 @@ int main()
 		
 	// INPUT SET -------------------------------------------------------------------------------------------------------------
 	
-	string path_s1 = "/home/giulia/TESTCORRWEIGHT2/station_1";
-	string path_s2 = "/home/giulia/TESTCORRWEIGHT2/station_2";
+	string path_s1 = "/home/giulia/TESTCORRWEIGHT4/station_1";
+	string path_s2 = "/home/giulia/TESTCORRWEIGHT4/station_2";
 	
 	ifstream s1_file (path_s1);
        	ifstream s2_file (path_s2);
@@ -22,8 +22,8 @@ int main()
 	int nbits = 8;
 	int Fs = 30000;
 	int nsamples = Fs*6000;
-	int nintervals = 50;
-	double Tcorr = 120;
+	int nintervals = 30;
+	double Tcorr = 200;
 	int samples_per_interval = Tcorr*double(Fs);
 
 
