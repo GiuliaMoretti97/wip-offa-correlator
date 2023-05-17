@@ -24,7 +24,6 @@ int Subchunk::compute_delay()
 		int ind = samp + signal_1->buffer_offset;
 		int now;
 		now = floor(t-fd->T0[0]);
-		//now = get_record(ind, signal_1->_recordsize);
 	
 		//Flight Dynamics polynomial coefficients 
 		double t0 = fd->T0[now];

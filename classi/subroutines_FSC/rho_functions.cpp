@@ -1,5 +1,6 @@
 #include "correlator_utils.h"
-
+// for weights_2bit.cpp and weights_8bit.cpp use
+//
 // Functions to compute 
 // rho_11 = rho_ii(pn1, x1)
 // rho_22 = rho_ii(pn2, x2);

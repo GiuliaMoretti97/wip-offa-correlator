@@ -13,7 +13,8 @@
 int Subchunk::combination()
 {
 	
-	printf("combination => w1 = %.6e, w2 = %.6e \n", signal_1->w, signal_2->w);
+	//printf("combination => w1 = %.6e, w2 = %.6e \n", signal_1->w, signal_2->w);
+	
 	//OpenMP use
         omp_set_num_threads(nthreads);
 	

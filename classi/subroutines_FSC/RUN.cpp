@@ -4,11 +4,11 @@
 //Method of FSC class
 //
 //INPUT:
-// DataFlow &data_flow_1		reference to DataFlow obj of S1
-// DataFlow &data_flow_2		reference to DataFlow obj of S2
+// 	DataFlow &data_flow_1		reference to DataFlow obj of S1
+// 	DataFlow &data_flow_2		reference to DataFlow obj of S2
 //OUTPUT:
-// DataFlow &data_flow_2		reference to DataFlow obj of the combined signal
-// MonitorObject *&monitoring		reference to a list of MonitorObject [] / one for each processed subchunk
+// 	DataFlow &data_flow_2		reference to DataFlow obj of the combined signal
+// 	MonitorObject *&monitoring	reference to a list of MonitorObject [] / one for each processed subchunk
 //
 //It calls the following functions:
 //	set_signals(...)
@@ -62,7 +62,7 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 	int subchunk_length = int(init.corr_time*Fs);
 	int num_subchunks = process_length/subchunk_length;
 		
-	printf("START = %d, STOP = %d, num_subchunks = %d \n", START, STOP, num_subchunks);
+	//printf("START = %d, STOP = %d, num_subchunks = %d \n", START, STOP, num_subchunks);
 
 	
 	//-------------------------------------------------------------------------------------------------------------------------
@@ -75,10 +75,10 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 	auto t5 = chrono::steady_clock::now();
 	
 	//inizialize processSuchunk outputs
-	signal_2.samples_interpolated.resize(signal_1.samples.size());	//dove non processa mette zeri
-	signal_2.samples_rotated.resize(signal_1.samples.size());	//dove non processa mette zeri
-	signal_c.samples.resize(signal_1.samples.size());		//dove non processa mette zeri
-	signal_2.x.resize(signal_1.samples.size());			//dove non processa mette zeri
+	signal_2.samples_interpolated.resize(signal_1.samples.size());	//zeros where not processed
+	signal_2.samples_rotated.resize(signal_1.samples.size());	//zeros where not processed
+	signal_c.samples.resize(signal_1.samples.size());		//zeros where not processed
+	signal_2.x.resize(signal_1.samples.size());			//zeros where not processed
 	
 	//processSubChunks
 	//processSubChunks(START, STOP);

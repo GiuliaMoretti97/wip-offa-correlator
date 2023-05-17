@@ -5,11 +5,11 @@
 //y = ax^2 + bx +c
 //
 //INPUT:
-// vector<float> &cc	reference to the vector of value to be fitted (y)
-// vector<int> &t	reference to a vector of int time indeces (x)
+// 	vector<float> &cc	reference to the vector of value to be fitted (y)
+// 	vector<int> &t		reference to a vector of int time indeces (x)
 //OUTPUT:
-// float &max_value	value of the y coordinate of the vertex of the parabola
-// float &max_time	value of the x coordinate of the vertex of the parabola
+// 	float &max_value	value of the y coordinate of the vertex of the parabola
+// 	float &max_time		value of the x coordinate of the vertex of the parabola
 
 
 

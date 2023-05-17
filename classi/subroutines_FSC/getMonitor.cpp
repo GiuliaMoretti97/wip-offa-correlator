@@ -28,8 +28,6 @@ int FSC::getMonitor(int START, int STOP, MonitorObject * monitoring)
 	
 		// delta_t with respect to signal_1.T0=0
 		double delta_t = double(fd.T0[0]) + double(signal_1.buffer_offset)/Fs + double(START)/Fs + (double(sub_iter)*double(subchunk_length)/Fs); //s	
-		//int delta_s = floor(delta_t);
-               	//double delta_p = (double) delta_t*pow(10,12) - double(floor(delta_t)*pow(10,12));
 					
 		int delta_s;
                	double delta_p;

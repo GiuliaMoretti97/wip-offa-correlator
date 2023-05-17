@@ -1,5 +1,5 @@
 #include "correlator_utils.h"
-// Function Pesi
+// Function Pesi 2bit 
 // INPUT:
 // 	double SNR_min	linear minimum SNR
 // 	double ac1	autocorrelation of s1
@@ -17,6 +17,7 @@
 int weights_2bit(double SNR_min, double ac1, double ac2, double p11, double p22, double p12, double p21, double &SNR_1, double &SNR_2, double &Pn_1, double &Pn_2)
 {
 	
+
 	omp_set_num_threads(16);
 	
 	// x is SNR/2
@@ -24,11 +25,13 @@ int weights_2bit(double SNR_min, double ac1, double ac2, double p11, double p22,
 	double xmin_i = SNR_min/2.0/2.0;
 	double xmax_i = 32.0*SNR_min/2.0;
 	double xstep_i = SNR_min/10.0/2.0;
+
 	int nlength_i = int((xmax_i-xmin_i)/xstep_i);
 	vector<double> xspan_i;
 	xspan_i.resize(nlength_i);
 	vector<double> pn_ref_i;
 	pn_ref_i.resize(nlength_i);
+	
 	#pragma opm parallel for
 	for (int i=0; i<nlength_i; i++)
 	{
@@ -40,8 +43,10 @@ int weights_2bit(double SNR_min, double ac1, double ac2, double p11, double p22,
 	double xmax_k = xmax_i;
 	double xstep_k = xstep_i;
 	int nlength_k = int((xmax_k-xmin_k)/xstep_k);
+	
 	vector<double> xspan_k;
 	xspan_k.resize(nlength_k);
+	
 	vector<double> pn_ref_k;
 	pn_ref_k.resize(nlength_k);
 
@@ -52,7 +57,7 @@ int weights_2bit(double SNR_min, double ac1, double ac2, double p11, double p22,
 		xspan_k[k] = xmin_k + double(k)*xstep_k;
 		pn_ref_k[k] = ac2/(1.0 + 2.0*xspan_k[k]);
 	}
-
+	
 	double xmin_pn = 0.60;
 	double xmax_pn = 1.40;
 	double xstep_pn = 0.05;
@@ -60,14 +65,13 @@ int weights_2bit(double SNR_min, double ac1, double ac2, double p11, double p22,
 	
 	int i_min, k_min, pni_min, pnk_min; 
 	
-	double rmin = 1.30;
+	double rmin = 100;
 	double pn_i, pn_k;
 	int i, k, l, ll;
 	double r1, r2, r3, r4;
 	double rmintemp;
 
 	
-	//printf(" ... Ricerca iniziata ...\n");
 	
 	for (i=0; i<nlength_i; i++)
 	{
@@ -112,6 +116,7 @@ int weights_2bit(double SNR_min, double ac1, double ac2, double p11, double p22,
 	}
 	
 		
+	
 	// find SNR 
 	SNR_1 = 2.0*(xspan_i[i_min]);
 	SNR_2 = 2.0*(xspan_k[k_min]);
@@ -119,6 +124,8 @@ int weights_2bit(double SNR_min, double ac1, double ac2, double p11, double p22,
 	// find PN
 	Pn_1 = (xmin_pn*pn_ref_i[i_min])+double(pni_min)*(xstep_pn*pn_ref_i[i_min]);
 	Pn_2 = (xmin_pn*pn_ref_k[k_min])+double(pnk_min)*(xstep_pn*pn_ref_k[k_min]);
-		
+	
+	//printf(" rmin calcolo pesi = %.6e \n ", rmin);
+
 	return 0;
 }

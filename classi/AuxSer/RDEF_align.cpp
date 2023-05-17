@@ -119,9 +119,11 @@ int RDEF_align(fstream &file_1, fstream &file_2, InitObject &init, DataFlow &dat
 	init.corr_shift= int(4e-06*init.sampling_rate/2.0);
 	init.corr_time = Tcorr;
 	init.corr_update_rate = max(1.0, Tcorr);
-	init.weight_update_rate = 20.0;
+	init.weight_update_rate = 300;
 	init.filter_bandwidth = 2*init.sym_rate;
-	init.time_span = int(150*Tcorr);
+	//init.time_span = int(150*Tcorr);
+	init.time_span = 10.0;
+
 	
 	// ---------- ERRORS ------------------------------------------------------------------------------------------------------------
 	bool errors[4] = {false, false, false, false};

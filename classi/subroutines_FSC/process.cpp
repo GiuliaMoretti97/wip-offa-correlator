@@ -1,5 +1,6 @@
 #include "correlator_utils.h"
-
+// Alternativa processSubchunk() -> to change
+//
 // Method of FSC class
 // Process the list of SubChunks obj(:) 
 
@@ -7,8 +8,6 @@ int FSC::process(int START, int STOP)
 {
 	// ---- initial usefull variables ----------------------------------------------------------------------
 	
-       	//printf(" DENTRO PROCESS SUBCHUNK \n");
-
         double Fs = signal_1.Fsampling;
 	int process_length = STOP - START;
 	int subchunk_length = int(init.corr_time*Fs);
@@ -17,12 +16,13 @@ int FSC::process(int START, int STOP)
 	double tchunk = double(ichunk)*init.time_span;
 	int nintervals = 100;
 
-
 	vector<double> W1(nintervals);
 	vector<double> W2(nintervals);
 	vector<double> SNR1(nintervals);
 	vector<double> SNR2(nintervals);
-
+	
+       	//printf(" DENTRO PROCESS SUBCHUNK , num_subchunk = %d , tchunk = %.6f\n", num_subchunks, tchunk);
+	
 	//-------------------------------------------------------------------------------------------------------
 	// ----- cycle on subchunks ------------------------------------------------------------------------------
 	
@@ -30,7 +30,7 @@ int FSC::process(int START, int STOP)
 	for (int sub_iter=0; sub_iter<num_subchunks; sub_iter++)
 	{	
 		
-		printf(".......... SUB ITER= %d \n", sub_iter);
+		//printf(".......... SUB ITER= %d \n", sub_iter);
 
 		// COMPUTE DELAY + POLY FILTER + FRINGE ROTATION
 		subchunk[sub_iter].signalsAlignment();
@@ -58,7 +58,7 @@ int FSC::process(int START, int STOP)
                 	{
                         	subchunk[sub_iter].filtered_tauphaseUpdate();
 
-				//printf(" correlation done \n ");
+				printf(" correlation done \n ");
                 	}
 
    			if (sub_iter < num_subchunks -1)
@@ -77,7 +77,7 @@ int FSC::process(int START, int STOP)
 			if (subchunk[sub_iter].correlate_TF)
 			{	
 				subchunk[sub_iter].tauphaseUpdate();
-				//printf("... tau and phase update done \n");
+				//printf("... tau and phase update done ... \n");
 			}
 
 			if (sub_iter < num_subchunks -1)
@@ -86,9 +86,11 @@ int FSC::process(int START, int STOP)
 				subchunk[sub_iter+1].phase_res = subchunk[sub_iter].phase_res;	
 			}
 			
+			
 			// WEIGHTS UPDATE
 			if ( init.weights_mode == Tool && tchunk/init.weight_update_rate == floor(tchunk/init.weight_update_rate) )
 			{
+				
 				if (sub_iter < nintervals)
 				{
 					subchunk[sub_iter].computeSNRs();
@@ -102,7 +104,6 @@ int FSC::process(int START, int STOP)
 						
 						double SNR1_median, SNR2_median;
 						double w1_median, w2_median;
-						double PN1_median, PN2_median;
 						sort(SNR1.begin(), SNR1.end());
 						sort(SNR2.begin(), SNR2.end());
 						sort(W1.begin(), W1.end());
@@ -116,9 +117,14 @@ int FSC::process(int START, int STOP)
 						set.w2_pre = w2_median;
 						signal_1.w = w1_median;
 						signal_2.w = w2_median;
+
+						printf(" PESI CALOCLATI : \n");
+						printf("SNR_1 = %.6f , SNR_2 = %.6f \n", SNR1_median, SNR2_median);
+						printf("W_1 = %.6f , W_2 = %.6f \n", w1_median, w2_median);
+
 					}
-					printf(".. compute SNRs done ... \n");
 				}
+			
 
 
 			}

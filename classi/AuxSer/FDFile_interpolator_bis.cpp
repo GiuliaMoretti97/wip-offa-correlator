@@ -80,7 +80,7 @@ int FDFile_interpolator_bis(FDD_File &FD1, FDD_File &FD2, InitObject &init, Data
 	}
 	mean_EL_1 = mean_EL_1/double(idxL-idx0); 
 	mean_EL_2 = mean_EL_2/double(idxL-idx0); 
-	printf("MEAN ELEVATION FROM FD: %.6f, %.6f \n", mean_EL_1, mean_EL_2);
+	//printf("MEAN ELEVATION FROM FD: %.6f, %.6f \n", mean_EL_1, mean_EL_2);
 
 	// Interpolation ---------------------------------------------------------------------------------------------------------------- 
 	

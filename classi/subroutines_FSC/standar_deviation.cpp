@@ -3,12 +3,12 @@
 //standard_deviation 
 //It assumes mean = 0
 //
-//INPUT:
-// vector< complex<float> >  &v		reference to the vector of signal samples
-// int start				starting index (from start...)
-// int end				final index (... to end)
+// INPUT:
+// 	vector< complex<float> >  &v		reference to the vector of signal samples
+// 	int start				starting index (from start...)
+// 	int end					final index (... to end)
 // OUTPUT:
-// complex<float> &sigma		computed standard deviation  
+// 	complex<float> &sigma		computed standard deviation  
 
 
 int standard_deviation( vector< complex<float> >  &v, int start, int end, complex<double> &sigma)

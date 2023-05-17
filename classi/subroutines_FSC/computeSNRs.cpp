@@ -59,15 +59,17 @@ int Subchunk::computeSNRs()
 	{	
 		B = 4.0*init->sym_rate;
 	}
-	printf("ES_N0_lin = %.6f \n", ES_N0_lin);
-	printf("B = %f \n", B);
+	//printf("ES_N0_lin = %.6f \n", ES_N0_lin);
+	//printf("B = %f \n", B);
 
 	SNR_min = ES_N0_lin*init->sym_rate/2.0/B;
 	
 	double snr1, snr2, pn1, pn2;
 	if (nbits == 2)
 	{
+		
 		weights_2bit(SNR_min, ac_1, ac_2, p11, p22, p12, p21, snr1, snr2, pn1, pn2);
+		//weights_8bit(SNR_min, ac_1, ac_2, p11, p22, p12, p21, snr1, snr2, pn1, pn2);
 	}
 	else
 	{
@@ -86,14 +88,13 @@ int Subchunk::computeSNRs()
 	w1=sqrt(SNR_1/N1)/normW;
  	w2=sqrt(SNR_2/N2)/normW;
 	
-	//double Nc = pow(set->w1_pre,2)*N1 + pow(set->w2_pre,2)*N2;
-	//double Pc = ac_c - Nc;
-	//SNR_c = Pc/Nc;
+	double Nc = pow(set->w1_pre,2)*N1 + pow(set->w2_pre,2)*N2;
+	double Pc = ac_c - Nc;
+	SNR_c = Pc/Nc;
 
-	//Gain_1 = SNR_c/SNR_1;
-	//Gain_2 = SNR_c/SNR_2;
-	
-	/*
+	Gain_1 = SNR_c/SNR_1;
+	Gain_2 = SNR_c/SNR_2;
+		
 	printf(" \n ***** into compute SNR ***** \n ");
 	printf("SNR_min = %.6e \n", SNR_min);
 	printf("p11 = 	%.6f \n", p11);
@@ -102,19 +103,19 @@ int Subchunk::computeSNRs()
 	printf("p21 = 	%.6f \n", p21);
 	printf("snr1 = 	%.6e \n", snr1);
 	printf("snr2 = 	%.6e \n", snr2);
-	//printf("SNR_c = %.6e \n", SNR_c);
+	printf("SNR_c = %.6e \n", SNR_c);
 	printf("ac_1 = 	%.6f \n", ac_1);
 	printf("ac_2 = 	%.6f \n", ac_2);
-	//printf("ac_c = 	%.6f \n", ac_c);
+	printf("ac_c = 	%.6f \n", ac_c);
 	printf("pn1 = 	%.6f \n", pn1);
 	printf("pn2 = 	%.6f \n", pn2);
 	printf("amp1 = 	%.6f \n", sqrt(ac_1 - pn1));
 	printf("amp2 = 	%.6f \n", sqrt(ac_2 - pn2));
 	printf("w1 = 	%.6e \n", w1);
 	printf("w2 = 	%.6e \n", w2);
-	//printf("G1 = 	%.6f dB \n", 10*log10(Gain_1));
-	//printf("G2 = 	%.6f dB \n", 10*log10(Gain_2));
-	*/
+	printf("G1 = 	%.6f dB \n", 10*log10(Gain_1));
+	printf("G2 = 	%.6f dB \n", 10*log10(Gain_2));
+	
 
 	return 0;
 }

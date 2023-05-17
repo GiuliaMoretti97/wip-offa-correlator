@@ -17,11 +17,11 @@
 class Settings 
 {
 	public:
-	vector<float>  C_polyphase;
-	double tau_pre;
-	double phi_pre;
-	double w1_pre;
-	double w2_pre;
+	vector<float>  C_polyphase;		//vectorized Polyphase filter matrix
+	double tau_pre;				//first estimate tau
+	double phi_pre;				//first estimate phi
+	double w1_pre;				//first estimate w1
+	double w2_pre;				//first estimate w2
 
 };
 
@@ -29,8 +29,8 @@ class Settings
 class FD 
 {
 	public:
-	vector<double> T0;
-	vector< vector<double> > polynomial;
+	vector<double> T0;			//T0 with respect to ichunk=0
+	vector< vector<double> > polynomial;	//[d0,d1,d2]
 };
 
 // Station 
@@ -44,26 +44,26 @@ class Signal
 {
 	public:
 	//input
-	char station_id;
-	Station station;
-	vector< complex<float> > samples;
-	vector< complex<float> > x;				// not in the diagramm
-	double Fsampling;
-	double T0;
+	char station_id;					
+	Station station;					//useless
+	vector< complex<float> > samples;			
+	vector< complex<float> > x;				// sign() not in the diagramm
+	double Fsampling;					
+	double T0;						//T0=0;
 	vector< vector<double> > phaseLO_polynomial;
-	vector<double> phaseLO_T0;
+	vector<double> phaseLO_T0;				//T0 with respect to ichunk=0
 	double nominal_frequency;
 	char modulation_scheme;
 	double modulation_index;
 	double subcarrier_frequency;
 	double symbol_rate;
-	double SN0;
+	double SN0;						// to check
 	double w;						// not in the diagtram (chunk weight)
 	int buffer_offset = 0;					// not in the diagramm 
 	
 	//input-output
-	double SNR;
-	vector<double> pll_phase;
+	double SNR;						//to check
+	vector<double> pll_phase;				
 	vector< complex<float> > samples_interpolated;
 	vector< complex<float> > samples_rotated;
 	vector< complex<float> > fft_filtered;
@@ -89,26 +89,26 @@ class Subchunk
 	FD * fd;                //ptr
 	int start;
 	int end;
-	int ichunk;
+	int ichunk;		
 	bool correlate_TF;
-	bool update_w_TF;
+	bool update_w_TF;	//useless
 	bool save_monitor[6]; //[save_timetag, save_corr_info, save_snr, save_decframes, save_intdoppler, save_demlockstatus]
 
-	double w1;
-	double w2;
-	double phase_res;
-	double delay_res;
+	double w1;				//estimate by weights comp. (if present)
+	double w2;				//estimate by weights comp. (if present)
+	double phase_res;			//estimate by tauphaseUpdate
+	double delay_res;			//estimate by tauphaseUpdate
 	
-	vector<double> AP_delay;
-	Signal * signal_c;	//ptr 
-	double SNR_1;
-	double SNR_2;
-	double SNR_c;
-	double amp1;
-	double amp2;
-	double N1;
-	double N2;
-	double maxcorr;
+	vector<double> AP_delay;		//subchunk size
+	Signal * signal_c;			//ptr 
+	double SNR_1;				//estimate by weights comp. (if present)
+	double SNR_2;				//estimate by weights comp. (if present)
+	double SNR_c;				//estimate by weights comp. (if present)
+	double amp1;				//estimate by weights comp. (if present)
+	double amp2;				//estimate by weights comp. (if present)
+	double N1;				//estimate by weights comp. (if present)
+	double N2;				//estimate by weights comp. (if present)
+	double maxcorr;				//estimate by tauphaseUpdate 
 	complex<double> maxcorr_complex;	//not in the diagramm
 	double Gain_1;				//not in the diagramm
 	double Gain_2;				//not in the diagramm
@@ -148,7 +148,7 @@ class FSC
 	FD fd_buffer;
 	InitObject init;
 	Settings set;
-	TimeTag time0; //TimeTag0
+	TimeTag time0; 			//TimeTag0 with respect to ichunk=0
 
 	vector<Subchunk> subchunk; 
 	Signal signal_c;

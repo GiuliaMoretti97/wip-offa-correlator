@@ -22,8 +22,8 @@ int main()
 	int nbits = 8;
 	int Fs = 30000;
 	int nsamples = Fs*6000;
-	int nintervals = 30;
-	double Tcorr = 200;
+	int nintervals = 60;
+	double Tcorr = 100;
 	int samples_per_interval = Tcorr*double(Fs);
 
 
@@ -145,10 +145,11 @@ int main()
 		if (nbits == 8)
 		{
 			weights_8bit(ac1, ac2, p11, p22, p12, p21, snr1, snr2, pn1, pn2);
+			//weights_2bit(ac1, ac2, p11, p22, p12, p21, snr1, snr2, pn1, pn2);
 		}
 		else
 		{
-			//weights_8bit(ac1, ac2, p11, p22, p12, p21, snr1, snr2, pn1, pn2);
+			//weights_2bit(ac1, ac2, p11, p22, p12, p21, snr1, snr2, pn1, pn2);
 		}
 		// --------------------------------------------------------------------------------
 

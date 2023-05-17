@@ -13,7 +13,7 @@ int main()
 	InitObject init;
 	init.weights_mode = Wmode::Tool;	 //input
 	init.comb_scheme = COMB_SCHEME::SFSC;	 //input 
-	init.sample_size_out = 2;		 //from RDEF
+	init.sample_size_out = {};		 //from RDEF
 	init.mod_scheme = {};			 //input
 	init.mod_idx = asin(1);			 //input
 	init.sc_freq = {};			 // ??
@@ -68,29 +68,29 @@ int main()
 	printf("FD_2 = 	 \t %s \n", fd_2.c_str());
 	
 	// OUTPUT FILES --------------------------------------------------------------------------------------------
-	FILE * out_1;
-	FILE * out_2;
-	FILE * out_3;
+	//FILE * out_1;
+	//FILE * out_2;
+	//FILE * out_3;
 	FILE * out_4;
 	FILE * out_5;
-	FILE * out_6;
-	FILE * out_7;
-	FILE * out_8;
-	FILE * out_9;
-	FILE * out_10;
-	FILE * out_11;
+	//FILE * out_6;
+	//FILE * out_7;
+	//FILE * out_8;
+	//FILE * out_9;
+	//FILE * out_10;
+	//FILE * out_11;
 	
-	out_1 = fopen("./output/MG_DF.txt","w");	
-	out_2 = fopen("./output/CB_DF.txt","w");
-	out_3 = fopen("./output/InitObj.txt","w");
+	//out_1 = fopen("./output/MG_DF.txt","w");	
+	//out_2 = fopen("./output/CB_DF.txt","w");
+	//out_3 = fopen("./output/InitObj.txt","w");
 	out_4 = fopen("./output/elapsed.txt","w");
 	out_5 = fopen("./output/latency.txt","w");
-	out_6 = fopen("./output/signal_1.txt","w");
-	out_7 = fopen("./output/signal_2.txt","w");
-	out_8 = fopen("./output/s2_interpolated_bis.txt", "w");
-	out_9 = fopen("./output/s2_rotated_bis.txt", "w");
-	out_10 = fopen("./output/s1ok.txt", "w");
-	out_11 = fopen("./output/s2ok.txt", "w");
+	//out_6 = fopen("./output/signal_1.txt","w");
+	//out_7 = fopen("./output/signal_2.txt","w");
+	//out_8 = fopen("./output/s2_interpolated_bis.txt", "w");
+	//out_9 = fopen("./output/s2_rotated_bis.txt", "w");
+	//out_10 = fopen("./output/s1ok.txt", "w");
+	//out_11 = fopen("./output/s2ok.txt", "w");
 	
 	// RDEF align function --------------------------------------------------------------------------------------
 	
@@ -104,7 +104,7 @@ int main()
 	rdef_file_2.seekg(0,rdef_file_2.beg);
 	
 	// print init object info
-	
+	/*
 	string s = init.time_tag0.printDate();
 	fprintf(out_3, "%-s \n", " --- INIT OBJECT --- ");
 	fprintf(out_3, "%-27s\t\t%c \n", "Comb. Scheme:", init.comb_scheme);
@@ -127,7 +127,7 @@ int main()
 	fprintf(out_3, "%-27s\t\t%.6f \n", "Weight update rate [s]", init.weight_update_rate);
 	fprintf(out_3, "%-27s\t\t%.6f \n", "Es/N0 th. [dB]", init.ES_N0_t);
 	fprintf(out_3, "%-27s\t\t%c \n", "Freq. Band [X/Ka]:", init.Frequency_Band);
-	
+	*/
 	// ------------------------------------------------------------------------------------------------------------
 		
 	// Polyphase filter matrix	
@@ -157,7 +157,7 @@ int main()
 	myFSC.set = settings;
 	myFSC.time0 = init.time_tag0;
 	
-	int TOT = 25; //per sicurezza
+	int TOT = 600; //per sicurezza
 	int chunks = int(TOT/init.time_span);
 	printf("NUMBER OF CHUNSK: %d \n", chunks);
 
@@ -196,12 +196,10 @@ int main()
 		
 		//FSC class update
 		myFSC.ichunk = j;
+		myFSC.init = init;
 		myFSC.signal_1.T0 = 0.0; //zero
 		myFSC.signal_2.T0 = 0.0; //zero
-		
-		data_flow_1.chunk_header.weight += j*0.0001;	
-		data_flow_2.chunk_header.weight =  sqrt( 1.0 - data_flow_1.chunk_header.weight*data_flow_1.chunk_header.weight); 	
-		
+			
 		// FSC RUN
 		
 		printf("**************** RUN CHUNK %d *****************\n", j);
