@@ -57,12 +57,11 @@ class Signal
 	double modulation_index;
 	double subcarrier_frequency;
 	double symbol_rate;
-	double SN0;						// to check
+	double SNR;						// SNR obtained from weights update by Tool (if present)
 	double w;						// not in the diagtram (chunk weight)
 	int buffer_offset = 0;					// not in the diagramm 
 	
 	//input-output
-	double SNR;						//to check
 	vector<double> pll_phase;				
 	vector< complex<float> > samples_interpolated;
 	vector< complex<float> > samples_rotated;

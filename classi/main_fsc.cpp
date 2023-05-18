@@ -166,8 +166,6 @@ int main()
 	double tot_elapsed_time = 0.0;
 	double tot_latency = 0.0;
 	
-	//init.seconds2skip_A = init.seconds2skip_A + 300;
-	//init.seconds2skip_B = init.seconds2skip_B + 300;
 	
 	// CICLO SUI CHUNK ------------------------------------------------------------------------------------------------- 	
 	
@@ -200,7 +198,6 @@ int main()
 		
 		//FSC class update
 		myFSC.ichunk = j;
-		myFSC.init = init;
 		myFSC.signal_1.T0 = 0.0; //zero
 		myFSC.signal_2.T0 = 0.0; //zero
 			
@@ -305,28 +302,6 @@ int main()
 	rdef_file_1.close();
 	rdef_file_2.close();	
 
-	// OUTPUT SETTING ------------------------------------------------------------------------------------------
-				
-	//read all samples 
-	
-	/*	
-	ifstream i1_file ("/home/giulia/correlatore_nuovo/TESTREAL_INPUT/TESTREALDATA_60SEC/stationI_1");
-	ifstream i2_file ("/home/giulia/correlatore_nuovo/TESTREAL_INPUT/TESTREALDATA_60SEC/stationI_2" );
-	ifstream q1_file ("/home/giulia/correlatore_nuovo/TESTREAL_INPUT/TESTREALDATA_60SEC/stationQ_1" );
-	ifstream q2_file ("/home/giulia/correlatore_nuovo/TESTREAL_INPUT/TESTREALDATA_60SEC/stationQ_2" );
-	
-	vector<int> i1, i2, q1, q2;
-	read_2byte_vect(i1_file, i1);	
-	read_2byte_vect(i2_file, i2);	
-	read_2byte_vect(q1_file, q1);	
-	read_2byte_vect(q2_file, q2);
-	
-	for (int ind=0; ind<56000000; ind++)
-	{
-		fprintf(out_10, "%-3.4f\t%3.4f \n", float(i1[ind]), float(q1[ind]));
-		fprintf(out_11, "%-3.4f\t%3.4f \n", float(i2[ind]), float(q2[ind]));
-	}	
-	*/
 
 	return 0;
 }

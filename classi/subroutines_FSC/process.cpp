@@ -117,6 +117,8 @@ int FSC::process(int START, int STOP)
 						set.w2_pre = w2_median;
 						signal_1.w = w1_median;
 						signal_2.w = w2_median;
+						signal_1.SNR = SNR1_median;
+						signal_2.SNR = SNR2_median;
 
 						printf(" PESI CALOCLATI : \n");
 						printf("SNR_1 = %.6f , SNR_2 = %.6f \n", SNR1_median, SNR2_median);

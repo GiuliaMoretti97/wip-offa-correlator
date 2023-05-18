@@ -59,16 +59,33 @@ int Subchunk::computeSNRs()
 	{	
 		B = 4.0*init->sym_rate;
 	}
-	//printf("ES_N0_lin = %.6f \n", ES_N0_lin);
+	printf("ES_N0_lin = %.6f \n", ES_N0_lin);
 	//printf("B = %f \n", B);
-
+	
+	SNR_reference snr_ref;
 	SNR_min = ES_N0_lin*init->sym_rate/2.0/B;
+	if (ichunk == 0)
+	{
+		snr_ref.min_1 = SNR_min/2.0;
+		snr_ref.min_2 = SNR_min/2.0;
+		snr_ref.max_1 = 32*SNR_min;
+		snr_ref.max_2 = 32*SNR_min;
+	}
+	else
+	{
+		snr_ref.min_1 = signal_1->SNR/2.0;
+		snr_ref.min_2 = signal_2->SNR/2.0;
+		snr_ref.max_1 = 2.0*signal_1->SNR;
+		snr_ref.max_2 = 2.0*signal_2->SNR;
+	}
+
+	
 	
 	double snr1, snr2, pn1, pn2;
 	if (nbits == 2)
 	{
 		
-		weights_2bit(SNR_min, ac_1, ac_2, p11, p22, p12, p21, snr1, snr2, pn1, pn2);
+		weights_2bit(snr_ref, ac_1, ac_2, p11, p22, p12, p21, snr1, snr2, pn1, pn2);
 		//weights_8bit(SNR_min, ac_1, ac_2, p11, p22, p12, p21, snr1, snr2, pn1, pn2);
 	}
 	else
