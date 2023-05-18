@@ -165,7 +165,10 @@ int main()
 	double Lat_time[chunks] = {};
 	double tot_elapsed_time = 0.0;
 	double tot_latency = 0.0;
-
+	
+	//init.seconds2skip_A = init.seconds2skip_A + 300;
+	//init.seconds2skip_B = init.seconds2skip_B + 300;
+	
 	// CICLO SUI CHUNK ------------------------------------------------------------------------------------------------- 	
 	
 	for (int j=0; j<chunks; j++)
@@ -177,6 +180,7 @@ int main()
 		auto T01 = chrono::steady_clock::now();
 		// RDEF read function --------------------------------------------------------------------------------------
 	
+		
 		RDEF_read(rdef_file_1, init.seconds2skip_A, init.time_span, data_flow_1);	
 		RDEF_read(rdef_file_2, init.seconds2skip_B, init.time_span, data_flow_2);	
 	
