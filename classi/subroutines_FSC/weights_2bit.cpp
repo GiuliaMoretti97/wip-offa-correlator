@@ -14,7 +14,7 @@
 // 	double &Pn_1	estimated pn1
 // 	double &Pn_2	estimated pn1
 
-int weights_2bit(SNR_reference snr_ref, double ac1, double ac2, double p11, double p22, double p12, double p21, double &SNR_1, double &SNR_2, double &Pn_1, double &Pn_2)
+int weights_2bit(double min_1, double max_1, double min_2, double max_2, double ac1, double ac2, double p11, double p22, double p12, double p21, double &SNR_1, double &SNR_2, double &Pn_1, double &Pn_2)
 {
 	
 
@@ -23,8 +23,8 @@ int weights_2bit(SNR_reference snr_ref, double ac1, double ac2, double p11, doub
 	
 	// x is SNR/2
 	
-	double xmin_i = snr_ref.min_1/2.0;
-	double xmax_i = snr_ref.max_1/2.0;
+	double xmin_i = min_1;
+	double xmax_i = max_1;
 	double xstep_i = xmin_i/10.0;
 	printf("i: xmin = %.6f xmax = %.6f xstep_i = %.6f \n", xmin_i, xmax_i, xstep_i);
 
@@ -41,8 +41,8 @@ int weights_2bit(SNR_reference snr_ref, double ac1, double ac2, double p11, doub
 		pn_ref_i[i] = ac1/(1.0 + 2.0*xspan_i[i]);
 	}
 	
-	double xmin_k = snr_ref.min_2/2.0;;
-	double xmax_k = snr_ref.max_2/2.0;;
+	double xmin_k = min_2;
+	double xmax_k = max_2;
 	double xstep_k = xmin_k/10.0;
 	int nlength_k = int((xmax_k-xmin_k)/xstep_k);
 	
