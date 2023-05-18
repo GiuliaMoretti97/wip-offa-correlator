@@ -95,13 +95,15 @@ int FSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 		
 	}
 	
+	/*	
 	// x made of sign of s
 	signal_1.x.resize(signal_1.samples.size());
 	for (int ind=0; ind<signal_1.samples.size(); ind++)
 	{
 		signal_1.x[ind] = complex<float> ( sign(real(signal_1.samples[ind])), sign(imag(signal_1.samples[ind])) );
 	}
-	
+	*/
+
 	// Fill signal_2
 	for (int rec_ind = 0;  rec_ind < records_2; rec_ind++) 
 	{	

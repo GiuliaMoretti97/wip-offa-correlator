@@ -21,7 +21,8 @@ int FSC::merge_buffers()
 	
 	//samples
 	signal_1.samples.insert(signal_1.samples.begin(), buffer_1.samples.begin(), buffer_1.samples.end());
-	signal_1.x.insert(signal_1.x.begin(), buffer_1.x.begin(), buffer_1.x.end());
+	
+	//signal_1.x.insert(signal_1.x.begin(), buffer_1.x.begin(), buffer_1.x.end());
 	
 	signal_2.samples.insert(signal_2.samples.begin(), buffer_2.samples.begin(), buffer_2.samples.end());
 
@@ -92,7 +93,7 @@ int FSC::merge_buffers()
 	for (int k=0; k<buffer_length; k++)
 	{
 		buffer_1.samples.push_back(signal_1.samples[ signal_1.samples.size() - buffer_length + k ]);
-		buffer_1.x.push_back(signal_1.x[ signal_1.x.size() - buffer_length + k ]);
+		//buffer_1.x.push_back(signal_1.x[ signal_1.x.size() - buffer_length + k ]);
 	}
 	//samples of s2
 	for (int k=0; k<(2*buffer_length); k++)

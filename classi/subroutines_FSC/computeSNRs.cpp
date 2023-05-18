@@ -8,7 +8,14 @@ int Subchunk::computeSNRs()
 	int nbits = init->sample_size_out;
 	int ampcorr;
 	double p11, p22, p12, p21;
-
+	
+	// create 1bit signal
+	for (int ind=start; ind<end; ind++)
+	{
+		signal_1->x[ind] = complex<float> ( sign(real(signal_1->samples[ind])), sign(imag(signal_1->samples[ind])) );
+		signal_2->x[ind] = complex<float> ( sign(real(signal_2->samples_rotated[ind])), sign(imag(signal_2->samples_rotated[ind])) );
+	}
+	
 	//autocorrelate samples of the signals corresponding to the subchunk
 	//from start to end
 	double ac_1, ac_2, ac_c;
@@ -112,6 +119,7 @@ int Subchunk::computeSNRs()
 
 	Gain_1 = SNR_c/SNR_1;
 	Gain_2 = SNR_c/SNR_2;
+	
 		
 	printf(" \n ***** into compute SNR ***** \n ");
 	printf("SNR_min = %.6e \n", SNR_min);

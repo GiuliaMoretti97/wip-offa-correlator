@@ -1,7 +1,10 @@
 #include "correlator_utils.h"
 // Function Pesi 2bit 
 // INPUT:
-// 	double SNR_min	linear minimum SNR
+// 	double min_1	SNR/2 min of s1
+// 	double max_1	SNR/2 max of s1
+// 	double min_2	SNR/2 min of s1
+// 	double max_2	SNR/2 max of s2
 // 	double ac1	autocorrelation of s1
 // 	double ac2	autocorrelation of s2 aligned
 // 	double p11	corr(sign(s1), s1)
@@ -26,7 +29,7 @@ int weights_2bit(double min_1, double max_1, double min_2, double max_2, double 
 	double xmin_i = min_1;
 	double xmax_i = max_1;
 	double xstep_i = xmin_i/10.0;
-	printf("i: xmin = %.6f xmax = %.6f xstep_i = %.6f \n", xmin_i, xmax_i, xstep_i);
+	//printf("i: xmin = %.6f xmax = %.6f xstep_i = %.6f \n", xmin_i, xmax_i, xstep_i);
 
 	int nlength_i = int((xmax_i-xmin_i)/xstep_i);
 	vector<double> xspan_i;
@@ -45,8 +48,7 @@ int weights_2bit(double min_1, double max_1, double min_2, double max_2, double 
 	double xmax_k = max_2;
 	double xstep_k = xmin_k/10.0;
 	int nlength_k = int((xmax_k-xmin_k)/xstep_k);
-	
-	printf("k: xmin = %.6f xmax = %.6f xstep = %.6f \n", xmin_k, xmax_k, xstep_k);
+	//printf("k: xmin = %.6f xmax = %.6f xstep = %.6f \n", xmin_k, xmax_k, xstep_k);
 	
 	vector<double> xspan_k;
 	xspan_k.resize(nlength_k);
