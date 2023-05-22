@@ -11,6 +11,10 @@
 int Signal::filter(int start, int end, double band)
 {
 	
+	//double Fc = 110;
+	//double Fc = 112.6467846787680;
+	double Fc = 0.0;
+
 	// subchunk length
 	int L = end - start;
 	
@@ -39,25 +43,32 @@ int Signal::filter(int start, int end, double band)
 	vector< complex<float> > vFFT;
 	fft(v, N, vFFT);
 
+	fft_norm.resize(N);
+	for (int ind=0; ind<N; ind++)
+	{
+		fft_norm[ind] = sqrt(norm((vFFT[ind])));
+	}
+
 	// -------------------- band pass filter -------------------
 
 	
-	double nLf = - subcarrier_frequency - band/2.0; //negative low
-	double nUf = - subcarrier_frequency + band/2.0;	//negative up 
-	double pLf =  subcarrier_frequency - band/2.0;	//positive low
-	double pUf =  subcarrier_frequency + band/2.0;	//positive up 
+	double nLf = - subcarrier_frequency - band/2.0 + Fc; 	//negative low
+	double nUf = - subcarrier_frequency + band/2.0 + Fc;	//negative up 
+	double pLf =  subcarrier_frequency - band/2.0 + Fc;	//positive low
+	double pUf =  subcarrier_frequency + band/2.0 + Fc;	//positive up 
 
-	int nLfbin = round(nLf*double(N)/Fsampling) + N;
-	int nUfbin = round(nUf*double(N)/Fsampling) + N;
-	int pLfbin = round(pLf*double(N)/Fsampling);
-	int pUfbin = round(pUf*double(N)/Fsampling);
+	int nLfbin = round( (nLf)*double(N)/Fsampling) + N ;
+	int nUfbin = round( (nUf)*double(N)/Fsampling) + N ; 
+	int pLfbin = round( (pLf)*double(N)/Fsampling);
+	int pUfbin = round( (pUf)*double(N)/Fsampling);
 
+	
 	if (pLf<0 || pUf> Fsampling/2)
 	{
 		printf("\n ERROR! Input Input quantities do not define a PB filter \n");
 		exit(0);
 	}
-
+	
 	
 	for (int ind=0; ind<pLfbin; ind++)
 	{
@@ -81,12 +92,14 @@ int Signal::filter(int start, int end, double band)
 		fft_filtered[ind] = vFFT[ind];
 	}
 	
+		
 	printf(" \n ***** FFT filtered info ***** \n");
 	printf("BP = %f, Fsc = %f \n", band, subcarrier_frequency);
 	printf("nLf = %f , nLfbin = %d \n", nLf, nLfbin);
 	printf("nUf = %f , nUfbin = %d \n", nUf, nUfbin);
 	printf("pUf = %f , pUfbin = %d \n", pUf, pUfbin);
 	printf("pLf = %f , pLfbin = %d \n", pLf, pLfbin);
+	
 
 	return 0;
 

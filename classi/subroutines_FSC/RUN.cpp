@@ -62,7 +62,7 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 	int subchunk_length = int(init.corr_time*Fs);
 	int num_subchunks = process_length/subchunk_length;
 		
-	//printf("START = %d, STOP = %d, num_subchunks = %d \n", START, STOP, num_subchunks);
+	printf("START = %d, STOP = %d, subchunk_length = %d, num_subchunks = %d \n", START, STOP, subchunk_length, num_subchunks);
 
 	
 	//-------------------------------------------------------------------------------------------------------------------------

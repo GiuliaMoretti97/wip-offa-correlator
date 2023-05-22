@@ -4,11 +4,12 @@ int Subchunk::filtered_tauphaseUpdate()
 {
 	// filtered cross correlation and tau and phase update
 	
+	
 	double Fs = signal_1->Fsampling;
 	double fsc = signal_1->subcarrier_frequency;
 	int N = signal_1->fft_filtered.size();
 	int ampcorr = init->corr_shift;
-	
+
 	//-------------------------------------------------------------------------------------------------------------------------
 	//update phi_res and delay_res
 		
@@ -46,6 +47,7 @@ int Subchunk::filtered_tauphaseUpdate()
 	vector<double> CCnorm_U;
 	CCnorm_L.resize(CC_L.size());
 	CCnorm_U.resize(CC_U.size());
+	printf("CORRELATIONS: \n");
 	for (int i=0; i<CC_L.size(); i++)
 	{
 		CC_L[i] = CC_L[i]/(sigma1_L*conj(sigma2_L));	//normalize
@@ -53,6 +55,8 @@ int Subchunk::filtered_tauphaseUpdate()
 		
 		CCnorm_L[i] =  sqrt(norm(CC_L[i]));		//module
 		CCnorm_U[i] =  sqrt(norm(CC_U[i]));		//module
+								//
+		printf("i = %d\t\CCnom_L = %.6f\tCCnom_U = %.6f \n", i, CCnorm_L[i], CCnorm_U[i]);
 	}
 	
 	
@@ -84,13 +88,14 @@ int Subchunk::filtered_tauphaseUpdate()
 	printf(" phase_L = %e, phase_U = %e \n", phase_L, phase_U);
 	printf(" local phase offset = %e , phase_res = %e rad \n ", phase_offset, phase_res);
 	printf(" local tau offset = %e , delay_res = %e s \n ", tau_offset, delay_res);
-
+	
+	/*
 	printf("\n CC_L 		CC_U \n");
 	for (int i=0; i<CC_L.size(); i++)
 	{
 		cout<<CC_L[i] <<"		" <<CC_U[i] <<endl;
 	}	
-
+	*/
 
 	// update into set
 	set->tau_pre = delay_res;	

@@ -11,6 +11,10 @@ SOURCES_AuxSer=$(shell find ${SRC_AuxSer} -maxdepth 1 -name '*.cpp')
 SOURCES_pu=$(shell find ${SRC_pu} -maxdepth 1 -name '*.cpp')
 SOURCES_FSC=$(shell find ${SRC_FSC} -maxdepth 1 -name '*.cpp')
 
+
+mainfiltered:
+	g++ -Ofast -w -I./AuxSer -I./TimeTag -I./subroutines_FSC -I./ReadFilesFunc  -o main_filtered main_filtered.cpp ${SOURCES_AuxSer} ${SOURCES_TimeTag} ${SOURCES_FSC}  ${SOURCES_read} -fopenmp
+
 mainfsc:
 	g++ -Ofast -w -I./AuxSer -I./TimeTag -I./subroutines_FSC -I./ReadFilesFunc  -o main_fsc main_fsc.cpp ${SOURCES_AuxSer} ${SOURCES_TimeTag} ${SOURCES_FSC}  ${SOURCES_read} -fopenmp
 

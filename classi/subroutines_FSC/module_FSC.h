@@ -66,6 +66,7 @@ class Signal
 	vector< complex<float> > samples_interpolated;
 	vector< complex<float> > samples_rotated;
 	vector< complex<float> > fft_filtered;
+	vector<float> fft_norm;
 	vector< complex<float> > samples_stopped;
 	
 	//methods

@@ -66,8 +66,8 @@ int FSC::process(int START, int STOP)
                                 subchunk[sub_iter+1].delay_res = subchunk[sub_iter].delay_res;
                                 subchunk[sub_iter+1].phase_res = subchunk[sub_iter].phase_res;
                         }
-
-
+				subchunk[sub_iter].filtered_computeSNRs();		
+		
 		}
 		
 		// STANDARD
@@ -91,6 +91,7 @@ int FSC::process(int START, int STOP)
 			if ( init.weights_mode == Tool && tchunk/init.weight_update_rate == floor(tchunk/init.weight_update_rate) )
 			{
 				
+
 				if (sub_iter < nintervals)
 				{
 					subchunk[sub_iter].computeSNRs();

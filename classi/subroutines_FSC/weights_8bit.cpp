@@ -19,9 +19,9 @@ int weights_8bit(double SNR_min, double ac1, double ac2, double p11, double p22,
 
 	//omp_set_num_threads(1); not working with parallelization
 		
-	double xmin_i = SNR_min/2.0;
+	double xmin_i = SNR_min/2.0/2.0;
 	double xmax_i = 32.0*SNR_min/2.0;
-	double xstep_i = SNR_min/10.0/2.0;
+	double xstep_i = xmin_i/10.0;
 	
 	double xmin_k = xmin_i;
 	double xmax_k = xmax_i;

@@ -59,7 +59,7 @@ int rdef_align(string path_1, string path_2, double &B, int * s2skip, TimeTag &t
 int RDEF_align(fstream &file_1, fstream &file_2, InitObject &init, DataFlow &data_flow_1, DataFlow &data_flow_2);
 
 // RDEF_Header ----------------------------------------------------------------
-// !!! DO NOT MODIFY of istances in this calss !!!
+// !!! DO NOT MODIFY istances in this calss !!!
 struct RDEF_Header
 {
 	public:

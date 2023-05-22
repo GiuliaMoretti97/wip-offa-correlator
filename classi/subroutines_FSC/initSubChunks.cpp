@@ -6,7 +6,6 @@
 int FSC::initSubChunks(int START, int STOP)
 {	
 			
-	
 	double Fs = signal_1.Fsampling;
 
         int process_length = STOP - START;
@@ -36,9 +35,10 @@ int FSC::initSubChunks(int START, int STOP)
 		
 		// time of the subchunk - left wing (if present)
 		// sub_iter=0 of ichunk=0 must always be updated
-		double t_sub = double(subchunk[sub_iter].start)/Fs + fd.T0[0] - double(START)/Fs;	
+		//double t_sub = double(subchunk[sub_iter].start)/Fs + fd.T0[0] - double(START)/Fs;	
+		double t_sub = double(subchunk[sub_iter].start)/Fs - double(START)/Fs;	
 		
-		//printf("Init Subchunk, sub_iter = %d , Time = %.6f s, Corr. = %.6f, W = %.6f\n", sub_iter, t_sub,  t_sub/init.corr_update_rate, t_sub/init.weight_update_rate);		
+		printf("Init Subchunk, sub_iter = %d , Time = %.6f s, Corr. = %.6f, W = %.6f\n", sub_iter, t_sub,  t_sub/init.corr_update_rate, t_sub/init.weight_update_rate);		
 
 
 		subchunk[sub_iter].save_monitor[0] = true;

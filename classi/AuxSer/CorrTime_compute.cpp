@@ -86,7 +86,7 @@ int CorrTime_compute(double EsN0, double Rs, double theta, double B, double &T, 
 	double SNRcorr = 11.0;
 	
 	double SN0;
-	SN0 = EsN0 + 10*log10(Rs);
+	SN0 = EsN0 + 10*log10(Rs) - 20*log10(sin(theta));
 
 	
 	double SN0_lin;
@@ -111,6 +111,11 @@ int CorrTime_compute(double EsN0, double Rs, double theta, double B, double &T, 
 	
 	Loss = (2.0 + 2.0*exp(-1/(2.0*SNRcorr_lin)))/4.0;
 	Loss = 10*log10(Loss);
+	
+	printf("CorrTime compute: \n");
+	printf("Rs = %.6f , B = %.6f \n", Rs, B);
+	printf("S/N0 (i) Lin = %.6f , PD = %.6f \n", SN0_lin, pd);
+	printf("t pre adjustment = %.6f \n", t);
 
 	return 0;
 }

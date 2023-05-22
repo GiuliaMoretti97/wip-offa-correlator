@@ -95,7 +95,7 @@ int RDEF_align(fstream &file_1, fstream &file_2, InitObject &init, DataFlow &dat
 	double Tcorr;
 	double Loss;	
 	CorrTime_compute(EsN0, Rs, theta, B, Tcorr, Loss);
-
+	
 	// frequency band
 	
 	double RF2CH = rdef_1.header.vif2ch_lo + rdef_1.header.vir2if_lo;
@@ -116,15 +116,17 @@ int RDEF_align(fstream &file_1, fstream &file_2, InitObject &init, DataFlow &dat
 	init.sample_size = rdef_1.header.usample_size;
 	init.sample_size_out = rdef_1.header.usample_size;
 	init.total_time_span = min(s2do_1, s2do_2);
-	init.corr_shift= int(4e-06*init.sampling_rate/2.0);
+	//init.corr_shift= int(4e-06*init.sampling_rate/2.0);
+	init.corr_shift = 16;
 	init.corr_time = Tcorr;
 	init.corr_update_rate = max(1.0, Tcorr);
 	init.weight_update_rate = 300;
 	init.filter_bandwidth = 2*init.sym_rate;
 	//init.time_span = int(150*Tcorr);
-	init.time_span = 10.0;
+	init.time_span = init.corr_time + 1;
 
-	
+	printf("Corr Time = %.6f \n", init.corr_time);
+
 	// ---------- ERRORS ------------------------------------------------------------------------------------------------------------
 	bool errors[4] = {false, false, false, false};
 	bool error = false;
@@ -156,7 +158,7 @@ int RDEF_align(fstream &file_1, fstream &file_2, InitObject &init, DataFlow &dat
 	}
 	// --------------------------------------------------------------------------------------------------------------------------------
 	
-	/*
+	/*	
 	printf(" *** info in RDEF align *** \n");
 	printf("nr1 = %d, nr2 = %d ", nr1, nr2);
 	printf("t1 = %.10f \t t2 = %.10f \n", t1, t2);
@@ -164,7 +166,7 @@ int RDEF_align(fstream &file_1, fstream &file_2, InitObject &init, DataFlow &dat
 	printf("B = %f \n", B);
 	printf("RL1 = %d \t RL2 = %d \n", RL1, RL2);
 	printf("FL1 = %ld \t FL2 = %ld \n", FL1, FL2);
-	printf("time span = %d \n", time_span);
+	printf("time span = %d \n", init.time_span);
 	
 		
 	printf("\nRDEF_Header 1 >>\n");		
