@@ -10,15 +10,28 @@ int Subchunk::filtered_tauphaseUpdate()
 	int N = signal_1->fft_filtered.size();
 	int ampcorr = init->corr_shift;
 
+	double band = init->filter_bandwidth;
+	double Fc = 0.0;	
+	double nLf = - fsc - band/2.0 + Fc; 	//negative low
+	double nUf = - fsc + band/2.0 + Fc;	//negative up 
+	double pLf =  fsc - band/2.0 + Fc;	//positive low
+	double pUf =  fsc + band/2.0 + Fc;	//positive up 
+
+	int nLfbin = round( (nLf)*double(N)/Fs) + N ;
+	int nUfbin = round( (nUf)*double(N)/Fs) + N ; 
+	int pLfbin = round( (pLf)*double(N)/Fs);
+	int pUfbin = round( (pUf)*double(N)/Fs);
+	int n = (- nLfbin + nUfbin) + (- pLfbin + pUfbin);
+	
 	//-------------------------------------------------------------------------------------------------------------------------
 	//update phi_res and delay_res
 		
 	//lower indeces
-	int start_U = 0;
-	int end_U = N/2;
+	int start_U = pLfbin;
+	int end_U = pUfbin;
 	//upper indeces
-	int start_L = N/2;
-	int end_L = N;
+	int start_L = nLfbin;
+	int end_L = nUfbin;
 
 	//standard devaiation Lower
 	complex<double> sigma1_L;
@@ -82,6 +95,7 @@ int Subchunk::filtered_tauphaseUpdate()
 	delay_res += tau_offset;
 
 	
+	
 	printf("\n ***** info filtered tau and phase update ***** \n");
 	printf(" ind_max_L = %d , corresponding CC_L = (%f,%f) \n", ind_max_L, real(CC_L[ind_max_L]), imag(CC_L[ind_max_L]));
 	printf(" ind_max_U = %d , corresponding CC_U = (%f,%f) \n", ind_max_U, real(CC_U[ind_max_U]), imag(CC_U[ind_max_U]));
@@ -89,6 +103,7 @@ int Subchunk::filtered_tauphaseUpdate()
 	printf(" local phase offset = %e , phase_res = %e rad \n ", phase_offset, phase_res);
 	printf(" local tau offset = %e , delay_res = %e s \n ", tau_offset, delay_res);
 	
+
 	/*
 	printf("\n CC_L 		CC_U \n");
 	for (int i=0; i<CC_L.size(); i++)
@@ -113,16 +128,19 @@ int Subchunk::filtered_tauphaseUpdate()
 	complex<double> sigma_2;
 	standard_deviation(signal_1->fft_filtered, ind0, indN, sigma_1);
 	standard_deviation(signal_2->fft_filtered, ind0, indN, sigma_2);
+	sigma_1 = sigma_1*double(N/n);
+	sigma_2 = sigma_2*double(N/n);
 
 	vector< complex<double> > CC;
 	vector<int> nc;
 	cross_correlation(nthreads, ampcorr, signal_1->fft_filtered, signal_2->fft_filtered, ind0, indN, CC, nc);
 	
+
 	vector<double> CCnorm;
 	CCnorm.resize(CC.size());
 	for (int i=0; i<CC.size(); i++)
 	{
-		CC[i] = CC[i]/(sigma_1*conj(sigma_2)); 		//normalize
+		CC[i] = double(N/n)*CC[i]/(sigma_1*conj(sigma_2)); 		//normalize
 		CCnorm[i] =  sqrt(norm(CC[i]));			//module
 	}
 	
@@ -133,8 +151,8 @@ int Subchunk::filtered_tauphaseUpdate()
 	double CC_max = CCnorm[ind_max];
 	
 
-	printf("\n max of correlation function not interpolated = \n");
-	printf("ind_max = %d , CC_max = %f \n", ind_max, CC_max); 
+	//printf("\n max of correlation function not interpolated = \n");
+	//printf("ind_max = %d , CC_max = %f \n", ind_max, CC_max); 
 
          vector<double> cc_points;
          vector<int> time_points;
@@ -157,7 +175,7 @@ int Subchunk::filtered_tauphaseUpdate()
 	parabolic_fitting(cc_points, time_points, max_CC, max_offset);
 	maxcorr = max_CC;
 
-	printf("maxcorr interpolated = %f \n", maxcorr);
+	//printf("maxcorr interpolated = %f \n", maxcorr);
 
 	return 0;
 }

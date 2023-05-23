@@ -41,11 +41,12 @@ int Signal::filter(int start, int end, double band)
 	
 	// -------------------- FFT of v --------------------
 	vector< complex<float> > vFFT;
-	fft(v, N, vFFT);
+	fft(1, v, N, vFFT);		//direct fft
 
 	fft_norm.resize(N);
 	for (int ind=0; ind<N; ind++)
 	{
+		vFFT[ind] = vFFT[ind]/( complex<float> ( sqrt(float(N)),0) ); 		//CHECK NORMALIZATION
 		fft_norm[ind] = sqrt(norm((vFFT[ind])));
 	}
 
@@ -92,14 +93,14 @@ int Signal::filter(int start, int end, double band)
 		fft_filtered[ind] = vFFT[ind];
 	}
 	
-		
+	/*	
 	printf(" \n ***** FFT filtered info ***** \n");
 	printf("BP = %f, Fsc = %f \n", band, subcarrier_frequency);
 	printf("nLf = %f , nLfbin = %d \n", nLf, nLfbin);
 	printf("nUf = %f , nUfbin = %d \n", nUf, nUfbin);
 	printf("pUf = %f , pUfbin = %d \n", pUf, pUfbin);
 	printf("pLf = %f , pLfbin = %d \n", pLf, pLfbin);
-	
+	*/
 
 	return 0;
 

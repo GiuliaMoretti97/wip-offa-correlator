@@ -58,6 +58,7 @@ class Signal
 	double subcarrier_frequency;
 	double symbol_rate;
 	double SNR;						// SNR obtained from weights update by Tool (if present)
+	double N;						// N obtained from weights update by Tool (if present)
 	double w;						// not in the diagtram (chunk weight)
 	int buffer_offset = 0;					// not in the diagramm 
 	

@@ -6,6 +6,9 @@ int Subchunk::filtered_computeSNRs()
 {	
 	
 	int nbits = init->sample_size_out;
+	double Fs = init->sampling_rate;
+	double Rs = init->sym_rate;
+	double theta = init->mod_idx;
 	int ampcorr;
 	double p11, p22, p12, p21;
 	
@@ -37,8 +40,8 @@ int Subchunk::filtered_computeSNRs()
 	//autocorrelate samples of the signals corresponding to the subchunk
 	//from start to end
 	double ac_1, ac_2, ac_c;
-	autocorrelation(signal_1->samples, start, end, ac_1);
-	autocorrelation(signal_2->samples_rotated, start, end, ac_2);
+	autocorrelation(signal_1->fft_filtered, 0, N, ac_1);
+	autocorrelation(signal_2->fft_filtered, 0, N, ac_2);
 	
 	autocorrelation(signal_c->samples, start, end, ac_c);	//??
 	
@@ -117,18 +120,34 @@ int Subchunk::filtered_computeSNRs()
 	}
 	else
 	{
+		
+		min_1 = SNR_min/2.0/2.0;
+		min_2 = min_1;
+		max_1 = 32*SNR_min/2.0/2.0;
+		max_2 = 32*SNR_min/2.0/2.0;
+		//weights_2bit(min_1, max_1, min_2, max_2, ac_1, ac_2, p11, p22, p12, p21, snr1, snr2, pn1, pn2);
 		weights_8bit(SNR_min, ac_1, ac_2, p11, p22, p12, p21, snr1, snr2, pn1, pn2);
 	}
 
 
-	SNR_1 = snr1;
-	SNR_2 = snr2;
-	N1 = pn1;
-	N2 = pn2;
+	double filtered_SNR_1 = snr1;
+	double filtered_SNR_2 = snr2;
+	double filtered_N1 = pn1;
+	double filtered_N2 = pn2;
+	signal_1->SNR = snr1;	
+	signal_1->N = pn1;	
+	signal_2->N = pn2;	
+	signal_2->SNR = snr2;
+		
+	SNR_1 = filtered_SNR_1*4.0*Rs/(pow(sin(theta),2))/Fs;
+	SNR_2 = filtered_SNR_2*4.0*Rs/(pow(sin(theta),2))/Fs;
+	N1 = filtered_N1*Fs/(4.0*Rs);
+	N2 = filtered_N2*Fs/(4.0*Rs);
+
 	amp1 = sqrt(ac_1 - pn1);
 	amp2 = sqrt(ac_2 - pn2);
 
-	double normW = sqrt( SNR_1/N1+ SNR_2/N2);  
+	double normW = sqrt( SNR_1/N1 + SNR_2/N2);  
 	w1=sqrt(SNR_1/N1)/normW;
  	w2=sqrt(SNR_2/N2)/normW;
 	
@@ -142,22 +161,27 @@ int Subchunk::filtered_computeSNRs()
 		
 	printf(" \n ***** into compute SNR ***** \n ");
 	printf("SNR_min = %.6e \n", SNR_min);
-	printf("p11 = 	%.6f \n", p11);
-	printf("p22 = 	%.6f \n", p22);
-	printf("p12 = 	%.6f \n", p12);
-	printf("p21 = 	%.6f \n", p21);
-	printf("snr1 = 	%.6e \n", snr1);
-	printf("snr2 = 	%.6e \n", snr2);
-	printf("SNR_c = %.6e \n", SNR_c);
-	printf("ac_1 = 	%.6f \n", ac_1);
-	printf("ac_2 = 	%.6f \n", ac_2);
-	printf("ac_c = 	%.6f \n", ac_c);
-	printf("pn1 = 	%.6f \n", pn1);
-	printf("pn2 = 	%.6f \n", pn2);
-	printf("amp1 = 	%.6f \n", sqrt(ac_1 - pn1));
-	printf("amp2 = 	%.6f \n", sqrt(ac_2 - pn2));
-	printf("w1 = 	%.6e \n", w1);
-	printf("w2 = 	%.6e \n", w2);
+	printf("C11 = (%.6f, %.6f) 	p11 = 	%.6f \n", real(CC_11[ampcorr]), imag(CC_11[ampcorr]), p11);
+	printf("C22 = (%.6f, %.6f) 	p22 = 	%.6f \n", real(CC_22[ampcorr]), imag(CC_22[ampcorr]), p22);
+	printf("C12 = (%.6f, %.6f) 	p12 = 	%.6f \n", real(CC_12[ampcorr]), imag(CC_12[ampcorr]), p12);
+	printf("C21 = (%.6f, %.6f) 	p21 = 	%.6f \n", real(CC_21[ampcorr]), imag(CC_21[ampcorr]), p21);
+	printf("Filtered snr1 = 	%.6e \n", snr1);
+	printf("Filtered snr2 = 	%.6e \n", snr2);
+	printf("Tot SNR_1 = 		%.6e \n", SNR_1);
+	printf("Tot SNR_2 = 		%.6e \n", SNR_2);
+	printf("SNR_c = 		%.6e \n", SNR_c);
+	printf("Filtered ac_1 = 	%.6f \n", ac_1);
+	printf("Filtered ac_2 = 	%.6f \n", ac_2);
+	//printf("ac_c = 	%.6f \n", ac_c);
+	printf("Filtered pn1 = 		%.6f \n", pn1);
+	printf("Filtered pn2 = 		%.6f \n", pn2);
+	printf("Tot N_1 = 		%.6f \n", N1);
+	printf("Tot N_2 = 		%.6f \n", N2);
+	//printf("amp1 = 	%.6f \n", sqrt(ac_1 - pn1));
+	//printf("amp2 = 	%.6f \n", sqrt(ac_2 - pn2));
+	printf("w_norm = 	%.6e \n", normW);
+	printf("w1 = 		%.6e \n", w1);
+	printf("w2 = 		%.6e \n", w2);
 	printf("G1 = 	%.6f dB \n", 10*log10(Gain_1));
 	printf("G2 = 	%.6f dB \n", 10*log10(Gain_2));
 	

@@ -118,7 +118,8 @@ int RDEF_align(fstream &file_1, fstream &file_2, InitObject &init, DataFlow &dat
 	init.total_time_span = min(s2do_1, s2do_2);
 	//init.corr_shift= int(4e-06*init.sampling_rate/2.0);
 	init.corr_shift = 16;
-	init.corr_time = Tcorr;
+	//init.corr_time = Tcorr;
+	init.corr_time = 4.0;
 	init.corr_update_rate = max(1.0, Tcorr);
 	init.weight_update_rate = 300;
 	init.filter_bandwidth = 2*init.sym_rate;

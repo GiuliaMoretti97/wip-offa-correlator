@@ -3,7 +3,7 @@
 int Subchunk::bandPassFilter()
 {
 	
-	double BP = init->filter_bandwidth;
+	double BP = (init->filter_bandwidth)*(1.20);
 	
 	signal_1->filter(start, end, BP);
 	

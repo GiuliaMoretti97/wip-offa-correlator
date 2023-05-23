@@ -15,9 +15,9 @@ int main()
 	init.comb_scheme = COMB_SCHEME::FFSC;	 //input 
 	init.sample_size_out = {};		 //from RDEF
 	init.mod_scheme = {};			 //input
-	init.mod_idx = 0.4305;			 //input
-	init.sc_freq = 8190;			 //input
-	init.sym_rate = 64;		 	 //input
+	init.mod_idx = 0.982;			 //input
+	init.sc_freq = 263168;			 //input
+	init.sym_rate = 2056;		 	 //input
 	init.time_span = {};			 //computed in RDEF_align (100*Tcorr)
 	init.sampling_rate = {};		 //filled in RDEF_align
 	init.sample_size = {};			 //filled in RDEF_align
@@ -50,8 +50,8 @@ int main()
 	// INPUT Files-------------------------------------------------------------------------------------------- 
 	
 	// RDEF path
-	string rdef_1 = "/home/giulia/TESTCORRWEIGHT5d/SIMFn001tSsES01r00c01-17276000020.prd";		 //50kHz
-	string rdef_2 = "/home/giulia/TESTCORRWEIGHT5d/SIMFn001tSsES02r00c01-17276000020.prd";		 //50kHz
+	string rdef_1 = "/home/giulia/TESTCORRWEIGHT6b/SIMFn001tSsES01r00c01-17276000020.prd";		 //50kHz
+	string rdef_2 = "/home/giulia/TESTCORRWEIGHT6b/SIMFn001tSsES02r00c01-17276000020.prd";		 //50kHz
 													 //
 	// FD paht
 	string fd_1 = "/home/giulia/FDFILES/MG11_EXMO_S0542_2018_157_073800_FD"; //a caso
@@ -73,8 +73,8 @@ int main()
 	FILE * out_5;
 	FILE * out_6;
 	FILE * out_7;
-	//FILE * out_8;
-	//FILE * out_9;
+	FILE * out_8;
+	FILE * out_9;
 	//FILE * out_10;
 	//FILE * out_11;
 	
@@ -85,8 +85,8 @@ int main()
 	out_5 = fopen("./output/latency.txt","w");
 	out_6 = fopen("./output/signal_1.txt","w");
 	out_7 = fopen("./output/signal_2.txt","w");
-	//out_8 = fopen("./output/s2_interpolated_bis.txt", "w");
-	//out_9 = fopen("./output/s2_rotated_bis.txt", "w");
+	out_8 = fopen("./output/snr.txt", "w");
+	out_9 = fopen("./output/noise.txt", "w");
 	//out_10 = fopen("./output/s1ok.txt", "w");
 	//out_11 = fopen("./output/s2ok.txt", "w");
 	
@@ -156,7 +156,7 @@ int main()
 	myFSC.set = settings;
 	myFSC.time0 = init.time_tag0;
 	
-	int TOT = 100; //per sicurezza
+	int TOT = 400; //per sicurezza
 	int chunks = int(TOT/init.time_span);
 	printf("Totoal time span = %.6f \n", init.total_time_span);
 	printf("NUMBER OF CHUNSK: %d \n", chunks);
@@ -182,7 +182,6 @@ int main()
 		RDEF_read(rdef_file_2, init.seconds2skip_B, init.time_span, data_flow_2);	
 	
 		// FD handler ---------------------------------------------------------------------------------------------
-	
 		// dynamics, set a static case
 		data_flow_1.records.resize(init.time_span);
 		data_flow_2.records.resize(init.time_span);
@@ -242,7 +241,9 @@ int main()
 		printf("************************************************\n");
 		
 		fprintf(out_4, "%-3d\t\t%.6f \n", j, Elapsed_time[j]);
-		
+			
+		fprintf(out_8, "%-3d\t\t%.6f\t\t%.6f \n", j, myFSC.signal_1.SNR, myFSC.signal_2.SNR);
+		fprintf(out_9, "%-3d\t\t%.6f\t\t%.6f \n", j, myFSC.signal_1.N, myFSC.signal_2.N);
 		
 		if ( j == 0)
 		{

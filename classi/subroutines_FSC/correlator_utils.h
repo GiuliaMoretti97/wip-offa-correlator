@@ -59,9 +59,9 @@ int autocorrelation(vector< complex<float> > &v, int start, int end, double &ac)
 
 int closestPow2(int N_in, int &N_out);
 
-int fft_rec(vector< complex<float> > &v, int N);
+int fft_rec(int I, vector< complex<float> > &v, int N);
 
-int fft(vector< complex<float> > v, int N, vector< complex<float> > &v_out);
+int fft(int I, vector< complex<float> > v, int N, vector< complex<float> > &v_out);
 
 // ---------- weights utils 
 
