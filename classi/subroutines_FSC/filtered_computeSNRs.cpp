@@ -5,6 +5,7 @@
 int Subchunk::filtered_computeSNRs()
 {	
 	
+	int L = end - start;	
 	int nbits = init->sample_size_out;
 	double Fs = init->sampling_rate;
 	double Rs = init->sym_rate;
@@ -13,8 +14,6 @@ int Subchunk::filtered_computeSNRs()
 	double p11, p22, p12, p21;
 	
 	int N = signal_1->fft_filtered.size();
-	int N2 = signal_1->fft_filtered.size();
-	printf("N1  = %d N2 = %d \n", N, N2);
 	
 	double band = init->filter_bandwidth;
 	double fsc = signal_1->subcarrier_frequency;
@@ -29,12 +28,12 @@ int Subchunk::filtered_computeSNRs()
 	int pLfbin = round( (pLf)*double(N)/Fs);
 	int pUfbin = round( (pUf)*double(N)/Fs);
 	int n = (- nLfbin + nUfbin) + (- pLfbin + pUfbin);
-
+	
+	// anti - fft
 	vector< complex<float> > inv_fft_1;
 	vector< complex<float> > inv_fft_2;
 	fft(-1, signal_1->fft_filtered, N, inv_fft_1);
 	fft(-1, signal_2->fft_filtered, N, inv_fft_2);
-	
 	for (int i=0; i<N; i++)
 	{
 		inv_fft_1[i] = inv_fft_1[i]/ (complex<float> (sqrt(float(N)), 0));
@@ -42,7 +41,6 @@ int Subchunk::filtered_computeSNRs()
 	}
         
 	//-------------------------------------------------------------------------------------------------------------------------
-        //update phi_res and delay_res
 
         //lower indeces
         int start_U = 0;
@@ -52,62 +50,48 @@ int Subchunk::filtered_computeSNRs()
         int end_L = N;
 
 	// create 1bit signal
-	// capire la dimensione dei vettori
 	signal_1->x.resize(N);
 	signal_2->x.resize(N);
 	for (int ind=0; ind<N; ind++)
 	{
-		//signal_1->x[ind] = complex<float> ( sign(real(signal_1->fft_filtered[ind])), sign(imag(signal_1->fft_filtered[ind])) );
 		signal_1->x[ind] = complex<float> ( sign(real(inv_fft_1[ind])), sign(imag(inv_fft_1[ind])) );
 		signal_2->x[ind] = complex<float> ( sign(real(inv_fft_2[ind])), sign(imag(inv_fft_2[ind])) );
-		//signal_2->x[ind] = complex<float> ( sign(real(signal_2->fft_filtered[ind])), sign(imag(signal_2->fft_filtered[ind])) );
 	}
-	printf("........................ \n");
 
 	//autocorrelate samples of the signals corresponding to the subchunk
 	//from start to end
 	double ac_1, ac_2, ac_c;
-	autocorrelation(inv_fft_1, 0, N, ac_1);
-	autocorrelation(inv_fft_2, 0, N, ac_2);
+	autocorrelation(inv_fft_1, 0, L, ac_1);
+	autocorrelation(inv_fft_2, 0, L, ac_2);
 	autocorrelation(signal_c->samples, start, end, ac_c);	//??
-	//ac_1 = ac_1*double(N/n);
-	//ac_2 = ac_2*double(N/n);
 
 	// p11
 	ampcorr = 0;
 	vector< complex<double> > CC_11;
 	vector<int> nc_11;
-	//cross_correlation(nthreads, ampcorr, signal_1->x, signal_1->fft_filtered, 0, N, CC_11, nc_11);
-	cross_correlation(nthreads, ampcorr, signal_1->x, inv_fft_1, 0, N, CC_11, nc_11);
+	cross_correlation(nthreads, ampcorr, signal_1->x, inv_fft_1, 0, L, CC_11, nc_11);
 	p11 = sqrt(norm(CC_11[ampcorr]));
-	//p11 = p11*double(N/n);
 
 	// p22
 	ampcorr = 0;
 	vector< complex<double> > CC_22;
 	vector<int> nc_22;
-	//cross_correlation(nthreads, ampcorr, signal_2->x, signal_2->fft_filtered, 0, N, CC_22, nc_22);
-	cross_correlation(nthreads, ampcorr, signal_2->x, inv_fft_2, 0, N, CC_22, nc_22);
+	cross_correlation(nthreads, ampcorr, signal_2->x, inv_fft_2, 0, L, CC_22, nc_22);
 	p22 = sqrt(norm(CC_22[ampcorr]));
-	//p22 = p22*double(N/n);
 
 	// p12
 	ampcorr = 0;
 	vector< complex<double> > CC_12;
 	vector<int> nc_12;
-	//cross_correlation(nthreads, ampcorr, signal_1->x, signal_2->fft_filtered, 0, N, CC_12, nc_12);
-	cross_correlation(nthreads, ampcorr, signal_1->x, inv_fft_2, 0, N, CC_12, nc_12);
+	cross_correlation(nthreads, ampcorr, signal_1->x, inv_fft_2, 0, L, CC_12, nc_12);
 	p12 = sqrt(norm(CC_12[ampcorr]));
-	//p12 = p12*double(N/n);
 
 	// p21
 	ampcorr = 0;
 	vector< complex<double> > CC_21;
 	vector<int> nc_21;
-	//cross_correlation(nthreads, ampcorr, signal_2->x, signal_1->fft_filtered, 0, N, CC_21, nc_21);
-	cross_correlation(nthreads, ampcorr, signal_2->x, inv_fft_1, 0, N, CC_21, nc_21);
+	cross_correlation(nthreads, ampcorr, signal_2->x, inv_fft_1, 0, L, CC_21, nc_21);
 	p21 = sqrt(norm(CC_21[ampcorr]));
-	//p21 = p21*double(N/n);
 
 	// compute SNR_min
 	double B;
@@ -158,7 +142,7 @@ int Subchunk::filtered_computeSNRs()
 		min_2 = min_1;
 		max_1 = 32*SNR_min/2.0/2.0;
 		max_2 = 32*SNR_min/2.0/2.0;
-		//weights_2bit(min_1, max_1, min_2, max_2, ac_1, ac_2, p11, p22, p12, p21, snr1, snr2, pn1, pn2);
+		
 		weights_8bit(SNR_min, ac_1, ac_2, p11, p22, p12, p21, snr1, snr2, pn1, pn2);
 	}
 

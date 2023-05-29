@@ -60,7 +60,7 @@ int Subchunk::filtered_tauphaseUpdate()
 	vector<double> CCnorm_U;
 	CCnorm_L.resize(CC_L.size());
 	CCnorm_U.resize(CC_U.size());
-	printf("CORRELATIONS: \n");
+	//printf("CORRELATIONS: \n");
 	for (int i=0; i<CC_L.size(); i++)
 	{
 		CC_L[i] = CC_L[i]/(sigma1_L*conj(sigma2_L));	//normalize
@@ -69,7 +69,7 @@ int Subchunk::filtered_tauphaseUpdate()
 		CCnorm_L[i] =  sqrt(norm(CC_L[i]));		//module
 		CCnorm_U[i] =  sqrt(norm(CC_U[i]));		//module
 								//
-		printf("i = %d\t\CCnom_L = %.6f\tCCnom_U = %.6f \n", i, CCnorm_L[i], CCnorm_U[i]);
+		//printf("i = %d\t\CCnom_L = %.6f\tCCnom_U = %.6f \n", i, CCnorm_L[i], CCnorm_U[i]);
 	}
 	
 	
