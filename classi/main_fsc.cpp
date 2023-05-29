@@ -16,7 +16,7 @@ int main()
 	init.sample_size_out = {};		 //from RDEF
 	init.mod_scheme = {};			 //input
 	init.mod_idx = asin(1);			 //input
-	init.sc_freq = {};			 // ??
+	init.sc_freq = {};			 //input
 	init.sym_rate = 3333333;		 //input
 	init.time_span = {};			 //computed in RDEF_align (100*Tcorr)
 	init.sampling_rate = {};		 //filled in RDEF_align
@@ -31,13 +31,13 @@ int main()
 	init.corr_shift = {};			 //computed in RDEF_align (4E-06*sampling_rate to check)
 	init.weight_update_rate = {};	 	 //computed in RDEF_align (300s)
 	init.ASM_correlation = {};		 //
-	init.filter_bandwidth = {};              //computed in RDEF_align (RsX2)
+	init.filter_bandwidth = {};              //filled in RDEF_align (RsX2)
 	init.acquisition_bw = {};		 //input
 	init.tracking_bw = {};			 //input
 	init.coding_scheme = {};		 //input  [1/2 1/4 1/6]
 	init.n_iterations = {};			 //input
 	init.ES_N0_t = -1.3; 			 //input [-1.66 -5.74 -7.81] //RS+CC -1.3
-	init.Frequency_Band = {};		 //computed [X-Ka]
+	init.Frequency_Band = {};		 //computed by RDEF_align [X-Ka]
 		
 	// Inizialize DataFlow (1 and 2)
 	DataFlow data_flow_1;
