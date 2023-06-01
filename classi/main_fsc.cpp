@@ -146,7 +146,7 @@ int main()
 	//init FSC
 	FSC myFSC;
 	myFSC.type = standard;
-       	myFSC.ichunk = {};
+       	myFSC.ichunk = 0;
 	myFSC.signal_1 = {};	
 	myFSC.signal_2 = {};
 	myFSC.buffer_1 = {};
@@ -197,9 +197,9 @@ int main()
 		fprintf(out_5, "%-3d\t\t%.6f \n", j, Lat_time[j]);
 		
 		//FSC class update
-		myFSC.ichunk = j;
-		myFSC.signal_1.T0 = 0.0; //zero
-		myFSC.signal_2.T0 = 0.0; //zero
+		//myFSC.ichunk = j;
+		//myFSC.signal_1.T0 = 0.0; //zero
+		//myFSC.signal_2.T0 = 0.0; //zero
 			
 		// FSC RUN
 		

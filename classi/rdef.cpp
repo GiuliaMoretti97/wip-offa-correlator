@@ -8,10 +8,10 @@ int main()
 {
 	
 	// path to files
-	//string path_1 = "../../RDEFFILES/SIMFn001tSsES01r00c01-17276000020.prd";
-	//string path_2 = "../../RDEFFILES/SIMFn001tSsES02r00c01-17276000020.prd";
-	string path_1 = "/home/off-a/OFF-A-input-files/rdef/EXMO/18157/EXMOn001tSsMG11rOPc01-18157073903.prd";
-	string path_2 = "/home/off-a/OFF-A-input-files/rdef/EXMO/18157/EXMOn001tSsCB11rOPc01-18157073905.prd";
+	string path_1 = "../../RDEFFILES/SIMFn001tSsES01r00c01-17276000020.prd";
+	string path_2 = "../../RDEFFILES/SIMFn001tSsES02r00c01-17276000020.prd";
+	//string path_1 = "/home/off-a/OFF-A-input-files/rdef/EXMO/18157/EXMOn001tSsMG11rOPc01-18157073903.prd";
+	//string path_2 = "/home/off-a/OFF-A-input-files/rdef/EXMO/18157/EXMOn001tSsCB11rOPc01-18157073905.prd";
 
 	// outputs 
 	double B;

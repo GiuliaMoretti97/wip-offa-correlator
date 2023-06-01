@@ -12,6 +12,9 @@ SOURCES_pu=$(shell find ${SRC_pu} -maxdepth 1 -name '*.cpp')
 SOURCES_FSC=$(shell find ${SRC_FSC} -maxdepth 1 -name '*.cpp')
 
 
+testfft:
+	g++ -Ofast -w -I./AuxSer -I./TimeTag -I./subroutines_FSC -I./ReadFilesFunc  -o test_fft test_fft.cpp ${SOURCES_AuxSer} ${SOURCES_TimeTag} ${SOURCES_FSC}  ${SOURCES_read} -fopenmp
+
 mainfiltered:
 	g++ -Ofast -w -I./AuxSer -I./TimeTag -I./subroutines_FSC -I./ReadFilesFunc  -o main_filtered main_filtered.cpp ${SOURCES_AuxSer} ${SOURCES_TimeTag} ${SOURCES_FSC}  ${SOURCES_read} -fopenmp
 
@@ -38,6 +41,7 @@ pesitest:
 
 testpesi:
 	g++ -Ofast -w -o main_pesi  main_pesi.cpp ${SOURCES_read} ${SOURCES_pesi} -fopenmp
+
 read_pack:
 	g++ -Ofast -w -o rp  read_Pack.cpp ${SOURCES_read}  -fopenmp
 pack:

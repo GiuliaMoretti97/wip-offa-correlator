@@ -43,8 +43,8 @@ int RDEF_align(fstream &file_1, fstream &file_2, InitObject &init, DataFlow &dat
 	T2.sod = rdef_2.header.ittag_sod;
 	T2.pico = rdef_2.header.vttag_pico;
 
-	//cout <<"T1 date : " <<T1.printDate() <<endl;
-	//cout <<"T2 date : " <<T2.printDate() <<endl;
+	cout <<"T1 date : " <<T1.printDate() <<endl;
+	cout <<"T2 date : " <<T2.printDate() <<endl;
 	
 	TimeTag tt0;	
 	int s2skip_1, s2skip_2;
@@ -118,13 +118,13 @@ int RDEF_align(fstream &file_1, fstream &file_2, InitObject &init, DataFlow &dat
 	init.total_time_span = min(s2do_1, s2do_2);
 	//init.corr_shift= int(4e-06*init.sampling_rate/2.0);
 	init.corr_shift = 16;
-	//init.corr_time = Tcorr;
-	init.corr_time = 4.0;
+	init.corr_time = Tcorr;
+	//init.corr_time = 4.0;
 	init.corr_update_rate = max(1.0, Tcorr);
 	init.weight_update_rate = 300;
 	init.filter_bandwidth = 2*init.sym_rate;
-	//init.time_span = int(150*Tcorr);
-	init.time_span = init.corr_time + 1;
+	init.time_span = int(10*Tcorr);
+	//init.time_span = init.corr_time + 1;
 
 	printf("Corr Time = %.6f \n", init.corr_time);
 

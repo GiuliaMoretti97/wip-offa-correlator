@@ -42,7 +42,7 @@ int Signal::filter(int start, int end, double band)
 	// -------------------- FFT of v --------------------
 	vector< complex<float> > vFFT;
 	fft(1, v, N, vFFT);		//direct fft
-
+	printf(".............................................. %d \n", vFFT.size());
 	fft_norm.resize(N);
 	for (int ind=0; ind<N; ind++)
 	{

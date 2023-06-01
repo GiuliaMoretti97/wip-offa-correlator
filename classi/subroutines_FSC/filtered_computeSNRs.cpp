@@ -34,6 +34,7 @@ int Subchunk::filtered_computeSNRs()
 	vector< complex<float> > inv_fft_2;
 	fft(-1, signal_1->fft_filtered, N, inv_fft_1);
 	fft(-1, signal_2->fft_filtered, N, inv_fft_2);
+	// normalization
 	for (int i=0; i<N; i++)
 	{
 		inv_fft_1[i] = inv_fft_1[i]/ (complex<float> (sqrt(float(N)), 0));
@@ -41,13 +42,6 @@ int Subchunk::filtered_computeSNRs()
 	}
         
 	//-------------------------------------------------------------------------------------------------------------------------
-
-        //lower indeces
-        int start_U = 0;
-        int end_U = N/2;
-        //upper indeces
-        int start_L = N/2;
-        int end_L = N;
 
 	// create 1bit signal
 	signal_1->x.resize(N);

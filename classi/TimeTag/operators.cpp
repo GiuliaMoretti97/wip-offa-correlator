@@ -7,18 +7,18 @@ bool operator >= (const TimeTag &t1, const TimeTag &t2)
     // compare years
     if (t1.year > t2.year)
     {
-	    return true ;
+		return true ;
     }
-    else if (t1.year <t1.year)
+    else if (t1.year < t2.year)
     {
-	    return false ;
+		return false ;
     }
     // if equal, compare days
     else
     {
-	    if (t1.doy > t2.doy)
+		if (t1.doy > t2.doy)
 	    {
-		    return true;
+		return true;
 	    }
 	    else if (t1.doy < t2.doy)
 	    {
@@ -65,7 +65,7 @@ bool operator <= (const TimeTag &t1, const TimeTag &t2)
     {
 	    return true;
     }
-    else if (t1.year > t1.year)
+    else if (t1.year > t2.year)
     {
 	    return false;
     }
@@ -132,7 +132,7 @@ bool operator < (const TimeTag &t1, const TimeTag &t2)
     {
 	    return true;
     }
-    else if (t1.year > t1.year)
+    else if (t1.year > t2.year)
     {
 	    return false;
     }
@@ -188,7 +188,7 @@ bool operator > (const TimeTag &t1, const TimeTag &t2)
     {
 	    return true ;
     }
-    else if (t1.year <t1.year)
+    else if (t1.year <t2.year)
     {
 	    return false ;
     }

@@ -18,7 +18,7 @@ int diff_TimeTag(TimeTag A, TimeTag B, int &delta_seconds, double &delta_picosec
 
 	int loy; //length of the year variable
 	int min_y_AB = min( A.year, B.year);
-	int min_y0_AB = ( A.year_zero, B.year_zero);
+	int min_y0_AB = min( A.year_zero, B.year_zero);
 
 	if (y0 !=0)
 	{

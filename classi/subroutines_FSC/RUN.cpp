@@ -50,7 +50,7 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
         int START, STOP;
         if (ichunk == 0)
 	{
-		START = evaluate_START(fd, signal_1, bL);
+		START = bL;
 	}
 	else
 	{
@@ -199,6 +199,10 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 	}	
 	*/
 
+	// UPDATE ICHUNK -------------------------
+		ichunk++;
+	// --------------------------------------
+	
 	return 0;
 
 }
