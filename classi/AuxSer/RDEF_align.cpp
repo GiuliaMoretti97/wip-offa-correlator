@@ -119,14 +119,13 @@ int RDEF_align(fstream &file_1, fstream &file_2, InitObject &init, DataFlow &dat
 	//init.corr_shift= int(4e-06*init.sampling_rate/2.0);
 	init.corr_shift = 16;
 	init.corr_time = Tcorr;
-	//init.corr_time = 4.0;
 	init.corr_update_rate = max(1.0, Tcorr);
 	init.weight_update_rate = 300;
 	init.filter_bandwidth = 2*init.sym_rate;
-	init.time_span = int(10*Tcorr);
-	//init.time_span = init.corr_time + 1;
+	init.time_span = int(100*Tcorr);
 
 	printf("Corr Time = %.6f \n", init.corr_time);
+	printf("Time Span in RDEF_align= %.6f \n", init.time_span);
 
 	// ---------- ERRORS ------------------------------------------------------------------------------------------------------------
 	bool errors[4] = {false, false, false, false};

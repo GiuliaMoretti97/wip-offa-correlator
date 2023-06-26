@@ -295,7 +295,9 @@ int FDD_File::read()
 				
 				int yy, month, dd, hh, mm;
 				double ss;
-				sscanf(header.initial_timetag, "%d/%d/%d %d:%d:%.3f", &yy, &month, &dd, &hh, &mm, &ss);
+				char sss[5];
+				sscanf(header.initial_timetag, "%d/%d/%d %d:%d:%s", &yy, &month, &dd, &hh, &mm, sss);
+				ss = atof(sss);
 				
 				t0 = (3600.0*double(hh)) + (60.0*double(mm)) + double(ss); 
 

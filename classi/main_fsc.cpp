@@ -11,7 +11,7 @@ int main()
 	// Inizialize Init Object 
 	
 	InitObject init;
-	init.weights_mode = Wmode::Tool;	 //input
+	init.weights_mode = Wmode::Tables;	 //input
 	init.comb_scheme = COMB_SCHEME::SFSC;	 //input 
 	init.sample_size_out = {};		 //from RDEF
 	init.mod_scheme = {};			 //input
@@ -68,8 +68,8 @@ int main()
 	printf("FD_2 = 	 \t %s \n", fd_2.c_str());
 	
 	// OUTPUT FILES --------------------------------------------------------------------------------------------
-	//FILE * out_1;
-	//FILE * out_2;
+	FILE * out_1;
+	FILE * out_2;
 	//FILE * out_3;
 	FILE * out_4;
 	FILE * out_5;
@@ -80,8 +80,8 @@ int main()
 	//FILE * out_10;
 	//FILE * out_11;
 	
-	//out_1 = fopen("./output/MG_DF.txt","w");	
-	//out_2 = fopen("./output/CB_DF.txt","w");
+	out_1 = fopen("./output/MG_DF.txt","w");	
+	out_2 = fopen("./output/CB_DF.txt","w");
 	//out_3 = fopen("./output/InitObj.txt","w");
 	out_4 = fopen("./output/elapsed.txt","w");
 	out_5 = fopen("./output/latency.txt","w");
@@ -157,8 +157,9 @@ int main()
 	myFSC.set = settings;
 	myFSC.time0 = init.time_tag0;
 	
-	int TOT = 600; //per sicurezza
+	int TOT = 60; //per sicurezza
 	int chunks = int(TOT/init.time_span);
+	int ts = init.time_span;
 	printf("NUMBER OF CHUNSK: %d \n", chunks);
 
 	double Elapsed_time[chunks] = {};
@@ -169,7 +170,7 @@ int main()
 	
 	// CICLO SUI CHUNK ------------------------------------------------------------------------------------------------- 	
 	
-	for (int j=0; j<chunks; j++)
+	for (int j=0; j<1; j++)
 	{
 		
 		DataFlow data_flow_1;
@@ -178,7 +179,10 @@ int main()
 		auto T01 = chrono::steady_clock::now();
 		// RDEF read function --------------------------------------------------------------------------------------
 	
-		
+		if (j == 0)
+			init.time_span = ts + 2;
+		else 	init.time_span = ts;
+
 		RDEF_read(rdef_file_1, init.seconds2skip_A, init.time_span, data_flow_1);	
 		RDEF_read(rdef_file_2, init.seconds2skip_B, init.time_span, data_flow_2);	
 	
@@ -257,7 +261,8 @@ int main()
 		fprintf(out_2, "%-22s \t %d \n", "nrecords", data_flow_2.chunk_header.nrecords);
 		fprintf(out_2, "%-22s \t %.6f \n", "carrier offset", data_flow_2.chunk_header.carrier_offset);	
 		fprintf(out_2, "%-22s \t %.6f \n", "carrier rate", data_flow_2.chunk_header.carrier_rate);	
-	
+		*/
+		
 		T = init.time_span;
 		for (int i=0; i<int(T); i++)
 		{
@@ -294,7 +299,7 @@ int main()
 
 		
 		}
-		*/
+	
 	}
 	fprintf(out_4, "%-3s\t\t%.6f \n", "TOT", tot_elapsed_time);
 	fprintf(out_5, "%-3s\t\t%.6f \n", "MEAN", tot_latency/double(chunks));

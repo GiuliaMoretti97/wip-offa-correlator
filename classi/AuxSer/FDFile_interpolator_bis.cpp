@@ -38,13 +38,17 @@ int FDFile_interpolator_bis(FDD_File &FD1, FDD_File &FD2, InitObject &init, Data
 	// intial time tag
 	int yy_1, month_1, dd_1, hh_1, mm_1;
         int yy_2, month_2, dd_2, hh_2, mm_2;
-        double ss_1, ss_2;
+        char sss_1[5];
+        char sss_2[5];
+	double ss_1, ss_2;
 	int loy;
         TimeTag tt1;
         TimeTag tt2;
-	sscanf(FD1.header.initial_timetag, "%d/%d/%d %d:%d:%.3f", &yy_1, &month_1, &dd_1, &hh_1, &mm_1, &ss_1);
-        sscanf(FD2.header.initial_timetag, "%d/%d/%d %d:%d:%.3f", &yy_2, &month_2, &dd_2, &hh_2, &mm_2, &ss_2);
-	
+	sscanf(FD1.header.initial_timetag, "%d/%d/%d %d:%d:%s", &yy_1, &month_1, &dd_1, &hh_1, &mm_1, sss_1);
+        sscanf(FD2.header.initial_timetag, "%d/%d/%d %d:%d:%s", &yy_2, &month_2, &dd_2, &hh_2, &mm_2, sss_2);
+	ss_1 = atof(sss_1);
+	ss_1 = atof(sss_2);
+
 	// Initial TimeTag of the FD (FD1 = FD2)
 	tt1.year = yy_1;
 	tt1.doy = dd_1;
@@ -181,6 +185,9 @@ int FDFile_interpolator_bis(FDD_File &FD1, FDD_File &FD2, InitObject &init, Data
 	}
 	else if ( init.comb_scheme == SFSC)
 	{
+		
+		data_flow_1.chunk_header.carrier_offset = 0.0;	
+		data_flow_2.chunk_header.carrier_offset = 0.0;	
 		data_flow_1.chunk_header.carrier_rate = -Ft*FD1.data.SC_1W_RRR[idx0]/(clight*1000.0) - dFLO_1;
 		data_flow_2.chunk_header.carrier_rate = -Ft*FD2.data.SC_1W_RRR[idx0]/(clight*1000.0) - dFLO_2;
 	}
@@ -222,14 +229,14 @@ int FDFile_interpolator_bis(FDD_File &FD1, FDD_File &FD2, InitObject &init, Data
 
 	// ------------------------------------------------------------------------------------------------------------------------------
 	
-	/*	
+		
 	int n = FD1.data.timetag.size();
 
 	// intial time tag
-        sscanf(FD1.header.initial_timetag, "%d/%d/%d %d:%d:%.3f", &yy_1, &month_1, &dd_1, &hh_1, &mm_1, &ss_1);
-        sscanf(FD2.header.initial_timetag, "%d/%d/%d %d:%d:%.3f", &yy_2, &month_2, &dd_2, &hh_2, &mm_2, &ss_2);
+        //sscanf(FD1.header.initial_timetag, "%d/%d/%d %d:%d:%f", &yy_1, &month_1, &dd_1, &hh_1, &mm_1, &ss_1);
+        //sscanf(FD2.header.initial_timetag, "%d/%d/%d %d:%d:%f", &yy_2, &month_2, &dd_2, &hh_2, &mm_2, &ss_2);
 
-
+	/*
 	printf("\n ********** print check ********** \n");
 	
 	printf("SPACECRAFT ID 1 AND 2 \n");
@@ -252,9 +259,8 @@ int FDFile_interpolator_bis(FDD_File &FD1, FDD_File &FD2, InitObject &init, Data
 	printf("Quasar SUN_ST_SC_angle :	fd1 = %f, fd2 = %f \n", FD1.header.SUN_ST_SC_angle, FD2.header.SUN_ST_SC_angle);
 	printf("MAX_D_1W_Delay_Error :		fd1 = %f, fd2 = %f \n", FD1.header.MAX_D_1W_Delay_Error, FD2.header.MAX_D_1W_Delay_Error);
 	printf("Tropospheric moedel :		fd1 = %d, fd2 = %d \n", FD1.header.tropo_model, FD2.header.tropo_model);
-	
-	printf("Initial DATE 1 : %d/%d/%d %d:%d:%.3f \n", yy_1, month_1, dd_1, hh_1, mm_1, ss_1);
-	printf("Initial DATE 2 : %d/%d/%d %d:%d:%.3f \n", yy_2, month_2, dd_2, hh_2, mm_2, ss_2);
+	printf("Initial DATE 1 : %d/%d/%d %d:%d:%f \n", yy_1, month_1, dd_1, hh_1, mm_1, ss_1);
+	printf("Initial DATE 2 : %d/%d/%d %d:%d:%f \n", yy_2, month_2, dd_2, hh_2, mm_2, ss_2);
 	
 	printf("Check vector size = %d , %d \n", FD1.data.timetag.size(), FD2.data.timetag.size());
 	*/

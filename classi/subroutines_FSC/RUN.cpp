@@ -98,6 +98,8 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 	DataFlow * dfc = new DataFlow;
 	getCombinedSignal(START, STOP, dfc);
 	data_flow_c = *dfc;
+	data_flow_c.chunk_header.carrier_rate = data_flow_1.chunk_header.carrier_rate;
+	data_flow_c.chunk_header.carrier_offset = data_flow_1.chunk_header.carrier_offset;
 	printf("--- get Combined signal done ---\n");
 	auto t8 = chrono::steady_clock::now();
 

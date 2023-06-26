@@ -49,8 +49,8 @@ int main()
 	fstream file_2 (path_2, std::ios::in | std::ios::binary);
 	RDEF_align(file_1, file_2, init, data_flow_1, data_flow_2);
 	printf(" seconds to skip = %d, %d \n", init.seconds2skip_A, init.seconds2skip_B);
-
-	init.time_span = 1;
+	
+	init.time_span = init.corr_time + 2;	//hard 
 
 	// RDEF READER (FUNCTION CALL) -----------------------------------------------------------------------------	
 	file_1.seekg(0,file_1.beg);
