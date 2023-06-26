@@ -288,7 +288,8 @@ int FDD_File::read()
 			{
 			 	for(int i=0; i<24; i++)
 				{
-					header.initial_timetag[i] = line.at(i);
+					//header.initial_timetag[i] = line.at(i);
+					header.initial_timetag[i] = line[i];
 
 				}
 				

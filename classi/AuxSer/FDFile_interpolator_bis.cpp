@@ -30,6 +30,8 @@ int FDFile_interpolator_bis(FDD_File &FD1, FDD_File &FD2, InitObject &init, Data
 	FD1.read();
 	FD2.read();
 	
+	cout <<"FD1.header.initial_timetag : " <<FD1.header.initial_timetag <<endl;	
+	cout <<"FD2.header.initial_timetag : " <<FD2.header.initial_timetag <<endl;	
 	// make spline 
 	FD1.make_spline();
 	FD2.make_spline();
@@ -48,6 +50,8 @@ int FDFile_interpolator_bis(FDD_File &FD1, FDD_File &FD2, InitObject &init, Data
         sscanf(FD2.header.initial_timetag, "%d/%d/%d %d:%d:%s", &yy_2, &month_2, &dd_2, &hh_2, &mm_2, sss_2);
 	ss_1 = atof(sss_1);
 	ss_1 = atof(sss_2);
+	printf("yy_1 = %d, month_1 = %d, dd_1 = %d, hh_1 = %d, mm_1 = %d, ss_1 = %5.3f \n", yy_1, month_1, dd_1, hh_1, mm_1, ss_1);
+	printf("yy_2 = %d, month_2 = %d, dd_2 = %d, hh_2 = %d, mm_2 = %d, ss_2 = %5.3f \n", yy_2, month_2, dd_2, hh_2, mm_2, ss_2);
 
 	// Initial TimeTag of the FD (FD1 = FD2)
 	tt1.year = yy_1;
@@ -264,6 +268,7 @@ int FDFile_interpolator_bis(FDD_File &FD1, FDD_File &FD2, InitObject &init, Data
 	
 	printf("Check vector size = %d , %d \n", FD1.data.timetag.size(), FD2.data.timetag.size());
 	*/
-
+	
+	
 	return 0;
 }

@@ -57,8 +57,10 @@ int main()
 	//string rdef_2 = "/home/giulia/RDEFFILES/EXMO32MHZ_65s/EXMOn001tSsCB11rOPc01-18157073905.prd";		 //32Mhz
 
 	// FD paht
-	string fd_1 = "/home/giulia/FDFILES/MG11_EXMO_S0542_2018_157_073800_FD";
-	string fd_2 = "/home/giulia/FDFILES/CB11_EXMO_S0542_2018_157_073800_FD";
+	//string fd_1 = "/home/giulia/FDFILES/MG11_EXMO_S0542_2018_157_073800_FD";
+	string fd_1 = "/home/giulia/FDFILES/MG_modified";
+	//string fd_2 = "/home/giulia/FDFILES/CB11_EXMO_S0542_2018_157_073800_FD";
+	string fd_2 = "/home/giulia/FDFILES/CB_modified";
 	
 	string pf = "/home/giulia/correlatore_nuovo/data/Polyphase_Filter.txt";
 
