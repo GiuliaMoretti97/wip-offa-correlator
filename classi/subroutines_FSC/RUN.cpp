@@ -19,7 +19,7 @@
 //	getCombinedSignal(...)
 
 
-int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c, MonitorObject *&monitoring)
+int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c, vector<MonitorObject> &monitoring)
 {	
 	
 	auto t1 = chrono::steady_clock::now();	
@@ -88,9 +88,9 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
  	auto t6 = chrono::steady_clock::now();
 		
 	//getMonitor
-        MonitorObject * tm = new MonitorObject[num_subchunks];
-       	getMonitor(START, STOP, tm);
-        monitoring = tm;
+        //MonitorObject * tm = new MonitorObject[num_subchunks];
+       	getMonitor(START, STOP, monitoring);
+        //monitoring = tm;
 	printf("--- get Monitor done ---\n");
 	auto t7 = chrono::steady_clock::now();
 

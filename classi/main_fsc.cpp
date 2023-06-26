@@ -44,7 +44,8 @@ int main()
 	DataFlow data_flow_2;
 
 	//output inizialization
-	MonitorObject * monitoring;
+	//MonitorObject * monitoring;
+	vector<MonitorObject> monitoring;
 	DataFlow data_flow_c;
 
 	// INPUT Files-------------------------------------------------------------------------------------------- 
@@ -73,7 +74,7 @@ int main()
 	//FILE * out_3;
 	FILE * out_4;
 	FILE * out_5;
-	//FILE * out_6;
+	FILE * out_6;
 	//FILE * out_7;
 	//FILE * out_8;
 	//FILE * out_9;
@@ -85,7 +86,7 @@ int main()
 	//out_3 = fopen("./output/InitObj.txt","w");
 	out_4 = fopen("./output/elapsed.txt","w");
 	out_5 = fopen("./output/latency.txt","w");
-	//out_6 = fopen("./output/signal_1.txt","w");
+	out_6 = fopen("./output/monitor.txt","w");
 	//out_7 = fopen("./output/signal_2.txt","w");
 	//out_8 = fopen("./output/s2_interpolated_bis.txt", "w");
 	//out_9 = fopen("./output/s2_rotated_bis.txt", "w");
@@ -160,6 +161,7 @@ int main()
 	int TOT = 60; //per sicurezza
 	int chunks = int(TOT/init.time_span);
 	int ts = init.time_span;
+	printf("Time span: %d \n", init.time_span);
 	printf("NUMBER OF CHUNSK: %d \n", chunks);
 
 	double Elapsed_time[chunks] = {};
@@ -170,7 +172,7 @@ int main()
 	
 	// CICLO SUI CHUNK ------------------------------------------------------------------------------------------------- 	
 	
-	for (int j=0; j<1; j++)
+	for (int j=0; j<2; j++)
 	{
 		
 		DataFlow data_flow_1;
@@ -185,13 +187,17 @@ int main()
 
 		RDEF_read(rdef_file_1, init.seconds2skip_A, init.time_span, data_flow_1);	
 		RDEF_read(rdef_file_2, init.seconds2skip_B, init.time_span, data_flow_2);	
-	
+		
+		printf("RDEF done \n");
+
 		// FD handler ---------------------------------------------------------------------------------------------
 	
 		FDD_File FD1(fd_1);	
 		FDD_File FD2(fd_2);	
 		FDFile_interpolator_bis(FD1, FD2, init, data_flow_1, data_flow_2);
 	
+		printf("FD done \n");
+
 		// -------------------------------------------------------------------------------------------------------
 			
 		auto T02 = chrono::steady_clock::now();
@@ -223,6 +229,12 @@ int main()
 		printf("************************************************\n");
 		
 		fprintf(out_4, "%-3d\t\t%.6f \n", j, Elapsed_time[j]);
+
+		int ns = monitoring.size();
+		for (int ind=0; ind<ns; ind++)
+		{
+			fprintf(out_6, "%-d\t%d\t%d\t%d\t\t%3.6f\t\t%3.4f\t\t%3.4e\t\t%3.4e\t\t%3.4f\t\t%3.4f\t\t%3.4f\n", ind, monitoring[ind].timetag_year, monitoring[ind].timetag_doy, monitoring[ind].timetag_sod, monitoring[ind].timetag_pico, monitoring[ind].maxcorr, monitoring[ind].res_phase, monitoring[ind].res_delay,  monitoring[ind].SNR_1, monitoring[ind].SNR_2, monitoring[ind].SNR_c);
+		}	
 		
 		
 		

@@ -87,6 +87,8 @@ int main()
 	fprintf(out_3, "%-27s\t\t%.6f \n", "Es/N0 th. [dB]", init.ES_N0_t);
 	fprintf(out_3, "%-27s\t\t%c \n", "Freq. Band [X/Ka]:", init.Frequency_Band);
 	
+	printf("df1 size : %d, df2 size %d ", data_flow_1.records[0].data.samples.size(), data_flow_2.records[0].data.samples.size());	
+	printf("df1 record size : %d, df2 record size %d ", data_flow_1.records.size(), data_flow_2.records.size());	
 	
 	file_1.close();	
 	file_2.close();	

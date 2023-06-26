@@ -9,7 +9,7 @@
 // MonitorObject * monitoring	pointer to a list of monitor obj / one for each subchunk		
 //
 
-int FSC::getMonitor(int START, int STOP, MonitorObject * monitoring)
+int FSC::getMonitor(int START, int STOP, vector<MonitorObject> &monitoring)
 {
 	
 	double Fs = signal_1.Fsampling;
@@ -22,6 +22,8 @@ int FSC::getMonitor(int START, int STOP, MonitorObject * monitoring)
 	//-------------------------------------------------------------------------------------------------------
 	//cycle on subchunks ------------------------------------------------------------------------------
 	
+	monitoring.resize(num_subchunks);
+
 	TimeTag aux_time_tag;
 	for (int sub_iter=0; sub_iter<num_subchunks; sub_iter++)
 	{
