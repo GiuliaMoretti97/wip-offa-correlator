@@ -103,9 +103,14 @@ int RDEF_align(fstream &file_1, fstream &file_2, InitObject &init, DataFlow &dat
 	double FLO = RF2CH + C1;
 	// calcola FLO
 	if ( FLO >= 8*10e+09 && FLO <= 12*10e+09)  
+	{
 		init.Frequency_Band = FBAND::X; 	//X band
-	else 	init.Frequency_Band = FBAND::Ka; 	//Ka band
-	
+		printf("Frequency_Band : X \n");
+	}
+	else 	
+	{	init.Frequency_Band = FBAND::Ka; 	//Ka band
+		printf("Frequency_Band : Ka \n");
+	}
 	
 	// INIT OBJECT -------------------------------------------	
 	
@@ -116,7 +121,6 @@ int RDEF_align(fstream &file_1, fstream &file_2, InitObject &init, DataFlow &dat
 	init.sample_size = rdef_1.header.usample_size;
 	init.sample_size_out = rdef_1.header.usample_size;
 	init.total_time_span = min(s2do_1, s2do_2);
-	//init.corr_shift= int(4e-06*init.sampling_rate/2.0);
 	init.corr_shift = 16;
 	init.corr_time = Tcorr;
 	init.corr_update_rate = max(1.0, Tcorr);

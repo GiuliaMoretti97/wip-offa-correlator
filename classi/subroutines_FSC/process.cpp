@@ -128,9 +128,18 @@ int FSC::process(int START, int STOP)
 					}
 				}
 			
-
-
 			}
+			else if (init.weights_mode == Tool)
+			{
+				// SNR not available
+				subchunk[sub_iter].SNR_1 = std::numeric_limits<double>::quiet_NaN();
+				subchunk[sub_iter].SNR_2 = std::numeric_limits<double>::quiet_NaN();
+				subchunk[sub_iter].SNR_c = std::numeric_limits<double>::quiet_NaN();
+				signal_1.SNR = std::numeric_limits<double>::quiet_NaN();
+				signal_2.SNR = std::numeric_limits<double>::quiet_NaN();
+				signal_c.SNR = std::numeric_limits<double>::quiet_NaN();
+			}		
+
 
 		}                       
 		

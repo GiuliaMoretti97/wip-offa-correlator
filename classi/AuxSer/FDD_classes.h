@@ -4,15 +4,28 @@
 #include "TimeTag_module.h"
 #include "TransferClasses.h"
 
-// ---------- 
+// FDFile_interpolator_bis() -------------------------------------------------------------------------------------------------
+// INPUT:
+// 	FDD_File &FD1
+// 	FDD_File &FD2
+// INPUT/OUTPUT:
+//  	InitObject &init
+//  	DataFlow &data_flow_1
+//  	DataFlow &data_flow_2
+//  
 
-struct FD_RhoForChunk
+//int FDFile_interpolator_bis(FDD_File &FD1, FDD_File &FD2, InitObject &init, DataFlow &data_flow_1, DataFlow &data_flow_2);
+
+// -------------------------------------------------------------------------------------------------------------------------
+
+struct Table_Weights
 {
 	public:
-	double rho_dot_1;	//rho_dot mean in a chunk from FD1
-	double rho_ddot_1;	//rho_ddot mean in a chunk from FD1
-	double rho_dot_2;	//rho_dot mean in a chunk from FD2
-	double rho_ddot_2;	//rho_ddot mean in a chunk from FD2
+	vector<double> El_Loss;
+	vector<double> Loss;
+	vector<double> El_Temp;
+	vector<double> Temp;
+	double Gain;
 };
 	
 
@@ -70,6 +83,7 @@ class FDD_File
 	FDD_Header header;
 	FDD_Data   data;
 	tk::spline SPLINE;
+	Table_Weights tw;				//table weights to set from DB
 
 	FDD_File() {};
 	FDD_File(string name) : filename(name) {};
@@ -81,8 +95,5 @@ class FDD_File
 	
 	
 };
-
-
-//int FDFile_interpolator_bis(Combination_Scheme comb_scheme, FDD_File &FD1, FDD_File &FD2, TimeTag timetag0, int numseconds, DataFlow &data_flow_1, DataFlow &data_flow_2);
 
 int FDFile_interpolator_bis(FDD_File &FD1, FDD_File &FD2, InitObject &init, DataFlow &data_flow_1, DataFlow &data_flow_2);
