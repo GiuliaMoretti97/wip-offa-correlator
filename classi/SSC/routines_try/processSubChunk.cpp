@@ -24,7 +24,7 @@ int SSC::processSubChunks(int START, int STOP)
 		
 		//printf("processing sub_iter = %d \n", sub_iter);
 
-		subchunk[sub_iter].signalsAlignment();
+		this->subchunk[sub_iter].signalsAlignment();
 		
 		if (sub_iter < num_subchunks-1)
 		{	
@@ -35,7 +35,7 @@ int SSC::processSubChunks(int START, int STOP)
 		}
 
 		//if maxcorr<0 reverse bitsign
-		if (subchunk[sub_iter].maxcorr < 0)
+		if ( subchunk[sub_iter].maxcorr < 0)
 		{
 			for (int ind=subchunk[sub_iter].start; ind<subchunk[sub_iter].end; ind++)
 			{

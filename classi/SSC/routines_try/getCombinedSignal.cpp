@@ -109,9 +109,7 @@ int SSC::getCombinedSignal(int START, int STOP, DataFlow * data_flow_c)
 		
 		int words = record_c[rec_iter].data.samples.size();
 		int diff = sym_per_word*words - record_c[rec_iter].header.nsamples;
-		record_c[rec_iter].header.start_index = 0;
-		record_c[rec_iter].header.end_index = sym_per_word - diff - 1;
-
+		
 		printf("number of samples = %d \n", record_c[rec_iter].header.nsamples);
 		printf(" rec_iter = %d , combined size = %d \n", rec_iter, record_c[rec_iter].data.samples.size());
 

@@ -65,7 +65,7 @@ class Subchunk
 	public:
 	int ichunk;
 	BitStream * signal_1;
-       	BitStream * signal_2;
+	BitStream * signal_2;
 	InitObject * init;
 	Settings * set;
 	int start;
@@ -103,7 +103,7 @@ class Subchunk
 class SSC 
 {
 	public:
-	int ichunk;
+	int ichunk = 0;
 	BitStream signal_1;
 	BitStream signal_2;
 	BitStream buffer_1;
@@ -114,16 +114,16 @@ class SSC
 	InitObject init;
 	TimeTag time0;			//not in the diagramm
 
-	Subchunk * subchunk;
+	vector<Subchunk> subchunk;
 	BitStream signal_c;
 
-	int RunCorrelation(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c, MonitorObject *&monitoring);
+	int RunCorrelation(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c, vector<MonitorObject> &monitoring);
 	int set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2); 
 	int merge_buffers();
 	int initSubChunks(int START, int STOP);
 	int processSubChunks(int START, int STOP);
 	int getCombinedSignal(int START, int STOP, DataFlow * data_flow_c); 
-	int getMonitor(int START, int STOP, MonitorObject * monitoring);
+	int getMonitor(int START, int STOP, vector<MonitorObject> &monitoring);
 
 
 };

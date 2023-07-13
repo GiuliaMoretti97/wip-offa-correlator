@@ -1,4 +1,3 @@
-//#include "module_SSC.h"
 #include "correlator_utils.h"
 
 int Subchunk::signalsAlignment()
@@ -54,7 +53,6 @@ int Subchunk::signalsAlignment()
 	if (correlate_TF)
 	{
 		
-		printf("Sto per correlare ! \n");
 
 		//cross correlation
 		int ampcorr = init->corr_shift;
@@ -72,11 +70,9 @@ int Subchunk::signalsAlignment()
 		double normalization_factor = ( abs(sigma_1*sigma_2) );
 		vector<double> CCnorm;
 		CCnorm.resize(CC.size());
-		//printf("Cross Correlation vector: \n");	
 		for (int ind=0; ind<CC.size(); ind++)
 		{
 			CCnorm[ind] = abs(CC[ind]/normalization_factor); //va bene prendere il modulo??
-			//printf(" ind = %d, CCnorm = %f, nc = %d \n", ind, CCnorm[ind], nc[ind]);
 		}
 	
         	int ind_max = max_element(CCnorm.begin(), CCnorm.end()) - CCnorm.begin();
@@ -91,7 +87,7 @@ int Subchunk::signalsAlignment()
 		// save maxcorr
 		maxcorr = CC[ind_max];
 
-		printf("********** maxcorr normalized = %f , delay_res num bits = %d \n", CC_max, delay_res);
+		//printf("********** maxcorr normalized = %f , delay_res num bits = %d \n", CC_max, delay_res);
 
 	}
 

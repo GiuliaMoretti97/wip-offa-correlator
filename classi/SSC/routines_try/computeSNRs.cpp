@@ -40,9 +40,9 @@ int Subchunk::computeSNRs()
 	// sigmaC
 	standard_deviation(signal_c->samples, start, end, sigmaC);
 
-	printf(" Sigma into ComputeSNRs ...\n");
-	printf(" sigma_1 = %f, sigma_2 = %f , sigma_c = %f \n", sigma1, sigma2, sigmaC);
-	printf(" EsN0_c = %.6f \n", EsN0_c);
+	//printf(" Sigma into ComputeSNRs ...\n");
+	//printf(" sigma_1 = %f, sigma_2 = %f , sigma_c = %f \n", sigma1, sigma2, sigmaC);
+	//printf(" EsN0_c = %.6f \n", EsN0_c);
 
 	
 	return 0;

@@ -2,6 +2,23 @@
  
 // ---------- Includes ---------- 
 #pragma once
+
+#include <iostream>
+#include <cmath>
+#include <fstream>
+#include <string>
+#include <cstring>
+#include <sstream>
+#include <vector>
+#include <complex>
+#include <algorithm>
+#include <ctime>
+#include <omp.h>
+#include <chrono>
+#include <stdlib.h>
+#include <bitset>
+
+using namespace std;
 #include "module_SSC.h"
 
 // ---------- Number of Threads for OpenMP --------------------------------------------------------------------------------------------------------
@@ -40,10 +57,6 @@ int cross_correlation(int nthreads, int &ampcorr, vector<float> &s1, vector<floa
 int autocorrelation(vector<float> &v, int start, int end, double &ac);
 
 // ---------- auxiliary functions
-
-int pack_function(int nbits, vector<unsigned int> &packed_data, vector<int> &sig);
-
-int unpack_function(int nbits, vector<unsigned int> &packed_data, vector<int> &sig);
 
 int symbolData_quantize(vector<float> &sig, int nbits, vector<int> &sig_quantized);
 

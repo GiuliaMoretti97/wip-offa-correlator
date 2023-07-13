@@ -1,7 +1,22 @@
 
 // ---------- Includes ---------- 
 
-#include "utils.h"
+#include <iostream>
+#include <cmath>
+#include <fstream>
+#include <string>
+#include <cstring>
+#include <sstream>
+#include <vector>
+#include <complex>
+#include <algorithm>
+#include <ctime>
+#include <omp.h>
+#include <chrono>
+#include <stdlib.h>
+#include <bitset> 
+
+using namespace std;
 #include "module_FSC.h"
 
 // ---------- Number of Threads for OpenMP --------------------------------------------------------------------------------------------------------
@@ -51,8 +66,6 @@ int cross_correlation(int nthreads, int &ampcorr, vector< complex<float> > &s1, 
 
 int parabolic_fitting(vector<double> &cc, vector<int> &t, double &max_value, double &max_time);
 
-int max_element(vector<float> &v, double &max, int &max_ind);
-
 int autocorrelation(vector< complex<float> > &v, int start, int end, double &ac);
 
 // ---------- FFT use functions 
@@ -88,19 +101,6 @@ int weights_8bit(double SNR_min, double ac1, double ac2, double p11, double p22,
 
 // ---------- auxiliary functions
 
-
-int unpack_function(int nbits, vector<unsigned int> &packed_samples, vector< complex<int> > &unpacked_samples);
-
-int cmplxData_unpacker(int nbits, vector<unsigned int> &packed_sig, vector< complex<float> > &sig );
-
-int cmplxData_packer(int nbits, vector< complex<int> > &sig, vector<unsigned int> &packed_data);
-
 int cmplxData_quantize(vector< complex<float> > &sig, complex<double> sigma, int nbits, vector< complex<int> >  &sig_quantized);
-
-int cmplxData_unpacker(DataFlow &input_data_flow, vector< complex<float> > &sig );
-
-int evaluate_START(FD fd, Signal sig, int bL);
-
-int weighted_sum(complex<double> w1, complex<double> w2, vector< complex<float> > &s1, vector< complex<float> > &s2, int start, int end, vector< complex<float> > &s_comb);
 
 int sign( float x );
