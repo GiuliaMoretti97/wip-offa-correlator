@@ -1,6 +1,7 @@
 // SSC_module
+#pragma once
 #include "utils.h"
-#include "../../TimeTag/TimeTag_module.h"
+#include "TimeTag_module.h"
 #include "TransferClasses.h"
 #include "outSSC.h"
  
@@ -17,9 +18,9 @@
 // settings class
 struct Settings
 {	
-	int tau_pre;
-	double w1_pre;
-	double w2_pre;
+	int tau_pre = 0.0;
+	double w1_pre = 0.5;
+	double w2_pre = 0.5;
 
 };
 

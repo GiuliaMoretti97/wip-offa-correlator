@@ -40,14 +40,14 @@ int SSC::RunCorrelation(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &
 	
 	double SymRate = signal_1.symbol_rate;
         int SL = signal_1.samples.size();
-        int bL = int(init.buffer_time*SymRate);
+        int bL = int(SymRate*init.buffer_time);
 
         int START, STOP;
         int  subchunk_length, num_subchunks;
 
         if (ichunk == 0)
 	{
-		START = evaluate_START(fd, signal_1, bL);
+		START = bL;
 	}
 	else
 	{

@@ -49,7 +49,8 @@ int SSC::merge_buffers()
 
 	// ---------- update buffer for next operation -----------------------------------------------------------
 	
-       	int buffer_length = int(init.buffer_time*signal_1.symbol_rate);   	//sample per buffer
+    int buffer_length = int(init.buffer_time*signal_1.symbol_rate);   	//sample per buffer (around 1 sec)
+	   
         
 	//int buffer_records = ceil(init.buffer_time);                    	//entire records in a buffer
 	int buffer_records_1 = 0;

@@ -24,6 +24,9 @@ mainfsc:
 inputhandler:
 	g++ -Ofast -w -I./AuxSer -I./TimeTag -o input_handler input_handler.cpp ${SOURCES_AuxSer}  ${SOURCES_TimeTag} -fopenmp
 
+test_rdef_reader_pro:
+	g++ -Ofast -w -I./AuxSer -I./TimeTag -I./PackUnpackTest/routines -o rdef_reader_pro  test_rdef_reader_pro.cpp ${SOURCES_AuxSer}  ${SOURCES_TimeTag}  ${SOURCES_pu} -fopenmp
+
 test_rdef_reader:
 	g++ -Ofast -w -I./AuxSer -I./TimeTag -I./PackUnpackTest/routines -o rdef_reader  test_rdef_reader.cpp ${SOURCES_AuxSer}  ${SOURCES_TimeTag}  ${SOURCES_pu} -fopenmp
 

@@ -7,9 +7,7 @@ int SSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 	int records_2 = data_flow_2.chunk_header.nrecords;
 	int nbits = init.sample_size_out;
 
-	//station id
-        signal_1.station_id = data_flow_1.chunk_header.istat;
-        signal_2.station_id = data_flow_2.chunk_header.istat;
+
 
         //station name
         signal_1.station_name = Cebreros;
@@ -57,15 +55,15 @@ int SSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 		}
 		
 		// unpack
-		vector<int> signal_record;
-		unpack_function(nbits, data_flow_1.records[rec_ind].data.samplesI, signal_record);
+		//vector<int> signal_record;
+		//unpack_function(nbits, data_flow_1.records[rec_ind].data.samples, signal_record);
 		
 		//fill bit stream 
 		//non so se si fa cosi
 		for (int samp=0; samp<data_flow_1.records[rec_ind].header.nsamples; samp++)
 		{
-			signal_1.samples.push_back( float(signal_record[samp]) );
-			signal_1.bitsign.push_back( sign(signal_record[samp]));  //temporaneo
+			signal_1.samples.push_back( float(data_flow_1.records[rec_ind].data.samples[samp])) ;
+			signal_1.bitsign.push_back( sign(float(data_flow_1.records[rec_ind].data.samples[samp])));  //temporaneo
 		}
 
 		// sigma (one per record)
@@ -110,13 +108,13 @@ int SSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 		//fill bit stream 
 		
 		// unpack
-		vector<int> signal_record;
-		unpack_function(nbits, data_flow_2.records[rec_ind].data.samplesI, signal_record);
+		//vector<int> signal_record;
+		//unpack_function(nbits, data_flow_2.records[rec_ind].data.samples, signal_record);
 		
 		for (int samp=0; samp<data_flow_2.records[rec_ind].header.nsamples; samp++)
 		{
-			signal_2.samples.push_back( float(signal_record[samp]) );
-			signal_2.bitsign.push_back( sign(float(signal_record[samp])) );	//temporaneo
+			signal_2.samples.push_back( float(data_flow_2.records[rec_ind].data.samples[samp]) );
+			signal_2.bitsign.push_back( sign(float(data_flow_2.records[rec_ind].data.samples[samp]))) ;	//temporaneo
 		}
 
 		// sigma (one per record)

@@ -18,10 +18,10 @@ class Settings
 {
 	public:
 	vector<float>  C_polyphase;		//vectorized Polyphase filter matrix
-	double tau_pre;				//first estimate tau
-	double phi_pre;				//first estimate phi
-	double w1_pre;				//first estimate w1
-	double w2_pre;				//first estimate w2
+	double tau_pre = 0.0;				//first estimate tau
+	double phi_pre = 0.0;				//first estimate phi
+	double w1_pre = 0.5;				//first estimate w1
+	double w2_pre = 0.5;				//first estimate w2
 
 };
 

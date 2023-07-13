@@ -2,7 +2,7 @@
 #include <vector>
 #include "TimeTag_module.h"
 
-enum COMB_SCHEME : char { SFSC, FFSC, SSC, SSCTTCP };
+enum COMB_SCHEME : char { SFSC, FFSC, ssc, SSCTTCP };
 enum FBAND : char {X, Ka};
 enum Wmode : char {Tables, Tool};
 
@@ -12,14 +12,14 @@ enum Wmode : char {Tables, Tool};
 
 class InitObject 
 {
-	public:
+		public:
 	char weights_mode;
 	char comb_scheme;
 	short int sample_size_out;
 	short int mod_scheme; 
 	double mod_idx;
 	double sc_freq;
-       	double sym_rate;
+    double sym_rate;
 	int time_span;
 	double sampling_rate;
 	short int sample_size;
@@ -27,7 +27,7 @@ class InitObject
 	short int seconds2skip_B;
 	TimeTag time_tag0;
 	int total_time_span;
-	double buffer_time;
+	double buffer_time=1;
 	double corr_update_rate;
 	double corr_time;
 	short int corr_shift;
@@ -41,6 +41,7 @@ class InitObject
 	short int n_iterations;	
 	double ES_N0_t;
 	char Frequency_Band;
+	int randomizer;
 };
 
 //-------------------------------------------------------------------------------------------------------------------------------
@@ -120,7 +121,7 @@ class ChunkHeader
 {
 	public:
 	short int nrecords;
-	short int is_symbolstream;
+	short int is_symbolstream=0;
 	double carrier_offset;
 	double carrier_rate;
 	double weight; 

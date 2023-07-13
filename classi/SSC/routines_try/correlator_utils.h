@@ -1,7 +1,7 @@
 // correlator_utils.h for SSC
  
 // ---------- Includes ---------- 
-
+#pragma once
 #include "module_SSC.h"
 
 // ---------- Number of Threads for OpenMP --------------------------------------------------------------------------------------------------------
@@ -46,8 +46,6 @@ int pack_function(int nbits, vector<unsigned int> &packed_data, vector<int> &sig
 int unpack_function(int nbits, vector<unsigned int> &packed_data, vector<int> &sig);
 
 int symbolData_quantize(vector<float> &sig, int nbits, vector<int> &sig_quantized);
-
-int evaluate_START(FD fd, BitStream sig, int bL);
 
 int subchunk_organization(double corr_time, double f, int process_length, int &subchunk_length, int &num_subchunks);
 

@@ -7,12 +7,12 @@ int FDD_File::read()
 	file.open(filename, std::ios::in);
 
 	
-	/*
+	
 	if (file.is_open())
 	{
 		cout <<"FD file pos = " << file.tellg() <<endl;
 	}
-	*/
+	
 
 	// READING 
 	
@@ -51,6 +51,7 @@ int FDD_File::read()
 	while(getline(file,line))
 	{
 		l ++; //ad a line
+		//cout << "line = " << l <<endl;
 
 		if (l<15)
 		{
@@ -282,41 +283,44 @@ int FDD_File::read()
 		else
 		{
 			//DATA
-			
+				
 			//save initial timetag
 			if (l==15)
 			{
 			 	for(int i=0; i<24; i++)
 				{
-					//header.initial_timetag[i] = line.at(i);
-					header.initial_timetag[i] = line[i];
+					header.initial_timetag[i] = line.at(i);
+					//header.initial_timetag[i] = line[i];
 
 				}
 				
 				
 				int yy, month, dd, hh, mm;
 				double ss;
-				char sss[5];
+				char sss[6];
 				sscanf(header.initial_timetag, "%d/%d/%d %d:%d:%s", &yy, &month, &dd, &hh, &mm, sss);
 				ss = atof(sss);
 				
 				t0 = (3600.0*double(hh)) + (60.0*double(mm)) + double(ss); 
+				cout <<"t0 " <<t0 <<endl;
 
 			}
 		
 			line.erase(0,23);
 			
 			data.timetag.push_back( t0 + double(l-15)*0.1 ); 
-
+			
+			
 			ss_line << line;
 
 			c = 0;
 			dtemp = 0.0;
 			while (ss_line >> dtemp)
 			{
-				
+				//cout <<"c = " <<c <<endl;
 				switch (c)
 				{
+						
 					case 0:
 					// range
 					data.SC_1W_R.push_back(dtemp);
@@ -398,11 +402,15 @@ int FDD_File::read()
 			}
 			ss_line.clear();
 
+
+			
 		}
+
 		
 	}
 	
 	file.close();
 
 	return 0;
+
 }

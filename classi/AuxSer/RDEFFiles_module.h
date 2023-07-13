@@ -28,6 +28,7 @@ using namespace std;
 
 int RDEF_read(fstream &file, int s2skip, int T, DataFlow &data_flow);
 
+int RDEF_read_pro(fstream &file, int s2skip, int T, DataFlow &data_flow, int &flag, int file_iterator);
 // -----------------------------------------------------------------------------
 
 // auxliary for testing

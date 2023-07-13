@@ -1,5 +1,6 @@
+#pragma once
 #include "correlator_utils.h"
-#include "../../ReadFilesFunc/read_utils.h"
+#include "read_utils.h"
 
 int sym_rate = 8000000; //[sps]
 int secpc = 5;		//records per chunk
@@ -52,16 +53,12 @@ int main()
 	
 	//settings (known)
         Settings settings;
-        settings.tau_pre = 0;
-        settings.w1_pre = 0.5;
-        settings.w2_pre = 0.5;
 
 	//InitObject
         InitObject init;
         init.sample_size_out = nbits; //
         init.mod_scheme = {};
         init.mod_idx = {};
-        init.nominal_freq = {};
         init.sc_freq = {};
         init.sym_rate = 8000000;
         init.buffer_time = 1; //1sec
@@ -71,7 +68,6 @@ int main()
         init.weight_update_rate = 1; //1s
         init.ASM_correlation = {};
         init.filter_bandwidth = {};
-        init.initial_offset = {};
         init.acquisition_bw = {};
         init.tracking_bw = {};
         init.coding_scheme = {};
@@ -116,9 +112,6 @@ int main()
                 ChunkHeader chunk_header_1;
                 chunk_header_1.nrecords = secpc;
                 chunk_header_1.is_symbolstream = 1; //true
-                chunk_header_1.istat = {}; ///
-                chunk_header_1.sample_size = nbits;
-                chunk_header_1.sample_rate = init.sym_rate; //8000000Hz
                 chunk_header_1.carrier_offset = {};
                 chunk_header_1.carrier_rate = {};
 			
@@ -126,9 +119,6 @@ int main()
                 ChunkHeader chunk_header_2;
                 chunk_header_2.nrecords = secpc;
                 chunk_header_2.is_symbolstream = 1; //true
-                chunk_header_2.istat = {}; ///
-                chunk_header_2.sample_size = nbits;
-                chunk_header_2.sample_rate = init.sym_rate; //8000000Hz
                 chunk_header_2.carrier_offset = {};
                 chunk_header_2.carrier_rate = {};
 
@@ -195,16 +185,16 @@ int main()
 			cout <<"3........................................................" <<ns1 <<", " <<ns2 <<endl;
 
 			// data.samples (to be filled with symbol stream)
-			record_1[rec_iter].data.samplesI.resize(word_1);
-                	record_2[rec_iter].data.samplesI.resize(word_2);
+			record_1[rec_iter].data.samples.resize(word_1);
+                	record_2[rec_iter].data.samples.resize(word_2);
 			for (int ind = 0; ind<word_1; ind++)
                         {
-				record_1[rec_iter].data.samplesI[ind] = (s1_packed[ns1 + ind]);
+				record_1[rec_iter].data.samples[ind] = (s1_packed[ns1 + ind]);
 			}
 			cout <<"4........................................................ " <<word_1 <<", " <<word_2 <<endl;
 			for (int ind = 0; ind<word_2; ind++)
 			{
-                                record_2[rec_iter].data.samplesI[ind] = (s2_packed[ns2 + ind]);
+                                record_2[rec_iter].data.samples[ind] = (s2_packed[ns2 + ind]);
 			}
 
 			cout <<"5........................................................\n";

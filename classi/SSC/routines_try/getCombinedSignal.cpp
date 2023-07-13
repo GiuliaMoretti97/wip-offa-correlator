@@ -80,7 +80,7 @@ int SSC::getCombinedSignal(int START, int STOP, DataFlow * data_flow_c)
 		printf("rec_iter = %d, sub_idx0 = %d, sub_idxL = %d", rec_iter, sub_idx0, sub_idxL);
 		
 		// record signal_c.sample stored
-		record_c[rec_iter].data.samplesI = {};
+		record_c[rec_iter].data.samples = {};
 		vector<float> record_signal;
 		for (int ind=rec_start; ind<rec_end; ind++)
 		{
@@ -92,10 +92,14 @@ int SSC::getCombinedSignal(int START, int STOP, DataFlow * data_flow_c)
 		
 		// quantization
 		vector<int> quantized_combined;	
-        	symbolData_quantize(record_signal, nbits, quantized_combined);
-		
+        symbolData_quantize(record_signal, nbits, quantized_combined);
+		record_c[rec_iter].data.samples.reserve(record_c[rec_iter].header.nsamples);
+		for (int ind=0; ind<record_c[rec_iter].header.nsamples; ind++)
+		{
+			record_c[rec_iter].data.samples.push_back(int8_t(quantized_combined[ind]));
+		}
 		// packing
-		pack_function(nbits, record_c[rec_iter].data.samplesI, quantized_combined);
+		//pack_function(nbits, record_c[rec_iter].data.samples, quantized_combined);
 
 		// dem_lock_status
 		for (int j=0; j<3; j++)
@@ -103,13 +107,13 @@ int SSC::getCombinedSignal(int START, int STOP, DataFlow * data_flow_c)
 			record_c[rec_iter].header.demod_lock_status[j] = signal_c.dem_lock_status[rec_iter][j];
 		}
 		
-		int words = record_c[rec_iter].data.samplesI.size();
+		int words = record_c[rec_iter].data.samples.size();
 		int diff = sym_per_word*words - record_c[rec_iter].header.nsamples;
 		record_c[rec_iter].header.start_index = 0;
 		record_c[rec_iter].header.end_index = sym_per_word - diff - 1;
 
 		printf("number of samples = %d \n", record_c[rec_iter].header.nsamples);
-		printf(" rec_iter = %d , combined size = %d \n", rec_iter, record_c[rec_iter].data.samplesI.size());
+		printf(" rec_iter = %d , combined size = %d \n", rec_iter, record_c[rec_iter].data.samples.size());
 
 	}	
 
@@ -118,12 +122,8 @@ int SSC::getCombinedSignal(int START, int STOP, DataFlow * data_flow_c)
 	
 	data_flow_c->chunk_header.nrecords = processed_records;
 	data_flow_c->chunk_header.is_symbolstream = true;
-	data_flow_c->chunk_header.istat = {};
-	data_flow_c->chunk_header.sample_size = init.sample_size_out;
-	data_flow_c->chunk_header.sample_rate = int(SymRate);
 	data_flow_c->chunk_header.carrier_offset = {};
 	data_flow_c->chunk_header.carrier_rate = {};
-	data_flow_c->chunk_header.s_n0 = {};
 	//data_flow_c->chunk_header.es_n0 = signal_c.EsN0;
 
 
