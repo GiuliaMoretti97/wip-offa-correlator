@@ -1,4 +1,4 @@
-#include "correlator_utils.h"
+#include "ssc_utils.h"
 
 int sign(float x)
 {

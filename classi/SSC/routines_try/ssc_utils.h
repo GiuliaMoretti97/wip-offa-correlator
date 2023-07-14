@@ -1,4 +1,4 @@
-// correlator_utils.h for SSC
+// ssc_utils.h for SSC
  
 // ---------- Includes ---------- 
 #pragma once

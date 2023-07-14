@@ -1,4 +1,4 @@
-#include "correlator_utils.h"
+#include "ssc_utils.h"
 
 int SSC::getCombinedSignal(int START, int STOP, DataFlow * data_flow_c)
 {
@@ -22,7 +22,6 @@ int SSC::getCombinedSignal(int START, int STOP, DataFlow * data_flow_c)
 	// ----- quantize ------------------------------------------------------------------------------------
 	
 	int nbits = init.sample_size_out;
-	int sym_per_word = 32/nbits;
 
 	double sigma_c;
 	standard_deviation(signal_c.samples, START, STOP, sigma_c);
@@ -61,7 +60,7 @@ int SSC::getCombinedSignal(int START, int STOP, DataFlow * data_flow_c)
 		
 		record_c[rec_iter].header.nsamples = rec_end - rec_start;
 		
-		// faccio una media per es/n0
+		// mean of es/n0
 		record_c[rec_iter].header.es_n0 = 0.0;
 		for (int j=sub_idx0; j<sub_idxL; j++)
 		{
@@ -86,9 +85,6 @@ int SSC::getCombinedSignal(int START, int STOP, DataFlow * data_flow_c)
 		{
 			record_signal.push_back(signal_c.samples[ind]);
 		}
-	
-		//EsN0
-
 		
 		// quantization
 		vector<int> quantized_combined;	
@@ -107,8 +103,6 @@ int SSC::getCombinedSignal(int START, int STOP, DataFlow * data_flow_c)
 			record_c[rec_iter].header.demod_lock_status[j] = signal_c.dem_lock_status[rec_iter][j];
 		}
 		
-		int words = record_c[rec_iter].data.samples.size();
-		int diff = sym_per_word*words - record_c[rec_iter].header.nsamples;
 		
 		printf("number of samples = %d \n", record_c[rec_iter].header.nsamples);
 		printf(" rec_iter = %d , combined size = %d \n", rec_iter, record_c[rec_iter].data.samples.size());
@@ -117,12 +111,11 @@ int SSC::getCombinedSignal(int START, int STOP, DataFlow * data_flow_c)
 
 
 	data_flow_c->records = record_c; 	
-	
 	data_flow_c->chunk_header.nrecords = processed_records;
 	data_flow_c->chunk_header.is_symbolstream = true;
 	data_flow_c->chunk_header.carrier_offset = {};
 	data_flow_c->chunk_header.carrier_rate = {};
-	//data_flow_c->chunk_header.es_n0 = signal_c.EsN0;
+	
 
 
 

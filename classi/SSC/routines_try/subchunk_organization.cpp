@@ -1,4 +1,4 @@
-#include "correlator_utils.h"
+#include "ssc_utils.h"
 
 //INPUT:
 // double corr_time	minimum correlation time from init [s]

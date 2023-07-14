@@ -1,4 +1,4 @@
-#include "correlator_utils.h"
+#include "ssc_utils.h"
 
 int SSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 {
@@ -6,12 +6,6 @@ int SSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 	int records_1 = data_flow_1.chunk_header.nrecords;
 	int records_2 = data_flow_2.chunk_header.nrecords;
 	int nbits = init.sample_size_out;
-
-
-
-        //station name
-        signal_1.station_name = Cebreros;
-        signal_2.station_name = Malargue;
 
 	//number of frames
 	signal_1.nframes = data_flow_1.chunk_header.nrecords;

@@ -1,4 +1,4 @@
-#include "correlator_utils.h"
+#include "ssc_utils.h"
 
 int SSC::processSubChunks(int START, int STOP)
 {
@@ -50,11 +50,11 @@ int SSC::processSubChunks(int START, int STOP)
 	// Combination
 	for (int sub_iter=0; sub_iter<num_subchunks; sub_iter++)
 	{
-		subchunk[sub_iter].combination();
+		this->subchunk[sub_iter].combination();
 
-		subchunk[sub_iter].computeSNRs();
+		this->subchunk[sub_iter].computeSNRs();
 
-		subchunk[sub_iter].weightsUpdate();
+		this->subchunk[sub_iter].weightsUpdate();
 
 	}
 

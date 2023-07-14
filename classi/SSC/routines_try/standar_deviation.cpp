@@ -1,5 +1,5 @@
 //#include "module_SSC.h"
-#include "correlator_utils.h"
+#include "ssc_utils.h"
 
 //standard_deviation 
 //It assumes mean = 0
@@ -20,7 +20,7 @@ int standard_deviation( vector<float> &v, int start, int end, double &sigma)
         #pragma omp parallel for reduction(+:sos)
         for (int sample=start; sample<end; sample++)
         {
-                 sos += pow(double(v[sample]), 2);
+                 sos += pow(double(v[sample]), 2.0);
         }
         
        	sigma = sqrt(sos/double(L));

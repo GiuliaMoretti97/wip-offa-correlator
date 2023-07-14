@@ -1,5 +1,5 @@
 //#include "module_SSC.h"
-#include "correlator_utils.h"
+#include "ssc_utils.h"
 
 int SSC::merge_buffers()
 {	
@@ -43,7 +43,7 @@ int SSC::merge_buffers()
 
 	// buffer offset
 	signal_1.buffer_offset = buffer_1.buffer_offset;
-        signal_2.buffer_offset = buffer_2.buffer_offset;
+    signal_2.buffer_offset = buffer_2.buffer_offset;
 
 	
 
@@ -87,7 +87,7 @@ int SSC::merge_buffers()
 	buffer_2.sigma.resize(buffer_records_2);
 
 	buffer_1.EsN0.resize(buffer_records_1);
-	buffer_2.EsN0.resize(buffer_records_1);
+	buffer_2.EsN0.resize(buffer_records_2);
 	
 	buffer_1._framesize.resize(buffer_records_1);
 	buffer_2._framesize.resize(buffer_records_2);
@@ -96,7 +96,7 @@ int SSC::merge_buffers()
 	buffer_2.dem_lock_status.resize(buffer_records_2, vector<short int>(3));
 
 	fd_buffer.T0.resize(buffer_records_1);
-        fd_buffer.polynomial.resize(buffer_records_1, vector<double>(3));
+    fd_buffer.polynomial.resize(buffer_records_1, vector<double>(3));
 
 	//samples
         for (int k=0; k<buffer_length; k++)
@@ -134,7 +134,7 @@ int SSC::merge_buffers()
 		
 
 		// effective number of samples for all records
-                tot_samples_buffer_records += buffer_1._framesize[k];
+        tot_samples_buffer_records += buffer_1._framesize[k];
 		
 		// fd
 		fd_buffer.T0[k] = fd.T0[ fd.T0.size() - buffer_records_1 + k ];

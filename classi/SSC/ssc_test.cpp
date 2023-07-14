@@ -1,5 +1,5 @@
 #pragma once
-#include "correlator_utils.h"
+#include "ssc_utils.h"
 #include "read_utils.h"
 
 int sym_rate = 8000000; //[sps]

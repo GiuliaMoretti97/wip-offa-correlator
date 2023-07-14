@@ -1,6 +1,6 @@
 // TO CHECK
 
-#include "correlator_utils.h"
+#include "ssc_utils.h"
 
 int symbolData_quantize(vector<float> &sig, int nbits, vector<int> &sig_quantized)
 {
@@ -16,7 +16,7 @@ int symbolData_quantize(vector<float> &sig, int nbits, vector<int> &sig_quantize
 		
 	
 	//OpenMP use
-        omp_set_num_threads(nthreads);
+    omp_set_num_threads(nthreads);
 	
 	int max = pow(2,nbits-1) - 1;
 	int min = - pow(2,nbits-1);

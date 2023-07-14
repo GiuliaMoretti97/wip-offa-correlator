@@ -3,7 +3,6 @@
 int Subchunk::weightsUpdate()
 {
 	
-	// temporaneo
 	double wnorm = sqrt( pow(EsN0_1,2) + pow(EsN0_2,2) );
 
 	w1 = EsN0_1/wnorm; 	

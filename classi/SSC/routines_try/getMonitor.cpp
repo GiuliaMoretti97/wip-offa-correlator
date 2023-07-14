@@ -1,4 +1,4 @@
-#include "correlator_utils.h"
+#include "ssc_utils.h"
 
 // Method of SSC class
 // 
@@ -29,7 +29,6 @@ int SSC::getMonitor(int START, int STOP, vector<MonitorObject> &monitoring)
 	monitoring.reserve(num_subchunks);
 	
 	MonitorObject local_monitor;
-	// cambiare get Monitor bene !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 	
 	TimeTag aux_time_tag;
 	for (int sub_iter=0; sub_iter<num_subchunks; sub_iter++)

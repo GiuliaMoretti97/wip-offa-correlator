@@ -1,11 +1,11 @@
-#include "correlator_utils.h"
+#include "ssc_utils.h"
 
 int Subchunk::signalsAlignment()
 {
 	
 	
 	// compute delay
-	compute_delay();
+	this->compute_delay();
 		
 	// first alignemnt with AP_delay
 

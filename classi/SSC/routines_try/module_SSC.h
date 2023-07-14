@@ -3,7 +3,6 @@
 #include "utils.h"
 #include "TimeTag_module.h"
 #include "TransferClasses.h"
-#include "outSSC.h"
  
 // ---------- SSC classes ------------------------
 // class Settings
@@ -31,19 +30,13 @@ class FD
 	vector< vector<double> >  polynomial;
 }; 
 
-// Station
-enum Station
-{
-        Malargue, Cebreros, NewNorcia
-};
 
 //signal class
 class BitStream 
 {
 	public:
-	short int station_id;
-	Station station_name;
-	int nframes;
+	short int station_id;	// not used
+	int nframes;			
 	vector<float> samples;
 	double T0;
 	double symbol_rate;
