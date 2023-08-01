@@ -1,21 +1,6 @@
-#include <iostream>
-#include <cmath>
-#include <fstream>
-#include <string>
-#include <cstring>
-#include <sstream>
-#include <vector>
-#include <complex>
-#include <algorithm>
-#include <ctime>
-#include <omp.h>
-#include <chrono>
-#include <stdlib.h>
-#include <bitset> 
-using namespace std;
-
 #include "TransferClasses.h"
 #include "TimeTag_module.h"
+// #include "outFSC_module.h"
 
 // ---------- FSC classes ------------------------
 // class Settings
@@ -28,105 +13,103 @@ using namespace std;
 // ----------------------------------------------
 
 // settings class
-class Settings 
+class Settings
 {
-	public:
-	vector<float>  C_polyphase;		//vectorized Polyphase filter matrix
-	double tau_pre = 0.0;				//first estimate tau
-	double phi_pre = 0.0;				//first estimate phi
-	double w1_pre = 0.5;				//first estimate w1
-	double w2_pre = 0.5;				//first estimate w2
-
+public:
+	vector<float> C_polyphase; // vectorized Polyphase filter matrix
+	double tau_pre = 0;		   // first estimate tau
+	double phi_pre = 0;		   // first estimate phi
+	double w1_pre = 0.5;	   // first estimate w1
+	double w2_pre = 0.5;	   // first estimate w2
 };
 
-//FD class
-class FD 
+// FD class
+class FD
 {
-	public:
-	vector<double> T0;			//T0 with respect to ichunk=0
-	vector< vector<double> > polynomial;	//[d0,d1,d2]
+public:
+	vector<double> T0;				   // T0 with respect to ichunk=0
+	vector<vector<double>> polynomial; //[d0,d1,d2]
 };
 
-// Station 
-enum Station 
+// Station
+enum Station
 {
-	Malargue, Cebreros, NewNorcia 
+	Malargue,
+	Cebreros,
+	NewNorcia
 };
 
-//signal class
+// signal class
 class Signal
 {
-	public:
-	//input
-	char station_id;					
-	Station station;					//useless
-	vector< complex<float> > samples;			
-	vector< complex<float> > x;				// sign() not in the diagramm
-	double Fsampling;					
-	double T0;						//T0=0;
-	vector< vector<double> > phaseLO_polynomial;
-	vector<double> phaseLO_T0;				//T0 with respect to ichunk=0
+public:
+	// input
+	char station_id;
+	Station station; // useless
+	vector<complex<float>> samples;
+	vector<complex<float>> x; // sign() not in the diagramm
+	double Fsampling;
+	double T0; // T0=0;
+	vector<vector<double>> phaseLO_polynomial;
+	vector<double> phaseLO_T0; // T0 with respect to ichunk=0
 	double nominal_frequency;
 	char modulation_scheme;
 	double modulation_index;
 	double subcarrier_frequency;
 	double symbol_rate;
-	double SNR;						// SNR obtained from weights update by Tool (if present)
-	double N;						// N obtained from weights update by Tool (if present)
-	double w;						// not in the diagtram (chunk weight)
-	int buffer_offset = 0;					// not in the diagramm 
-	
-	//input-output
-	vector<double> pll_phase;				
-	vector< complex<float> > samples_interpolated;
-	vector< complex<float> > samples_rotated;
-	vector< complex<float> > fft_filtered;
+	double SNR;			   // SNR obtained from weights update by Tool (if present)
+	double N;			   // N obtained from weights update by Tool (if present)
+	double w;			   // not in the diagtram (chunk weight)
+	int buffer_offset = 0; // not in the diagramm
+
+	// input-output
+	vector<double> pll_phase;
+	vector<complex<float>> samples_interpolated;
+	vector<complex<float>> samples_rotated;
+	vector<complex<float>> fft_filtered;
 	vector<float> fft_norm;
-	vector< complex<float> > samples_stopped;
-	
-	//methods
+	vector<complex<float>> samples_stopped;
+
+	// methods
 	int autocorrelate(int start, int end, double &ac);
 	int pll();
 	int filter(int start, int end, double band);
-	
-
 };
 
-
-//subchunk class
-class Subchunk 
+// subchunk class
+class Subchunk
 {
-	public:
-	Signal * signal_1;	//ptr
-       	Signal * signal_2; 	//ptr
-	InitObject * init; 	//ptr
-	Settings * set;		//ptr
-	FD * fd;                //ptr
+public:
+	Signal *signal_1; // ptr
+	Signal *signal_2; // ptr
+	InitObject *init; // ptr
+	Settings *set;	  // ptr
+	FD *fd;			  // ptr
 	int start;
 	int end;
-	int ichunk;		
+	int ichunk;
 	bool correlate_TF;
-	bool update_w_TF;	//useless
+	bool update_w_TF;	  // useless
 	bool save_monitor[6]; //[save_timetag, save_corr_info, save_snr, save_decframes, save_intdoppler, save_demlockstatus]
 
-	double w1;				//estimate by weights comp. (if present)
-	double w2;				//estimate by weights comp. (if present)
-	double phase_res;			//estimate by tauphaseUpdate
-	double delay_res;			//estimate by tauphaseUpdate
-	
-	vector<double> AP_delay;		//subchunk size
-	Signal * signal_c;			//ptr 
-	double SNR_1;				//estimate by weights comp. (if present)
-	double SNR_2;				//estimate by weights comp. (if present)
-	double SNR_c;				//estimate by weights comp. (if present)
-	double amp1;				//estimate by weights comp. (if present)
-	double amp2;				//estimate by weights comp. (if present)
-	double N1;				//estimate by weights comp. (if present)
-	double N2;				//estimate by weights comp. (if present)
-	double maxcorr;				//estimate by tauphaseUpdate 
-	complex<double> maxcorr_complex;	//not in the diagramm
-	double Gain_1;				//not in the diagramm
-	double Gain_2;				//not in the diagramm
+	double w1;		  // estimate by weights comp. (if present)
+	double w2;		  // estimate by weights comp. (if present)
+	double phase_res; // estimate by tauphaseUpdate
+	double delay_res; // estimate by tauphaseUpdate
+
+	vector<double> AP_delay;		 // subchunk size
+	Signal *signal_c;				 // ptr
+	double SNR_1;					 // estimate by weights comp. (if present)
+	double SNR_2;					 // estimate by weights comp. (if present)
+	double SNR_c;					 // estimate by weights comp. (if present)
+	double amp1;					 // estimate by weights comp. (if present)
+	double amp2;					 // estimate by weights comp. (if present)
+	double N1;						 // estimate by weights comp. (if present)
+	double N2;						 // estimate by weights comp. (if present)
+	double maxcorr;					 // estimate by tauphaseUpdate
+	complex<double> maxcorr_complex; // not in the diagramm
+	double Gain_1;					 // not in the diagramm
+	double Gain_2;					 // not in the diagramm
 
 	int compute_delay();
 	int timeInterpolation();
@@ -140,21 +123,23 @@ class Subchunk
 	int weightsUpdate();
 	int stopSignals();
 	int bandPassFilter();
-
 };
 
 // FSC type
-enum FSCtype 
+/*
+
+enum FSCtype
 {
 	standard, filtered
 };
 
-//FSC class
-class FSC 
+*/
+// FSC class
+class FSC
 {
-	public:
-	FSCtype type;
-	int ichunk;
+public:
+	//FSCtype type;
+	int ichunk = 0;
 	Signal signal_1;
 	Signal signal_2;
 	Signal buffer_1;
@@ -163,22 +148,17 @@ class FSC
 	FD fd_buffer;
 	InitObject init;
 	Settings set;
-	TimeTag time0; 			//TimeTag0 with respect to ichunk=0
+	TimeTag time0; // TimeTag0 with respect to ichunk=0
 
-	vector<Subchunk> subchunk; 
+	vector<Subchunk> subchunk;
 	Signal signal_c;
 
-	//int RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c, MonitorObject *&monitoring);
 	int RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c, vector<MonitorObject> &monitoring);
-	int set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2); 
+	int set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2);
 	int merge_buffers();
 	int initSubChunks(int START, int STOP);
 	int processSubChunks(int START, int STOP);
 	int process(int START, int STOP);
-	int getCombinedSignal(int START, int STOP, DataFlow * data_flow_c);
-	//int getMonitor(int START, int STOP , MonitorObject * monitoring);
-	int getMonitor(int START, int STOP , vector<MonitorObject> &monitoring);
-
+	int getCombinedSignal(int START, int STOP, DataFlow *data_flow_c);
+	int getMonitor(int START, int STOP, vector<MonitorObject> &monitoring);
 };
-
-

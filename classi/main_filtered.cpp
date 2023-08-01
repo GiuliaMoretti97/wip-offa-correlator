@@ -44,7 +44,7 @@ int main()
 	DataFlow data_flow_2;
 
 	//output inizialization
-	MonitorObject * monitoring;
+	vector<MonitorObject> monitoring;
 	DataFlow data_flow_c;
 
 	// INPUT Files-------------------------------------------------------------------------------------------- 
@@ -144,7 +144,7 @@ int main()
 	
 	//init FSC
 	FSC myFSC;
-	myFSC.type = filtered;
+	//myFSC.type = filtered;
        	myFSC.ichunk = {};
 	myFSC.signal_1 = {};	
 	myFSC.signal_2 = {};
@@ -158,6 +158,7 @@ int main()
 	
 	int TOT = 400; //per sicurezza
 	int chunks = int(TOT/init.time_span);
+	int ts = init.time_span;
 	printf("Totoal time span = %.6f \n", init.total_time_span);
 	printf("NUMBER OF CHUNSK: %d \n", chunks);
 
@@ -177,7 +178,10 @@ int main()
 		auto T01 = chrono::steady_clock::now();
 		// RDEF read function --------------------------------------------------------------------------------------
 	
-		
+		if (j == 0)
+			init.time_span = ts + 2;
+		else 	init.time_span = ts;
+
 		RDEF_read(rdef_file_1, init.seconds2skip_A, init.time_span, data_flow_1);	
 		RDEF_read(rdef_file_2, init.seconds2skip_B, init.time_span, data_flow_2);	
 	

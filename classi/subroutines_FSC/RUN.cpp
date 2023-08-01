@@ -4,11 +4,11 @@
 //Method of FSC class
 //
 //INPUT:
-// 	DataFlow &data_flow_1		reference to DataFlow obj of S1
-// 	DataFlow &data_flow_2		reference to DataFlow obj of S2
+// 	DataFlow &data_flow_1			reference to DataFlow obj of S1
+// 	DataFlow &data_flow_2			reference to DataFlow obj of S2
 //OUTPUT:
-// 	DataFlow &data_flow_2		reference to DataFlow obj of the combined signal
-// 	MonitorObject *&monitoring	reference to a list of MonitorObject [] / one for each processed subchunk
+// 	DataFlow &data_flow_2			reference to DataFlow obj of the combined signal
+// 	vector<MonitorObject> &monitoring	reference to a vector of MonitorObject / length of processed subchunk
 //
 //It calls the following functions:
 //	set_signals(...)
@@ -33,6 +33,7 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 	//merge buffers and update buffers for next step
 	merge_buffers();
 	printf("--- merge buffer done ---\n");
+
 	//printf("signal_1 + buffer sample size = %d, signal 2 + buffer  sample size = %d \n", signal_1.samples.size(), signal_2.samples.size());
 	//printf("fd records + buffer size = %d \n", fd.T0.size());
 	//printf("phase records + buffer size = %d , %d \n", signal_1.phaseLO_T0.size(), signal_2.phaseLO_T0.size());
@@ -48,7 +49,7 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
         int bL = int(init.buffer_time*Fs);
 
         int START, STOP;
-        if (ichunk == 0)
+    if (ichunk == 0)
 	{
 		START = bL;
 	}
@@ -71,6 +72,10 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 	//initSubchunks 
 	initSubChunks(START, STOP);
 	printf("--- init Sub Chunks done ---\n");
+
+	//test if we can access the first element
+	//printf("TEST: first element of subchunk = %d \n", subchunk[0].ichunk);
+
 	//printf("list of %d subchunks of %d length inizialized into FSC class\n", num_subchunks, subchunk_length);
 	auto t5 = chrono::steady_clock::now();
 	
@@ -80,7 +85,8 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 	signal_c.samples.resize(signal_1.samples.size());		//zeros where not processed
 	signal_1.x.resize(signal_1.samples.size());			//zeros where not processed
 	signal_2.x.resize(signal_1.samples.size());			//zeros where not processed
-	
+	printf("--- inizialize processSuchunk outputs done ---\n");
+
 	//processSubChunks
 	//processSubChunks(START, STOP);
 	process(START, STOP);
@@ -88,9 +94,7 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
  	auto t6 = chrono::steady_clock::now();
 		
 	//getMonitor
-        //MonitorObject * tm = new MonitorObject[num_subchunks];
        	getMonitor(START, STOP, monitoring);
-        //monitoring = tm;
 	printf("--- get Monitor done ---\n");
 	auto t7 = chrono::steady_clock::now();
 
@@ -105,8 +109,8 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 
 	// ----- Elapsed Times ----------------------------------------------------------------------------------------
 	
-       	auto set_signals_time = std::chrono::duration_cast<std::chrono::microseconds>(t2- t1).count();
-       	auto merge_buffer_time = std::chrono::duration_cast<std::chrono::microseconds>(t3- t2).count();
+    auto set_signals_time = std::chrono::duration_cast<std::chrono::microseconds>(t2- t1).count();
+    auto merge_buffer_time = std::chrono::duration_cast<std::chrono::microseconds>(t3- t2).count();
 	auto auxiliary_time = std::chrono::duration_cast<std::chrono::microseconds>(t4- t3).count();
 	auto init_sub_time = std::chrono::duration_cast<std::chrono::microseconds>(t5- t4).count();
 	auto process_time = std::chrono::duration_cast<std::chrono::microseconds>(t6- t5).count();
@@ -115,14 +119,14 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 	auto core_time =   std::chrono::duration_cast<std::chrono::microseconds>(t7- t2).count();
 	auto internal_tot =  std::chrono::duration_cast<std::chrono::microseconds>(t8- t1).count();
 	
-	/*	
+	
 	// print elapsed times only for second chunk (as reference)
-	if (ichunk == 1)
+	if (ichunk < 2)
 	{
 		printf(" \n ****Elapsed Time distributiuon **** \n");
 		printf(" set signals + unpacking time = 	%.6f micros\n", double(set_signals_time)); 
 		printf(" merge_buffer_time = 			%.6f micros\n", double(merge_buffer_time));
-        	printf(" auxiliary time = 			%.6f micros\n",	double(auxiliary_time));
+        printf(" auxiliary time = 			%.6f micros\n",	double(auxiliary_time));
 		printf(" init_sub_time = 			%.6f micros\n", double(init_sub_time));
 		printf(" process_time = 			%.6f micros\n", double(process_time));
 		printf(" monitor_time = 			%.6f micros\n", double(monitor_time));
@@ -130,7 +134,7 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 		printf(" Core time   = 				%.6f micros\n", double(core_time));
 		printf(" Internal TOT time = 			%.6f micros \n", double(internal_tot));
 	}
-	*/
+	
 	//	 Check files and variables  //////////////////////////////////////////////////////////////////////////////
 	
 	

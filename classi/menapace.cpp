@@ -1,0 +1,304 @@
+#include "RDEFFiles_module.h"
+#include "FDD_classes.h"
+#include "TransferClasses.h"
+#include "module_FSC.h"
+#include "read_utils.h"
+
+int main()
+{
+	int T;
+	
+	// Inizialize Init Object 
+	
+	InitObject init;
+	init.weights_mode = Wmode::Tables;	 //input
+	init.comb_scheme = COMB_SCHEME::SFSC;	 //input 
+	init.sample_size_out = {};		 //from RDEF
+	init.mod_scheme = {};			 //input
+	init.mod_idx = asin(1);			 //input
+	init.sc_freq = {};			 //input
+	init.sym_rate = 3333333;		 //input
+	init.time_span = {};			 //computed in RDEF_align (100*Tcorr)
+	init.sampling_rate = {};		 //filled in RDEF_align
+	init.sample_size = {};			 //filled in RDEF_align
+	init.seconds2skip_A = {};		 //computed by RDEF_align
+	init.seconds2skip_B = {};		 //computed by RDEF_align
+	init.time_tag0 = {};			 //computed by RDEF_align
+	init.total_time_span = {};		 //computed by RDEF_align
+	init.buffer_time = 1.0;			 //input (1s)
+	init.corr_update_rate = {};		 //computed in RDEF_align (min(1,Tcorr))
+	init.corr_time = {};			 //computed in RDEF_align (SNRcomb>11dB)
+	init.corr_shift = {};			 //computed in RDEF_align (4E-06*sampling_rate to check)
+	init.weight_update_rate = {};	 	 //computed in RDEF_align (300s)
+	init.ASM_correlation = {};		 //
+	init.filter_bandwidth = {};              //filled in RDEF_align (RsX2)
+	init.acquisition_bw = {};		 //input
+	init.tracking_bw = {};			 //input
+	init.coding_scheme = {};		 //input  [1/2 1/4 1/6]
+	init.n_iterations = {};			 //input
+	init.ES_N0_t = -1.3; 			 //input [-1.66 -5.74 -7.81] //RS+CC -1.3
+	init.Frequency_Band = {};		 //computed by RDEF_align [X-Ka]
+		
+	// Inizialize DataFlow (1 and 2)
+	DataFlow data_flow_1;
+	DataFlow data_flow_2;
+
+	//output inizialization
+	//MonitorObject * monitoring;
+	vector<MonitorObject> monitoring;
+	DataFlow data_flow_c;
+
+	// INPUT Files-------------------------------------------------------------------------------------------- 
+	
+	// RDEF path
+	string rdef_1 = "/home/giulia/test_menapace_200723/OFFAn001tRsTT11rR1c01-23200154727.prd";
+	string rdef_2 = "/home/giulia/test_menapace_200723/OFFAn001tRsTT12rR2c01-23200154728.prd";
+	
+	string fd_1 = "/home/giulia/FDFILES/MG11_EXMO_S0542_2018_157_073800_FD";
+	string fd_1 = "/home/giulia/FDFILES/MG_modified";
+	//string fd_2 = "/home/giulia/FDFILES/CB11_EXMO_S0542_2018_157_073800_FD";
+	//string fd_2 = "/home/giulia/FDFILES/CB_modified";
+	
+	string pf = "/home/giulia/correlatore_nuovo/data/Polyphase_Filter.txt";
+
+	// PRINT DI CHECK
+	printf("RDEF_1 = \t %s \n", rdef_1.c_str());
+	printf("RDEF_2 = \t %s \n", rdef_2.c_str());
+	printf("FD_1 = 	 \t %s \n", fd_1.c_str());
+	printf("FD_2 = 	 \t %s \n", fd_2.c_str());
+	
+	// OUTPUT FILES --------------------------------------------------------------------------------------------
+	FILE * out_1;
+	FILE * out_2;
+	//FILE * out_3;
+	FILE * out_4;
+	FILE * out_5;
+	FILE * out_6;
+	//FILE * out_7;
+	//FILE * out_8;
+	//FILE * out_9;
+	//FILE * out_10;
+	//FILE * out_11;
+	
+	out_1 = fopen("./output/MG_DF.txt","w");	
+	out_2 = fopen("./output/CB_DF.txt","w");
+	//out_3 = fopen("./output/InitObj.txt","w");
+	out_4 = fopen("./output/elapsed.txt","w");
+	out_5 = fopen("./output/latency.txt","w");
+	out_6 = fopen("./output/monitor.txt","w");
+	//out_7 = fopen("./output/signal_2.txt","w");
+	//out_8 = fopen("./output/s2_interpolated_bis.txt", "w");
+	//out_9 = fopen("./output/s2_rotated_bis.txt", "w");
+	//out_10 = fopen("./output/s1ok.txt", "w");
+	//out_11 = fopen("./output/s2ok.txt", "w");
+	
+	// RDEF align function --------------------------------------------------------------------------------------
+	
+	DataFlow df1;	
+	DataFlow df2;	
+	fstream rdef_file_1 (rdef_1, std::ios::in | std::ios::binary);
+	fstream rdef_file_2 (rdef_2, std::ios::in | std::ios::binary);
+	RDEF_align(rdef_file_1, rdef_file_2, init, df1, df2);
+
+	rdef_file_1.seekg(0,rdef_file_1.beg);
+	rdef_file_2.seekg(0,rdef_file_2.beg);
+	
+	// print init object info
+	/*
+	string s = init.time_tag0.printDate();
+	fprintf(out_3, "%-s \n", " --- INIT OBJECT --- ");
+	fprintf(out_3, "%-27s\t\t%c \n", "Comb. Scheme:", init.comb_scheme);
+	fprintf(out_3, "%-27s\t\t%d \n", "Sample Size Out", init.sample_size_out);
+	fprintf(out_3, "%-27s\t\t%d \n", "Mod. Scheme", init.mod_scheme);
+	fprintf(out_3, "%-27s\t\t%.6f \n", "Mod. Index [rad-pk]", init.mod_idx);
+	fprintf(out_3, "%-27s\t\t%.6f \n", "Subcarrier Freq. [Hz]", init.sc_freq);
+	fprintf(out_3, "%-27s\t\t%.6f \n", "Symbol rate. [sps]", init.sym_rate);
+	fprintf(out_3, "%-27s\t\t%d \n", "Time span [s]", init.time_span);
+	fprintf(out_3, "%-27s\t\t%.6f \n", "Sampling rare [Hz]", init.sampling_rate);
+	fprintf(out_3, "%-27s\t\t%d \n", "Sample size [nbits]", init.sample_size);
+	fprintf(out_3, "%-27s\t\t%d \n", "Seconds to skip st.A", init.seconds2skip_A);
+	fprintf(out_3, "%-27s\t\t%d \n", "Seconds to skip st.B", init.seconds2skip_B);
+	fprintf(out_3, "%-27s\t\t%s \n", "TimeTag_0 : ", s.c_str());
+	fprintf(out_3, "%-27s\t\t%d \n", "Total Time span [s]", init.total_time_span);
+	fprintf(out_3, "%-27s\t\t%.6f \n", "Buffer Time [s]", init.buffer_time);
+	fprintf(out_3, "%-27s\t\t%.6f \n", "Corr. update rate [s]", init.corr_update_rate);
+	fprintf(out_3, "%-27s\t\t%.6f \n", "Corr. Time [s]", init.corr_time);
+	fprintf(out_3, "%-27s\t\t%d \n", "Corr. shifts", init.corr_shift);
+	fprintf(out_3, "%-27s\t\t%.6f \n", "Weight update rate [s]", init.weight_update_rate);
+	fprintf(out_3, "%-27s\t\t%.6f \n", "Es/N0 th. [dB]", init.ES_N0_t);
+	fprintf(out_3, "%-27s\t\t%c \n", "Freq. Band [X/Ka]:", init.Frequency_Band);
+	*/
+	// ------------------------------------------------------------------------------------------------------------
+		
+	// Polyphase filter matrix	
+	ifstream pf_file(pf);
+	vector<float> Fvec;
+	read_polyphase_filter_matrix(pf_file, Fvec);
+
+	//settings (known)	
+	Settings settings;
+	settings.C_polyphase = Fvec;
+	settings.tau_pre = 0;
+	settings.phi_pre = 0;		
+	settings.w1_pre = 0.5;
+	settings.w2_pre = 0.5;
+	
+	//init FSC
+	FSC myFSC;
+	myFSC.type = standard;
+       	myFSC.ichunk = 0;
+	myFSC.signal_1 = {};	
+	myFSC.signal_2 = {};
+	myFSC.buffer_1 = {};
+	myFSC.buffer_2 = {};
+	myFSC.fd = {};
+	myFSC.fd_buffer = {};	
+	myFSC.init = init;
+	myFSC.set = settings;
+	myFSC.time0 = init.time_tag0;
+	
+	int TOT = 60; //per sicurezza
+	int chunks = int(TOT/init.time_span);
+	int ts = init.time_span;
+	printf("Time span: %d \n", init.time_span);
+	printf("NUMBER OF CHUNSK: %d \n", chunks);
+
+	double Elapsed_time[chunks] = {};
+	double Lat_time[chunks] = {};
+	double tot_elapsed_time = 0.0;
+	double tot_latency = 0.0;
+	
+	
+	// CICLO SUI CHUNK ------------------------------------------------------------------------------------------------- 	
+	
+	for (int j=0; j<1; j++)
+	{
+		
+		DataFlow data_flow_1;
+		DataFlow data_flow_2;
+
+		auto T01 = chrono::steady_clock::now();
+		// RDEF read function --------------------------------------------------------------------------------------
+	
+		if (j == 0)
+			init.time_span = ts + 2;
+		else 	init.time_span = ts;
+		
+		init.time_span = 5;
+		RDEF_read(rdef_file_1, init.seconds2skip_A, init.time_span, data_flow_1);	
+		RDEF_read(rdef_file_2, init.seconds2skip_B, init.time_span, data_flow_2);	
+		
+		printf("RDEF done \n");
+
+		// FD handler ---------------------------------------------------------------------------------------------
+		/*
+		// manually fill table
+		//
+		
+		FDD_File FD1(fd_1);	
+		FDD_File FD2(fd_2);
+
+		// X band CD=90%	
+		FD1.tw.El_Loss = {5.0, 10.0, 15.0, 20.0, 30.0, 35.0, 50.0, 90.0};
+		FD2.tw.El_Loss = {5.0, 10.0, 15.0, 20.0, 30.0, 35.0, 50.0, 90.0};
+		FD1.tw.El_Temp = {5.0, 10.0, 15.0, 20.0, 30.0, 35.0, 50.0, 90.0};
+		FD2.tw.El_Temp = {5.0, 10.0, 15.0, 20.0, 30.0, 35.0, 50.0, 90.0};
+		FD1.tw.Loss = {0.625, 0.275, 0.174, 0.127, 0.084, 0.072, 0.053, 0.040};
+		FD2.tw.Loss = {0.799, 0.357, 0.228, 0.168, 0.112, 0.097, 0.072, 0.055};
+		FD1.tw.Temp = {59.5, 44.1, 38.1, 35.1, 32.0, 32.2, 30.0, 29.2};
+		FD2.tw.Temp = {62.0, 42.3, 34.8, 31.0, 27.1, 26.1, 24.5, 23.5};
+		FD1.tw.Gain = 69.0;
+		FD2.tw.Gain = 69.0;
+
+		FDFile_interpolator_bis(FD1, FD2, init, data_flow_1, data_flow_2);
+	
+		printf("FD done \n");
+		
+
+		// -------------------------------------------------------------------------------------------------------
+			
+		auto T02 = chrono::steady_clock::now();
+		auto elapsed_0 = std::chrono::duration_cast<std::chrono::microseconds>(T02- T01).count();
+		Lat_time[j] = elapsed_0;
+		tot_latency += elapsed_0;
+		fprintf(out_5, "%-3d\t\t%.6f \n", j, Lat_time[j]);
+		
+		//FSC class update
+		//myFSC.ichunk = j;
+		//myFSC.signal_1.T0 = 0.0; //zero
+		//myFSC.signal_2.T0 = 0.0; //zero
+			
+		// FSC RUN
+		
+		printf("**************** RUN CHUNK %d *****************\n", j);
+	  
+		auto T1 = chrono::steady_clock::now(); 
+		
+		myFSC.RUN(data_flow_1, data_flow_2, data_flow_c, monitoring);
+		
+		auto T2 = chrono::steady_clock::now();
+		
+		auto elapsed_21 = std::chrono::duration_cast<std::chrono::microseconds>(T2- T1).count();
+		
+		Elapsed_time[j] = elapsed_21;
+		tot_elapsed_time += elapsed_21;
+
+		printf("************************************************\n");
+		
+		fprintf(out_4, "%-3d\t\t%.6f \n", j, Elapsed_time[j]);
+
+		int ns = monitoring.size();
+		for (int ind=0; ind<ns; ind++)
+		{
+			fprintf(out_6, "%-d\t%d\t%d\t%d\t\t%3.6f\t\t%3.4f\t\t%3.4e\t\t%3.4e\t\t%3.4f\t\t%3.4f\t\t%3.4f\n", ind, monitoring[ind].timetag_year, monitoring[ind].timetag_doy, monitoring[ind].timetag_sod, monitoring[ind].timetag_pico, monitoring[ind].maxcorr, monitoring[ind].res_phase, monitoring[ind].res_delay,  monitoring[ind].SNR_1, monitoring[ind].SNR_2, monitoring[ind].SNR_c);
+		}	
+		
+	
+		T = init.time_span;
+		for (int i=0; i<int(T); i++)
+		{
+			fprintf(out_1, "\n----- Record %d Header -----\n", i+1);
+			fprintf(out_1, "%-s\t\t%d \n", "Time Tag Year:", data_flow_1.records[i].header.timetag0_year);
+			fprintf(out_1, "%-s\t\t%d \n", "Time Tag DOY:", data_flow_1.records[i].header.timetag0_doy);
+			fprintf(out_1, "%-s\t\t%d \n", "Time Tag SOD:", data_flow_1.records[i].header.timetag0_sod);
+			fprintf(out_1, "%-s\t\t%.6f \n", "Time Tag PICO:", data_flow_1.records[i].header.timetag0_pico);
+			fprintf(out_1, "%-s\t\t%d \n", "nsamples", data_flow_1.records[i].header.nsamples);
+			fprintf(out_1, "%-s\t\t%.6f \n", "RF_to_CH", data_flow_1.records[i].header.RFtoCHfreq);
+			fprintf(out_1, "%-s\t\t%.6f \n", "c0_coeff", data_flow_1.records[i].header.phase_polynomial[0]);
+			fprintf(out_1, "%-s\t\t%.6f \n", "c1_coeff", data_flow_1.records[i].header.phase_polynomial[1]);
+			fprintf(out_1, "%-s\t\t%.6f \n", "c2_coeff", data_flow_1.records[i].header.phase_polynomial[2]);
+			fprintf(out_1, "%-s\t\t%.6f \n", "c3_coeff", data_flow_1.records[i].header.phase_polynomial[3]);
+			fprintf(out_1, "%-s\t\t%.6e \n", "dyn coeff0", data_flow_1.records[i].header.dynamics_polynomial[0]);
+			fprintf(out_1, "%-s\t\t%.6e \n", "dyn coeff1", data_flow_1.records[i].header.dynamics_polynomial[1]);
+			fprintf(out_1, "%-s\t\t%.6e \n", "dyn coeff2", data_flow_1.records[i].header.dynamics_polynomial[2]);
+		
+
+			fprintf(out_2, "\n----- Record %d Header -----\n", i+1);
+			fprintf(out_2, "%-s\t\t%d \n", "Time Tag Year:", data_flow_2.records[i].header.timetag0_year);
+			fprintf(out_2, "%-s\t\t%d \n", "Time Tag DOY:", data_flow_2.records[i].header.timetag0_doy);
+			fprintf(out_2, "%-s\t\t%d \n", "Time Tag SOD:", data_flow_2.records[i].header.timetag0_sod);
+			fprintf(out_2, "%-s\t\t%.6f \n", "Time Tag PICO:", data_flow_2.records[i].header.timetag0_pico);
+			fprintf(out_2, "%-s\t\t%d \n", "nsamples", data_flow_2.records[i].header.nsamples);
+			fprintf(out_2, "%-s\t\t%.6f \n", "RF_to_CH", data_flow_2.records[i].header.RFtoCHfreq);
+			fprintf(out_2, "%-s\t\t%.6f \n", "c0_coeff", data_flow_2.records[i].header.phase_polynomial[0]);
+			fprintf(out_2, "%-s\t\t%.6f \n", "c1_coeff", data_flow_2.records[i].header.phase_polynomial[1]);
+			fprintf(out_2, "%-s\t\t%.6f \n", "c2_coeff", data_flow_2.records[i].header.phase_polynomial[2]);
+			fprintf(out_2, "%-s\t\t%.6f \n", "c3_coeff", data_flow_2.records[i].header.phase_polynomial[3]);
+			fprintf(out_2, "%-s\t\t%.6e \n", "dyn coeff0", data_flow_2.records[i].header.dynamics_polynomial[0]);
+			fprintf(out_2, "%-s\t\t%.6e \n", "dyn coeff1", data_flow_2.records[i].header.dynamics_polynomial[1]);
+			fprintf(out_2, "%-s\t\t%.6e \n", "dyn coeff2", data_flow_2.records[i].header.dynamics_polynomial[2]);
+
+		
+		}
+	
+	}
+	fprintf(out_4, "%-3s\t\t%.6f \n", "TOT", tot_elapsed_time);
+	fprintf(out_5, "%-3s\t\t%.6f \n", "MEAN", tot_latency/double(chunks));
+	*/
+
+	rdef_file_1.close();
+	rdef_file_2.close();	
+
+
+	return 0;
+}

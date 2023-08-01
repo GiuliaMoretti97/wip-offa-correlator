@@ -1,3 +1,4 @@
+
 #include "RDEFFiles_module.h"
 #include "FDD_classes.h"
 #include "TransferClasses.h"
@@ -148,7 +149,7 @@ int main()
 	
 	//init FSC
 	FSC myFSC;
-	myFSC.type = standard;
+	//myFSC.type = standard;
        	myFSC.ichunk = 0;
 	myFSC.signal_1 = {};	
 	myFSC.signal_2 = {};

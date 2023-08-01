@@ -26,6 +26,9 @@ using namespace std;
 // INPUT/OUTPUT
 // 	DataFlow &data_flow	DataFlow object filled with data from RDEF 
 
+
+int read_RDEF_header(fstream &file_1, InitObject &init);
+
 int RDEF_read(fstream &file, int s2skip, int T, DataFlow &data_flow);
 
 int RDEF_read_pro(fstream &file, int s2skip, int T, DataFlow &data_flow, int &flag, int file_iterator);

@@ -88,7 +88,7 @@ int FDFile_interpolator_bis(FDD_File &FD1, FDD_File &FD2, InitObject &init, Data
 	}
 	mean_EL_1 = mean_EL_1/double(idxL-idx0); 
 	mean_EL_2 = mean_EL_2/double(idxL-idx0); 
-	//printf("MEAN ELEVATION FROM FD: %.6f, %.6f \n", mean_EL_1, mean_EL_2);
+	printf("MEAN ELEVATION FROM FD: %.6f, %.6f \n", mean_EL_1, mean_EL_2);
 
 	// Interpolation ---------------------------------------------------------------------------------------------------------------- 
 	
@@ -201,7 +201,7 @@ int FDFile_interpolator_bis(FDD_File &FD1, FDD_File &FD2, InitObject &init, Data
 	data_flow_1.chunk_header.weight = sqrt(2.0)/2.0; 
 	data_flow_2.chunk_header.weight = sqrt(2.0)/2.0;
        	
-	/* //temporaneo 	
+	//temporaneo 	
 	// implementation of G/T table
 	double Loss_1, Loss_2, T1, T2;
 	Loss_1 = linear_fit(FD1.tw.El_Loss, FD1.tw.Loss, mean_EL_1);	//dB
@@ -228,7 +228,7 @@ int FDFile_interpolator_bis(FDD_File &FD1, FDD_File &FD2, InitObject &init, Data
 	cout <<"Wnorm 	    =" <<Wnorm <<endl;
 	cout <<"w1 	= " <<data_flow_1.chunk_header.weight <<endl;
 	cout <<"w2 	= " <<data_flow_2.chunk_header.weight <<endl;
-	*/
+	
 	
 	/*	
 	printf("\n *** Check FREQUENCIES *** \n");

@@ -57,7 +57,7 @@ int FSC::processSubChunks(int START, int STOP)
 		combine_time += double(elapsed_32);
 
 		//filtered type
-		if (type == filtered)
+		if (init.comb_is_FFSC())
 		{	
 			// calculate signal.samples_stopped
 			// PLL
@@ -95,7 +95,7 @@ int FSC::processSubChunks(int START, int STOP)
 		
 		auto t4  = chrono::steady_clock::now();
 		//standard type
-		if (type == standard)
+		if (init.comb_is_SFSC())
 		{
 			//tau and phase update (cross correlation)
 			if (subchunk[sub_iter].correlate_TF)

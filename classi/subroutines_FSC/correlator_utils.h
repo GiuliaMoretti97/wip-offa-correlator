@@ -1,5 +1,4 @@
-
-// ---------- Includes ---------- 
+#pragma once
 
 #include <iostream>
 #include <cmath>
@@ -17,11 +16,13 @@
 #include <bitset> 
 
 using namespace std;
+// ---------- Includes ---------- 
+
 #include "module_FSC.h"
 
 // ---------- Number of Threads for OpenMP --------------------------------------------------------------------------------------------------------
 
-const int nthreads = 32;
+const int nthreads = 16;
 
 // ---------- Constant definition ----------------------------------------------------------------------------------------------------------------
 

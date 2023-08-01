@@ -180,13 +180,13 @@ int FSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 	signal_2.symbol_rate = init.sym_rate;
 
 	//weights
-	if (init.weights_mode == Tables)
+	if (init.weight_is_Tables())
 	{
 		// by G/T
 		signal_1.w = data_flow_1.chunk_header.weight;
 		signal_2.w = data_flow_2.chunk_header.weight;
 	}
-	else if ( init.weights_mode == Tool)
+	else if ( init.weight_is_Tool())
 	{
 		// by Tool
 		signal_1.w = set.w1_pre;

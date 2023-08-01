@@ -8,7 +8,7 @@ int FSC::process(int START, int STOP)
 {
 	// ---- initial usefull variables ----------------------------------------------------------------------
 	
-        double Fs = signal_1.Fsampling;
+    double Fs = signal_1.Fsampling;
 	int process_length = STOP - START;
 	int subchunk_length = int(init.corr_time*Fs);
 	int num_subchunks = process_length/subchunk_length;
@@ -39,7 +39,7 @@ int FSC::process(int START, int STOP)
 		subchunk[sub_iter].combination();
 
 		// FILTERDE FSC
-		if (type == filtered)
+		if (init.comb_is_FFSC())
 		{	
 			// calculate signal.samples_stopped
 			// PLL
@@ -71,7 +71,7 @@ int FSC::process(int START, int STOP)
 		}
 		
 		// STANDARD
-		if (type == standard)
+		if (init.comb_is_SFSC())
 		{
 			//tau and phase update (cross correlation)
 			if (subchunk[sub_iter].correlate_TF)

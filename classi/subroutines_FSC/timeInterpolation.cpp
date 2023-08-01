@@ -8,6 +8,7 @@
 
 int Subchunk::timeInterpolation()
 {
+	//printf("\n\n --- time interpolation --- \n\n");
 	double Fs = signal_1->Fsampling;
 
 	//buffer_offset is due to the fact that buffer_2 = 2*buffer_1
@@ -23,9 +24,12 @@ int Subchunk::timeInterpolation()
 	}
 	
 	//polyphase filter	
-	
+	//print number of iterations of loop
+	//printf("number of iterations = %d \n", end-start);
 	//OpenMP use
-        omp_set_num_threads(nthreads);
+	
+    omp_set_num_threads(nthreads);
+	//omp_set_num_threads(1);
 	#pragma omp parallel for
 	for (int samp=start; samp<end; samp++)
 	{
@@ -35,6 +39,8 @@ int Subchunk::timeInterpolation()
 		int intsamp = floor((double)tau*Fs);		 	//positive or negative           
 		double frac_delay = (double)tau*Fs - double(intsamp);	//positive (distance from point of  intsamp and point of tau)
 		
+		//printf("PROBLEMA QUI? %d \n", samp);
+
 		if (ind2+intsamp > signal_2->samples.size())
 		{
 			printf("PROBLEMA QUI %d \n", samp);
@@ -69,12 +75,11 @@ int Subchunk::timeInterpolation()
 			signal_2->samples_interpolated[samp] = signal_2->samples[ind2+intsamp];
 		}
 
-
 		
 	}
 
 
-	
+	//printf("\n--- time interpolation done --- \n");
 	return 0;	
 }
 
