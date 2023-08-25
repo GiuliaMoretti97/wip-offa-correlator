@@ -36,11 +36,17 @@ mainfsc:
 inputhandler:
 	g++ -Ofast -w -I./AuxSer -I./TimeTag -o input_handler input_handler.cpp ${SOURCES_AuxSer}  ${SOURCES_TimeTag} -fopenmp
 
+test_rdef_aligner:
+	g++ -Ofast -w -I../rdef_utils -I./TimeTag -I../data_stream -o rdef_aligner test_rdef_aligner.cpp ${SOURCES_rdef_utils} ${SOURCES_data_stream} ${SOURCES_TimeTag} -fopenmp
+
+test_rdef_reader:
+	g++ -Ofast -w -I../rdef_utils -I./TimeTag -I../data_stream -o rdef_reader test_rdef_reader.cpp ${SOURCES_rdef_utils} ${SOURCES_data_stream} ${SOURCES_TimeTag} -fopenmp
+
 test_rdef_reader_pro:
-	g++ -Ofast -w -I./AuxSer -I./TimeTag -I./PackUnpackTest/routines -o rdef_reader_pro  test_rdef_reader_pro.cpp ${SOURCES_AuxSer}  ${SOURCES_TimeTag}  ${SOURCES_pu} -fopenmp
+	g++ -Ofast -w -I../rdef_utils -I./TimeTag -I../data_stream -o rdef_reader_pro  test_rdef_reader_pro.cpp ${SOURCES_rdef_utils} ${SOURCES_data_stream} ${SOURCES_TimeTag} -fopenmp
 
 test_rdef_spectrum:
-	g++ -Ofast -w -I./AuxSer -I./TimeTag -I./PackUnpackTest/routines -I./subroutines_FSC -o rdef_spectrum  test_rdef_spectrum.cpp ${SOURCES_AuxSer}  ${SOURCES_TimeTag}  ${SOURCES_pu} ${SOURCES_FSC} -fopenmp
+	g++ -Ofast -w -I../data_stream -I../rdef_utils -I./TimeTag -I./PackUnpackTest/routines -I./subroutines_FSC -o rdef_spectrum  test_rdef_spectrum.cpp  ${SOURCES_data_stream} ${SOURCES_rdef_utils}  ${SOURCES_TimeTag}  ${SOURCES_pu} ${SOURCES_FSC} -fopenmp
 
 test_rdef:
 	g++ -Ofast -w -I./AuxSer -I./TimeTag -o rdef rdef.cpp ${SOURCES_AuxSer}  ${SOURCES_TimeTag} -fopenmp

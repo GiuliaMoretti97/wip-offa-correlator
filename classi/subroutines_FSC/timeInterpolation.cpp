@@ -28,7 +28,7 @@ int Subchunk::timeInterpolation()
 	//printf("number of iterations = %d \n", end-start);
 	//OpenMP use
 	
-    omp_set_num_threads(nthreads);
+	omp_set_num_threads(nthreads);
 	//omp_set_num_threads(1);
 	#pragma omp parallel for
 	for (int samp=start; samp<end; samp++)
@@ -46,6 +46,7 @@ int Subchunk::timeInterpolation()
 			printf("PROBLEMA QUI %d \n", samp);
 			printf("clock offset = %f \n", set->tau_pre);
 			printf(" delay =  %f \n", AP_delay[samp-start]);
+			
 		}	
 
 		if ( abs(frac_delay) >=  numeric_limits<double>::epsilon() )

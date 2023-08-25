@@ -12,21 +12,21 @@ int  Subchunk::signalsAlignment()
 {	
 	auto t1 = chrono::steady_clock::now();
 	//compute AP_delay
-	compute_delay();
+	this->compute_delay();
 	auto t2 = chrono::steady_clock::now();
 	//printf("\t\tsignalsAlignment: delay computed \n");
 	auto elapsed_21 = std::chrono::duration_cast<std::chrono::microseconds>(t2- t1).count();
 
 	
 	//time interpolation with polyphase filter
-	timeInterpolation();
+	this->timeInterpolation();
 	auto t3 = chrono::steady_clock::now();
 	//printf("\t\tsignalsAlignment: time interpolation done\n");
 		
 	auto elapsed_32 = std::chrono::duration_cast<std::chrono::microseconds>(t3- t2).count();
 
 	//finge rotation
-	fringeRotation();
+	this->fringeRotation();
 	auto t4 = chrono::steady_clock::now();
 	//printf("\t\tsignalsAlignment: fringe rotation done\n");
 	

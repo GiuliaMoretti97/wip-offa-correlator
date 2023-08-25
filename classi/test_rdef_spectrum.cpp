@@ -1,5 +1,5 @@
 #include "RDEFFiles_module.h"
-#include "FDD_classes.h"
+//#include "FDD_classes.h"
 #include "TransferClasses.h"
 #include "correlator_utils.h"
 
@@ -23,12 +23,11 @@ int main(int argc, char* argv[])
 	
 	InitObject init;
 	init.weights_mode = Wmode::Tool;	 //input
-	init.comb_scheme = COMB_SCHEME::FFSC;	 //input 
-	init.sample_size_out = {};		 //from RDEF
+	init.comb_scheme = COMB_SCHEME::SFSC;	 //input 
 	init.mod_scheme = {};			 //input
-	init.mod_idx = 1.18;			 //input
+	init.mod_idx = 0.982;			 //input
 	init.sc_freq = 263157.9;		 //input
-	init.sym_rate = 52631.58;		 //input
+	init.sym_rate = 2055.92;		 //input
 	init.time_span = last-first;		 //computed in RDEF_align (100*Tcorr)
 	init.sampling_rate = {};		 //filled in RDEF_align
 	init.sample_size = {};			 //filled in RDEF_align
@@ -49,7 +48,8 @@ int main(int argc, char* argv[])
 	init.n_iterations = {};			 //input
 	init.ES_N0_t = -7.81; 			 //input [-1.66 -5.74 -7.81] //RS+CC -1.3
 	init.Frequency_Band = {};		 //computed [X-Ka]
-		
+	init.single_station = false;
+
 	// Inizialize DataFlow (1 and 2)
 	DataFlow data_flow_1;
 	
@@ -63,7 +63,8 @@ int main(int argc, char* argv[])
 	read_RDEF_header(file_1, init);
 	file_1.seekg(0,file_1.beg);
 	RDEF_read(file_1, init.seconds2skip_A, init.time_span, data_flow_1);
-	
+	printf("Time span : %d \n", init.time_span);
+	printf("Frequency (sampling rate) : %.6f \n", init.sampling_rate);
 	// ---------------------------------------------------------------------------------------------------------
 	int nsamples = data_flow_1.records[0].header.nsamples;
 	int nrec = data_flow_1.chunk_header.nrecords;
@@ -77,7 +78,7 @@ int main(int argc, char* argv[])
 		{
 	
 			float isamp = float(data_flow_1.records[rec].data.samples[ind]) + 0.5; 
-			float qsamp = float(data_flow_1.records[rec].data.samples[ind+1])+0.5; 
+			float qsamp = float(data_flow_1.records[rec].data.samples[ind+1]) +0.5; 
 			signal_1.push_back( complex<float>(isamp, qsamp) );
 
 		}
@@ -118,7 +119,7 @@ int main(int argc, char* argv[])
 
 	
 	FILE * out_1;
-	out_1 = fopen("./output/fft_norm_1.txt", "w");
+	out_1 = fopen("./output/fft_norm.txt", "w");
 	for (int ind=0; ind<N; ind++)
 	{
 		fprintf(out_1, "%-f\t\t%f\n", X[ind], fft_norm_1[ind]);

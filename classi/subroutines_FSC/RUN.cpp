@@ -22,16 +22,41 @@
 int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c, vector<MonitorObject> &monitoring)
 {	
 	
+	if (init.single_station)
+	{
+		printf("\n IN SINGLE STATION CASE \n");
+		// set data_flow_c = data_flow_1 for the demodulator
+		data_flow_c.chunk_header = data_flow_1.chunk_header;
+		data_flow_c.chunk_header.nBitQ_out = data_flow_c.chunk_header.nBitQ_in;	//NOT nbit=8
+		data_flow_c.records.resize(data_flow_c.chunk_header.nrecords);
+		for (int rec=0; rec<data_flow_c.chunk_header.nrecords; rec++)
+		{
+			data_flow_c.records[rec].header = data_flow_1.records[rec].header;
+			data_flow_c.records[rec].data.samples.resize(data_flow_c.records[rec].header.nsamples);
+			for (int ind=0; ind<data_flow_c.records[rec].header.nsamples; ind++)
+			{
+				data_flow_c.records[rec].data.samples[ind] = data_flow_1.records[rec].data.samples[ind];
+			}
+
+		}
+
+		// UPDATE ICHUNK -------------------------
+		ichunk++;
+		// --------------------------------------
+		return 0;
+
+	}
+	printf("\n IN DOUBLE STATION CASE \n");
 	auto t1 = chrono::steady_clock::now();	
 	//set signals according to chunks
-	set_signals(data_flow_1, data_flow_2);
+	this->set_signals(data_flow_1, data_flow_2);
 	printf("--- set signals done ---\n");
 	//printf("signal_1 sample size = %d, signal 2 sample size = %d \n", signal_1.samples.size(), signal_2.samples.size());
 	//printf("signal 1 T0 = %.10f, signal 2 T0 = %.10f \n", signal_1.T0, signal_2.T0);
 	auto t2 = chrono::steady_clock::now();
 	
 	//merge buffers and update buffers for next step
-	merge_buffers();
+	this->merge_buffers();
 	printf("--- merge buffer done ---\n");
 
 	//printf("signal_1 + buffer sample size = %d, signal 2 + buffer  sample size = %d \n", signal_1.samples.size(), signal_2.samples.size());
@@ -45,11 +70,11 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 		
 	
 	double Fs = signal_1.Fsampling;
-        int SL = signal_1.samples.size();
-        int bL = int(init.buffer_time*Fs);
-
-        int START, STOP;
-    if (ichunk == 0)
+	int SL = signal_1.samples.size();
+	int bL = int(init.buffer_time*Fs);
+	
+	int START, STOP;
+	if (ichunk == 0)
 	{
 		START = bL;
 	}
@@ -58,8 +83,8 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 		START = 0;
 	}
 
-        STOP = SL - bL;
-        int process_length = STOP - START;
+	STOP = SL - bL;
+	int process_length = STOP - START;
 	int subchunk_length = int(init.corr_time*Fs);
 	int num_subchunks = process_length/subchunk_length;
 		
@@ -70,7 +95,7 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 	
 	auto t4 = chrono::steady_clock::now();
 	//initSubchunks 
-	initSubChunks(START, STOP);
+	this->initSubChunks(START, STOP);
 	printf("--- init Sub Chunks done ---\n");
 
 	//test if we can access the first element
@@ -89,28 +114,33 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 
 	//processSubChunks
 	//processSubChunks(START, STOP);
-	process(START, STOP);
+	this->process(START, STOP);
 	printf("--- process sub chunks done ---\n");
  	auto t6 = chrono::steady_clock::now();
 		
 	//getMonitor
-       	getMonitor(START, STOP, monitoring);
+	this->getMonitor(START, STOP, monitoring);
 	printf("--- get Monitor done ---\n");
 	auto t7 = chrono::steady_clock::now();
 
 	//getCombinedSignal
 	DataFlow * dfc = new DataFlow;
-	getCombinedSignal(START, STOP, dfc);
+	printf("data flow 1 nuber of bits in RUN : %d \n", data_flow_1.chunk_header.nBitQ_out);
+	dfc->chunk_header.nBitQ_in = data_flow_1.chunk_header.nBitQ_out; 
+	dfc->chunk_header.nBitQ_out = 8; //fsc 
+	this->getCombinedSignal(START, STOP, dfc);
 	data_flow_c = *dfc;
 	data_flow_c.chunk_header.carrier_rate = data_flow_1.chunk_header.carrier_rate;
 	data_flow_c.chunk_header.carrier_offset = data_flow_1.chunk_header.carrier_offset;
+
+	
 	printf("--- get Combined signal done ---\n");
 	auto t8 = chrono::steady_clock::now();
 
 	// ----- Elapsed Times ----------------------------------------------------------------------------------------
 	
-    auto set_signals_time = std::chrono::duration_cast<std::chrono::microseconds>(t2- t1).count();
-    auto merge_buffer_time = std::chrono::duration_cast<std::chrono::microseconds>(t3- t2).count();
+    	auto set_signals_time = std::chrono::duration_cast<std::chrono::microseconds>(t2- t1).count();
+    	auto merge_buffer_time = std::chrono::duration_cast<std::chrono::microseconds>(t3- t2).count();
 	auto auxiliary_time = std::chrono::duration_cast<std::chrono::microseconds>(t4- t3).count();
 	auto init_sub_time = std::chrono::duration_cast<std::chrono::microseconds>(t5- t4).count();
 	auto process_time = std::chrono::duration_cast<std::chrono::microseconds>(t6- t5).count();
@@ -119,14 +149,14 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 	auto core_time =   std::chrono::duration_cast<std::chrono::microseconds>(t7- t2).count();
 	auto internal_tot =  std::chrono::duration_cast<std::chrono::microseconds>(t8- t1).count();
 	
-	
+	/*
 	// print elapsed times only for second chunk (as reference)
 	if (ichunk < 2)
 	{
 		printf(" \n ****Elapsed Time distributiuon **** \n");
 		printf(" set signals + unpacking time = 	%.6f micros\n", double(set_signals_time)); 
 		printf(" merge_buffer_time = 			%.6f micros\n", double(merge_buffer_time));
-        printf(" auxiliary time = 			%.6f micros\n",	double(auxiliary_time));
+        	printf(" auxiliary time = 			%.6f micros\n",	double(auxiliary_time));
 		printf(" init_sub_time = 			%.6f micros\n", double(init_sub_time));
 		printf(" process_time = 			%.6f micros\n", double(process_time));
 		printf(" monitor_time = 			%.6f micros\n", double(monitor_time));
@@ -134,7 +164,7 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 		printf(" Core time   = 				%.6f micros\n", double(core_time));
 		printf(" Internal TOT time = 			%.6f micros \n", double(internal_tot));
 	}
-	
+	*/
 	//	 Check files and variables  //////////////////////////////////////////////////////////////////////////////
 	
 	

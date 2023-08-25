@@ -4,7 +4,7 @@ int cmplxData_quantize(vector< complex<float> > &sig, complex<double> sigma, int
 {
 	
 	//OpenMP use
-        omp_set_num_threads(nthreads);
+	omp_set_num_threads(nthreads);
 	int max = pow(2,nbits-1) - 1;
 	int min = - pow(2,nbits-1);
 	int sup = max;

@@ -3,7 +3,7 @@
 int Signal::pll()
 {
 	//phase loked loop
-	//da fare
+	//TODO
 	//
 	return 0;
 }

@@ -5,7 +5,7 @@
 int Subchunk::computeSNRs()
 {	
 	
-	int nbits = init->sample_size_out;
+	int nbits = init->sample_size;	//TODO
 	int ampcorr;
 	double p11, p22, p12, p21;
 	
@@ -109,6 +109,7 @@ int Subchunk::computeSNRs()
 	amp1 = sqrt(ac_1 - pn1);
 	amp2 = sqrt(ac_2 - pn2);
 
+	// weights update
 	double normW = sqrt( SNR_1/N1+ SNR_2/N2);  
 	w1=sqrt(SNR_1/N1)/normW;
  	w2=sqrt(SNR_2/N2)/normW;
@@ -120,7 +121,7 @@ int Subchunk::computeSNRs()
 	Gain_1 = SNR_c/SNR_1;
 	Gain_2 = SNR_c/SNR_2;
 	
-		
+	/*	
 	printf(" \n ***** into compute SNR ***** \n ");
 	printf("SNR_min = %.6e \n", SNR_min);
 	printf("p11 = 	%.6f \n", p11);
@@ -141,7 +142,7 @@ int Subchunk::computeSNRs()
 	printf("w2 = 	%.6e \n", w2);
 	printf("G1 = 	%.6f dB \n", 10*log10(Gain_1));
 	printf("G2 = 	%.6f dB \n", 10*log10(Gain_2));
-	
+	*/
 
 	return 0;
 }

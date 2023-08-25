@@ -42,7 +42,7 @@ enum Station
 // signal class
 class Signal
 {
-public:
+	public:
 	// input
 	char station_id;
 	Station station; // useless
@@ -60,14 +60,15 @@ public:
 	double SNR;			   // SNR obtained from weights update by Tool (if present)
 	double N;			   // N obtained from weights update by Tool (if present)
 	double w;			   // not in the diagtram (chunk weight)
-	int buffer_offset = 0; // not in the diagramm
+	int buffer_offset = 0;		   // not in the diagramm
 
 	// input-output
 	vector<double> pll_phase;
 	vector<complex<float>> samples_interpolated;
 	vector<complex<float>> samples_rotated;
-	vector<complex<float>> fft_filtered;
-	vector<float> fft_norm;
+	vector<complex<float>> fft_signal; // fft of the signal
+	vector<complex<float>> fft_filtered; //fft filtered on sidebands
+	vector<float> fft_norm;			// not used
 	vector<complex<float>> samples_stopped;
 
 	// methods
@@ -79,7 +80,7 @@ public:
 // subchunk class
 class Subchunk
 {
-public:
+	public:
 	Signal *signal_1; // ptr
 	Signal *signal_2; // ptr
 	InitObject *init; // ptr

@@ -70,7 +70,6 @@ int read_RDEF_header(fstream &file_1, InitObject &init)
 	init.time_tag0 = T1;
 	init.sampling_rate = double(rdef_1.header.isample_rate);
 	init.sample_size = rdef_1.header.usample_size;
-	init.sample_size_out = rdef_1.header.usample_size;
 	init.total_time_span = nr1;
 	init.filter_bandwidth = 2*init.sym_rate;
 	

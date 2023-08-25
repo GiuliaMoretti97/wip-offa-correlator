@@ -33,33 +33,33 @@ int main()
 	//---------------------------------------- settings and init objects  -----------------------------------------------------------------------------	
 	
 	//settings (known)
-    	Settings settings;
+    Settings_SSC settings;
 
 	//InitObject
-    	InitObject init;
+    InitObject init;
 	init.weights_mode = {};			//not defined
-    	init.sample_size_out = 3; 		//input
-    	init.mod_scheme = {};			//input
-    	init.mod_idx = {};			//input
-    	init.sc_freq = {};			//input
-    	init.sym_rate = 1000;			//input 
+    init.mod_scheme = {};			//input
+    init.mod_idx = {};			//input
+    init.sc_freq = {};			//input
+    init.sym_rate = 1000;			//input 
 	init.sampling_rate = 2000000;		//input
 	init.sample_size = 3;			//input
 	init.time_tag0 = {};			//input
 	init.total_time_span = 100;		//input
 	init.time_span = 10;			//input 
-    	init.buffer_time = 1; 			//1sec	
-	init.corr_update_rate = 10; 		//input
-	init.corr_time = 10; 			//input
-    	init.corr_shift = 20;			//input
-    	init.weight_update_rate = 1; 		//input
-    	init.ASM_correlation = {};		//
-    	init.filter_bandwidth = {};		//
-    	init.acquisition_bw = {};		//
-    	init.tracking_bw = {};			//
-    	init.coding_scheme = {};		//
-    	init.n_iterations = {};			//
-		
+    init.buffer_time = 1; 			//1sec	
+	init.corr_update_rate = 2; 		//input
+	init.corr_time = 2; 			//input
+    init.corr_shift = 20;			//input
+    init.weight_update_rate = 5; 		//input
+    init.ASM_correlation = {};		//
+    init.filter_bandwidth = {};		//
+    init.acquisition_bw = {};		//
+    init.tracking_bw = {};			//
+    init.coding_scheme = {};		//
+    init.n_iterations = {};			//
+	init.single_station = false;
+
 	//SSC inizialization
 	SSC mySSC;
 	mySSC.ichunk = 0;
