@@ -29,8 +29,7 @@ int weights_2bit(double min_1, double max_1, double min_2, double max_2, double 
 	double xmin_i = min_1;
 	double xmax_i = max_1;
 	double xstep_i = xmin_i/10.0;
-	//printf("i: xmin = %.6f xmax = %.6f xstep_i = %.6f \n", xmin_i, xmax_i, xstep_i);
-
+	
 	int nlength_i = int((xmax_i-xmin_i)/xstep_i);
 	vector<double> xspan_i;
 	xspan_i.resize(nlength_i);
@@ -48,7 +47,6 @@ int weights_2bit(double min_1, double max_1, double min_2, double max_2, double 
 	double xmax_k = max_2;
 	double xstep_k = xmin_k/10.0;
 	int nlength_k = int((xmax_k-xmin_k)/xstep_k);
-	//printf("k: xmin = %.6f xmax = %.6f xstep = %.6f \n", xmin_k, xmax_k, xstep_k);
 	
 	vector<double> xspan_k;
 	xspan_k.resize(nlength_k);
@@ -122,7 +120,6 @@ int weights_2bit(double min_1, double max_1, double min_2, double max_2, double 
 	}
 	
 		
-	
 	// find SNR 
 	SNR_1 = 2.0*(xspan_i[i_min]);
 	SNR_2 = 2.0*(xspan_k[k_min]);
@@ -131,7 +128,6 @@ int weights_2bit(double min_1, double max_1, double min_2, double max_2, double 
 	Pn_1 = (xmin_pn*pn_ref_i[i_min])+double(pni_min)*(xstep_pn*pn_ref_i[i_min]);
 	Pn_2 = (xmin_pn*pn_ref_k[k_min])+double(pnk_min)*(xstep_pn*pn_ref_k[k_min]);
 	
-	//printf(" rmin calcolo pesi = %.6e \n ", rmin);
 
 	return 0;
 }

@@ -8,6 +8,7 @@ SRC_fd_utils=../fd_utils
 SRC_rdef_utils=../rdef_utils
 SRC_FSC=./subroutines_FSC
 SRC_SSC=./subroutines_SSC/offa-ssc
+SRC_PLL=./PLL
 SOURCES_read=$(shell find ${SRC_read} -maxdepth 1 -name '*.cpp')
 SOURCES_pesi=$(shell find ${SRC_pesi} -maxdepth 1 -name '*.cpp')
 SOURCES_TimeTag=$(shell find ${SRC_TimeTag} -maxdepth 1 -name '*.cpp')
@@ -18,35 +19,51 @@ SOURCES_fd_utils=$(shell find ${SRC_fd_utils} -maxdepth 1 -name '*.cpp')
 SOURCES_rdef_utils=$(shell find ${SRC_rdef_utils} -maxdepth 1 -name '*.cpp')
 SOURCES_FSC=$(shell find ${SRC_FSC} -maxdepth 1 -name '*.cpp')
 SOURCES_SSC=$(shell find ${SRC_SSC} -maxdepth 1 -name '*.cpp')
+SOURCES_PLL=$(shell find ${SRC_PLL} -maxdepth 1 -name '*.cpp')
+
+TIME_LIB=${SOURCES_TimeTag}
+TIME_INCLUDE=-I${SRC_TimeTag}
+
+SERV_LIB=${SOURCES_data_stream} ${SOURCES_fd_utils} ${SOURCES_rdef_utils}
+SERV_INCLUDE=-I${SRC_data_stream} -I${SRC_fd_utils} -I${SRC_rdef_utils}
+
+FSC_LIB=${SOURCES_FSC} ${SOURCES_PLL}
+FSC_INCLUDE=-I${SRC_FSC} -I${SRC_PLL}
 
 
 testfft:
 	g++ -Ofast -w -I./AuxSer -I./TimeTag -I./subroutines_FSC -I./ReadFilesFunc  -o test_fft test_fft.cpp ${SOURCES_AuxSer} ${SOURCES_TimeTag} ${SOURCES_FSC}  ${SOURCES_read} -fopenmp
 
 mainfiltered:
-	g++ -Ofast -w -I../data_stream -I../fd_utils -I../rdef_utils -I./TimeTag -I./subroutines_FSC -o main_filtered main_filtered.cpp ${SOURCES_data_stream} ${SOURCES_fd_utils} ${SOURCES_rdef_utils} ${SOURCES_TimeTag} ${SOURCES_FSC} -fopenmp
+	g++ -Ofast -w ${TIME_INCLUDE} ${SERV_INCLUDE} ${FSC_INCLUDE} -o main_filtered main_filtered.cpp ${TIME_LIB} ${SERV_LIB} ${FSC_LIB} -fopenmp
 
 
 mainssc:
-	g++ -Ofast -w -I../data_stream -I../fd_utils -I../rdef_utils -I./TimeTag -I./subroutines_SSC/offa-ssc -I./ReadFilesFunc  -o main_ssc main_ssc.cpp ${SOURCES_data_stream} ${SOURCES_fd_utils} ${SOURCES_rdef_utils} ${SOURCES_TimeTag} ${SOURCES_SSC}  ${SOURCES_read} -fopenmp
+	g++ -Ofast -w  ${TIME_INCLUDE} ${SERV_INCLUDE} -I./subroutines_SSC/offa-ssc -I./ReadFilesFunc  -o main_ssc main_ssc.cpp ${TIME_LIB} ${SERV_LIB} ${SOURCES_SSC} ${SOURCES_read} -fopenmp
 
 mainfsc:
-	g++ -Ofast -w -I../data_stream -I../fd_utils -I../rdef_utils -I./TimeTag -I./subroutines_FSC -o main_fsc main_fsc.cpp ${SOURCES_data_stream} ${SOURCES_fd_utils} ${SOURCES_rdef_utils} ${SOURCES_TimeTag} ${SOURCES_FSC} -fopenmp
+	g++ -Ofast -w ${TIME_INCLUDE} ${SERV_INCLUDE} ${FSC_INCLUDE} -o main_fsc main_fsc.cpp ${TIME_LIB} ${SERV_LIB} ${FSC_LIB} -fopenmp
 
 inputhandler:
 	g++ -Ofast -w -I./AuxSer -I./TimeTag -o input_handler input_handler.cpp ${SOURCES_AuxSer}  ${SOURCES_TimeTag} -fopenmp
 
+test_fd_handler:
+	g++ -Ofast -w ${TIME_INCLUDE} ${SERV_INCLUDE} -o fd_handler test_fd_handler.cpp ${TIME_LIB} ${SERV_LIB} -fopenmp
+
 test_rdef_aligner:
-	g++ -Ofast -w -I../rdef_utils -I./TimeTag -I../data_stream -o rdef_aligner test_rdef_aligner.cpp ${SOURCES_rdef_utils} ${SOURCES_data_stream} ${SOURCES_TimeTag} -fopenmp
+	g++ -Ofast -w ${TIME_INCLUDE} ${SERV_INCLUDE} ${FSC_INCLUDE} -o rdef_align test_rdef_aling.cpp ${SERV_LIB} ${TIME_LIB} ${FSC_LIB} -fopenmp
 
 test_rdef_reader:
-	g++ -Ofast -w -I../rdef_utils -I./TimeTag -I../data_stream -o rdef_reader test_rdef_reader.cpp ${SOURCES_rdef_utils} ${SOURCES_data_stream} ${SOURCES_TimeTag} -fopenmp
+	g++ -Ofast -w ${TIME_INCLUDE} ${SERV_INCLUDE} -o rdef_reader test_rdef_reader.cpp ${SERV_LIB} ${TIME_LIB} -fopenmp
 
 test_rdef_reader_pro:
-	g++ -Ofast -w -I../rdef_utils -I./TimeTag -I../data_stream -o rdef_reader_pro  test_rdef_reader_pro.cpp ${SOURCES_rdef_utils} ${SOURCES_data_stream} ${SOURCES_TimeTag} -fopenmp
+	g++ -Ofast -w ${TIME_INCLUDE} ${SERV_INCLUDE} -o rdef_reader_pro  test_rdef_reader_pro.cpp ${SERV_LIB} ${TIME_LIB} -fopenmp
+
+test_pll:
+	g++ -Ofast -w ${TIME_INCLUDE} ${SERV_INCLUDE} ${FSC_INCLUDE} -o pll test_pll.cpp ${SERV_LIB} ${TIME_LIB} ${FSC_LIB} -fopenmp
 
 test_rdef_spectrum:
-	g++ -Ofast -w -I../data_stream -I../rdef_utils -I./TimeTag -I./PackUnpackTest/routines -I./subroutines_FSC -o rdef_spectrum  test_rdef_spectrum.cpp  ${SOURCES_data_stream} ${SOURCES_rdef_utils}  ${SOURCES_TimeTag}  ${SOURCES_pu} ${SOURCES_FSC} -fopenmp
+	g++ -Ofast -w ${TIME_INCLUDE} ${SERV_INCLUDE} -I./PackUnpackTest/routines ${FSC_INCLUDE} -o rdef_spectrum  test_rdef_spectrum.cpp  ${SERV_LIB} ${TIME_LIB}  ${SOURCES_pu} ${FSC_LIB} -fopenmp
 
 test_rdef:
 	g++ -Ofast -w -I./AuxSer -I./TimeTag -o rdef rdef.cpp ${SOURCES_AuxSer}  ${SOURCES_TimeTag} -fopenmp
@@ -55,7 +72,7 @@ test_corrtime:
 	g++ -Ofast -w -I./AuxSer -I./TimeTag -o CorrTime_compute_test CorrTime_compute_test.cpp ${SOURCES_AuxSer}  ${SOURCES_TimeTag} -fopenmp
 
 test_timetag:
-	g++ -Ofast -w -I./TimeTag -o  timetag timetag.cpp ${SOURCES_TimeTag} -fopenmp
+	g++ -Ofast -w ${TIME_INCLUDE} -o  timetag timetag.cpp ${TIME_LIB} -fopenmp
 
 pesitest:
 	g++ -Ofast -w -o pesi_test pesi_test.cpp ${SOURCES_read} ${SOURCES_pesi} -fopenmp

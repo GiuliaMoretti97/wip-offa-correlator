@@ -22,10 +22,6 @@ int FSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 		set.w1_pre = data_flow_1.chunk_header.weight;
 		set.w2_pre = data_flow_2.chunk_header.weight;
 	}
-
-	//station id
-	//signal_1.station_id = data_flow_1.chunk_header.istat;
-	//signal_2.station_id = data_flow_2.chunk_header.istat;
 	
 	//station name
 	signal_1.station = Cebreros;
@@ -151,13 +147,10 @@ int FSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 		
 	}
 
-
-	
-	
-
 	//Fsampling
 	signal_1.Fsampling = init.sampling_rate;
 	signal_2.Fsampling = init.sampling_rate;
+	signal_c.Fsampling = init.sampling_rate;
 	
 	//nominal frequency
 	//signal_1.nominal_frequency = init.nominal_freq;
@@ -174,10 +167,12 @@ int FSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 	//subcarrier frequency
 	signal_1.subcarrier_frequency = init.sc_freq;
 	signal_2.subcarrier_frequency = init.sc_freq;
+	signal_c.subcarrier_frequency = init.sc_freq;
 
 	//symbol rate
 	signal_1.symbol_rate = init.sym_rate;
 	signal_2.symbol_rate = init.sym_rate;
+	signal_c.symbol_rate = init.sym_rate;
 
 	//weights
 	if (init.weight_is_Tables())
@@ -193,11 +188,57 @@ int FSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 		signal_2.w = set.w2_pre;
 	}
 
+	// PLL CLASS INIT
+	RCDemod_PLL rcd_1(init.sampling_rate);
+	RCDemod_PLL rcd_2(init.sampling_rate);
+	RCDemod_PLL rcd_c(init.sampling_rate);
+	if (init.comb_is_FFSC() && ichunk==0)
+	{	
+		signal_1.rem_carr_demod = rcd_1;
+		signal_2.rem_carr_demod = rcd_2;
+		signal_c.rem_carr_demod = rcd_c;
+
+		signal_1.rem_carr_demod.SetCarrierAcqLoopBWHz(init.acquisition_bw);
+		signal_2.rem_carr_demod.SetCarrierAcqLoopBWHz(init.acquisition_bw);
+		signal_c.rem_carr_demod.SetCarrierAcqLoopBWHz(init.acquisition_bw);
+
+		signal_1.rem_carr_demod.SetCarrierLoopDF(0.8);
+		signal_2.rem_carr_demod.SetCarrierLoopDF(0.8);
+		signal_c.rem_carr_demod.SetCarrierLoopDF(0.8);
+
+		signal_1.rem_carr_demod.SetCarrierPreditedRate(data_flow_1.chunk_header.carrier_rate);
+		signal_2.rem_carr_demod.SetCarrierPreditedRate(data_flow_2.chunk_header.carrier_rate);
+		
+
+		signal_1.rem_carr_demod.SetCarrierRestFrequency(data_flow_1.chunk_header.carrier_offset);
+		signal_2.rem_carr_demod.SetCarrierRestFrequency(data_flow_1.chunk_header.carrier_offset);
+		
+		signal_1.rem_carr_demod.SetCarrierTrackLoopBWHz(init.tracking_bw);
+		signal_2.rem_carr_demod.SetCarrierTrackLoopBWHz(init.tracking_bw);
+		signal_c.rem_carr_demod.SetCarrierTrackLoopBWHz(init.tracking_bw);
+
+		signal_1.rem_carr_demod.SetInputType(init.sample_size, 2);
+		signal_2.rem_carr_demod.SetInputType(init.sample_size, 2);
+		signal_c.rem_carr_demod.SetInputType(init.sample_size, 2);
+
+		signal_1.rem_carr_demod.SetLoopFilterDecimation(100);
+		signal_2.rem_carr_demod.SetLoopFilterDecimation(100);
+		signal_c.rem_carr_demod.SetLoopFilterDecimation(100);
+
+		// signal_1.rem_carr_demod.SetAssumedCNodB(33.9); //todo (hardcoded)
+		// signal_2.rem_carr_demod.SetAssumedCNodB(33.9);
+
+		// signal_1.rem_carr_demod.SetCarrierLockThreshold(-0.04); //todo (hardcoded)
+		// signal_2.rem_carr_demod.SetCarrierLockThreshold(-0.04);
+
+		// signal_1.rem_carr_demod.SetCarrierUnLockThreshold(-0.11); //todo (hardcoded)
+		// signal_2.rem_carr_demod.SetCarrierUnLockThreshold(-0.11);
+		
+		//signal_1.rem_carr_demod.SetUseDemodCNoEstimate(true); //todo (hardcoded)
+		//signal_2.rem_carr_demod.SetUseDemodCNoEstimate(true);
+		printf("Initialized Remanent Carrier Demods for PLL \n");
+	}		
 	
-	//SN0
-	//signal_1.SN0 = pow(10, data_flow_1.chunk_header.s_n0/10);	//linear
-	//signal_2.SN0 = pow(10, data_flow_2.chunk_header.s_n0/10);	//linear
-	
-	
-	return 0;	
-}
+	return 0;
+}	
+

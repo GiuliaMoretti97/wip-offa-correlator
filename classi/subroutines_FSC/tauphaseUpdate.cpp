@@ -48,11 +48,14 @@ int Subchunk::tauphaseUpdate()
 	//std::cout << "signal_2->samples_rotated[end] = " << signal_2->samples_rotated[end] << std::endl;
 	vector<double> CCnorm;
 	CCnorm.resize(CC.size());
+	//printf("---------- Series of Cross-correlation function :----------\n");
 	for (int i=0; i<CC.size(); i++)
 	{
 		//CC[i] = CC[i]/(sigma_1*conj(sigma_2)); 			//normalize
 		CCnorm[i] =  sqrt(norm(CC[i]));					//module
+		//printf("%d\t%.8f\n", nc[i], CCnorm[i]/normalization_factor);
 	}
+	//printf("---------------------------------------------------------------\n");
 	
 	
 	//parabilic fitting
@@ -76,7 +79,7 @@ int Subchunk::tauphaseUpdate()
 			cc_points.push_back(CCnorm[sample]);
 				time_points.push_back(nc[sample]);
 	}
-
+	
 	double max_CC;
 	double max_offset;
 	parabolic_fitting(cc_points, time_points, max_CC, max_offset);
@@ -87,10 +90,9 @@ int Subchunk::tauphaseUpdate()
 
 	maxcorr = max_CC/normalization_factor;						//module normalized 
 	maxcorr_complex = max_CC* complex<double>(exp( complex<double> (img*phi) ));	//complex not normalized
-	/*
-	printf("Fs = %f \n", Fs);
-	printf("max_offset = %f \n", max_offset);
-	*/
+	
+	//printf("max_offset = %f \n", max_offset);
+	
 
 
 
@@ -98,14 +100,14 @@ int Subchunk::tauphaseUpdate()
 	set->tau_pre = delay_res;	
 	set->phi_pre = phase_res;	
 	
-	/*
-	printf("\n ***** info int tau and phase update %d ***** \n", start);	
-	printf("max_corr interpolated = %f \n", maxcorr);
-	printf("max_corr not interpolated = %f  \n", sqrt(norm(CC[ind_max])));
-	printf("max_corr complex not interpolated not normalized  = (%f, %f)  \n", real(maxcorr_complex), imag(maxcorr_complex) );
-	printf("delay_res= %.6e \n", delay_res);
-	printf("phase_res= %.6e \n", phase_res);
-	*/
+	
+	//printf("\n ***** info int tau and phase update %d ***** \n", start);	
+	//printf("max_corr interpolated = %f \n", maxcorr);
+	//printf("max_corr not interpolated = %f  \n", sqrt(norm(CC[ind_max])));
+	//printf("max_corr complex not interpolated not normalized  = (%f, %f)  \n", real(maxcorr_complex), imag(maxcorr_complex) );
+	//printf("delay_res= %.6e \n", delay_res);
+	//printf("phase_res= %.6e \n", phase_res);
+	
 		
 		
 	return 0;

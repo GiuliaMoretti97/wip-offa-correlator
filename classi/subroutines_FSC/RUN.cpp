@@ -46,13 +46,15 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 		return 0;
 
 	}
-	printf("\n IN DOUBLE STATION CASE \n");
+	
+	//printf("\n IN DOUBLE STATION CASE \n");
 	auto t1 = chrono::steady_clock::now();	
 	//set signals according to chunks
 	this->set_signals(data_flow_1, data_flow_2);
 	printf("--- set signals done ---\n");
 	//printf("signal_1 sample size = %d, signal 2 sample size = %d \n", signal_1.samples.size(), signal_2.samples.size());
 	//printf("signal 1 T0 = %.10f, signal 2 T0 = %.10f \n", signal_1.T0, signal_2.T0);
+	//printf("signal_1.SNR = %.10f, signal_2.SNR = %.10f \n", signal_1.SNR, signal_2.SNR);
 	auto t2 = chrono::steady_clock::now();
 	
 	//merge buffers and update buffers for next step
@@ -88,7 +90,7 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 	int subchunk_length = int(init.corr_time*Fs);
 	int num_subchunks = process_length/subchunk_length;
 		
-	printf("START = %d, STOP = %d, subchunk_length = %d, num_subchunks = %d \n", START, STOP, subchunk_length, num_subchunks);
+	//printf("START = %d, STOP = %d, subchunk_length = %d, num_subchunks = %d \n", START, STOP, subchunk_length, num_subchunks);
 
 	
 	//-------------------------------------------------------------------------------------------------------------------------
@@ -101,16 +103,71 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 	//test if we can access the first element
 	//printf("TEST: first element of subchunk = %d \n", subchunk[0].ichunk);
 
-	//printf("list of %d subchunks of %d length inizialized into FSC class\n", num_subchunks, subchunk_length);
 	auto t5 = chrono::steady_clock::now();
 	
-	//inizialize processSuchunk outputs
-	signal_2.samples_interpolated.resize(signal_1.samples.size());	//zeros where not processed
-	signal_2.samples_rotated.resize(signal_1.samples.size());	//zeros where not processed
-	signal_c.samples.resize(signal_1.samples.size());		//zeros where not processed
-	signal_1.x.resize(signal_1.samples.size());			//zeros where not processed
-	signal_2.x.resize(signal_1.samples.size());			//zeros where not processed
-	printf("--- inizialize processSuchunk outputs done ---\n");
+	//inizialize processSuchunk outputs : zero where not processed beacuse of buffer
+	signal_2.samples_interpolated.resize(signal_1.samples.size());	
+	signal_2.samples_rotated.resize(signal_1.samples.size());	
+	signal_2.samples_stopped.resize(signal_1.samples.size());
+	
+
+	signal_c.samples.resize(signal_1.samples.size());		
+	signal_2.x.resize(signal_1.samples.size());			
+	signal_1.x.resize(signal_1.samples.size());			
+	signal_1.samples_stopped.resize(signal_1.samples.size());	
+	signal_1.pll_phase.resize(signal_1.samples.size());	
+	signal_2.pll_phase.resize(signal_1.samples.size());	
+
+	/*
+	std::cout << "********************* REMANENT CARRIER DEMODULATOR BEFORE PROCESS FUNCTION (signal 1) ********************" << std::endl;
+    	std::cout << "Carrier frequency Now [Hz]		"<< std::setprecision(5) << signal_1.rem_carr_demod.GetCarrierFrequencyNow()	<< std::endl;
+    	std::cout << "Carrier Loop Bandwidth [Hz]		"<< std::setprecision(5) << signal_1.rem_carr_demod.GetCarrierLoopBWHz()	<< std::endl;
+    	std::cout << "Carrier Lock Quality			"<< std::setprecision(5) << signal_1.rem_carr_demod.GetCarrierLockQuality()	<< std::endl;
+	std::cout << "Carrier Loop Acquisition BW [Hz]		"<< std::setprecision(5) << signal_1.rem_carr_demod.GetCarrierAcqLoopBWHz()	<< std::endl;
+	std::cout << "Carrier Lock Threshold			"<< std::setprecision(5) << signal_1.rem_carr_demod.GetCarrierLockThreshold() << std::endl;
+	//std::cout << "Carrier Loop Dumping Factor		"<< std::setprecision(5) << signal_1.rem_carr_demod.GetCarrierLoopDF()	<< std::endl;
+	//std::cout << "Carrier Narrow Status			"<< std::setprecision(5) << signal_1.rem_carr_demod.GetCarrierNarrowStatus()  << std::endl;
+	std::cout << "Carrier Lock Status			"<< std::setprecision(5) << signal_1.rem_carr_demod.GetCarrierLockStatus()	<< std::endl;
+	//std::cout << "Carrier Phase Increment cycles/sample	"<< std::setprecision(5) << signal_1.rem_carr_demod.GetCarrierNCOPhaseInc()	<< std::endl;
+	std::cout << "Carrier Offset Freq [Hz]			"<< std::setprecision(5) << signal_1.rem_carr_demod.GetCarrierOffsetFreq()	<< std::endl;
+	std::cout << "Carrier Predicted Freq [Hz]		"<< std::setprecision(5) << signal_1.rem_carr_demod.GetCarrierPreditedFreq()	<< std::endl;
+	std::cout << "Carrier Predicted Rate [Hz/s]		"<< std::setprecision(5) << signal_1.rem_carr_demod.GetCarrierPreditedRate() 	<< std::endl;
+	std::cout << "Carrier Rest Freq [Hz]			"<< std::setprecision(5) << signal_1.rem_carr_demod.GetCarrierRestFrequency()	<< std::endl;
+	std::cout << "C/N0 Est [dB]				"<< std::setprecision(5) << signal_1.rem_carr_demod.GetCNoEstdB() 		<< std::endl;
+	//std::cout << "Input Format				"<< std::setprecision(5) << signal_1.rem_carr_demod.GetInputFormat() 		<< std::endl;
+	//std::cout << "Input Gain				"<< std::setprecision(5) << signal_1.rem_carr_demod.GetInputGain() 		<< std::endl;
+	//std::cout << "Integrated Doppler Phase (revs)		"<< std::setprecision(5) << signal_1.rem_carr_demod.GetIntegratedDopplerPhase() << std::endl;
+	//std::cout << "Current number of carrier cycles		"<< std::setprecision(5) << signal_1.rem_carr_demod.GetIntegratedDopplerRevs() << std::endl;
+	std::cout << "Loop Filter Decimation			"<< std::setprecision(5) << signal_1.rem_carr_demod.GetLoopFilterDecimation()	<< std::endl;
+	//std::cout << "Quantization input Bits			"<< std::setprecision(5) << signal_1.rem_carr_demod.GetNosInputBits() << std::endl;
+	std::cout << "Sampling rate [Hz]			"<< std::setprecision(5) << signal_1.rem_carr_demod.GetSamplingRate()<< std::endl;
+	std::cout << "SNR Est [dB]				"<< std::setprecision(5) << signal_1.rem_carr_demod.GetSNREstdB() << std::endl;
+	std::cout << "Using Demod C/N0 Estimate ?		"<< std::setprecision(5) << signal_1.rem_carr_demod.GetUseUseDemodCNoEstimate() << std::endl;
+    	std::cout << "********************* REMANENT CARRIER DEMODULATOR BEFORE PROCESS FUNCTION (signal 2) ********************" << std::endl;
+    	std::cout << "Carrier frequency Now [Hz]		"<< std::setprecision(5) << signal_2.rem_carr_demod.GetCarrierFrequencyNow()	<< std::endl;
+    	std::cout << "Carrier Loop Bandwidth [Hz]		"<< std::setprecision(5) << signal_2.rem_carr_demod.GetCarrierLoopBWHz()	<< std::endl;
+    	std::cout << "Carrier Lock Quality			"<< std::setprecision(5) << signal_2.rem_carr_demod.GetCarrierLockQuality()	<< std::endl;
+	std::cout << "Carrier Loop Acquisition BW [Hz]		"<< std::setprecision(5) << signal_2.rem_carr_demod.GetCarrierAcqLoopBWHz()	<< std::endl;
+	std::cout << "Carrier Lock Threshold			"<< std::setprecision(5) << signal_2.rem_carr_demod.GetCarrierLockThreshold() << std::endl;
+	//std::cout << "Carrier Loop Dumping Factor		"<< std::setprecision(5) << signal_2.rem_carr_demod.GetCarrierLoopDF()	<< std::endl;
+	//std::cout << "Carrier Narrow Status			"<< std::setprecision(5) << signal_2.rem_carr_demod.GetCarrierNarrowStatus()  << std::endl;
+	std::cout << "Carrier Lock Status			"<< std::setprecision(5) << signal_2.rem_carr_demod.GetCarrierLockStatus()	<< std::endl;
+	//std::cout << "Carrier Phase Increment cycles/sample	"<< std::setprecision(5) << signal_2.rem_carr_demod.GetCarrierNCOPhaseInc()	<< std::endl;
+	std::cout << "Carrier Offset Freq [Hz]			"<< std::setprecision(5) << signal_2.rem_carr_demod.GetCarrierOffsetFreq()	<< std::endl;
+	std::cout << "Carrier Predicted Freq [Hz]		"<< std::setprecision(5) << signal_2.rem_carr_demod.GetCarrierPreditedFreq()	<< std::endl;
+	std::cout << "Carrier Predicted Rate [Hz/s]		"<< std::setprecision(5) << signal_2.rem_carr_demod.GetCarrierPreditedRate() 	<< std::endl;
+	std::cout << "Carrier Rest Freq [Hz]			"<< std::setprecision(5) << signal_2.rem_carr_demod.GetCarrierRestFrequency()	<< std::endl;
+	std::cout << "C/N0 Est [dB]				"<< std::setprecision(5) << signal_2.rem_carr_demod.GetCNoEstdB() 		<< std::endl;
+	//std::cout << "Input Format				"<< std::setprecision(5) << signal_2.rem_carr_demod.GetInputFormat() 		<< std::endl;
+	//std::cout << "Input Gain				"<< std::setprecision(5) << signal_2.rem_carr_demod.GetInputGain() 		<< std::endl;
+	//std::cout << "Integrated Doppler Phase (revs)		"<< std::setprecision(5) << signal_2.rem_carr_demod.GetIntegratedDopplerPhase() << std::endl;
+	//std::cout << "Current number of carrier cycles		"<< std::setprecision(5) << signal_2.rem_carr_demod.GetIntegratedDopplerRevs() << std::endl;
+	std::cout << "Loop Filter Decimation			"<< std::setprecision(5) << signal_2.rem_carr_demod.GetLoopFilterDecimation()	<< std::endl;
+	//std::cout << "Quantization input Bits			"<< std::setprecision(5) << signal_2.rem_carr_demod.GetNosInputBits() << std::endl;
+	std::cout << "Sampling rate [Hz]			"<< std::setprecision(5) << signal_2.rem_carr_demod.GetSamplingRate()<< std::endl;
+	std::cout << "SNR Est [dB]				"<< std::setprecision(5) << signal_2.rem_carr_demod.GetSNREstdB() << std::endl;
+	std::cout << "Using Demod C/N0 Estimate ?		"<< std::setprecision(5) << signal_2.rem_carr_demod.GetUseUseDemodCNoEstimate() << std::endl;
+	*/
 
 	//processSubChunks
 	//processSubChunks(START, STOP);
@@ -125,7 +182,7 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 
 	//getCombinedSignal
 	DataFlow * dfc = new DataFlow;
-	printf("data flow 1 nuber of bits in RUN : %d \n", data_flow_1.chunk_header.nBitQ_out);
+	//printf("data flow 1 nuber of bits in RUN : %d \n", data_flow_1.chunk_header.nBitQ_out);
 	dfc->chunk_header.nBitQ_in = data_flow_1.chunk_header.nBitQ_out; 
 	dfc->chunk_header.nBitQ_out = 8; //fsc 
 	this->getCombinedSignal(START, STOP, dfc);
@@ -166,8 +223,6 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 	}
 	*/
 	//	 Check files and variables  //////////////////////////////////////////////////////////////////////////////
-	
-	
 
 	//inizialize output files 
 	//ofstream weights ("./weights.txt");
@@ -185,8 +240,7 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 	//snr2_file.precision(6);
 	//snrc_file.precision(6);
 	//pn1_file.precision(6);
-	//pn2_file.precision(6);
-	
+	//pn2_file.precision(6);	
 	
 	/*	
 	for (int sub_iter = 0; sub_iter<num_subchunks; sub_iter++)
@@ -202,8 +256,7 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 
 	}
 	*/
-	//not processed samples are set to zero
-		
+	//not processed samples are set to zero		
 	/*
 	if (ichunk == 0) //check the chunk you want 
 	{

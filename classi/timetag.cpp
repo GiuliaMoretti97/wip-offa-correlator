@@ -19,8 +19,8 @@ int main ()
 {
 	// time tag test
 	
-        TimeTag tm_1(2022,16,5,0.0);
-        TimeTag tm_2(2021,16,0,0.0);
+        TimeTag tm_1(2023,200,28804,327650000000);
+        TimeTag tm_2(2020,1,0,0.0);
         
 	// diff time tag
 	int delta_seconds;
@@ -34,6 +34,10 @@ int main ()
 	string s2 = tm_2.printDate();
 	printf("tm_1 = %s\n", s1.c_str());
 	printf("tm_2 = %s\n", s2.c_str());
+	printf("DELTA : tm1-tm2\n");
+	printf("delta_seconds : %d \n", delta_seconds);
+	printf("delta_picoseconds : %.8f \n", delta_picoseconds);
+
 	
 	if (tm_1 >= tm_2)
 	{

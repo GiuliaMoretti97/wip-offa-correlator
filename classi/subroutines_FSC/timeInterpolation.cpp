@@ -10,7 +10,7 @@ int Subchunk::timeInterpolation()
 {
 	//printf("\n\n --- time interpolation --- \n\n");
 	double Fs = signal_1->Fsampling;
-
+	
 	//buffer_offset is due to the fact that buffer_2 = 2*buffer_1
 	int bo;
 	if (ichunk == 0)
@@ -39,7 +39,13 @@ int Subchunk::timeInterpolation()
 		int intsamp = floor((double)tau*Fs);		 	//positive or negative           
 		double frac_delay = (double)tau*Fs - double(intsamp);	//positive (distance from point of  intsamp and point of tau)
 		
-		//printf("PROBLEMA QUI? %d \n", samp);
+		// if (samp == start+2000000 ) { printf("Tau : %.6e s\n", tau); 
+		// 	printf("intsamp : %d \n", intsamp);
+		// 	printf("frac delay : %.6e\n", frac_delay);
+		// 	printf("Row : %d \n", round(frac_delay*128));
+		// 	printf("Eps : %.6f\n", numeric_limits<double>::epsilon());
+
+		// }
 
 		if (ind2+intsamp > signal_2->samples.size())
 		{
@@ -76,8 +82,15 @@ int Subchunk::timeInterpolation()
 			signal_2->samples_interpolated[samp] = signal_2->samples[ind2+intsamp];
 		}
 
+
+
 		
 	}
+
+	// printf("signal_2->samples[start] : %.6f \t %.6f \n", real(signal_2->samples[start]), imag(signal_2->samples[start]));
+	// printf("signal_2->samples_interpolated [start] : %.6f \t %.6f \n", real(signal_2->samples_interpolated[start]), imag(signal_2->samples_interpolated[start]));
+	// printf("signal_2->samples[end] : %.6f \t %.6f \n", real(signal_2->samples[end-1]), imag(signal_2->samples[end-1]));
+	// printf("signal_2->samples_interpolated [end] : %.6f \t %.6f \n", real(signal_2->samples_interpolated[end-1]), imag(signal_2->samples_interpolated[end-1]));
 
 
 	//printf("\n--- time interpolation done --- \n");

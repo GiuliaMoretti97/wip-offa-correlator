@@ -33,31 +33,30 @@ int main()
 	//---------------------------------------- settings and init objects  -----------------------------------------------------------------------------	
 	
 	//settings (known)
-    Settings_SSC settings;
+    	Settings_SSC settings;
 
 	//InitObject
-    InitObject init;
+    	InitObject init;
 	init.weights_mode = {};			//not defined
-    init.mod_scheme = {};			//input
-    init.mod_idx = {};			//input
-    init.sc_freq = {};			//input
-    init.sym_rate = 1000;			//input 
+    	init.mod_scheme = {};			//input
+    	init.mod_idx = {};			//input
+    	init.sc_freq = {};			//input
+    	init.sym_rate = 1000;			//input 
 	init.sampling_rate = 2000000;		//input
 	init.sample_size = 3;			//input
 	init.time_tag0 = {};			//input
 	init.total_time_span = 100;		//input
 	init.time_span = 10;			//input 
-    init.buffer_time = 1; 			//1sec	
+    	init.buffer_time = 1; 			//1sec	
 	init.corr_update_rate = 2; 		//input
 	init.corr_time = 2; 			//input
-    init.corr_shift = 20;			//input
-    init.weight_update_rate = 5; 		//input
-    init.ASM_correlation = {};		//
-    init.filter_bandwidth = {};		//
-    init.acquisition_bw = {};		//
-    init.tracking_bw = {};			//
-    init.coding_scheme = {};		//
-    init.n_iterations = {};			//
+    	init.corr_shift = 10;			//input
+    	init.weight_update_rate = 5; 		//input
+    	init.filter_bandwidth = {};		//
+    	init.acquisition_bw = {};		//
+    	init.tracking_bw = {};			//
+    	init.coding_scheme = {};		//
+    	init.n_iterations = {};			//
 	init.single_station = false;
 
 	//SSC inizialization
@@ -77,7 +76,7 @@ int main()
 	mySSC.time0.pico = master_time*pow(10,12) - floor(master_time)*pow(10,12);
 	mySSC.time0.year_zero  = 2015;
 	int chunks;	
-	chunks = (init.total_time_span - init.time_span - 2)/init.time_span + 1;
+	chunks = (init.total_time_span - init.time_span - 3)/init.time_span + 1;
 	printf("TOTAL NUMBER OF CHUNKS: %d \n", chunks);
 
 	// ---------- cycle on chunks ------------------------------------------------------------------------------
@@ -93,31 +92,32 @@ int main()
         DataFlow data_flow_c;
         vector<MonitorObject> monitoring;
 	
-	for (int i=0; i<1; i++)
+	for (int i=0; i<chunks; i++)
 	{
 		
 		if (mySSC.ichunk == 0) 
 			init.time_span = ts + 2;
 		else	init.time_span = ts;
 
-		//Input inizialization
-        	data_flow_1 = {};
-        	data_flow_2 = {};
 
-		//Output inizialization
-        	data_flow_c = {};
-
-        	data_flow_1.chunk_header.nrecords = init.time_span;
+		
+        	DataFlow data_flow_c;
+        	
+		data_flow_1.chunk_header.nrecords = init.time_span;
         	data_flow_1.chunk_header.is_symbolstream = true; //true
         	data_flow_1.chunk_header.carrier_offset = {};
-        	data_flow_1.chunk_header.carrier_rate = {};
+        	data_flow_1.chunk_header.carrier_rate = {}; 
+        	data_flow_1.chunk_header.nBitQ_in = init.sample_size;
+        	data_flow_1.chunk_header.nBitQ_out = init.sample_size;
 		
         	data_flow_2.chunk_header.nrecords = init.time_span;
         	data_flow_2.chunk_header.is_symbolstream = true; //true
         	data_flow_2.chunk_header.carrier_offset = {};
         	data_flow_2.chunk_header.carrier_rate = {};
-
-        	//set number of records
+		data_flow_2.chunk_header.nBitQ_in = init.sample_size;
+        	data_flow_2.chunk_header.nBitQ_out = init.sample_size;
+        	
+		//set number of records
 		data_flow_1.records.resize(data_flow_1.chunk_header.nrecords);
 		data_flow_2.records.resize(data_flow_2.chunk_header.nrecords);
 	
@@ -142,7 +142,7 @@ int main()
 			data_flow_1.records[rec_iter].header.demod_lock_status[1] = 0; //subcarrier lock status
 			data_flow_1.records[rec_iter].header.demod_lock_status[2] = 0; //timing lock status
 			data_flow_1.records[rec_iter].header.carrier_level = {};
-			data_flow_1.records[rec_iter].header.quantization_factor = {};
+			data_flow_1.records[rec_iter].header.quantization_factor = 1;
 			data_flow_1.records[rec_iter].header.es_n0 = 10*log10(6.0);	//dB //known from demodulator
 			data_flow_1.records[rec_iter].header.start_index = {};
 			data_flow_1.records[rec_iter].header.end_index = {};		
@@ -159,7 +159,7 @@ int main()
             		data_flow_2.records[rec_iter].header.demod_lock_status[1] = 1; //subcarrier lock status
             		data_flow_2.records[rec_iter].header.demod_lock_status[2] = 1; //timing lock status
             		data_flow_2.records[rec_iter].header.carrier_level = {};
-            		data_flow_2.records[rec_iter].header.quantization_factor = {};
+            		data_flow_2.records[rec_iter].header.quantization_factor = 1;
 			data_flow_2.records[rec_iter].header.es_n0 = 10*log10(6.0); // dB //known from demodulator
 			data_flow_2.records[rec_iter].header.start_index = {};
 			data_flow_2.records[rec_iter].header.end_index = {}; 

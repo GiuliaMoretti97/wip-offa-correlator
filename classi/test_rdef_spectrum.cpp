@@ -23,14 +23,12 @@ int main(int argc, char* argv[])
 	
 	InitObject init;
 	init.weights_mode = Wmode::Tool;	 //input
-	init.comb_scheme = COMB_SCHEME::SFSC;	 //input 
+	init.comb_scheme = COMB_SCHEME::FFSC;	 //input 
 	init.mod_scheme = {};			 //input
-	init.mod_idx = 0.982;			 //input
+	init.mod_idx = 1.18;			 //input
 	init.sc_freq = 263157.9;		 //input
-	init.sym_rate = 2055.92;		 //input
+	init.sym_rate = 52631.58;		 //input
 	init.time_span = last-first;		 //computed in RDEF_align (100*Tcorr)
-	init.sampling_rate = {};		 //filled in RDEF_align
-	init.sample_size = {};			 //filled in RDEF_align
 	init.seconds2skip_A = first;		 //computed by RDEF_align
 	init.seconds2skip_B = {};		 //computed by RDEF_align
 	init.time_tag0 = {};			 //computed by RDEF_align
@@ -40,7 +38,6 @@ int main(int argc, char* argv[])
 	init.corr_time = {};			 //computed in RDEF_align (SNRcomb>11dB)
 	init.corr_shift = {};			 //computed in RDEF_align (4E-06*sampling_rate to check)
 	init.weight_update_rate = {};	 	 //computed in RDEF_align (300s)
-	init.ASM_correlation = {};		 //
 	init.filter_bandwidth = {};              //computed in RDEF_align (RsX2)
 	init.acquisition_bw = {};		 //input
 	init.tracking_bw = {};			 //input
@@ -65,6 +62,10 @@ int main(int argc, char* argv[])
 	RDEF_read(file_1, init.seconds2skip_A, init.time_span, data_flow_1);
 	printf("Time span : %d \n", init.time_span);
 	printf("Frequency (sampling rate) : %.6f \n", init.sampling_rate);
+	
+	printf("INIT STRUCTURE :");
+	init.print();
+
 	// ---------------------------------------------------------------------------------------------------------
 	int nsamples = data_flow_1.records[0].header.nsamples;
 	int nrec = data_flow_1.chunk_header.nrecords;
@@ -116,6 +117,12 @@ int main(int argc, char* argv[])
 			fft_norm_1[ind] = norm( fft_1[ind-N/2] )/float(N);
 		}
 	}
+
+	int ind_max = max_element(fft_norm_1.begin(), fft_norm_1.end()) - fft_norm_1.begin();
+	float max_fft = fft_norm_1[ind_max];
+	float max_fr = X[ind_max];
+	printf("Peak of the FFT : \n");
+	printf("Value : %f at Frequency %f (index %d)\n", max_fft, max_fr, ind_max);
 
 	
 	FILE * out_1;

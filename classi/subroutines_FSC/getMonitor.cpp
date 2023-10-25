@@ -58,7 +58,6 @@ int FSC::getMonitor(int START, int STOP, vector<MonitorObject> &monitoring)
 		//save correlation info (maxcorr, res_phase, res_delay) into monitor object
 		if (subchunk[sub_iter].save_monitor[1] && save_snr)
 		{	
-			
 
 			// time	
 			local_monitor.timetag_year = aux_time_tag.year;
@@ -67,13 +66,18 @@ int FSC::getMonitor(int START, int STOP, vector<MonitorObject> &monitoring)
 			local_monitor.timetag_pico = aux_time_tag.pico;
 			// corr info
 			local_monitor.maxcorr = subchunk[sub_iter].maxcorr;
-			local_monitor.res_phase = subchunk[sub_iter].phase_res;
-			local_monitor.res_delay = subchunk[sub_iter].delay_res;
+			local_monitor.res_phase = subchunk[sub_iter].phase_res;			//rad
+			local_monitor.res_delay = subchunk[sub_iter].delay_res*pow(10.0,9.0); 	//ns
 			// snr
 			local_monitor.SNR_1 = 10*log10(subchunk[sub_iter].SNR_1);        //dB
 			local_monitor.SNR_2 = 10*log10(subchunk[sub_iter].SNR_2);        //dB
 			local_monitor.SNR_c = 10*log10(subchunk[sub_iter].SNR_c);        //dB
 			
+			std::cout << "\n\nPUSHED SNR! \n\n" << std::endl;
+			std::cout << "SNR_1: " << local_monitor.SNR_1 << std::endl;
+			std::cout << "SNR_2: " << local_monitor.SNR_2 << std::endl;
+			std::cout << "SNR_c: " << local_monitor.SNR_c << std::endl;
+
 			// save
 			monitoring.push_back(local_monitor);
 		}
@@ -89,7 +93,7 @@ int FSC::getMonitor(int START, int STOP, vector<MonitorObject> &monitoring)
 			// corr info
 			local_monitor.maxcorr = subchunk[sub_iter].maxcorr;
 			local_monitor.res_phase = subchunk[sub_iter].phase_res;
-			local_monitor.res_delay = subchunk[sub_iter].delay_res;
+			local_monitor.res_delay = subchunk[sub_iter].delay_res*pow(10.0,9.0);
 			// snr is Nan
 			local_monitor.SNR_1 = std::numeric_limits<double>::quiet_NaN();
 			local_monitor.SNR_2 = std::numeric_limits<double>::quiet_NaN();
@@ -116,6 +120,10 @@ int FSC::getMonitor(int START, int STOP, vector<MonitorObject> &monitoring)
 			local_monitor.SNR_1 = 10*log10(subchunk[sub_iter].SNR_1);	//dB
 			local_monitor.SNR_2 = 10*log10(subchunk[sub_iter].SNR_2);	//dB
 			local_monitor.SNR_c = 10*log10(subchunk[sub_iter].SNR_c);	//dB
+			std::cout << "\n\nPUSHED SNR! \n\n" << std::endl;
+			std::cout << "SNR_1: " << local_monitor.SNR_1 << std::endl;
+			std::cout << "SNR_2: " << local_monitor.SNR_2 << std::endl;
+			std::cout << "SNR_c: " << local_monitor.SNR_c << std::endl;
 			
 			// save
 			monitoring.push_back(local_monitor);

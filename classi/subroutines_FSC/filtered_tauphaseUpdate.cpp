@@ -3,8 +3,6 @@
 int Subchunk::filtered_tauphaseUpdate()
 {
 	// filtered cross correlation and tau and phase update
-	
-	
 	double Fs = signal_1->Fsampling;
 	double fsc = signal_1->subcarrier_frequency;
 	int N = signal_1->fft_filtered.size();
@@ -72,7 +70,6 @@ int Subchunk::filtered_tauphaseUpdate()
 		//printf("i = %d\t\CCnom_L = %.6f\tCCnom_U = %.6f \n", i, CCnorm_L[i], CCnorm_U[i]);
 	}
 	
-	
 	//Max CC Lower and Upper
 	int ind_max_L = max_element(CCnorm_L.begin(), CCnorm_L.end()) - CCnorm_L.begin();
 	double CC_max_L = CCnorm_L[ind_max_L];
@@ -94,39 +91,52 @@ int Subchunk::filtered_tauphaseUpdate()
 	phase_res += phase_offset;
 	delay_res += tau_offset;
 
-	
-	
 	printf("\n ***** info filtered tau and phase update ***** \n");
 	printf(" ind_max_L = %d , corresponding CC_L = (%f,%f) \n", ind_max_L, real(CC_L[ind_max_L]), imag(CC_L[ind_max_L]));
 	printf(" ind_max_U = %d , corresponding CC_U = (%f,%f) \n", ind_max_U, real(CC_U[ind_max_U]), imag(CC_U[ind_max_U]));
-	printf(" phase_L = %e, phase_U = %e \n", phase_L, phase_U);
-	printf(" local phase offset = %e , phase_res = %e rad \n ", phase_offset, phase_res);
-	printf(" local tau offset = %e , delay_res = %e s \n ", tau_offset, delay_res);
-	
-	// update into set
-	set->tau_pre = delay_res;	
-	set->phi_pre = phase_res;
+	//printf("Phase Res (accumulated) = %.6f rad - Delay Res = %.6f ns\n", phase_res, delay_res*1e+09);
+	printf("phase_L = %.6e rad\tphase_U = %.6e rad\n", phase_L, phase_U);
+	//printf(" local tau offset = %e\n", tau_offset);
 
 	// -----------------------------------------------------------------------------------------------------------------
-	// update maxcorr	
-	// qui si cross correlano i segnali filtered
+	// maxcorr complex
+	complex<double> std1;
+	complex<double> std2;
+	standard_deviation(signal_1->samples, start, end, std1);
+	standard_deviation(signal_2->samples_rotated, start, end, std2);
+	vector< complex<double> > corr;
+	vector<int> n_corr;
+	cross_correlation(nthreads, ampcorr, signal_1->samples, signal_2->samples_rotated, start, end, corr, n_corr);
+	vector<double> corr_norm;
+	corr_norm.resize(corr.size());
+	for (int i=0; i<corr.size(); i++)
+	{
+		corr[i] = corr[i]/(std1*conj(std2));
+		corr_norm[i] = sqrt( norm( corr[i]) );
+	}
+	int max = max_element(corr_norm.begin(), corr_norm.end()) - corr_norm.begin();
+	maxcorr_complex = corr[max];
+	maxcorr = corr_norm[max];
+	double phi = atan2( imag(maxcorr_complex), real(maxcorr_complex));
+	phase_res = phase_res + phi;
+	printf("phi = %e rad (from correlation)\n", phi);
+	printf("Updated phi res : %e rad \n", phase_res);
 
+	// -----------------------------------------------------------
+
+	/* qui si cross correlano i segnali filtered
 	//cross_correlation
 	int ind0 = 0;
 	int indN = signal_1->fft_filtered.size();
-
 	complex<double> sigma_1;
 	complex<double> sigma_2;
 	standard_deviation(signal_1->fft_filtered, ind0, indN, sigma_1);
 	standard_deviation(signal_2->fft_filtered, ind0, indN, sigma_2);
 	sigma_1 = sigma_1*double(N/n);
 	sigma_2 = sigma_2*double(N/n);
-
 	vector< complex<double> > CC;
 	vector<int> nc;
 	cross_correlation(nthreads, ampcorr, signal_1->fft_filtered, signal_2->fft_filtered, ind0, indN, CC, nc);
-	
-
 	vector<double> CCnorm;
 	CCnorm.resize(CC.size());
 	for (int i=0; i<CC.size(); i++)
@@ -135,13 +145,11 @@ int Subchunk::filtered_tauphaseUpdate()
 		CCnorm[i] =  sqrt(norm(CC[i]));			//module
 	}
 	
-	
 
 	//parabilic fitting
 	int ind_max = max_element(CCnorm.begin(), CCnorm.end()) - CCnorm.begin();
 	double CC_max = CCnorm[ind_max];
 	
-
 	//printf("\n max of correlation function not interpolated = \n");
 	//printf("ind_max = %d , CC_max = %f \n", ind_max, CC_max); 
 
@@ -165,8 +173,20 @@ int Subchunk::filtered_tauphaseUpdate()
 	double max_offset;
 	parabolic_fitting(cc_points, time_points, max_CC, max_offset);
 	maxcorr = max_CC;
+	*/
 
-	printf("maxcorr interpolated = %f \n", maxcorr);
+	//TODO
+	// delay_res = 0*1e-11;
+	// set->tau_pre = delay_res;
+	// printf("Residual delay forced to be %f ns\n", delay_res*1e+09);
+	// phase_res = 0.0;
+	// set->phi_pre = 0.0;
+	// printf("Residual phase forced to be %f rad\n", phase_res);
+
+	// update into set
+	set->tau_pre = delay_res;	
+	set->phi_pre = phase_res;
+
 
 	return 0;
 }

@@ -14,7 +14,11 @@
 int diff_TimeTag(TimeTag A, TimeTag B, int &delta_seconds, double &delta_picoseconds, int y0)
 {
 	
-	bool A_before_B;
+	bool A_before_B = true;
+	if (A>B)
+	{
+		A_before_B = false;
+	}
 
 	int loy; //length of the year variable
 	int min_y_AB = min( A.year, B.year);
@@ -49,7 +53,7 @@ int diff_TimeTag(TimeTag A, TimeTag B, int &delta_seconds, double &delta_picosec
 			
 		sec_zero_A += double(loy)*sec_per_day;
 	}
-	double abs_sec_A = sec_zero_A + double(A.doy)*sec_per_day + double(A.sod);
+	double abs_sec_A = sec_zero_A + double(A.doy-1.0)*sec_per_day + double(A.sod);
 	
 
 	double sec_zero_B = 0;
@@ -59,8 +63,9 @@ int diff_TimeTag(TimeTag A, TimeTag B, int &delta_seconds, double &delta_picosec
 			
 		sec_zero_B += double(loy)*sec_per_day;
 	}
-	double abs_sec_B = sec_zero_B + double(B.doy)*sec_per_day + double(B.sod);
-	
+	double abs_sec_B = sec_zero_B + double(B.doy-1.0)*sec_per_day + double(B.sod);	
+
+	/*	
 	// check the order
 	if (abs_sec_B>abs_sec_A)
 	{
@@ -81,7 +86,8 @@ int diff_TimeTag(TimeTag A, TimeTag B, int &delta_seconds, double &delta_picosec
 			A_before_B = false;	//negative delta
 		}
 	}
-	
+	*/
+
 	// if A is not before B, reverse order
 	if (A_before_B == false)
 	{

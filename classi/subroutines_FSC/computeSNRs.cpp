@@ -18,10 +18,9 @@ int Subchunk::computeSNRs()
 	
 	//autocorrelate samples of the signals corresponding to the subchunk
 	//from start to end
-	double ac_1, ac_2, ac_c;
 	autocorrelation(signal_1->samples, start, end, ac_1);
-	autocorrelation(signal_2->samples_rotated, start, end, ac_2);
-	autocorrelation(signal_c->samples, start, end, ac_c);
+	autocorrelation(signal_2->samples_rotated, start, end, ac_2_rot);
+	autocorrelation(signal_c->samples, start, end, ac);
 	
 	// p11
 	ampcorr = 0;
@@ -53,7 +52,10 @@ int Subchunk::computeSNRs()
 	vector<int> nc_21;
 	cross_correlation(nthreads, ampcorr, signal_2->x, signal_1->samples, start, end, CC_21, nc_21);
 	p21 = sqrt(norm(CC_21[ampcorr]));
+	
 
+	//printf("%.6f\t%.6f\t%.6f\t%.6f\t\n", p11, p22, p12, p21);
+	
 	// compute SNR_min
 	double B;
 	double SNR_min;
@@ -66,7 +68,7 @@ int Subchunk::computeSNRs()
 	{	
 		B = 4.0*init->sym_rate;
 	}
-	printf("ES_N0_lin = %.6f \n", ES_N0_lin);
+	//printf("ES_N0_lin = %.6f \n", ES_N0_lin);
 	//printf("B = %f \n", B);
 	
 	SNR_reference snr_ref;
@@ -110,12 +112,15 @@ int Subchunk::computeSNRs()
 	amp2 = sqrt(ac_2 - pn2);
 
 	// weights update
-	double normW = sqrt( SNR_1/N1+ SNR_2/N2);  
+	double normW = sqrt(SNR_1/N1) + sqrt(SNR_2/N2); 
+	//double normW = sqrt( SNR_1/N1 + SNR_2/N2 ) ; 
 	w1=sqrt(SNR_1/N1)/normW;
  	w2=sqrt(SNR_2/N2)/normW;
 	
-	double Nc = pow(set->w1_pre,2)*N1 + pow(set->w2_pre,2)*N2;
-	double Pc = ac_c - Nc;
+	//double Nc = pow(set->w1_pre,2)*N1 + pow(set->w2_pre,2)*N2;
+	Nc = pow(set->w1_pre,2)*N1 + pow(set->w2_pre,2)*N2;
+	double Pc = ac - Nc;
+	//Pc = ac_c - Nc;
 	SNR_c = Pc/Nc;
 
 	Gain_1 = SNR_c/SNR_1;

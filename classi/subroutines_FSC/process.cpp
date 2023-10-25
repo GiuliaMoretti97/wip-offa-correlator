@@ -14,30 +14,59 @@ int FSC::process(int START, int STOP)
 	int num_subchunks = process_length/subchunk_length;
 		
 	double tchunk = double(ichunk)*init.time_span;
+	bool w_time = false;
+	if (init.time_span <= 100)
+	{
+		if (tchunk/init.weight_update_rate == floor(tchunk/init.weight_update_rate))
+		{
+			w_time = true;
+		}
+	}
+	else
+	{
+
+		w_time = true;
+	}
+	
 	int nintervals = min(100, num_subchunks);
 
-	double SNR1_median, SNR2_median;
+	double SNR1_median, SNR2_median, SNRc_median;
 	double w1_median, w2_median;
 	vector<double> W1(nintervals);
 	vector<double> W2(nintervals);
 	vector<double> SNR1(nintervals);
 	vector<double> SNR2(nintervals);
-
+	vector<double> SNRc(nintervals);
 	
-       	//printf(" DENTRO PROCESS SUBCHUNK , num_subchunk = %d , tchunk = %.6f\n", num_subchunks, tchunk);
+	double snr_1, snr_2, snr_c, gain;
+	
+       	printf(" DENTRO PROCESS SUBCHUNK , num_subchunk = %d , tchunk = %.6f\n", num_subchunks, tchunk);
 	
 	//-------------------------------------------------------------------------------------------------------
 	// ----- cycle on subchunks ------------------------------------------------------------------------------
 	
-	
+		
+	//printf("\n-------- List of computed SNRs ----------\n");
+	//printf("%-s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n", "SNR_1 [dB]", "SNR_2 [dB]", "SNR_c [dB]", "Gain [dB]", "w_1", "w_2", "N1","N2","ac");
 	for (int sub_iter=0; sub_iter<num_subchunks; sub_iter++)
 	{	
 		
-		//printf(".......... SUB ITER= %d \n", sub_iter);
+		//printf("SUB ITER = %d, start = %d end = %d \n", sub_iter, subchunk[sub_iter].start, subchunk[sub_iter].end);
 
 		// COMPUTE DELAY + POLY FILTER + FRINGE ROTATION
 		subchunk[sub_iter].signalsAlignment();
-		
+
+		// update correction factor only at the beginning of the chunk
+		// TODO
+		autocorrelation(signal_2.samples, subchunk[sub_iter].start, subchunk[sub_iter].end, subchunk[sub_iter].ac_2);
+		autocorrelation(signal_2.samples_rotated, subchunk[sub_iter].start, subchunk[sub_iter].end, subchunk[sub_iter].ac_2_rot);
+		autocorrelation(signal_1.samples, subchunk[sub_iter].start, subchunk[sub_iter].end, subchunk[sub_iter].ac_1);
+		double alpha = 1/sqrt(subchunk[sub_iter].ac_2_rot/subchunk[sub_iter].ac_2);
+		for (int ind=subchunk[sub_iter].start; ind<subchunk[sub_iter].end; ind++)
+		{
+			signal_2.samples_rotated[ind] = float(alpha)*signal_2.samples_rotated[ind]; // correction
+		}
+				
 		//printf("... signals alignemnt with AP_delay done \n");
 		subchunk[sub_iter].combination();
 
@@ -47,6 +76,35 @@ int FSC::process(int START, int STOP)
 			// calculate signal.samples_stopped
 			// PLL
 			subchunk[sub_iter].stopSignals();
+
+			//std::cout<<"Subchunk:" <<sub_iter <<"Carrier Lock Status of sig 1 :" << subchunk[sub_iter].carrier_locked_1 <<endl;
+			//std::cout<<"Subchunk:" <<sub_iter <<"Carrier Lock Status of sig 2 :" << subchunk[sub_iter].carrier_locked_2 <<endl;
+
+			
+			if (sub_iter>0) {
+				if (!subchunk[sub_iter-1].carrier_locked_1 && subchunk[sub_iter].carrier_locked_1) {
+					printf(" >>> Carrier of signal_1 locked at chunk %d, subchunk %d", ichunk, sub_iter);
+					printf("Carrier Fr Now [Hz] : %f\n", subchunk[sub_iter].signal_1->rem_carr_demod.GetCarrierFrequencyNow());
+					printf("Carrier Offste Now [Hz] : %f\n", subchunk[sub_iter].signal_1->rem_carr_demod.GetCarrierOffsetFreq());
+				}
+				if (!subchunk[sub_iter-1].carrier_locked_2 && subchunk[sub_iter].carrier_locked_2) {
+					printf(" >>> Carrier of signal_2 locked at chunk %d, subchunk %d", ichunk, sub_iter);
+					printf("Carrier Fr Now [Hz] : %f\n", subchunk[sub_iter].signal_1->rem_carr_demod.GetCarrierFrequencyNow());
+					printf("Carrier Offste Now [Hz] : %f\n", subchunk[sub_iter].signal_1->rem_carr_demod.GetCarrierOffsetFreq());
+				}
+				if (!subchunk[sub_iter-1].carrier_locked_1 || !subchunk[sub_iter-1].carrier_locked_2){
+					printf(">>> Carrier was not locked at subchunk %d, chunk %d\n", sub_iter-1, ichunk);
+				}
+			}
+			else {
+				if (subchunk[sub_iter].carrier_locked_1) {
+					printf("Signal 1 Locked after 1 subchunk !\n");
+				}
+				if (subchunk[sub_iter].carrier_locked_2) {
+					printf("Signal 2 Locked after 1 subchunk !\n");
+				}
+			} 
+			
 
 			//printf(" stop signals done \n ");
 			
@@ -70,7 +128,7 @@ int FSC::process(int START, int STOP)
             		}
 
 			// WEIGHTS UPDATE
-			if ( init.weights_mode == Tool && tchunk/init.weight_update_rate == floor(tchunk/init.weight_update_rate) )
+			if ( init.weights_mode == Tool && w_time)
 			{
 				// if SPL make GMSK way
 				if (init.mod_is_PCM_PM_SP_L())
@@ -83,16 +141,19 @@ int FSC::process(int START, int STOP)
 						W2[sub_iter] = subchunk[sub_iter].w2;
 						SNR1[sub_iter] = subchunk[sub_iter].SNR_1;
 						SNR2[sub_iter] = subchunk[sub_iter].SNR_2;
-
+						SNRc[sub_iter] = subchunk[sub_iter].SNR_c;
+						
 						if (sub_iter == nintervals-1)
 						{
 						
 							sort(SNR1.begin(), SNR1.end());
 							sort(SNR2.begin(), SNR2.end());
+							sort(SNRc.begin(), SNRc.end());
 							sort(W1.begin(), W1.end());
 							sort(W2.begin(), W2.end());
 							SNR1_median = (SNR1[nintervals/2 - 1] + SNR1[nintervals/2])/2.0;
 							SNR2_median = (SNR2[nintervals/2 - 1] + SNR2[nintervals/2])/2.0;
+							SNRc_median = (SNRc[nintervals/2 - 1] + SNRc[nintervals/2])/2.0;
 							w1_median = (W1[nintervals/2 - 1] + W1[nintervals/2])/2.0;
 							w2_median = (W2[nintervals/2 - 1] + W2[nintervals/2])/2.0;
 
@@ -102,43 +163,36 @@ int FSC::process(int START, int STOP)
 							signal_2.w = w2_median;
 							signal_1.SNR = SNR1_median;
 							signal_2.SNR = SNR2_median;
+							signal_c.SNR = SNRc_median;
 
-							printf(" PESI CALOCLATI : \n");
-							printf("SNR_1 = %.6f , SNR_2 = %.6f \n", SNR1_median, SNR2_median);
+							printf("\n***PESI CALOCLATI***\n");
+							printf("SNR_1 = %.6f = %.6f dB\n", SNR1_median, 10*log10(SNR1_median));
+							printf("SNR_2 = %.6f = %.6f dB\n", SNR2_median, 10*log10(SNR2_median));
+							printf("SNR_c = %.6f = %.6f dB\n", SNRc_median, 10*log10(SNRc_median));
 							printf("W_1 = %.6f , W_2 = %.6f \n", w1_median, w2_median);
 
 						}
-					}	
+					}
+						
+					//update with new snrs 
+					subchunk[sub_iter].SNR_1 = signal_1.SNR;
+					subchunk[sub_iter].SNR_2 = signal_2.SNR;
+					subchunk[sub_iter].SNR_c = signal_c.SNR;
 
 				}
 				else if (init.mod_is_PCM_PSK_PM()) //PSK
 				{
 					// new 
 					subchunk[sub_iter].filtered_computeSNRs();
-					set.w1_pre = subchunk[sub_iter].w1;
-					set.w2_pre = subchunk[sub_iter].w2;
-					signal_1.w = subchunk[sub_iter].w1;
-					signal_2.w = subchunk[sub_iter].w2;
-					signal_1.SNR = subchunk[sub_iter].SNR_1;
-					signal_2.SNR = subchunk[sub_iter].SNR_2;
 				}
 
-			}
-			else if (init.weights_mode == Tool)
-			{
-				// SNR not available
-				subchunk[sub_iter].SNR_1 = std::numeric_limits<double>::quiet_NaN();
-				subchunk[sub_iter].SNR_2 = std::numeric_limits<double>::quiet_NaN();
-				subchunk[sub_iter].SNR_c = std::numeric_limits<double>::quiet_NaN();
-				signal_1.SNR = std::numeric_limits<double>::quiet_NaN();
-				signal_2.SNR = std::numeric_limits<double>::quiet_NaN();
-				signal_c.SNR = std::numeric_limits<double>::quiet_NaN();
 			}
 		}
 		
 		// STANDARD
 		if (init.comb_is_SFSC())
 		{
+			
 			//tau and phase update (cross correlation)
 			if (subchunk[sub_iter].correlate_TF)
 			{	
@@ -152,12 +206,11 @@ int FSC::process(int START, int STOP)
 				subchunk[sub_iter+1].phase_res = subchunk[sub_iter].phase_res;	
 			}
 			
-			
 			// WEIGHTS UPDATE
-			if ( init.weights_mode == Tool && tchunk/init.weight_update_rate == floor(tchunk/init.weight_update_rate) )
+			if ( init.weights_mode == Tool && w_time)
 			{
 				
-
+				
 				if (sub_iter < nintervals)
 				{
 					subchunk[sub_iter].computeSNRs();
@@ -165,16 +218,25 @@ int FSC::process(int START, int STOP)
 					W2[sub_iter] = subchunk[sub_iter].w2;
 					SNR1[sub_iter] = subchunk[sub_iter].SNR_1;
 					SNR2[sub_iter] = subchunk[sub_iter].SNR_2;
+					SNRc[sub_iter] = subchunk[sub_iter].SNR_c;
+					
+					snr_1 = 10*log10(SNR1[sub_iter]);
+					snr_2 = 10*log10(SNR2[sub_iter]);
+					snr_c = 10*log10(SNRc[sub_iter]);
+					gain = snr_c - snr_1;
+					//printf("%-.8f\t%.8f\t%.8f\t%.8f\t%.8f\t%.8f\t%.8f\t%.8f\t%.8f\n", snr_1, snr_2, snr_c, gain, W1[sub_iter], W2[sub_iter], subchunk[sub_iter].N1, subchunk[sub_iter].N2, subchunk[sub_iter].ac);
 
 					if (sub_iter == nintervals-1)
 					{
 						
 						sort(SNR1.begin(), SNR1.end());
 						sort(SNR2.begin(), SNR2.end());
+						sort(SNRc.begin(), SNRc.end());
 						sort(W1.begin(), W1.end());
 						sort(W2.begin(), W2.end());
 						SNR1_median = (SNR1[nintervals/2 - 1] + SNR1[nintervals/2])/2.0;
 						SNR2_median = (SNR2[nintervals/2 - 1] + SNR2[nintervals/2])/2.0;
+						SNRc_median = (SNRc[nintervals/2 - 1] + SNRc[nintervals/2])/2.0;
 						w1_median = (W1[nintervals/2 - 1] + W1[nintervals/2])/2.0;
 						w2_median = (W2[nintervals/2 - 1] + W2[nintervals/2])/2.0;
 
@@ -184,26 +246,31 @@ int FSC::process(int START, int STOP)
 						signal_2.w = w2_median;
 						signal_1.SNR = SNR1_median;
 						signal_2.SNR = SNR2_median;
+						signal_c.SNR = SNRc_median;
 
-						printf(" PESI CALOCLATI : \n");
-						printf("SNR_1 = %.6f , SNR_2 = %.6f \n", SNR1_median, SNR2_median);
-						printf("W_1 = %.6f , W_2 = %.6f \n", w1_median, w2_median);
+						// update previous snr with new values
+						for (int ss=0; ss<sub_iter; ss++)
+						{
+							subchunk[ss].SNR_1 = signal_1.SNR;
+							subchunk[ss].SNR_2 = signal_2.SNR;
+							subchunk[ss].SNR_c = signal_c.SNR;
+
+						}
+
+						//printf(" PESI CALOCLATI : \n");
+						//printf("SNR_1 = %.6f , SNR_2 = %.6f \n", SNR1_median, SNR2_median);
+						//printf("W_1 = %.6f , W_2 = %.6f \n", w1_median, w2_median);
 
 					}
+
 				}
 			
 			}
-			else if (init.weights_mode == Tool)
-			{
-				// SNR not available
-				subchunk[sub_iter].SNR_1 = std::numeric_limits<double>::quiet_NaN();
-				subchunk[sub_iter].SNR_2 = std::numeric_limits<double>::quiet_NaN();
-				subchunk[sub_iter].SNR_c = std::numeric_limits<double>::quiet_NaN();
-				signal_1.SNR = std::numeric_limits<double>::quiet_NaN();
-				signal_2.SNR = std::numeric_limits<double>::quiet_NaN();
-				signal_c.SNR = std::numeric_limits<double>::quiet_NaN();
-			}		
 
+			//update with new snrs
+			subchunk[sub_iter].SNR_1 = signal_1.SNR;
+			subchunk[sub_iter].SNR_2 = signal_2.SNR;
+			subchunk[sub_iter].SNR_c = signal_c.SNR;
 
 		}                       
 		

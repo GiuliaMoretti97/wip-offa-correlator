@@ -32,11 +32,15 @@ int FSC::initSubChunks(int START, int STOP)
 		subchunk[sub_iter].fd = &fd; 							//pointer to FD
 		subchunk[sub_iter].start = START + sub_iter*subchunk_length;			//start subchunk wrt chunk
 		subchunk[sub_iter].end = START + sub_iter*subchunk_length + subchunk_length;	//end subchunk wrt chunk 
+		subchunk[sub_iter].SNR_1 = signal_1.SNR;					// last snr estimate
+		subchunk[sub_iter].SNR_2 = signal_2.SNR;					// last snr estimate
+		subchunk[sub_iter].SNR_c = signal_c.SNR;					// last snr estimate
 		
 		// time of the subchunk - left wing (if present)
 		// sub_iter=0 of ichunk=0 must always be updated
-		//double t_sub = double(subchunk[sub_iter].start)/Fs + fd.T0[0] - double(START)/Fs;	
+		//double t_sub = double(subchunk[sub_iter].start)/Fs + fd.T0[0] - double(START)/Fs;			
 		double t_sub = double(subchunk[sub_iter].start)/Fs - double(START)/Fs;	
+		
 		
 		//printf("Init Subchunk, sub_iter = %d , Time = %.6f s, Corr. = %.6f, W = %.6f\n", sub_iter, t_sub,  t_sub/init.corr_update_rate, t_sub/init.weight_update_rate);		
 
@@ -54,8 +58,9 @@ int FSC::initSubChunks(int START, int STOP)
 			subchunk[sub_iter].save_monitor[1] = false ;
 		}
 
-		if ( t_sub/init.weight_update_rate == floor(t_sub/init.weight_update_rate) )
+		if ( t_sub/10 == floor(t_sub/10) )
 		{
+			
 			subchunk[sub_iter].update_w_TF = true;
 			subchunk[sub_iter].save_monitor[2] = true; //save snr
 		}
@@ -65,7 +70,9 @@ int FSC::initSubChunks(int START, int STOP)
 			subchunk[sub_iter].save_monitor[2] = false;
 		}
 	
-	
+		//TODO
+		//subchunk[sub_iter].correlate_TF = true;
+
 	}	
 		//delay and phase res
 		//allocated only for first subchunk and then updated

@@ -1,5 +1,7 @@
 #include "TransferClasses.h"
 #include "TimeTag_module.h"
+#include "PLL.h"
+
 // #include "outFSC_module.h"
 
 // ---------- FSC classes ------------------------
@@ -44,7 +46,7 @@ class Signal
 {
 	public:
 	// input
-	char station_id;
+	char station_id; // useless
 	Station station; // useless
 	vector<complex<float>> samples;
 	vector<complex<float>> x; // sign() not in the diagramm
@@ -58,7 +60,6 @@ class Signal
 	double subcarrier_frequency;
 	double symbol_rate;
 	double SNR;			   // SNR obtained from weights update by Tool (if present)
-	double N;			   // N obtained from weights update by Tool (if present)
 	double w;			   // not in the diagtram (chunk weight)
 	int buffer_offset = 0;		   // not in the diagramm
 
@@ -67,10 +68,11 @@ class Signal
 	vector<complex<float>> samples_interpolated;
 	vector<complex<float>> samples_rotated;
 	vector<complex<float>> fft_signal; // fft of the signal
+	vector<float> fft_norm; // fft of the signal
 	vector<complex<float>> fft_filtered; //fft filtered on sidebands
-	vector<float> fft_norm;			// not used
-	vector<complex<float>> samples_stopped;
-
+	vector<complex<float>> samples_stopped; // base band signal
+	RCDemod_PLL rem_carr_demod; //to do pll
+	
 	// methods
 	int autocorrelate(int start, int end, double &ac);
 	int pll();
@@ -89,6 +91,8 @@ class Subchunk
 	int start;
 	int end;
 	int ichunk;
+	bool carrier_locked_1;
+	bool carrier_locked_2;
 	bool correlate_TF;
 	bool update_w_TF;	  // useless
 	bool save_monitor[6]; //[save_timetag, save_corr_info, save_snr, save_decframes, save_intdoppler, save_demlockstatus]
@@ -105,12 +109,19 @@ class Subchunk
 	double SNR_c;					 // estimate by weights comp. (if present)
 	double amp1;					 // estimate by weights comp. (if present)
 	double amp2;					 // estimate by weights comp. (if present)
-	double N1;						 // estimate by weights comp. (if present)
-	double N2;						 // estimate by weights comp. (if present)
+	double N1;					 // estimate by weights comp. (if present)
+	double N2;					 // estimate by weights comp. (if present)
+	double Nc;					 // TODO
+	double ac;					 // TODO
+	double ac_1;					 // TODO
+	double ac_2;					 // TODO
+	double ac_2_rot;				 // TODO
 	double maxcorr;					 // estimate by tauphaseUpdate
-	complex<double> maxcorr_complex; // not in the diagramm
+	complex<double> maxcorr_complex; 		// not in the diagramm 
 	double Gain_1;					 // not in the diagramm
 	double Gain_2;					 // not in the diagramm
+	double carr_phase_1;
+	double carr_phase_2;
 
 	int compute_delay();
 	int timeInterpolation();
@@ -121,24 +132,15 @@ class Subchunk
 	int filtered_tauphaseUpdate();
 	int computeSNRs();
 	int filtered_computeSNRs();
-	int weightsUpdate();
 	int stopSignals();
 	int bandPassFilter();
 };
 
-// FSC type
-/*
 
-enum FSCtype
-{
-	standard, filtered
-};
-
-*/
 // FSC class
 class FSC
-{
-public:
+{	
+	public:
 	//FSCtype type;
 	int ichunk = 0;
 	Signal signal_1;
@@ -150,7 +152,6 @@ public:
 	InitObject init;
 	Settings set;
 	TimeTag time0; // TimeTag0 with respect to ichunk=0
-
 	vector<Subchunk> subchunk;
 	Signal signal_c;
 

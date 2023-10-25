@@ -24,6 +24,7 @@ int Subchunk::combination()
 		float w1a = float(signal_1->w);
 		float w2a = float(signal_2->w);
 	
+	
 		#pragma omp parallel for
 		for (int samp=start; samp<end; samp++)
 		{

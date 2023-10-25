@@ -17,8 +17,11 @@ int autocorrelation(vector< complex<float> > &v, int start, int end, double &ac)
         #pragma omp parallel for reduction(+:ac)
         for (int samp = start; samp<end; samp++)
         {
-                ac +=  real( complex<double>(v[samp])* complex<double>(conj(v[samp])) )/double(end-start) ;
+
+                //ac +=  sqrt( norm( complex<double>(v[samp])* complex<double>(conj(v[samp])) ))/double(end-start) ;
+                ac +=  norm(v[samp]);
         }
+        ac = ac/double(end-start);
 
 
         return 0;

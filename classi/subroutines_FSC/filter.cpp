@@ -11,9 +11,10 @@
 int Signal::filter(int start, int end, double band)
 {
 	
+
 	//double Fc = 110;
 	//double Fc = 112.6467846787680;
-	double Fc = 0.0;
+	double Fc = 0;
 
 	// subchunk length
 	int L = end - start;	
@@ -37,18 +38,27 @@ int Signal::filter(int start, int end, double band)
 	vector< complex<float> > vFFT;
 	fft(1, v, N, vFFT);		//direct fft
 	//printf(".............................................. %d \n", vFFT.size());
-	//fft_norm.resize(N);
 	fft_signal.resize(N);
 	fft_filtered.resize(N);
+	fft_norm.resize(N);
+	float pow_fft = 0.0;
 	for (int ind=0; ind<N; ind++)
 	{
 		fft_signal[ind] = vFFT[ind]/( complex<float> ( sqrt(float(N)),0) );	// normalization
 		fft_filtered[ind] = fft_signal[ind];					// prepare for the filter
-		//fft_norm[ind] = sqrt(norm((vFFT[ind])));				// not used
+		fft_norm[ind] = norm(fft_signal[ind]);					// not used
+		pow_fft += fft_norm[ind];
 	}
 
 	// -------------------- band pass filter -------------------
+	int ind_max = max_element(fft_norm.begin(), fft_norm.end()) - fft_norm.begin();
+	complex<float> max_of_fft = fft_signal[ind_max];
 	
+	//printf("MAX of FFT of the signal : [%f\t%f]\n", real(max_of_fft), imag(max_of_fft));
+	// printf("Sum of squares of the FFT : %.6f\n", pow_fft);
+	// printf("Power of the signal after FFT : %.6f\n", pow_fft/float(N));
+	
+
 	double nLf = - subcarrier_frequency - band/2.0 + Fc; 	//negative low
 	double nUf = - subcarrier_frequency + band/2.0 + Fc;	//negative up 
 	double pLf =  subcarrier_frequency - band/2.0 + Fc;	//positive low

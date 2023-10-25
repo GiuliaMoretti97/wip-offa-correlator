@@ -75,6 +75,8 @@ int RDEF_read_pro(fstream &file, int s2skip, int T, DataFlow &data_flow, int &fl
 		samples.resize(nwords);
 		file.read((char*)&samples[0], nwords*sizeof(unsigned int));
 
+		std::cout <<"SOD : "<< first.header.ittag_sod <<std::endl;
+
 
 		// data_flow.record[counter]
 		data_flow.records[counter].header.timetag0_year = first.header.uttag_year;
