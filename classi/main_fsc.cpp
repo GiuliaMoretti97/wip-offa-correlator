@@ -5,24 +5,42 @@
 #include "module_FSC.h"
 #include "read_utils.h"
 
-int main()
+int main(int argc, char *argv[])
 {
+	string rdef_1 = argv[1];
+        string rdef_2 = argv[2];
+        string fd_1 = argv[3];
+        string fd_2 = argv[4];
+        int RS = atoi(argv[5]);
+        int TC = atoi(argv[6]);
+        bool single_station = atoi(argv[7]);
+	
 	printf("\nTEST Standard FSC CORRELATOR\n");
 	int T;
 	
 	// Inizialize Init Object 
 	
 	InitObject init;	
-	init.weights_mode = Wmode::Tool;	 	//input
-	init.comb_scheme = COMB_SCHEME::SFSC;	 	//input 
-	init.mod_scheme = MOD_SCHEME::GMSK;	 	//input
-	init.mod_idx = asin(1);			 	//input
-	init.sc_freq = -1;			 	//input
-	init.sym_rate = 909090;		 		//input
-	init.buffer_time = 1.0;			 	//input (1s)
-	init.coding_scheme = CODING_SCHEME::TC1_4;	//input
-	init.ES_N0_t = -5.74; 			 	//input [-1.66 -5.74 -7.81] //RS+CC -1.3
-	init.single_station = false;		
+        init.weights_mode = Wmode::Tool;                //input
+        init.comb_scheme = COMB_SCHEME::SFSC;           //input
+        init.mod_scheme = MOD_SCHEME::GMSK;             //input
+        init.mod_idx = asin(1);                         //input
+        init.sym_rate = RS;                             //input
+        init.acquisition_bw = init.sym_rate/10000;      //input
+        init.tracking_bw = init.acquisition_bw/2;       //input
+        if (TC == 2) {
+                init.coding_scheme = CODING_SCHEME::TC1_2;      //input  [1/2 1/4 1/6]
+                init.ES_N0_t = -1.66;                           //input [-1.66 -5.74 -7.81] //RS+CC -1.3
+        }
+        else if (TC == 4) {
+                init.coding_scheme = CODING_SCHEME::TC1_4;      //input  [1/2 1/4 1/6]
+                init.ES_N0_t = -5.74;                           //input [-1.66 -5.74 -7.81] //RS+CC -1.3
+        }
+        else if (TC==6) {
+                init.coding_scheme = CODING_SCHEME::TC1_6;      //input  [1/2 1/4 1/6]
+                init.ES_N0_t = -7.81;                           //input [-1.66 -5.74 -7.81] //RS+CC -1.3
+        }
+	init.single_station = single_station;	
 	
 	// Inizialize DataFlow (1 and 2)
 	DataFlow data_flow_1;
@@ -33,18 +51,6 @@ int main()
 	DataFlow data_flow_c;
 
 	// INPUT Files-------------------------------------------------------------------------------------------- 
-	
-	// RDEF path
-	//string rdef_1 = "/home/off-a/OFF-A-input-files/rdef/EXMO/18157/EXMOn001tSsMG11rOPc01-18157073903.prd"; 	  //8Mhz
-	//string rdef_2 = "/home/off-a/OFF-A-input-files/rdef/EXMO/18157/EXMOn001tSsCB11rOPc01-18157073905.prd"; 	 //8Mhz
-	string rdef_1 = "/home/giulia/SOLO/23228/SOLOn001tRsMG11rR1c01-23228112512.prd";	
-        string rdef_2 = "/home/giulia/SOLO/23228/SOLOn001tRsCB11rR1c01-23228112610.prd";	//8bit
-
-	// FD paht
-	string fd_1 = "/home/giulia/SOLO/23228/MG10_SOLO_S0236_2023_228_112000_FD";
-        string fd_2 = "/home/giulia/SOLO/23228/CB10_SOLO_S0236_2023_228_112000_FD";
-	//string fd_1 = "/home/giulia/FDFILES/MG11_EXMO_S0542_2018_157_073800_FD";
-	//string fd_2 = "/home/giulia/FDFILES/CB11_EXMO_S0542_2018_157_073800_FD";
 	
 	string pf = "/home/giulia/correlatore_nuovo/data/Polyphase_Filter.txt";
 
@@ -83,7 +89,7 @@ int main()
 
 	printf("\n---------------------------\n");
 	printf("\nInit Structure :\n");
-	init.print();
+	//init.print();
 	printf("\n----------------------------\n");
 	
 	// ------------------------------------------------------------------------------------------------------------
@@ -205,7 +211,7 @@ int main()
 		
 			
 			
- 		// print data flow info in a file
+/*  		// print data flow info in a file
 		fprintf(out_1, "%-22s %d \n", " --- CHUNK HEADER --- ",j);
 		fprintf(out_1, "%-22s \t %d \n", "nrecords", data_flow_1.chunk_header.nrecords);
 		fprintf(out_1, "%-22s \t %.6f \n", "carrier offset", data_flow_1.chunk_header.carrier_offset);	
@@ -294,7 +300,7 @@ int main()
 			{
 				fprintf(out_3, "%-d\t%d\n", data_flow_c.records[i].data.samples[ind], data_flow_c.records[i].data.samples[ind+1]); 
 			}
-		} 
+		}  */
 	
 		j++;
 	}

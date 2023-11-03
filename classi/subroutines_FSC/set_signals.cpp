@@ -24,8 +24,8 @@ int FSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 	}
 	
 	//station name
-	signal_1.station = Cebreros;
-	signal_2.station = Malargue;
+	//signal_1.station = Cebreros;
+	//signal_2.station = Malargue;
 
 	//buffer offset
 	signal_1.buffer_offset = 0;

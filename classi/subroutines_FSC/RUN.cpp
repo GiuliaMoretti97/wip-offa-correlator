@@ -22,18 +22,33 @@
 int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c, vector<MonitorObject> &monitoring)
 {	
 	
+	// SINGLE STATION ----------------------------------------------------------------------------------------------------------------
 	if (init.single_station)
 	{
 		printf("\n IN SINGLE STATION CASE \n");
+	
 		// set data_flow_c = data_flow_1 for the demodulator
-		data_flow_c.chunk_header = data_flow_1.chunk_header;
-		data_flow_c.chunk_header.nBitQ_out = data_flow_c.chunk_header.nBitQ_in;	//NOT nbit=8
+		data_flow_c.chunk_header.carrier_offset = data_flow_1.chunk_header.carrier_offset;
+		data_flow_c.chunk_header.carrier_rate = data_flow_1.chunk_header.carrier_rate;
+		data_flow_c.chunk_header.is_symbolstream = data_flow_1.chunk_header.is_symbolstream;
+		data_flow_c.chunk_header.nBitQ_in = data_flow_1.chunk_header.nBitQ_in;
+		if (data_flow_c.chunk_header.nBitQ_in == 2) {
+			data_flow_c.chunk_header.nBitQ_out = 3; 
+		}
+		else data_flow_c.chunk_header.nBitQ_out = 8;
+		data_flow_c.chunk_header.nrecords = data_flow_1.chunk_header.nrecords;
+		
+
 		data_flow_c.records.resize(data_flow_c.chunk_header.nrecords);
 		for (int rec=0; rec<data_flow_c.chunk_header.nrecords; rec++)
 		{
-			data_flow_c.records[rec].header = data_flow_1.records[rec].header;
-			data_flow_c.records[rec].data.samples.resize(data_flow_c.records[rec].header.nsamples);
-			for (int ind=0; ind<data_flow_c.records[rec].header.nsamples; ind++)
+			data_flow_c.records[rec].header.nsamples = data_flow_1.records[rec].header.nsamples;
+			data_flow_c.records[rec].header.timetag0_year = data_flow_1.records[rec].header.timetag0_year;
+			data_flow_c.records[rec].header.timetag0_doy = data_flow_1.records[rec].header.timetag0_doy;
+			data_flow_c.records[rec].header.timetag0_sod = data_flow_1.records[rec].header.timetag0_sod;
+			data_flow_c.records[rec].header.timetag0_pico = data_flow_1.records[rec].header.timetag0_pico;
+			data_flow_c.records[rec].data.samples.resize(data_flow_1.records[rec].data.samples.size());
+			for (int ind=0; ind<data_flow_1.records[rec].data.samples.size(); ind++)
 			{
 				data_flow_c.records[rec].data.samples[ind] = data_flow_1.records[rec].data.samples[ind];
 			}
@@ -46,31 +61,30 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 		return 0;
 
 	}
-	
+	// -----------------------------------------------------------------------------------------------------------------------------------
+
 	//printf("\n IN DOUBLE STATION CASE \n");
 	auto t1 = chrono::steady_clock::now();	
+	
 	//set signals according to chunks
 	this->set_signals(data_flow_1, data_flow_2);
 	printf("--- set signals done ---\n");
-	//printf("signal_1 sample size = %d, signal 2 sample size = %d \n", signal_1.samples.size(), signal_2.samples.size());
-	//printf("signal 1 T0 = %.10f, signal 2 T0 = %.10f \n", signal_1.T0, signal_2.T0);
-	//printf("signal_1.SNR = %.10f, signal_2.SNR = %.10f \n", signal_1.SNR, signal_2.SNR);
 	auto t2 = chrono::steady_clock::now();
-	
 	//merge buffers and update buffers for next step
 	this->merge_buffers();
 	printf("--- merge buffer done ---\n");
-
-	//printf("signal_1 + buffer sample size = %d, signal 2 + buffer  sample size = %d \n", signal_1.samples.size(), signal_2.samples.size());
-	//printf("fd records + buffer size = %d \n", fd.T0.size());
-	//printf("phase records + buffer size = %d , %d \n", signal_1.phaseLO_T0.size(), signal_2.phaseLO_T0.size());
 	auto t3 = chrono::steady_clock::now();
-	
-	
+
+	// FREE memory from input data flow
+	for (int rec=0; rec<data_flow_1.chunk_header.nrecords; rec++) {
+		vector<int8_t>().swap(data_flow_1.records[rec].data.samples);
+	}
+	for (int rec=0; rec<data_flow_2.chunk_header.nrecords; rec++) {
+		vector<int8_t>().swap(data_flow_2.records[rec].data.samples);
+	}
+
 	//----------------------------------------------------------------------------------------------------------------------
-	//	Subchunk logic
-		
-	
+	// Subchunk logic
 	double Fs = signal_1.Fsampling;
 	int SL = signal_1.samples.size();
 	int bL = int(init.buffer_time*Fs);
@@ -91,32 +105,23 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 	int num_subchunks = process_length/subchunk_length;
 		
 	//printf("START = %d, STOP = %d, subchunk_length = %d, num_subchunks = %d \n", START, STOP, subchunk_length, num_subchunks);
-
-	
 	//-------------------------------------------------------------------------------------------------------------------------
-	
 	auto t4 = chrono::steady_clock::now();
+	
 	//initSubchunks 
 	this->initSubChunks(START, STOP);
 	printf("--- init Sub Chunks done ---\n");
-
-	//test if we can access the first element
-	//printf("TEST: first element of subchunk = %d \n", subchunk[0].ichunk);
-
 	auto t5 = chrono::steady_clock::now();
 	
 	//inizialize processSuchunk outputs : zero where not processed beacuse of buffer
 	signal_2.samples_interpolated.resize(signal_1.samples.size());	
-	signal_2.samples_rotated.resize(signal_1.samples.size());	
-	signal_2.samples_stopped.resize(signal_1.samples.size());
-	
-
-	signal_c.samples.resize(signal_1.samples.size());		
-	signal_2.x.resize(signal_1.samples.size());			
-	signal_1.x.resize(signal_1.samples.size());			
-	signal_1.samples_stopped.resize(signal_1.samples.size());	
-	signal_1.pll_phase.resize(signal_1.samples.size());	
-	signal_2.pll_phase.resize(signal_1.samples.size());	
+	signal_2.samples_rotated.resize(signal_1.samples.size());		
+	signal_c.samples.resize(signal_1.samples.size());
+	//! warning : use of a lot of memory					
+	if (init.comb_is_FFSC()) {
+		signal_1.samples_stopped.resize(signal_1.samples.size());
+		signal_2.samples_stopped.resize(signal_1.samples.size());
+	}
 
 	/*
 	std::cout << "********************* REMANENT CARRIER DEMODULATOR BEFORE PROCESS FUNCTION (signal 1) ********************" << std::endl;
@@ -170,11 +175,13 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 	*/
 
 	//processSubChunks
-	//processSubChunks(START, STOP);
 	this->process(START, STOP);
-	printf("--- process sub chunks done ---\n");
  	auto t6 = chrono::steady_clock::now();
-		
+	// free useless memory into signal_1 and signal_2
+	this->signal_1.free_useless_vectors();
+	this->signal_2.free_useless_vectors();
+	printf("--- process sub chunks done ---\n");
+
 	//getMonitor
 	this->getMonitor(START, STOP, monitoring);
 	printf("--- get Monitor done ---\n");
@@ -182,20 +189,16 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 
 	//getCombinedSignal
 	DataFlow * dfc = new DataFlow;
-	//printf("data flow 1 nuber of bits in RUN : %d \n", data_flow_1.chunk_header.nBitQ_out);
 	dfc->chunk_header.nBitQ_in = data_flow_1.chunk_header.nBitQ_out; 
 	dfc->chunk_header.nBitQ_out = 8; //fsc 
 	this->getCombinedSignal(START, STOP, dfc);
 	data_flow_c = *dfc;
 	data_flow_c.chunk_header.carrier_rate = data_flow_1.chunk_header.carrier_rate;
 	data_flow_c.chunk_header.carrier_offset = data_flow_1.chunk_header.carrier_offset;
-
-	
 	printf("--- get Combined signal done ---\n");
 	auto t8 = chrono::steady_clock::now();
 
 	// ----- Elapsed Times ----------------------------------------------------------------------------------------
-	
     	auto set_signals_time = std::chrono::duration_cast<std::chrono::microseconds>(t2- t1).count();
     	auto merge_buffer_time = std::chrono::duration_cast<std::chrono::microseconds>(t3- t2).count();
 	auto auxiliary_time = std::chrono::duration_cast<std::chrono::microseconds>(t4- t3).count();
@@ -290,7 +293,11 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 
 	// UPDATE ICHUNK -------------------------
 		ichunk++;
-	// --------------------------------------
+	// ---------------------------------------
+	
+	// free useless memory into signal_c
+	this->signal_c.free_useless_vectors();
+
 	
 	return 0;
 

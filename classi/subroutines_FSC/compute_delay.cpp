@@ -10,7 +10,7 @@ int Subchunk::compute_delay()
 		
 	double Fs = signal_1->Fsampling;
 
-	AP_delay.resize(end-start);
+	//AP_delay.resize(end-start);
 	
 	omp_set_num_threads(nthreads);
 	#pragma omp parallel for 	

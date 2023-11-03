@@ -7,6 +7,8 @@ int Subchunk::stopSignals()
 	float i1, i2, q1, q2;		// samples
 	float ibb1, ibb2, qbb1, qbb2;	// base band samples
 
+	float carr_phase_1, carr_phase_2;
+
 	for (int ind=start; ind<end; ind++)
 	{
 		i1 = real( signal_1->samples[ind]);
@@ -18,24 +20,17 @@ int Subchunk::stopSignals()
 		carrier_locked_1 = signal_1->rem_carr_demod.GetCarrierLockStatus();
 		carrier_locked_2 = signal_2->rem_carr_demod.GetCarrierLockStatus();
 		// clock
-		signal_1->pll_phase[ind] = signal_1->rem_carr_demod.Clock(i1, q1, ibb1, qbb1);
-		signal_2->pll_phase[ind] = signal_2->rem_carr_demod.Clock(i2, q2, ibb2, qbb2);
+		//signal_1->pll_phase[ind] = signal_1->rem_carr_demod.Clock(i1, q1, ibb1, qbb1);
+		//signal_2->pll_phase[ind] = signal_2->rem_carr_demod.Clock(i2, q2, ibb2, qbb2);
+		
+		carr_phase_1 = signal_1->rem_carr_demod.Clock(i1, q1, ibb1, qbb1);
+		carr_phase_2 = signal_2->rem_carr_demod.Clock(i2, q2, ibb2, qbb2);
+		
 		// save
 		signal_1->samples_stopped[ind] = complex<float> (ibb1, qbb1);
 		signal_2->samples_stopped[ind] = complex<float> (ibb2, qbb2);
 	}
-	carr_phase_1 = signal_1->pll_phase[start];
-	carr_phase_2 = signal_2->pll_phase[start];
 
-	if (ichunk==0 && start )
-	{
-		for (int ind=start; ind<end; ind+=10)
-		{
-			
-			//printf("%f\t%f\n", signal_1->pll_phase[ind], signal_2->pll_phase[ind]);
-		}
-	}
-	
 	
 /* 	// NO PLL
 	//temporaneo
@@ -50,5 +45,6 @@ int Subchunk::stopSignals()
 	}
  	 */
 
+	
 	return 0;
 }

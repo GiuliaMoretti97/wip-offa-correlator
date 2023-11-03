@@ -8,25 +8,15 @@ int Subchunk::computeSNRs()
 	int nbits = init->sample_size;	//TODO
 	int ampcorr;
 	double p11, p22, p12, p21;
-	
-	// create 1bit signal
-	for (int ind=start; ind<end; ind++)
-	{
-		signal_1->x[ind] = complex<float> ( sign(real(signal_1->samples[ind])), sign(imag(signal_1->samples[ind])) );
-		signal_2->x[ind] = complex<float> ( sign(real(signal_2->samples_rotated[ind])), sign(imag(signal_2->samples_rotated[ind])) );
-	}
-	
+		
 	//autocorrelate samples of the signals corresponding to the subchunk
-	//from start to end
-	autocorrelation(signal_1->samples, start, end, ac_1);
-	autocorrelation(signal_2->samples_rotated, start, end, ac_2_rot);
 	autocorrelation(signal_c->samples, start, end, ac);
 	
 	// p11
 	ampcorr = 0;
 	vector< complex<double> > CC_11;
 	vector<int> nc_11;
-	cross_correlation(nthreads, ampcorr, signal_1->x, signal_1->samples, start, end, CC_11, nc_11);
+	correlate_sign_vs_sigal(nthreads, ampcorr, signal_1->samples, signal_1->samples, start, end, CC_11, nc_11);
 	p11 = sqrt(norm(CC_11[ampcorr]));
 
 
@@ -34,7 +24,7 @@ int Subchunk::computeSNRs()
 	ampcorr = 0;
 	vector< complex<double> > CC_22;
 	vector<int> nc_22;
-	cross_correlation(nthreads, ampcorr, signal_2->x, signal_2->samples_rotated, start, end, CC_22, nc_22);
+	correlate_sign_vs_sigal(nthreads, ampcorr, signal_2->samples_rotated, signal_2->samples_rotated, start, end, CC_22, nc_22);
 	p22 = sqrt(norm(CC_22[ampcorr]));
 	
 
@@ -42,7 +32,7 @@ int Subchunk::computeSNRs()
 	ampcorr = 0;
 	vector< complex<double> > CC_12;
 	vector<int> nc_12;
-	cross_correlation(nthreads, ampcorr, signal_1->x, signal_2->samples_rotated, start, end, CC_12, nc_12);
+	correlate_sign_vs_sigal(nthreads, ampcorr, signal_1->samples, signal_2->samples_rotated, start, end, CC_12, nc_12);
 	p12 = sqrt(norm(CC_12[ampcorr]));
 
 
@@ -50,12 +40,9 @@ int Subchunk::computeSNRs()
 	ampcorr = 0;
 	vector< complex<double> > CC_21;
 	vector<int> nc_21;
-	cross_correlation(nthreads, ampcorr, signal_2->x, signal_1->samples, start, end, CC_21, nc_21);
+	correlate_sign_vs_sigal(nthreads, ampcorr, signal_2->samples_rotated, signal_1->samples, start, end, CC_21, nc_21);
 	p21 = sqrt(norm(CC_21[ampcorr]));
-	
-
-	//printf("%.6f\t%.6f\t%.6f\t%.6f\t\n", p11, p22, p12, p21);
-	
+		
 	// compute SNR_min
 	double B;
 	double SNR_min;
@@ -95,12 +82,12 @@ int Subchunk::computeSNRs()
 	if (nbits == 2)
 	{
 		
-		weights_2bit(min_1, max_1, min_2, max_2, ac_1, ac_2, p11, p22, p12, p21, snr1, snr2, pn1, pn2);
-		//weights_8bit(SNR_min, ac_1, ac_2, p11, p22, p12, p21, snr1, snr2, pn1, pn2);
+		weights_2bit(min_1, max_1, min_2, max_2, ac_1, ac_2_rot, p11, p22, p12, p21, snr1, snr2, pn1, pn2);
+		//weights_8bit(SNR_min, ac_1, ac_2_rot, p11, p22, p12, p21, snr1, snr2, pn1, pn2);
 	}
 	else
 	{
-		weights_8bit(SNR_min, ac_1, ac_2, p11, p22, p12, p21, snr1, snr2, pn1, pn2);
+		weights_8bit(SNR_min, ac_1, ac_2_rot, p11, p22, p12, p21, snr1, snr2, pn1, pn2);
 	}
 
 
@@ -109,7 +96,7 @@ int Subchunk::computeSNRs()
 	N1 = pn1;
 	N2 = pn2;
 	amp1 = sqrt(ac_1 - pn1);
-	amp2 = sqrt(ac_2 - pn2);
+	amp2 = sqrt(ac_2_rot - pn2);
 
 	// weights update
 	double normW = sqrt(SNR_1/N1) + sqrt(SNR_2/N2); 
@@ -137,12 +124,12 @@ int Subchunk::computeSNRs()
 	printf("snr2 = 	%.6e \n", snr2);
 	printf("SNR_c = %.6e \n", SNR_c);
 	printf("ac_1 = 	%.6f \n", ac_1);
-	printf("ac_2 = 	%.6f \n", ac_2);
+	printf("ac_2_rot = 	%.6f \n", ac_2_rot);
 	printf("ac_c = 	%.6f \n", ac_c);
 	printf("pn1 = 	%.6f \n", pn1);
 	printf("pn2 = 	%.6f \n", pn2);
 	printf("amp1 = 	%.6f \n", sqrt(ac_1 - pn1));
-	printf("amp2 = 	%.6f \n", sqrt(ac_2 - pn2));
+	printf("amp2 = 	%.6f \n", sqrt(ac_2_rot - pn2));
 	printf("w1 = 	%.6e \n", w1);
 	printf("w2 = 	%.6e \n", w2);
 	printf("G1 = 	%.6f dB \n", 10*log10(Gain_1));

@@ -57,11 +57,11 @@ int FSC::process(int START, int STOP)
 		subchunk[sub_iter].signalsAlignment();
 
 		// update correction factor only at the beginning of the chunk
-		// TODO
 		autocorrelation(signal_2.samples, subchunk[sub_iter].start, subchunk[sub_iter].end, subchunk[sub_iter].ac_2);
 		autocorrelation(signal_2.samples_rotated, subchunk[sub_iter].start, subchunk[sub_iter].end, subchunk[sub_iter].ac_2_rot);
 		autocorrelation(signal_1.samples, subchunk[sub_iter].start, subchunk[sub_iter].end, subchunk[sub_iter].ac_1);
 		double alpha = 1/sqrt(subchunk[sub_iter].ac_2_rot/subchunk[sub_iter].ac_2);
+		subchunk[sub_iter].ac_2_rot = subchunk[sub_iter].ac_2; //overwrite
 		for (int ind=subchunk[sub_iter].start; ind<subchunk[sub_iter].end; ind++)
 		{
 			signal_2.samples_rotated[ind] = float(alpha)*signal_2.samples_rotated[ind]; // correction

@@ -49,7 +49,6 @@ class Signal
 	char station_id; // useless
 	Station station; // useless
 	vector<complex<float>> samples;
-	vector<complex<float>> x; // sign() not in the diagramm
 	double Fsampling;
 	double T0; // T0=0;
 	vector<vector<double>> phaseLO_polynomial;
@@ -64,19 +63,28 @@ class Signal
 	int buffer_offset = 0;		   // not in the diagramm
 
 	// input-output
-	vector<double> pll_phase;
 	vector<complex<float>> samples_interpolated;
 	vector<complex<float>> samples_rotated;
 	vector<complex<float>> fft_signal; // fft of the signal
-	vector<float> fft_norm; // fft of the signal
+	vector<float> fft_norm; // norm of the fft of the signal
 	vector<complex<float>> fft_filtered; //fft filtered on sidebands
 	vector<complex<float>> samples_stopped; // base band signal
 	RCDemod_PLL rem_carr_demod; //to do pll
 	
 	// methods
 	int autocorrelate(int start, int end, double &ac);
-	int pll();
 	int filter(int start, int end, double band);
+
+	void free_useless_vectors() {
+		vector<complex<float>>().swap(samples_stopped);
+		vector<complex<float>>().swap(fft_filtered);
+		vector<float>().swap(fft_norm);
+		vector<complex<float>>().swap(fft_signal);
+		vector<complex<float>>().swap(samples_rotated);
+		vector<complex<float>>().swap(samples_interpolated);
+		vector<complex<float>>().swap(samples);
+
+	};
 };
 
 // subchunk class
@@ -111,11 +119,11 @@ class Subchunk
 	double amp2;					 // estimate by weights comp. (if present)
 	double N1;					 // estimate by weights comp. (if present)
 	double N2;					 // estimate by weights comp. (if present)
-	double Nc;					 // TODO
-	double ac;					 // TODO
-	double ac_1;					 // TODO
-	double ac_2;					 // TODO
-	double ac_2_rot;				 // TODO
+	double Nc;					 // estimate by weights comp. (if present)
+	double ac;					 // 
+	double ac_1;					 // 
+	double ac_2;					 // 
+	double ac_2_rot;				 // 
 	double maxcorr;					 // estimate by tauphaseUpdate
 	complex<double> maxcorr_complex; 		// not in the diagramm 
 	double Gain_1;					 // not in the diagramm

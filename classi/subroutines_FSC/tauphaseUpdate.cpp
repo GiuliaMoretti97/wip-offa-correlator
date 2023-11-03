@@ -38,14 +38,6 @@ int Subchunk::tauphaseUpdate()
 	vector< complex<double> > CC;
 	vector<int> nc;
 	cross_correlation(nthreads, ampcorr, signal_1->samples, signal_2->samples_rotated, start, end, CC, nc);
-	//print ampcorr
-	//printf("ampcorr = %d \n", ampcorr);
-	//printf("CC.size() = %d \n", CC.size());
-	//nthread
-	//printf("nthreads = %d \n", nthreads);
-	//print first sample of signal 1 and signal 2
-	//std::cout << "signal_1->samples[end] = " << signal_1->samples[end] << std::endl;
-	//std::cout << "signal_2->samples_rotated[end] = " << signal_2->samples_rotated[end] << std::endl;
 	vector<double> CCnorm;
 	CCnorm.resize(CC.size());
 	//printf("---------- Series of Cross-correlation function :----------\n");
@@ -92,10 +84,6 @@ int Subchunk::tauphaseUpdate()
 	maxcorr_complex = max_CC* complex<double>(exp( complex<double> (img*phi) ));	//complex not normalized
 	
 	//printf("max_offset = %f \n", max_offset);
-	
-
-
-
 	//update data intp setings
 	set->tau_pre = delay_res;	
 	set->phi_pre = phase_res;	

@@ -20,10 +20,7 @@ int FSC::merge_buffers()
 	//printf(" buffer 2 size = %d \n", buffer_2.samples.size());
 	
 	//samples
-	signal_1.samples.insert(signal_1.samples.begin(), buffer_1.samples.begin(), buffer_1.samples.end());
-	
-	//signal_1.x.insert(signal_1.x.begin(), buffer_1.x.begin(), buffer_1.x.end());
-	
+	signal_1.samples.insert(signal_1.samples.begin(), buffer_1.samples.begin(), buffer_1.samples.end());	
 	signal_2.samples.insert(signal_2.samples.begin(), buffer_2.samples.begin(), buffer_2.samples.end());
 
 	//Fsampling (keep the same) 
@@ -77,7 +74,6 @@ int FSC::merge_buffers()
 	*/
 
 	buffer_1.samples = {};
-	buffer_1.x = {};
 	buffer_2.samples = {};
 	
 	fd_buffer.T0.resize(buffer_records_1);

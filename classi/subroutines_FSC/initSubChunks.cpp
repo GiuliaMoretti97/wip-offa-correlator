@@ -35,6 +35,7 @@ int FSC::initSubChunks(int START, int STOP)
 		subchunk[sub_iter].SNR_1 = signal_1.SNR;					// last snr estimate
 		subchunk[sub_iter].SNR_2 = signal_2.SNR;					// last snr estimate
 		subchunk[sub_iter].SNR_c = signal_c.SNR;					// last snr estimate
+		subchunk[sub_iter].AP_delay.resize( subchunk[sub_iter].end - subchunk[sub_iter].start); //resize for delay compute
 		
 		// time of the subchunk - left wing (if present)
 		// sub_iter=0 of ichunk=0 must always be updated

@@ -22,7 +22,7 @@ using namespace std;
 
 // ---------- Number of Threads for OpenMP --------------------------------------------------------------------------------------------------------
 
-const int nthreads = 16;
+const int nthreads = 4;
 
 // ---------- Constant definition ----------------------------------------------------------------------------------------------------------------
 
@@ -64,6 +64,8 @@ struct PowerData {
 int standard_deviation( vector< complex<float> >  &v, int start, int end, complex<double> &sigma);
 
 int cross_correlation(int nthreads, int &ampcorr, vector< complex<float> > &s1, vector< complex<float> > &s2, int start, int end,  vector< complex<double> > &CC, vector<int> &nc);
+int correlate_sign_vs_sigal(int nthreads, int &ampcorr, vector< complex<float> > &s1, vector< complex<float> > &s2, int start, int end,  vector< complex<double> > &CC, vector<int> &nc);
+
 
 int parabolic_fitting(vector<double> &cc, vector<int> &t, double &max_value, double &max_time);
 
@@ -102,6 +104,6 @@ int weights_8bit(double SNR_min, double ac1, double ac2, double p11, double p22,
 
 // ---------- auxiliary functions
 
-int cmplxData_quantize(vector< complex<float> > &sig, complex<double> sigma, int nbits, vector< complex<int> >  &sig_quantized);
+int cmplxData_quantize(vector< complex<float> > &sig, complex<double> sigma, int nbits, vector< complex<int8_t> >  &sig_quantized);
 
 int sign( float x );

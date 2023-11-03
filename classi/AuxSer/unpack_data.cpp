@@ -11,9 +11,9 @@ int unpack_data(int nbits, vector<unsigned int> &packed_samples, vector<int8_t> 
 	int tot_sym = tot_words*sym_per_word;
 	unpacked_samples.resize(tot_sym);
 	
-	int nthreads = 16;	
-	omp_set_num_threads(nthreads);
-	#pragma omp parallel for	
+	//int nthreads = 16;	
+	//omp_set_num_threads(nthreads);
+	//#pragma omp parallel for	
 	for (int wind=0; wind<tot_words; wind++)
 	{
 		bitset<32> word;

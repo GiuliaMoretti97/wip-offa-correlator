@@ -24,7 +24,7 @@ int FSC::getCombinedSignal(int START, int STOP, DataFlow * data_flow_c)
 
 
         // quantize data
-        vector< complex<int> >  quantized_combined;
+        vector< complex<int8_t> >  quantized_combined;
         cmplxData_quantize(signal_c.samples, sigma_c, nbits, quantized_combined);
 	
 	//-----------------------------------------------------------------------------------------------------
@@ -61,8 +61,8 @@ int FSC::getCombinedSignal(int START, int STOP, DataFlow * data_flow_c)
 		record_c[rec_iter].data.samples.reserve(2*record_c[rec_iter].header.nsamples);	
 		for (int ind=rec_start; ind<rec_end; ind++)
 		{
-			record_c[rec_iter].data.samples.push_back(int8_t(real(quantized_combined[ind])));
-			record_c[rec_iter].data.samples.push_back(int8_t(imag(quantized_combined[ind])));
+			record_c[rec_iter].data.samples.push_back((real(quantized_combined[ind])));
+			record_c[rec_iter].data.samples.push_back((imag(quantized_combined[ind])));
 		}
 
 		//printf(" rec_ind = %d, samples into data_flow_combined = %d \n", rec_iter, record_c[rec_iter].header.nsamples);

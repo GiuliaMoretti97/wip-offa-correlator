@@ -42,7 +42,7 @@ mainssc:
 	g++ -Ofast -w  ${TIME_INCLUDE} ${SERV_INCLUDE} -I./subroutines_SSC/offa-ssc -I./ReadFilesFunc  -o main_ssc main_ssc.cpp ${TIME_LIB} ${SERV_LIB} ${SOURCES_SSC} ${SOURCES_read} -fopenmp
 
 mainfsc:
-	g++ -Ofast -w ${TIME_INCLUDE} ${SERV_INCLUDE} ${FSC_INCLUDE} -o main_fsc main_fsc.cpp ${TIME_LIB} ${SERV_LIB} ${FSC_LIB} -fopenmp
+	g++ -O2 -g -w ${TIME_INCLUDE} ${SERV_INCLUDE} ${FSC_INCLUDE} -o main_fsc main_fsc.cpp ${TIME_LIB} ${SERV_LIB} ${FSC_LIB} -fopenmp
 
 inputhandler:
 	g++ -Ofast -w -I./AuxSer -I./TimeTag -o input_handler input_handler.cpp ${SOURCES_AuxSer}  ${SOURCES_TimeTag} -fopenmp

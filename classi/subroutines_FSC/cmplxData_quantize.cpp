@@ -1,6 +1,6 @@
 #include "correlator_utils.h"
 
-int cmplxData_quantize(vector< complex<float> > &sig, complex<double> sigma, int nbits, vector< complex<int> >  &sig_quantized)
+int cmplxData_quantize(vector< complex<float> > &sig, complex<double> sigma, int nbits, vector< complex<int8_t> >  &sig_quantized)
 {
 	
 	//OpenMP use
@@ -23,8 +23,8 @@ int cmplxData_quantize(vector< complex<float> > &sig, complex<double> sigma, int
 	for (int ind=0; ind<sig.size(); ind++)
 	{
 		
-		int real_sample;
-		int img_sample;
+		int8_t real_sample;
+		int8_t img_sample;
 		if (nbits == 2)
 		{
 			real_sample = round( real(sig[ind])/real(sigma));
@@ -55,7 +55,7 @@ int cmplxData_quantize(vector< complex<float> > &sig, complex<double> sigma, int
 			img_sample = min;
 		}
 		
-		sig_quantized[ind] = complex<int>( real_sample, img_sample);
+		sig_quantized[ind] = complex<int8_t>( real_sample, img_sample);
 
 	}
 		

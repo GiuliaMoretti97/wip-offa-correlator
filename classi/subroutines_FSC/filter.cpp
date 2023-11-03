@@ -11,7 +11,6 @@
 int Signal::filter(int start, int end, double band)
 {
 	
-
 	//double Fc = 110;
 	//double Fc = 112.6467846787680;
 	double Fc = 0;
