@@ -72,6 +72,9 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 	auto t2 = chrono::steady_clock::now();
 	//merge buffers and update buffers for next step
 	this->merge_buffers();
+	std::cout << "Signal stats after merge buffers" << std::endl;
+	std::cout << "signal_1.samples.size() = " << signal_1.samples.size() << std::endl;
+	std::cout << "signal_2.samples.size() = " << signal_2.samples.size() << std::endl;
 	printf("--- merge buffer done ---\n");
 	auto t3 = chrono::steady_clock::now();
 
@@ -116,6 +119,7 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 	//inizialize processSuchunk outputs : zero where not processed beacuse of buffer
 	signal_2.samples_interpolated.resize(signal_1.samples.size());	
 	signal_2.samples_rotated.resize(signal_1.samples.size());		
+	signal_2.samples_rot_requantized.resize(signal_1.samples.size()); //TODO : test, it will be deleted		
 	signal_c.samples.resize(signal_1.samples.size());
 	//! warning : use of a lot of memory					
 	if (init.comb_is_FFSC()) {
@@ -175,8 +179,12 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 	*/
 
 	//processSubChunks
-	this->process(START, STOP);
+	int res=this->process(START, STOP);
+	if (res!=0) {
+		return res;
+	}
  	auto t6 = chrono::steady_clock::now();
+	
 	// free useless memory into signal_1 and signal_2
 	this->signal_1.free_useless_vectors();
 	this->signal_2.free_useless_vectors();
@@ -294,7 +302,9 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 	// UPDATE ICHUNK -------------------------
 		ichunk++;
 	// ---------------------------------------
-	
+	//destroy dataflow created before (dfc)
+	delete dfc;
+
 	// free useless memory into signal_c
 	this->signal_c.free_useless_vectors();
 

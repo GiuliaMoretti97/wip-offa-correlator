@@ -6,6 +6,8 @@ SOURCES_timetag=$(shell find ${SRC_timetag} -maxdepth 1 -name '*.cpp')
 SOURCES_stazioni=$(shell find ${SRC_stazioni} -maxdepth 1 -name '*.cpp')
 SOURCES_cuda=$(shell find ${SRC_cuda} -maxdepth 1 -name '*.cpp')
 
+compare_infobits:
+	g++ compare_infobits.cpp -o CompareInfoBits 
 2bin:
 	g++ binary_signal.cpp -o binary_signal ${SOURCES_stazioni}
 

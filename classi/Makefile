@@ -75,7 +75,7 @@ test_timetag:
 	g++ -Ofast -w ${TIME_INCLUDE} -o  timetag timetag.cpp ${TIME_LIB} -fopenmp
 
 pesitest:
-	g++ -Ofast -w -o pesi_test pesi_test.cpp ${SOURCES_read} ${SOURCES_pesi} -fopenmp
+	g++ -Ofast -w ${TIME_INCLUDE} ${SERV_INCLUDE} ${FSC_INCLUDE} -o pesi_test pesi_test.cpp ${SOURCES_read} ${TIME_LIB} ${SERV_LIB} ${FSC_LIB} -fopenmp
 
 testpesi:
 	g++ -Ofast -w -o main_pesi  main_pesi.cpp ${SOURCES_read} ${SOURCES_pesi} -fopenmp

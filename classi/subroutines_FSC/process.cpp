@@ -45,16 +45,18 @@ int FSC::process(int START, int STOP)
 	//-------------------------------------------------------------------------------------------------------
 	// ----- cycle on subchunks ------------------------------------------------------------------------------
 	
-		
-	//printf("\n-------- List of computed SNRs ----------\n");
-	//printf("%-s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n", "SNR_1 [dB]", "SNR_2 [dB]", "SNR_c [dB]", "Gain [dB]", "w_1", "w_2", "N1","N2","ac");
+	int alignment_res=0;
+	printf("\n-------- List of computed SNRs ----------\n");
+	printf("%-s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n", "SNR_1 [dB]", "SNR_2 [dB]", "SNR_c [dB]", "Gain [dB]", "w_1", "w_2", "N1","N2","ac");
 	for (int sub_iter=0; sub_iter<num_subchunks; sub_iter++)
 	{	
 		
 		//printf("SUB ITER = %d, start = %d end = %d \n", sub_iter, subchunk[sub_iter].start, subchunk[sub_iter].end);
 
 		// COMPUTE DELAY + POLY FILTER + FRINGE ROTATION
-		subchunk[sub_iter].signalsAlignment();
+		alignment_res=subchunk[sub_iter].signalsAlignment();
+		if (alignment_res!=0) return alignment_res;
+		
 
 		// update correction factor only at the beginning of the chunk
 		autocorrelation(signal_2.samples, subchunk[sub_iter].start, subchunk[sub_iter].end, subchunk[sub_iter].ac_2);
@@ -224,7 +226,7 @@ int FSC::process(int START, int STOP)
 					snr_2 = 10*log10(SNR2[sub_iter]);
 					snr_c = 10*log10(SNRc[sub_iter]);
 					gain = snr_c - snr_1;
-					//printf("%-.8f\t%.8f\t%.8f\t%.8f\t%.8f\t%.8f\t%.8f\t%.8f\t%.8f\n", snr_1, snr_2, snr_c, gain, W1[sub_iter], W2[sub_iter], subchunk[sub_iter].N1, subchunk[sub_iter].N2, subchunk[sub_iter].ac);
+					printf("%-.8f\t%.8f\t%.8f\t%.8f\t%.8f\t%.8f\t%.8f\t%.8f\t%.8f\n", snr_1, snr_2, snr_c, gain, W1[sub_iter], W2[sub_iter], subchunk[sub_iter].N1, subchunk[sub_iter].N2, subchunk[sub_iter].ac);
 
 					if (sub_iter == nintervals-1)
 					{

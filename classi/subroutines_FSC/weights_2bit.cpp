@@ -32,7 +32,7 @@ int weights_2bit(double min_1, double max_1, double min_2, double max_2, double 
 	int nlength_k = int((xmax_k-xmin_k)/xstep_k);
 	double xmin_pn = 0.60;
 	double xmax_pn = 1.40;
-	double xstep_pn = 0.05;
+	double xstep_pn = 0.02;
 	int nlength_pn = int((xmax_pn-xmin_pn)/xstep_pn);
 	
 	int i_min, k_min, pni_min, pnk_min; 

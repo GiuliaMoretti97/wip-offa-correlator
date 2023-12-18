@@ -1,31 +1,47 @@
 #include<algorithm> 
-#include "./pesi/pesi_utils.h"
+//#include "./pesi/pesi_utils.h"
 #include "./ReadFilesFunc/read_utils.h"
+#include "TransferClasses.h"
 
-int nthreads = 16;
+#include "correlator_utils.h"
 int ampcorr = 0;
 
-int main()
+int main(int argc, char *argv[])
 {	
 	
-		
+	string path_s1 = argv[1];	
+	string path_s2 = argv[2];
+	int nbits = 2;		//[quantization bits] hard-coded
+	int Fs = 43750000;	//[Hz] hard-coded
+	double Rs = 40000000;
+	double Tcorr = 0.05;	//[s] hard-coded
+	double es_n0_min = -1.67; //[dB] (tc1/2)
+	double SNR_min = pow(10, es_n0_min/10)*Rs/double(Fs)/2; //TODO (tc1/2)
+
 	omp_set_num_threads(nthreads);
+
+	// output files
+	ofstream snr1_file ("./snr1.txt");
+	ofstream snr2_file ("./snr2.txt");
+	ofstream pn1_file ("./pn1.txt");
+	ofstream pn2_file ("./pn2.txt");
+	ofstream ac1_file ("./ac1.txt");
+	ofstream ac2_file ("./ac2.txt");
 		
-	// INPUT SET -------------------------------------------------------------------------------------------------------------
-	
-	string path_s1 = "/home/giulia/TESTCORRWEIGHT4/station_1";
-	string path_s2 = "/home/giulia/TESTCORRWEIGHT4/station_2";
-	
+	// INPUT SET -------------------------------------------------------------------------------------------------------------	
 	ifstream s1_file (path_s1);
        	ifstream s2_file (path_s2);
-	
-	int nbits = 8;
-	int Fs = 30000;
-	int nsamples = Fs*6000;
-	int nintervals = 60;
-	double Tcorr = 100;
-	int samples_per_interval = Tcorr*double(Fs);
+	int nintervals = 100;
+	int nsamples = floor(double(Fs)*Tcorr*100);
+	int samples_per_interval = int(Tcorr*double(Fs));
 
+	printf("\n*** INPUT CHECK ***\n");
+	printf("nbits : %d\n", nbits);
+	printf("Fs : %d\n", Fs);
+	printf("Tcorr : %f\n", Tcorr);
+	printf("tot nsamples : %d\n", nsamples);
+	printf("nsamples/interval : %d\n", samples_per_interval);
+	printf("SNR_min assumed : %f\n", SNR_min);
 
 	vector<double> i1;
 	vector<double> q1;
@@ -39,23 +55,42 @@ int main()
 	// create
 	vector< complex<float> > s1;
 	vector< complex<float> > s2;
+	vector< complex<float> > s2_quantized;
 	s1.resize(nsamples);
 	s2.resize(nsamples);
-	vector< complex<float> > x1;
-	vector< complex<float> > x2;
-	x1.resize(nsamples);
-	x2.resize(nsamples);
+	s2_quantized.resize(nsamples);
+	//!old
+	//vector< complex<float> > x1;
+	//vector< complex<float> > x2;
+	//x1.resize(nsamples);
+	//x2.resize(nsamples);
 
-		#pragma omp parallel for
-		for (int samp=0; samp<nsamples; samp++)
+	complex<double> mu_2 = complex<double>(0.0, 0.0);
+	#pragma omp parallel for
+	for (int samp=0; samp<nsamples; samp++)
+	{
+		s1[samp] = complex<float> (float(i1[samp]), float(q1[samp]));
+		s2[samp] = complex<float> (float(i2[samp]), float(q2[samp])); 
+		mu_2 += s2[samp];
+		//x1[samp] = complex<float> (sign( float(i1[samp])), sign( float(q1[samp]))); //!old
+		//x2[samp] = complex<float> (sign( float(i2[samp])), sign( float(q2[samp]))); //!old
+	}
+	mu_2 = complex<double> (real(mu_2/double(nsamples)), imag(mu_2/double(nsamples)));
+	printf("Mean of s2 : [%f\t%f]\n", real(mu_2), imag(mu_2));
+	// re-quantize s2
+	// TODO : quantize again samples rotated (symmetric input, symmetric output)
+	complex<double> sigma_2;
+	standard_deviation(s2, 1, nsamples, sigma_2);
+	printf("Sigma used for seond quantization assuming zero mean [%f, %f]\n", real(sigma_2), imag(sigma_2));
+	repeat_quantize(0, nsamples, s2, sigma_2, nbits, s2_quantized);
+	for (int ind=0; ind<nsamples; ind++){
+		s2_quantized[ind] += complex<float>(0.5, 0.5); //! Test
+		if (ind<10)
 		{
-			s1[samp] = complex<float> (float(i1[samp])/2.0, float(q1[samp])/2.0);
-			s2[samp] = complex<float> (float(i2[samp])/2.0, float(q2[samp])/2.0);
-			x1[samp] = complex<float> (sign( float(i1[samp])), sign( float(q1[samp])));
-			x2[samp] = complex<float> (sign( float(i2[samp])), sign( float(q2[samp])));
-
+			printf("s2[%d]=[%f\t%f] ---> s2_quantized[%d]\t[%f\t%f]\n",ind, real(s2[ind]), imag(s2[ind]), ind, real(s2_quantized[ind]), imag(s2_quantized[ind]));
 		}
-	
+	}
+		
 	// ----------------------------------------------------------------------------------------------------------------------
 
 	vector<double> SNR1;
@@ -93,10 +128,16 @@ int main()
 	double p11, p22, p12, p21;
 	double w1, w2;
 	int spi = samples_per_interval;
+	double min_1, min_2, max_1, max_2;
+	double snr1, snr2, pn1, pn2;
+
+	min_1 = SNR_min/2.0/2.0; //snr_min_min/2
+	min_2 = SNR_min/2.0/2.0; //snr_min_min/2
+	max_1 = 32*SNR_min/2.0/2.0; 
+	max_2 = 32*SNR_min/2.0/2.0;
+
 	for (int ind=0; ind<nintervals; ind++)
 	{
-		
-		
 		printf(" >>> doing Interval num %d \n", ind);
 
 		start = ind*samples_per_interval;
@@ -112,44 +153,53 @@ int main()
 		ampcorr = 0;
 		vector< complex<double> > CC_11;
 		vector<int> nc_11;
-		cross_correlation(nthreads, ampcorr, x1, s1, start, end, CC_11, nc_11);
+		//cross_correlation(nthreads, ampcorr, x1, s1, start, end, CC_11, nc_11); //!old
+		correlate_sign_vs_sigal(nthreads, ampcorr, s1, s1, start, end, CC_11, nc_11);
 		p11 = sqrt(norm(CC_11[ampcorr]));
 
 		// p22
 		ampcorr = 0;
 		vector< complex<double> > CC_22;
 		vector<int> nc_22;
-		cross_correlation(nthreads, ampcorr, x2, s2, start, end, CC_22, nc_22);
+		//cross_correlation(nthreads, ampcorr, x2, s2, start, end, CC_22, nc_22); //!old
+		correlate_sign_vs_sigal(nthreads, ampcorr, s2_quantized, s2_quantized, start, end, CC_22, nc_22); //!re-quantized
+		//correlate_sign_vs_sigal(nthreads, ampcorr, s2, s2, start, end, CC_22, nc_22);
 		p22 = sqrt(norm(CC_22[ampcorr]));
 	
 		// p12
 		ampcorr = 0;
 		vector< complex<double> > CC_12;
 		vector<int> nc_12;
-		cross_correlation(nthreads, ampcorr, x1, s2, start, end, CC_12, nc_12);
+		//cross_correlation(nthreads, ampcorr, x1, s2, start, end, CC_12, nc_12); //!old
+		correlate_sign_vs_sigal(nthreads, ampcorr, s1, s2_quantized, start, end, CC_12, nc_12); //!re-quantized
+		//correlate_sign_vs_sigal(nthreads, ampcorr, s1, s2, start, end, CC_12, nc_12);
 		p12 = sqrt(norm(CC_12[ampcorr]));
 		
 		// p21
 		ampcorr = 0;
 		vector< complex<double> > CC_21;
 		vector<int> nc_21;
-		cross_correlation(nthreads, ampcorr, x2, s1, start, end, CC_21, nc_21);
+		//cross_correlation(nthreads, ampcorr, x2, s1, start, end, CC_21, nc_21); //!old
+		correlate_sign_vs_sigal(nthreads, ampcorr, s2_quantized, s1, start, end, CC_21, nc_21); //!re-quantized
+		//correlate_sign_vs_sigal(nthreads, ampcorr, s2, s1, start, end, CC_21, nc_21);
 		p21 = sqrt(norm(CC_21[ampcorr]));
 
 		//printf("ac1 = %.6f, ac2 = %.6f \n", ac1, ac2);
 		//printf("p11 = %.6f, p22 = %.6f \n", p11, p22);
 		//printf("p12 = %.6f, p21 = %.6f \n", p12, p21);
 		
+
 		// minimize function --------------------------------------------------------------
-		double snr1, snr2, pn1, pn2;
 		if (nbits == 8)
 		{
-			weights_8bit(ac1, ac2, p11, p22, p12, p21, snr1, snr2, pn1, pn2);
-			//weights_2bit(ac1, ac2, p11, p22, p12, p21, snr1, snr2, pn1, pn2);
+			weights_8bit(SNR_min, ac1, ac2, p11, p22, p12, p21, snr1, snr2, pn1, pn2);
+
 		}
 		else
 		{
-			//weights_2bit(ac1, ac2, p11, p22, p12, p21, snr1, snr2, pn1, pn2);
+			//weights_8bit(SNR_min, ac1, ac2, p11, p22, p12, p21, snr1, snr2, pn1, pn2);
+			weights_2bit(min_1, max_1, min_2, max_2, ac1, ac2, p11, p22, p12, p21, snr1, snr2, pn1, pn2);
+
 		}
 		// --------------------------------------------------------------------------------
 
@@ -159,19 +209,14 @@ int main()
 		PN2[ind] = pn2;
 		PS1[ind] = snr1*pn1;
 		PS2[ind] = snr2*pn2;
-		W1[ind] = sqrt(snr1/pn1)/sqrt( snr1/pn1 + snr2/pn2 );
-		W2[ind] = sqrt(snr2/pn2)/sqrt( snr1/pn1 + snr2/pn2 );
+		W1[ind] = sqrt(snr1/pn1)/(sqrt(snr1/pn1) + sqrt(snr2/pn2) );
+		W2[ind] = sqrt(snr2/pn2)/(sqrt(snr1/pn1) + sqrt(snr2/pn2) );
 
 		//printf("snr_1 = %.6f, snr_2 = %.6f \n", snr1, snr2);
-		
-		// weights
-		
 		SNR1_mean += snr1;
 		SNR2_mean += snr2;
 		PN1_mean += pn1;
 		PN2_mean += pn2;
-
-
 	}
 
 
@@ -183,14 +228,6 @@ int main()
 
 
 	printf("\n... creating output files...\n ");
-
-	// output files
-	ofstream snr1_file ("./snr1.txt");
-	ofstream snr2_file ("./snr2.txt");
-	ofstream pn1_file ("./pn1.txt");
-	ofstream pn2_file ("./pn2.txt");
-	ofstream ac1_file ("./ac1.txt");
-	ofstream ac2_file ("./ac2.txt");
 
 	for (int ind=0; ind<nintervals; ind++)
 	{
@@ -235,22 +272,22 @@ int main()
 		w2_median = W2[nintervals/2];
 	}	
 	
-	double wnorm = sqrt( (SNR1_mean/PN1_mean) + (SNR2_mean/PN2_mean) );
+	double wnorm = sqrt(SNR1_mean/PN1_mean) + sqrt(SNR2_mean/PN2_mean); //w1+w2
 	w1_mean = sqrt(SNR1_mean/PN1_mean)/wnorm;
 	w2_mean = sqrt(SNR2_mean/PN2_mean)/wnorm;
 	
 	printf(" \n ***** Mean RESULTS ***** \n");
-	printf("SNR1_mean = %.6f \n", SNR1_mean);
-	printf("SNR2_mean = %.6f \n", SNR2_mean);
-	printf("PN1_mean =  %.6f \n", PN1_mean);
-	printf("PN2_mean =  %.6f \n", PN2_mean);
+	printf("SNR1_mean = %.6f = %.6f dB\n", SNR1_mean, 10*log10(SNR1_mean));
+	printf("SNR2_mean = %.6f = %.6f dB\n", SNR2_mean, 10*log10(SNR2_mean));
+	printf("PN1_mean =  %.6f = %.6f dB\n", PN1_mean, 10*log10(PN1_mean));
+	printf("PN2_mean =  %.6f = %.6f dB\n", PN2_mean, 10*log10(PN2_mean));
 	printf("w1_mean =   %.6f \n", w1_mean);
 	printf("w2_mean =   %.6f \n", w2_mean);
 	printf("\n ***** Median RESULTS ***** \n");
-	printf("SNR1_median = 	%.6f \n", SNR1_median);
-	printf("SNR2_median = 	%.6f \n", SNR2_median);
-	printf("PN1_median = 	%.6f \n", PN1_median);
-	printf("PN2_median = 	%.6f \n", PN2_median);
+	printf("SNR1_median = 	%.6f = %.6f dB\n", SNR1_median, 10*log10(SNR1_median));
+	printf("SNR2_median = 	%.6f = %.6f dB\n", SNR2_median, 10*log10(SNR2_median));
+	printf("PN1_median = 	%.6f = %.6f dB\n", PN1_median, 10*log10(PN1_median));
+	printf("PN2_median = 	%.6f = %.6f dB\n", PN2_median, 10*log10(PN2_median));
 	printf("w1_median = 	%.6f \n", w1_median);
 	printf("w2_median = 	%.6f \n", w2_median);
 

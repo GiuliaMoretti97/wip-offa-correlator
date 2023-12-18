@@ -116,12 +116,12 @@ return 0;
 //standard deviation (assume mean = 0)
 int standard_deviation( vector<double> &v, double &sigma)
 {
-double sos=0;
+	double sos=0;
 	for (int sample=0; sample< v.size(); sample++)
 	{
 	 sos+= pow((v[sample]),2);
 	}	
-sigma = sqrt(sos/(v.size()))/2;
+	sigma = sqrt(sos/(v.size()))/2;
 	return 0;
 } 
 
@@ -129,31 +129,31 @@ sigma = sqrt(sos/(v.size()))/2;
 //Determinant 3nt Determinant( MatrixXf A, double &Det )
 int Determinant( MatrixXf A, double &Det )
 {
-double detA11= A(1,1)*A(2,2)-A(1,2)*A(2,1);
-double detA12= A(1,0)*A(2,2)-A(1,2)*A(2,0);
-double detA13= A(1,0)*A(2,1)-A(1,1)*A(2,0);
-Det = A(0,0)*detA11 - A(0,1)*detA12 + A(0,2)*detA13;
-cout << "det = " << Det <<"\n";
-return 0;
+	double detA11= A(1,1)*A(2,2)-A(1,2)*A(2,1);
+	double detA12= A(1,0)*A(2,2)-A(1,2)*A(2,0);
+	double detA13= A(1,0)*A(2,1)-A(1,1)*A(2,0);
+	Det = A(0,0)*detA11 - A(0,1)*detA12 + A(0,2)*detA13;
+	cout << "det = " << Det <<"\n";
+	return 0;
 }
 
 
 //parabolic interpolation
 int parabolic_fitting(vector<double> &cc, vector<double> &t, double &max_value, double &max_time)
 {
-int n=t.size();
-MatrixXf A =  MatrixXf::Zero(3,3);
-VectorXf B =  VectorXf::Zero(3);
-A(0,0)=n;
+	int n=t.size();
+	MatrixXf A =  MatrixXf::Zero(3,3);
+	VectorXf B =  VectorXf::Zero(3);
+	A(0,0)=n;
         for (int j=0; j<n; j++)
         {
-        A(0,1) = A(0,1) + t[j];
-        A(0,2) = A(0,2) + pow(t[j],2);
-        A(1,2) = A(1,2) + pow(t[j],3);
-        A(2,2) = A(2,2) + pow(t[j],4);
-        B(0) = B(0) + cc[j];
-        B(1) = B(1)+ cc[j]*t[j];
-        B(2) = B(2) + cc[j]*pow(t[j],2);
+        	A(0,1) = A(0,1) + t[j];
+        	A(0,2) = A(0,2) + pow(t[j],2);
+        	A(1,2) = A(1,2) + pow(t[j],3);
+        	A(2,2) = A(2,2) + pow(t[j],4);
+        	B(0) = B(0) + cc[j];
+        	B(1) = B(1)+ cc[j]*t[j];
+        	B(2) = B(2) + cc[j]*pow(t[j],2);
         }
 A(1,0) = A(0,1);
 A(1,1) = A(0,2);
@@ -235,7 +235,7 @@ int combination(vector< complex<double> > &s1, vector< complex<double> > &s2, do
 	{
 	combined_signal.push_back((w1*s1[sample]) + (w2*s1[sample]));
 	}
-return 0;
+	return 0;
 }  
 
 //cross correlation

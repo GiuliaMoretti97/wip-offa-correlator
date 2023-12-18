@@ -239,6 +239,15 @@ int FSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 		printf("Initialized Remanent Carrier Demods for PLL \n");
 	}		
 	
+
+	printf("Signal 1 stats:");
+	std::cout << "\tSamples: " << signal_1.samples.size() << std::endl;
+
+	printf("Signal 2 stats:");
+	std::cout << "\tSamples: " << signal_2.samples.size() << std::endl;
+
+
+	
 	return 0;
 }	
 

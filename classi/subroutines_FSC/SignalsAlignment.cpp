@@ -19,7 +19,10 @@ int  Subchunk::signalsAlignment()
 
 	
 	//time interpolation with polyphase filter
-	this->timeInterpolation();
+	int res=this->timeInterpolation();
+	if (res!=0) {
+		return res;
+	}
 	auto t3 = chrono::steady_clock::now();
 	//printf("\t\tsignalsAlignment: time interpolation done\n");
 		

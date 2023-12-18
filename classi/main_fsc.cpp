@@ -63,14 +63,12 @@ int main(int argc, char *argv[])
 	// OUTPUT FILES --------------------------------------------------------------------------------------------
 	FILE * out_1;
 	FILE * out_2;
-	FILE * out_3;
 	FILE * out_4;
 	FILE * out_5;
 	FILE * out_6;
 	
-	out_1 = fopen("./output/MG_DF.txt","w");	
-	out_2 = fopen("./output/CB_DF.txt","w");
-	out_3 = fopen("./output/combined.txt","w");
+	out_1 = fopen("./output/IandQ_1.txt","w");	
+	out_2 = fopen("./output/IandQ_2.txt","w");
 	out_4 = fopen("./output/elapsed.txt","w");
 	out_5 = fopen("./output/latency.txt","w");
 	out_6 = fopen("./output/monitor.txt","w");
@@ -89,7 +87,7 @@ int main(int argc, char *argv[])
 
 	printf("\n---------------------------\n");
 	printf("\nInit Structure :\n");
-	//init.print();
+	init.print();
 	printf("\n----------------------------\n");
 	
 	// ------------------------------------------------------------------------------------------------------------
@@ -189,7 +187,19 @@ int main(int argc, char *argv[])
 			auto T1 = chrono::steady_clock::now(); 
 		
 			myFSC.RUN(data_flow_1, data_flow_2, data_flow_c, monitoring);
-		
+
+			//for (int sub=0; sub<myFSC.subchunk.size(); sub++)
+			//{
+			//	for (int ind=myFSC.subchunk[sub].start; ind<myFSC.subchunk[sub].end; ind++) 
+			//	{
+			//		float i1 = real(myFSC.signal_1.samples[ind]);
+			//		float q1 = imag(myFSC.signal_1.samples[ind]);
+			//		float i2 = real(myFSC.signal_2.samples_rotated[ind]);
+			//		float q2 = imag(myFSC.signal_2.samples_rotated[ind]);
+			//		fprintf(out_1, "%f\t%f\n", i1, q1);
+			//		fprintf(out_2, "%f\t%f\n", i2, q2);
+			//	}
+			//}
 			auto T2 = chrono::steady_clock::now();
 		
 			auto elapsed_21 = std::chrono::duration_cast<std::chrono::microseconds>(T2- T1).count();

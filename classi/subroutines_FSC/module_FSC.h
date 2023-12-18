@@ -23,6 +23,14 @@ public:
 	double phi_pre = 0;		   // first estimate phi
 	double w1_pre = 0.5;	   // first estimate w1
 	double w2_pre = 0.5;	   // first estimate w2
+
+	virtual ~Settings() {
+		vector<float>().swap(C_polyphase);
+	};
+
+	//constructor
+	Settings() {
+	};
 };
 
 // FD class
@@ -31,6 +39,17 @@ class FD
 public:
 	vector<double> T0;				   // T0 with respect to ichunk=0
 	vector<vector<double>> polynomial; //[d0,d1,d2]
+
+	virtual ~FD() {
+
+		std::cout << "FD destructor" << std::endl;
+		vector<double>().swap(T0);
+		vector<vector<double>>().swap(polynomial);
+	};
+
+	//constructor
+	FD() {
+	};
 };
 
 // Station
@@ -65,6 +84,7 @@ class Signal
 	// input-output
 	vector<complex<float>> samples_interpolated;
 	vector<complex<float>> samples_rotated;
+	vector<complex<float>> samples_rot_requantized; //TODO : test, it will be deleted
 	vector<complex<float>> fft_signal; // fft of the signal
 	vector<float> fft_norm; // norm of the fft of the signal
 	vector<complex<float>> fft_filtered; //fft filtered on sidebands
@@ -83,7 +103,22 @@ class Signal
 		vector<complex<float>>().swap(samples_rotated);
 		vector<complex<float>>().swap(samples_interpolated);
 		vector<complex<float>>().swap(samples);
+		vector<complex<float>>().swap(samples_rot_requantized); //TODO : test. it wil be deleted
+	};
+	virtual ~Signal() {
+		std::cout << "Signal destructor" << std::endl;
+		free_useless_vectors();
 
+		//free phaseLO_polynomial and phaseLO_T0
+		vector<vector<double>>().swap(phaseLO_polynomial);
+		vector<double>().swap(phaseLO_T0);
+
+		//rem_carr_demod.~RCDemod_PLL();
+	};
+
+	//constructor
+	Signal() {
+		rem_carr_demod = RCDemod_PLL();
 	};
 };
 
@@ -142,6 +177,10 @@ class Subchunk
 	int filtered_computeSNRs();
 	int stopSignals();
 	int bandPassFilter();
+
+	//constructor
+	Subchunk() {
+	};
 };
 
 
@@ -149,26 +188,38 @@ class Subchunk
 class FSC
 {	
 	public:
-	//FSCtype type;
-	int ichunk = 0;
-	Signal signal_1;
-	Signal signal_2;
-	Signal buffer_1;
-	Signal buffer_2;
-	FD fd;
-	FD fd_buffer;
-	InitObject init;
-	Settings set;
-	TimeTag time0; // TimeTag0 with respect to ichunk=0
-	vector<Subchunk> subchunk;
-	Signal signal_c;
+		//FSCtype type;
+		int ichunk = 0;
+		Signal signal_1;
+		Signal signal_2;
+		Signal buffer_1;
+		Signal buffer_2;
+		FD fd;
+		FD fd_buffer;
+		InitObject init;
+		Settings set;
+		TimeTag time0; // TimeTag0 with respect to ichunk=0
+		vector<Subchunk> subchunk;
+		Signal signal_c;
 
-	int RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c, vector<MonitorObject> &monitoring);
-	int set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2);
-	int merge_buffers();
-	int initSubChunks(int START, int STOP);
-	int processSubChunks(int START, int STOP);
-	int process(int START, int STOP);
-	int getCombinedSignal(int START, int STOP, DataFlow *data_flow_c);
-	int getMonitor(int START, int STOP, vector<MonitorObject> &monitoring);
+		int RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c, vector<MonitorObject> &monitoring);
+		int set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2);
+		int merge_buffers();
+		int initSubChunks(int START, int STOP);
+		int processSubChunks(int START, int STOP);
+		int process(int START, int STOP);
+		int getCombinedSignal(int START, int STOP, DataFlow *data_flow_c);
+		int getMonitor(int START, int STOP, vector<MonitorObject> &monitoring);
+
+		//constructor 
+		FSC() {
+		};
+
+		virtual ~FSC() {
+			
+			std::cout << "FSC destructor" << std::endl;
+
+			/* 
+			vector<Subchunk>().swap(subchunk);*/
+		};
 };

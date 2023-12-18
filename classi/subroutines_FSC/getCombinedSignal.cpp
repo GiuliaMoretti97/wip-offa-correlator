@@ -17,6 +17,7 @@ int FSC::getCombinedSignal(int START, int STOP, DataFlow * data_flow_c)
 	// ----- quantization info  --------------------------------------------------------------------------------------
 	
 	int nbits = data_flow_c->chunk_header.nBitQ_in;
+
 	//printf("nbits in getCombinedSignal : %d \n", nbits);
 
 	complex<double> sigma_c;
@@ -25,6 +26,7 @@ int FSC::getCombinedSignal(int START, int STOP, DataFlow * data_flow_c)
 
         // quantize data
         vector< complex<int8_t> >  quantized_combined;
+	//nbits = init.sample_size; //TODO (to remove)
         cmplxData_quantize(signal_c.samples, sigma_c, nbits, quantized_combined);
 	
 	//-----------------------------------------------------------------------------------------------------

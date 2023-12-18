@@ -105,5 +105,6 @@ int weights_8bit(double SNR_min, double ac1, double ac2, double p11, double p22,
 // ---------- auxiliary functions
 
 int cmplxData_quantize(vector< complex<float> > &sig, complex<double> sigma, int nbits, vector< complex<int8_t> >  &sig_quantized);
+int repeat_quantize(int start, int end, vector< complex<float> > &sig, complex<double> sigma, int nbits, vector< complex<float> >  &sig_quantized);
 
 int sign( float x );
