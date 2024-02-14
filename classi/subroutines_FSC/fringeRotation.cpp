@@ -61,10 +61,6 @@ int Subchunk::fringeRotation()
 		//samples rotated 
 		signal_2->samples_rotated[samp] = signal_2->samples_interpolated[samp]*complex<float>(exp(img*delta_phi));
 		//signal_2->x[samp] = complex<float> ( sign(real(signal_2->samples_rotated[samp])), sign(imag(signal_2->samples_rotated[samp])));
-
-		
-
-
 	}
 	
 	

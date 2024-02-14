@@ -56,7 +56,6 @@ int FSC::merge_buffers()
 	//samples_interpolated
 	//samples_rotated
 	//fft_filtered
-	//samples_stopped
 	//
 	//
 	

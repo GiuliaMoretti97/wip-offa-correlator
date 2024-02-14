@@ -72,12 +72,16 @@ int parabolic_fitting(vector<double> &cc, vector<int> &t, double &max_value, dou
 int autocorrelation(vector< complex<float> > &v, int start, int end, double &ac);
 
 // ---------- FFT use functions 
+#ifndef closestPow2_H
+#define closestPow2_H
+int closestPow2(int N_in, long int &N_out);
+#endif
 
-int closestPow2(int N_in, int &N_out);
-
-int fft_rec(int I, vector< complex<float> > &v, int N);
-
-int fft(int I, vector< complex<float> > v, int N, vector< complex<float> > &v_out);
+#ifndef FFT_H
+#define FFT_H
+int fft_rec(int I, vector< complex<float> > &v, long int N);
+int fft(int I, vector< complex<float> > v, long int N, vector< complex<float> > &v_out);
+#endif
 
 // ---------- weights utils 
 

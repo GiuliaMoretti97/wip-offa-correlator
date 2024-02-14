@@ -34,13 +34,18 @@ int repeat_quantize(int start, int end, vector< complex<float> > &sig, complex<d
 		// TODO check sigma
 		if (nbits == 2)
 		{
-			real_sample = round( real(sig[ind])/real(sigma));
-                	img_sample = round( imag(sig[ind])/imag(sigma));
+			//real_sample = round( real(sig[ind])/real(sigma));
+                	//img_sample =  round( imag(sig[ind])/imag(sigma));
+
+			real_sample = floor( real(sig[ind])/real(sigma));
+                	img_sample =  floor( imag(sig[ind])/imag(sigma));
 		}
 		else
 		{
-			real_sample = round( real(sig[ind])*pow(2, nbits-1)/4/real(sigma));
-			img_sample = round( imag(sig[ind])*pow(2, nbits-1)/4/imag(sigma));
+			//real_sample = round( real(sig[ind])*pow(2, nbits-1)/4/real(sigma));
+			//img_sample = round( imag(sig[ind])*pow(2, nbits-1)/4/imag(sigma));
+			real_sample = floor( real(sig[ind])*pow(2, nbits-1)/4/real(sigma));
+			img_sample = floor( imag(sig[ind])*pow(2, nbits-1)/4/imag(sigma));
 		} 
 
 		if (real_sample > sup)
@@ -61,7 +66,7 @@ int repeat_quantize(int start, int end, vector< complex<float> > &sig, complex<d
 			img_sample = min;
 		}
 		
-		sig_quantized[ind] = complex<float>( real_sample, img_sample);
+		sig_quantized[ind] = complex<float>( real_sample + 0.5, img_sample + 0.5);
 	}
 		
 	return 0;
@@ -69,11 +74,10 @@ int repeat_quantize(int start, int end, vector< complex<float> > &sig, complex<d
 }
 
 
-
 int cmplxData_quantize(vector< complex<float> > &sig, complex<double> sigma, int nbits, vector< complex<int8_t> >  &sig_quantized)
 {
 	
-	std::cout <<"nbits in complex data quantize is" <<nbits <<std::endl;
+	//std::cout <<"nbits in complex data quantize is" <<nbits <<std::endl;
 	
 	//OpenMP use
 	omp_set_num_threads(nthreads);
@@ -104,13 +108,17 @@ int cmplxData_quantize(vector< complex<float> > &sig, complex<double> sigma, int
 		// TODO check sigma
 		if (nbits == 2)
 		{
-			real_sample = round( real(sig[ind])/real(sigma));
-                	img_sample = round( imag(sig[ind])/imag(sigma));
+			//real_sample = round( real(sig[ind])/real(sigma));
+                	//img_sample = round( imag(sig[ind])/imag(sigma));
+			real_sample = floor( real(sig[ind])*pow(2, nbits-1)/4/real(sigma));
+			img_sample = floor( imag(sig[ind])*pow(2, nbits-1)/4/imag(sigma));
 		}
 		else
 		{
-			real_sample = round( real(sig[ind])*pow(2, nbits-1)/4/real(sigma));
-			img_sample = round( imag(sig[ind])*pow(2, nbits-1)/4/imag(sigma));
+			//real_sample = round( real(sig[ind])*pow(2, nbits-1)/4/real(sigma));
+			//img_sample = round( imag(sig[ind])*pow(2, nbits-1)/4/imag(sigma));
+			real_sample = floor( real(sig[ind])*pow(2, nbits-1)/4/real(sigma));
+			img_sample = floor( imag(sig[ind])*pow(2, nbits-1)/4/imag(sigma));
 		} 
 
 		if (real_sample > sup)
@@ -133,7 +141,6 @@ int cmplxData_quantize(vector< complex<float> > &sig, complex<double> sigma, int
 		}
 		
 		sig_quantized[ind] = complex<int8_t>( real_sample, img_sample);
-
 	}
 		
 	return 0;

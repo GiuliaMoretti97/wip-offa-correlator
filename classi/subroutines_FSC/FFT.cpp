@@ -1,5 +1,6 @@
 #include "correlator_utils.h"
-
+#ifndef FFT_H
+#define FFT_H
 // fft Function
 // recursive algorithm 
 // INPUT
@@ -10,7 +11,7 @@
 
 // --------------------------------------------------------------------------------------
 
-int fft(int I, vector< complex<float> > v, int N, vector< complex<float> > &v_out)
+int fft(int I, vector< complex<float> > v, long int N, vector< complex<float> > &v_out)
 {
 	
 	fft_rec(I, v, N);
@@ -27,10 +28,9 @@ int fft(int I, vector< complex<float> > v, int N, vector< complex<float> > &v_ou
 
 
 // fft recursive algorithm
-// It transforms v into its FFT with  N number of samples
-
+// It transforms v into its FFT with  N number of sample
 //-------------------------------------------------------------------------------------
-int fft_rec(int I, vector< complex<float> > &v, int N)
+int fft_rec(int I, vector< complex<float> > &v, long int N)
 {
 	if (N<=1)
 	{
@@ -68,3 +68,5 @@ int fft_rec(int I, vector< complex<float> > &v, int N)
 	}
 
 }
+
+#endif //FFT_H

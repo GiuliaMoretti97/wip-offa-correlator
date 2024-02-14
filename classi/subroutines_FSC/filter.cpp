@@ -10,53 +10,40 @@
 
 int Signal::filter(int start, int end, double band)
 {
-	
-	//double Fc = 110;
-	//double Fc = 112.6467846787680;
+
 	double Fc = 0;
-
-	// subchunk length
-	int L = end - start;	
-	// closest number of samples to L s.t. N=powof2
-	int N;
+	long int L = end - start; // subchunk length	
+	long int N; // closest number of samples to L s.t. N=powof2
 	closestPow2(L, N);
+	//std::cout <<"L = "<<L <<" N = " <<N <<std::endl;
+	//std::cout <<"local start = " <<start <<"local end = " <<end <<std::endl;
+	//std::cout <<"samples_stopped size  = " << samples_stopped.size() <<std::endl;
 
-	// allocate vector to be FFT
 	// subchunk samples idx =0,1,..L-1
-	// zero idx=L,L+1,... N-1
+	// zero idx = L,L+1,... N-1
+	
 	vector< complex<float> > v;
 	v.resize(N);
 	for (int ind=start; ind<end; ind++)
 	{
-		v[ind-start] = samples_stopped[ind]; //from pll
+		v[ind-start] = samples_stopped[ind]; //from pll (working with iterative)
 		//v[ind-start] = samples[ind];
 	}
 	
-	
 	// -------------------- FFT of v --------------------
-	vector< complex<float> > vFFT;
-	fft(1, v, N, vFFT);		//direct fft
-	//printf(".............................................. %d \n", vFFT.size());
-	fft_signal.resize(N);
+	fft(1, v, N, fft_signal);		//direct fft
+	vector<complex<float>>().swap(v); 	//clean
+	//printf(".............................................. %d \n", fft_signal.size());
 	fft_filtered.resize(N);
-	fft_norm.resize(N);
 	float pow_fft = 0.0;
 	for (int ind=0; ind<N; ind++)
 	{
-		fft_signal[ind] = vFFT[ind]/( complex<float> ( sqrt(float(N)),0) );	// normalization
+		fft_signal[ind] = fft_signal[ind]/( complex<float> ( sqrt(float(N)),0) );	// normalization
 		fft_filtered[ind] = fft_signal[ind];					// prepare for the filter
-		fft_norm[ind] = norm(fft_signal[ind]);					// not used
-		pow_fft += fft_norm[ind];
+		pow_fft += norm(fft_signal[ind]);
 	}
 
-	// -------------------- band pass filter -------------------
-	int ind_max = max_element(fft_norm.begin(), fft_norm.end()) - fft_norm.begin();
-	complex<float> max_of_fft = fft_signal[ind_max];
-	
-	//printf("MAX of FFT of the signal : [%f\t%f]\n", real(max_of_fft), imag(max_of_fft));
-	// printf("Sum of squares of the FFT : %.6f\n", pow_fft);
-	// printf("Power of the signal after FFT : %.6f\n", pow_fft/float(N));
-	
+	// -------------------- band pass filter -------------------	
 
 	double nLf = - subcarrier_frequency - band/2.0 + Fc; 	//negative low
 	double nUf = - subcarrier_frequency + band/2.0 + Fc;	//negative up 

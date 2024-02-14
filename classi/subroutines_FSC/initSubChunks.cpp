@@ -7,12 +7,10 @@ int FSC::initSubChunks(int START, int STOP)
 {	
 			
 	double Fs = signal_1.Fsampling;
-
-        int process_length = STOP - START;
-	
-	int subchunk_length = int(init.corr_time*Fs);
-	int num_subchunks = process_length/subchunk_length;
-
+	int process_length = STOP - START;
+	int subchunk_length = ceil(init.corr_time*Fs);
+	int num_subchunks = ceil((double)process_length/(double)subchunk_length);
+	double tchunk = double(ichunk)*init.time_span;
 
 	//-------------------------------------------------------------------------------------------------------------------------------------------------------
 	
@@ -31,7 +29,10 @@ int FSC::initSubChunks(int START, int STOP)
 		subchunk[sub_iter].set = &set; 							//pointer to settings
 		subchunk[sub_iter].fd = &fd; 							//pointer to FD
 		subchunk[sub_iter].start = START + sub_iter*subchunk_length;			//start subchunk wrt chunk
-		subchunk[sub_iter].end = START + sub_iter*subchunk_length + subchunk_length;	//end subchunk wrt chunk 
+		subchunk[sub_iter].end = START + sub_iter*subchunk_length + subchunk_length;	//end subchunk wrt chunk
+		if (sub_iter == (num_subchunks-1)) { // last subchunk 
+			subchunk[sub_iter].end = STOP;
+		} 
 		subchunk[sub_iter].SNR_1 = signal_1.SNR;					// last snr estimate
 		subchunk[sub_iter].SNR_2 = signal_2.SNR;					// last snr estimate
 		subchunk[sub_iter].SNR_c = signal_c.SNR;					// last snr estimate
@@ -59,7 +60,7 @@ int FSC::initSubChunks(int START, int STOP)
 			subchunk[sub_iter].save_monitor[1] = false ;
 		}
 
-		if ( t_sub/10 == floor(t_sub/10) )
+		if (tchunk/init.weight_update_rate == floor(tchunk/init.weight_update_rate))
 		{
 			
 			subchunk[sub_iter].update_w_TF = true;
@@ -75,10 +76,10 @@ int FSC::initSubChunks(int START, int STOP)
 		//subchunk[sub_iter].correlate_TF = true;
 
 	}	
-		//delay and phase res
-		//allocated only for first subchunk and then updated
-		subchunk[0].delay_res = set.tau_pre; 			
-		subchunk[0].phase_res = set.phi_pre;	
+	//delay and phase res
+	//allocated only for first subchunk and then updated
+	subchunk[0].delay_res = set.tau_pre; 			
+	subchunk[0].phase_res = set.phi_pre;	
 
 	return 0;
 }

@@ -15,6 +15,8 @@ int FSC::set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2)
 	int nbits = init.sample_size;
 	int n1 = data_flow_1.chunk_header.nrecords*int(init.sampling_rate);
 	int n2 = data_flow_2.chunk_header.nrecords*int(init.sampling_rate);
+	signal_1.T0 = 0;
+	signal_2.T0 = 0;
 
 	//preallocated weights are computed by Tables
 	if (ichunk == 0)

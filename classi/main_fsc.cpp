@@ -15,6 +15,11 @@ int main(int argc, char *argv[])
         int TC = atoi(argv[6]);
         bool single_station = atoi(argv[7]);
 	
+	vector<string> file_rdef_a_list;
+	vector<string> file_rdef_b_list;
+        file_rdef_a_list.push_back(rdef_1);
+        file_rdef_b_list.push_back(rdef_2);
+
 	printf("\nTEST Standard FSC CORRELATOR\n");
 	int T;
 	
@@ -66,9 +71,7 @@ int main(int argc, char *argv[])
 	FILE * out_4;
 	FILE * out_5;
 	FILE * out_6;
-	
-	out_1 = fopen("./output/IandQ_1.txt","w");	
-	out_2 = fopen("./output/IandQ_2.txt","w");
+
 	out_4 = fopen("./output/elapsed.txt","w");
 	out_5 = fopen("./output/latency.txt","w");
 	out_6 = fopen("./output/monitor.txt","w");
@@ -79,8 +82,8 @@ int main(int argc, char *argv[])
 	DataFlow df2;	
 	fstream rdef_file_1 (rdef_1, std::ios::in | std::ios::binary);
 	fstream rdef_file_2 (rdef_2, std::ios::in | std::ios::binary);
-	int nrecords;
-	RDEF_align(rdef_file_1, rdef_file_2, init, df1, df2, nrecords);
+	int num_records = 0;
+        RDEF_align(file_rdef_a_list, file_rdef_b_list, init, df1, df2, num_records);
 	
 	rdef_file_1.seekg(0,rdef_file_1.beg);
 	rdef_file_2.seekg(0,rdef_file_2.beg);

@@ -32,8 +32,12 @@ int Subchunk::computeSNRs()
 	ampcorr = 0;
 	vector< complex<double> > CC_22;
 	vector<int> nc_22;
-	//correlate_sign_vs_sigal(nthreads, ampcorr, signal_2->samples_rotated, signal_2->samples_rotated, start, end, CC_22, nc_22);
-	correlate_sign_vs_sigal(nthreads, ampcorr, signal_2->samples_rotated, signal_2->samples_rot_requantized, start, end, CC_22, nc_22);
+	if (nbits == 2) {
+		correlate_sign_vs_sigal(nthreads, ampcorr, signal_2->samples_rotated, signal_2->samples_rot_requantized, start, end, CC_22, nc_22);
+	}
+	else {
+		correlate_sign_vs_sigal(nthreads, ampcorr, signal_2->samples_rotated, signal_2->samples_rotated, start, end, CC_22, nc_22);
+	}
 	p22 = sqrt(norm(CC_22[ampcorr]));
 	
 
@@ -41,8 +45,12 @@ int Subchunk::computeSNRs()
 	ampcorr = 0;
 	vector< complex<double> > CC_12;
 	vector<int> nc_12;
-	//correlate_sign_vs_sigal(nthreads, ampcorr, signal_1->samples, signal_2->samples_rotated, start, end, CC_12, nc_12);
-	correlate_sign_vs_sigal(nthreads, ampcorr, signal_1->samples, signal_2->samples_rot_requantized, start, end, CC_12, nc_12);
+	if (nbits == 2) {
+		correlate_sign_vs_sigal(nthreads, ampcorr, signal_1->samples, signal_2->samples_rot_requantized, start, end, CC_12, nc_12);
+	}
+	else {
+		correlate_sign_vs_sigal(nthreads, ampcorr, signal_1->samples, signal_2->samples_rotated, start, end, CC_12, nc_12);
+	}
 	p12 = sqrt(norm(CC_12[ampcorr]));
 
 
@@ -50,8 +58,13 @@ int Subchunk::computeSNRs()
 	ampcorr = 0;
 	vector< complex<double> > CC_21;
 	vector<int> nc_21;
-	//correlate_sign_vs_sigal(nthreads, ampcorr, signal_2->samples_rotated, signal_1->samples, start, end, CC_21, nc_21);
-	correlate_sign_vs_sigal(nthreads, ampcorr, signal_2->samples_rot_requantized, signal_1->samples, start, end, CC_21, nc_21);
+	if (nbits == 2) {
+		correlate_sign_vs_sigal(nthreads, ampcorr, signal_2->samples_rot_requantized, signal_1->samples, start, end, CC_21, nc_21);
+	}
+	else {
+		correlate_sign_vs_sigal(nthreads, ampcorr, signal_2->samples_rotated, signal_1->samples, start, end, CC_21, nc_21);
+	}
+
 	p21 = sqrt(norm(CC_21[ampcorr]));
 		
 	// compute SNR_min

@@ -7,23 +7,18 @@ int FSC::getCombinedSignal(int START, int STOP, DataFlow * data_flow_c)
 	
 	
 	double Fs = signal_1.Fsampling;
-	int SL = signal_1.samples.size();
 	int bL = int(init.buffer_time*Fs);
 	int process_length = STOP - START;
-	int subchunk_length = int(init.corr_time*Fs);
-	int num_subchunks = process_length/subchunk_length;
+	int subchunk_length = ceil(init.corr_time*Fs);
+	int num_subchunks = ceil((double)process_length/(double)subchunk_length);
 	int processed_records = ceil(double(process_length)/Fs);
 
 	// ----- quantization info  --------------------------------------------------------------------------------------
 	
 	int nbits = data_flow_c->chunk_header.nBitQ_in;
-
 	//printf("nbits in getCombinedSignal : %d \n", nbits);
-
 	complex<double> sigma_c;
 	standard_deviation(signal_c.samples, START, STOP, sigma_c);
-
-
         // quantize data
         vector< complex<int8_t> >  quantized_combined;
 	//nbits = init.sample_size; //TODO (to remove)
@@ -36,7 +31,6 @@ int FSC::getCombinedSignal(int START, int STOP, DataFlow * data_flow_c)
 	record_c.resize(processed_records);
 
 	TimeTag aux_time_tag; 
-	
 	for (int rec_iter=0; rec_iter<processed_records; rec_iter++)
 	{
 		//from signal_1.T0=0 to record

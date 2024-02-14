@@ -17,7 +17,7 @@
 // settings class
 class Settings
 {
-public:
+	public:
 	vector<float> C_polyphase; // vectorized Polyphase filter matrix
 	double tau_pre = 0;		   // first estimate tau
 	double phi_pre = 0;		   // first estimate phi
@@ -86,7 +86,6 @@ class Signal
 	vector<complex<float>> samples_rotated;
 	vector<complex<float>> samples_rot_requantized; //TODO : test, it will be deleted
 	vector<complex<float>> fft_signal; // fft of the signal
-	vector<float> fft_norm; // norm of the fft of the signal
 	vector<complex<float>> fft_filtered; //fft filtered on sidebands
 	vector<complex<float>> samples_stopped; // base band signal
 	RCDemod_PLL rem_carr_demod; //to do pll
@@ -98,7 +97,6 @@ class Signal
 	void free_useless_vectors() {
 		vector<complex<float>>().swap(samples_stopped);
 		vector<complex<float>>().swap(fft_filtered);
-		vector<float>().swap(fft_norm);
 		vector<complex<float>>().swap(fft_signal);
 		vector<complex<float>>().swap(samples_rotated);
 		vector<complex<float>>().swap(samples_interpolated);
@@ -171,16 +169,16 @@ class Subchunk
 	int fringeRotation();
 	int signalsAlignment();
 	int combination();
-	int tauphaseUpdate();
-	int filtered_tauphaseUpdate();
+	int tauphaseUpdate();		 		//suppressed carrier correlation
+	vector<double>  filtered_tauphaseUpdate();	//cross correlation of the basebands (remanent carrier)
+	int filtered_tauphiCorrection(); 		//complex cross correlation (remanent carreir)
 	int computeSNRs();
-	int filtered_computeSNRs();
+	int filtered_computeSNRs(bool iterative_fft, int r0, int rL);	// TODO: modify for long iter case 
 	int stopSignals();
-	int bandPassFilter();
+	int bandPassFilter(int START, int STOP, bool iterative_fft);
 
 	//constructor
-	Subchunk() {
-	};
+	Subchunk() {};
 };
 
 
@@ -206,7 +204,6 @@ class FSC
 		int set_signals(DataFlow &data_flow_1, DataFlow &data_flow_2);
 		int merge_buffers();
 		int initSubChunks(int START, int STOP);
-		int processSubChunks(int START, int STOP);
 		int process(int START, int STOP);
 		int getCombinedSignal(int START, int STOP, DataFlow *data_flow_c);
 		int getMonitor(int START, int STOP, vector<MonitorObject> &monitoring);

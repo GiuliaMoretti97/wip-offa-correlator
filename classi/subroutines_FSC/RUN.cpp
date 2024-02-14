@@ -72,9 +72,9 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 	auto t2 = chrono::steady_clock::now();
 	//merge buffers and update buffers for next step
 	this->merge_buffers();
-	std::cout << "Signal stats after merge buffers" << std::endl;
-	std::cout << "signal_1.samples.size() = " << signal_1.samples.size() << std::endl;
-	std::cout << "signal_2.samples.size() = " << signal_2.samples.size() << std::endl;
+	//std::cout << "Signal stats after merge buffers" << std::endl;
+	//std::cout << "signal_1.samples.size() = " << signal_1.samples.size() << std::endl;
+	//std::cout << "signal_2.samples.size() = " << signal_2.samples.size() << std::endl;
 	printf("--- merge buffer done ---\n");
 	auto t3 = chrono::steady_clock::now();
 
@@ -104,10 +104,10 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 
 	STOP = SL - bL;
 	int process_length = STOP - START;
-	int subchunk_length = int(init.corr_time*Fs);
-	int num_subchunks = process_length/subchunk_length;
+	int subchunk_length = ceil(init.corr_time*Fs);
+	int num_subchunks = ceil((double)process_length/(double)subchunk_length);
 		
-	//printf("START = %d, STOP = %d, subchunk_length = %d, num_subchunks = %d \n", START, STOP, subchunk_length, num_subchunks);
+	printf("START = %d, STOP = %d, subchunk_length = %d, num_subchunks = %d \n", START, STOP, subchunk_length, num_subchunks);
 	//-------------------------------------------------------------------------------------------------------------------------
 	auto t4 = chrono::steady_clock::now();
 	
@@ -119,13 +119,9 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 	//inizialize processSuchunk outputs : zero where not processed beacuse of buffer
 	signal_2.samples_interpolated.resize(signal_1.samples.size());	
 	signal_2.samples_rotated.resize(signal_1.samples.size());		
-	signal_2.samples_rot_requantized.resize(signal_1.samples.size()); //TODO : test, it will be deleted		
+	signal_2.samples_rot_requantized.resize(signal_1.samples.size());		
 	signal_c.samples.resize(signal_1.samples.size());
-	//! warning : use of a lot of memory					
-	if (init.comb_is_FFSC()) {
-		signal_1.samples_stopped.resize(signal_1.samples.size());
-		signal_2.samples_stopped.resize(signal_1.samples.size());
-	}
+	
 
 	/*
 	std::cout << "********************* REMANENT CARRIER DEMODULATOR BEFORE PROCESS FUNCTION (signal 1) ********************" << std::endl;
@@ -207,7 +203,9 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 	auto t8 = chrono::steady_clock::now();
 
 	// ----- Elapsed Times ----------------------------------------------------------------------------------------
-    	auto set_signals_time = std::chrono::duration_cast<std::chrono::microseconds>(t2- t1).count();
+	/*
+	// print elapsed times only for second chunk (as reference)
+	auto set_signals_time = std::chrono::duration_cast<std::chrono::microseconds>(t2- t1).count();
     	auto merge_buffer_time = std::chrono::duration_cast<std::chrono::microseconds>(t3- t2).count();
 	auto auxiliary_time = std::chrono::duration_cast<std::chrono::microseconds>(t4- t3).count();
 	auto init_sub_time = std::chrono::duration_cast<std::chrono::microseconds>(t5- t4).count();
@@ -216,9 +214,6 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 	auto combined_time = std::chrono::duration_cast<std::chrono::microseconds>(t8- t7).count();
 	auto core_time =   std::chrono::duration_cast<std::chrono::microseconds>(t7- t2).count();
 	auto internal_tot =  std::chrono::duration_cast<std::chrono::microseconds>(t8- t1).count();
-	
-	/*
-	// print elapsed times only for second chunk (as reference)
 	if (ichunk < 2)
 	{
 		printf(" \n ****Elapsed Time distributiuon **** \n");
@@ -232,71 +227,6 @@ int FSC::RUN(DataFlow &data_flow_1, DataFlow &data_flow_2, DataFlow &data_flow_c
 		printf(" Core time   = 				%.6f micros\n", double(core_time));
 		printf(" Internal TOT time = 			%.6f micros \n", double(internal_tot));
 	}
-	*/
-	//	 Check files and variables  //////////////////////////////////////////////////////////////////////////////
-
-	//inizialize output files 
-	//ofstream weights ("./weights.txt");
-	//ofstream fft_1_filtered ("./output_txt/fft_1_filtered");
-	//ofstream fft_2_filtered ("./output_txt/fft_2_filtered");
-	//ofstream snr1_file ("./output_txt/snr1");
-	//ofstream pn1_file ("./output_txt/pn1");
-	//ofstream snr2_file ("./output_txt/snr2");
-	//ofstream pn2_file ("./output_txt/pn22");
-	//ofstream snrc_file ("./output_txt/snrc");
-	//weights.precision(8);
-	//fft_1_filtered.precision(6);
-	//fft_2_filtered.precision(6);
-	//snr1_file.precision(6);
-	//snr2_file.precision(6);
-	//snrc_file.precision(6);
-	//pn1_file.precision(6);
-	//pn2_file.precision(6);	
-	
-	/*	
-	for (int sub_iter = 0; sub_iter<num_subchunks; sub_iter++)
-	{			
-		//weights file
-		
-		snr1_file <<subchunk[sub_iter].SNR_1 <<endl;
-		snr2_file <<subchunk[sub_iter].SNR_2 <<endl;
-		snrc_file <<subchunk[sub_iter].SNR_c <<endl;
-		pn1_file <<subchunk[sub_iter].N1 <<endl;
-		pn2_file <<subchunk[sub_iter].N2 <<endl;
-		
-
-	}
-	*/
-	//not processed samples are set to zero		
-	/*
-	if (ichunk == 0) //check the chunk you want 
-	{
-		
-		vector<double> chunk_delay;
-		vector<int> int_delay;
-		vector<double> frac_delay;
-		chunk_delay.resize(signal_1.samples.size());			
-		int_delay.resize(signal_1.samples.size());			
-		frac_delay.resize(signal_1.samples.size());			
-		
-		for (int ind=0; ind<signal_1.fft_filtered.size(); ind++)
-		{
-			//fft_1_filtered << real(signal_1.fft_filtered[ind]) <<"," <<imag(signal_1.fft_filtered[ind]) <<endl;
-			//fft_2_filtered << real(signal_2.fft_filtered[ind]) <<"," <<imag(signal_2.fft_filtered[ind]) <<endl;
-			
-		}
-		
-		for (int sub_iter = 0; sub_iter<num_subchunks; sub_iter++)
-		{
-			
-			//weights file
-			//weights <<subchunk[sub_iter].w1 <<"          " <<subchunk[sub_iter].w2 <<endl;
-
-		}
-		
-		
-		
-	}	
 	*/
 
 	// UPDATE ICHUNK -------------------------

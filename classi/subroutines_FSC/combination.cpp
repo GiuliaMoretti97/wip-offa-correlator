@@ -23,13 +23,15 @@ int Subchunk::combination()
 		
 		float w1a = float(signal_1->w);
 		float w2a = float(signal_2->w);
-	
-	
+		//printf("Combination => w1 = %.6e, w2 = %.6e \n", w1a, w2a);
 		#pragma omp parallel for
 		for (int samp=start; samp<end; samp++)
 		{
+			signal_c->samples[samp] = w1a*(signal_1->samples[samp])  + w2a*(signal_2->samples_rotated[samp]);
 
-			signal_c->samples[samp] = w1a*(signal_1->samples[samp])  + w2a*(signal_2->samples_rotated[samp]);	
+			//std::cout <<"s1		" << real(signal_1->samples[samp])         <<"	"<< imag(signal_1->samples[samp]) <<std::endl;
+			//std::cout <<"s2		" << real(signal_2->samples_rotated[samp]) <<"	"<< imag(signal_2->samples_rotated[samp]) <<std::endl;
+			//std::cout <<"sc		" << real(signal_c->samples[samp])         <<"	"<< imag(signal_c->samples[samp]) <<std::endl;
 		}
 		
 	}
