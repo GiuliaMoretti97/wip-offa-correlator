@@ -26,7 +26,8 @@ int main()
 	// INPUT SETTING -------------------------------------------------------------------------------------------- 
 	int seconds2skip = 0;
 	int time_span = 10;
-	string path_1 = "/home/giulia/SIMULATOR/sub-rdr-01_01/SIMFn001tSsES01r00c01-20023073800.prd";
+	string path_1 = "/home/giulia/DEMOD/version_4/Demod_SourceSet_2023_08_22/GMSKDemod/SIMSSC/SOLOn001tSsTT11r00c01-24127100000.prd";
+	//string path_1 = "/home/giulia/SIMULATOR/sub-rdr-01_01/SIMFn001tSsES01r00c01-20023073800.prd";
 	fstream file_1 (path_1, std::ios::in | std::ios::binary);
 
 	// RDEF READER (FUNCTION CALL) -----------------------------------------------------------------------------	
@@ -90,13 +91,13 @@ int main()
 				printf("Max: %d \t Min: %d\n", max, min);
 				
 				// samples
-				if (rec==0)
-				{
-					for (int ind=0; ind<2*data_flow_1.records[rec].header.nsamples; ind+=2)
-					{
-						fprintf(out_1, "%-d\t\t%d\n", data_flow_1.records[rec].data.samples[ind], data_flow_1.records[rec].data.samples[ind+1]);
-					}
-				}
+				//if (rec==0)
+				//{
+				//	for (int ind=0; ind<2*data_flow_1.records[rec].header.nsamples; ind+=2)
+				//	{
+				//		fprintf(out_1, "%-d\t\t%d\n", data_flow_1.records[rec].data.samples[ind], data_flow_1.records[rec].data.samples[ind+1]);
+				//	}
+				//}
 
 			}
 			printf("\n");

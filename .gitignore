@@ -1,3 +1,4 @@
+classi/offa-correlator-backup
 data/
 output/
 output_data/
@@ -16,6 +17,7 @@ TESTSIM8MHz/
 TESTSIM8MHz_2/
 *.txt
 *.prd
+*_FD
 openmp/*.txt
 openmp/help_file
 openmp/s2diff
@@ -31,3 +33,6 @@ openmp/subroutines_for_testing
 /classi/FSC/output_files
 /classi/FSC/output_txt
 /classi/SSC/output_txt
+aaa
+bbb
+ccc

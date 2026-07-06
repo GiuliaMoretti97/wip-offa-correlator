@@ -1,0 +1,736 @@
+
+TEST Standard FSC CORRELATOR
+RDEF_1 = 	 /home/off-a/DATA/OFFAIN/RDEF/EXMO/EXMOn001tRsNN11rR1c01-26118214531.prd 
+RDEF_2 = 	 /home/off-a/DATA/OFFAIN/RDEF/EXMO/EXMOn001tRsNN31rR1c01-26118214557.prd 
+FD_1 = 	 	 /home/off-a/DATA/OFFAIN/FDY_CORR/NN10_EXMO_S0027_2026_118_214200_FD 
+FD_2 = 	 	 /home/off-a/DATA/OFFAIN/FDY_CORR/NN30_EXMO_S0027_2026_118_214200_FD 
+Initial Time Tag into RDEF_align() function
+T1 date : 2026-118 78337.999994722858
+T2 date : 2026-118 78363.999994722858
+Tcorr computed : 0.050000 s
+Tcorr for 800000 samples : 1.000000 s
+Final Corrtime compute Tcorr = 1 s
+
+---------------------------
+
+Init Structure :
+InitObject: 
+	weights_mode: weight_computation_gt
+	comb_scheme: sfsc
+	mod_scheme: gmsk
+	mod_idx: 1.5708
+	sc_freq: 0
+	sym_rate: 1.66667e+06
+	time_span: 4
+	sampling_rate: 3e+06
+	sample_size: 8
+	seconds2skip_A: 26
+	seconds2skip_B: 0
+	time_tag0: 2026 118 78363 9.99995e+11
+	total_time_span: 0
+	buffer_time: 1
+	corr_update_rate: 1
+	corr_time: 0.2
+	corr_shift: 16
+	weight_update_rate: 300
+	filter_bandwidth: 3.33333e+06
+	pll_bandwidth: 0
+	acquisition_bw: 1000
+	tracking_bw: 500
+	coding_scheme: tc_1-4_8920
+	n_iterations: 0
+	ES_N0_t: -5.74
+	Frequency_Band: X
+	randomizer: 0
+	single_station: 0
+
+----------------------------
+Matrice filtro polifase aperta 
+MAX NUMBER OF CHUNKS: 1 
+FD File init with filename
+Empty line found at 14
+header.initial_timetag: 2026/04/28 21:42: 0.000 
+FD File init with filename
+Empty line found at 14
+header.initial_timetag: 2026/04/28 21:42: 0.000 
+	bytes to skip in rdef: 156004576
+TEST: Delay : 2.3321e-06
+TEST: Old Time Tag : 2026-118 78363.999994722858
+TEST: New Time Tag : 2026-118 78363.999992390763
+TEST: Delay : 2.3321e-06
+TEST: Old Time Tag : 2026-118 78364.999994722858
+TEST: New Time Tag : 2026-118 78364.999992390763
+TEST: Delay : 2.3321e-06
+TEST: Old Time Tag : 2026-118 78365.999994722858
+TEST: New Time Tag : 2026-118 78365.999992390763
+TEST: Delay : 2.3321e-06
+TEST: Old Time Tag : 2026-118 78366.999994722858
+TEST: New Time Tag : 2026-118 78366.999992390763
+TEST: Delay : 2.3321e-06
+TEST: Old Time Tag : 2026-118 78367.999994722858
+TEST: New Time Tag : 2026-118 78367.999992390763
+TEST: Delay : 2.3321e-06
+TEST: Old Time Tag : 2026-118 78368.999994722858
+TEST: New Time Tag : 2026-118 78368.999992390763
+	bytes to skip in rdef: 0
+TEST: Delay : 2.34638e-06
+TEST: Old Time Tag : 2026-118 78363.999994722858
+TEST: New Time Tag : 2026-118 78363.999992376477
+TEST: Delay : 2.34638e-06
+TEST: Old Time Tag : 2026-118 78364.999994722858
+TEST: New Time Tag : 2026-118 78364.999992376477
+TEST: Delay : 2.34638e-06
+TEST: Old Time Tag : 2026-118 78365.999994722858
+TEST: New Time Tag : 2026-118 78365.999992376477
+TEST: Delay : 2.34638e-06
+TEST: Old Time Tag : 2026-118 78366.999994722858
+TEST: New Time Tag : 2026-118 78366.999992376477
+TEST: Delay : 2.34638e-06
+TEST: Old Time Tag : 2026-118 78367.999994722858
+TEST: New Time Tag : 2026-118 78367.999992376477
+TEST: Delay : 2.34638e-06
+TEST: Old Time Tag : 2026-118 78368.999994722858
+TEST: New Time Tag : 2026-118 78368.999992376477
+RDEF reader done, flag_1 : 0 falg_2 0 
+*** FD Interpolator ***
+Scanning header FD1
+Scanning header FD2
+
+*** Check Time Tag ***
+Yar, Month, Day, hour, minutes, seconds FD:
+yy_1: 2026
+month_1: 4
+dd_1: 28
+hh_1: 21
+mm_1: 42
+ss_1 : 0
+ss_2 : 0
+References time tag (year-doy-sod.pico)
+FD_1 Initial Time Tag : 2026-118 78120.000000000000
+RDEF Initial Time Tag : 2026-118 78363.999992390763
+Difference between FD_1 and RDEF (diffsec) : 243
+Difference between FD_1 and RDEF (diffpico) : 9.99992e+11
+t0: 78363.99999239
+dt (diffsec+diffpico): 244
+idx0 = round((dt)/0.1) = 2440
+idxL: 2500
+MEAN ELEVATION FROM FD: 10.7, 10.7
+Interpolation section
+Set data flow section
+dynamics section
+carrier offset and carrier rate section
+Compute SFSC carrier rate and carrier offset:
+idx0 : 2440
+Ft : 8410655714.324065
+FD1.data.SC_1W_RRR.size(): 72001
+FD2.data.SC_1W_RRR.size(): 72001
+FD1.data.SC_1W_RR[idx0] : -2.635275
+FD1.data.SC_1W_RRR[idx0] : -0.124134
+FD2.data.SC_1W_RRR[idx0] : -0.124134
+dFLO_1 : 3.400760e+00
+dFLO_2 : 3.401700e+00
+data_flow_1.chunk_header.carrier_rate : 8.181039e-02
+data_flow_2.chunk_header.carrier_rate : 8.087039e-02
+	Loss_1: 0.26086
+	Loss_2: 0.33894
+	T1: 43.26
+	T2: 41.25
+	G1: 68.7391
+	G2: 68.6611
+	G1_lin: 7.48021e+06
+	G2_lin: 7.34693e+06
+	Wnorm: 128.932
+	data_flow_1.chunk_header.weight: 0.490354
+	data_flow_2.chunk_header.weight: 0.509646
+FD Initial DATE : 
+FD1 initial data: 
+2026/04/28 21:42: 0.000 
+FD2 initial data: 
+2026/04/28 21:42: 0.000 
+FD_1 Initial date (YYYY/MM/DD HH:MM:ss): 2026/4/28 21:42:0.000
+FD_2 Initial date (YYYY/MM/DD HH:MM:ss): 2026/4/28 21:42:0.000
+FD interpolator done 
+**************** RUN CHUNK 0 *****************
+T0s: 0.000000000e+00, -1.428589001e-08
+Signal 1 stats:	Samples: 18000000
+Signal 2 stats:	Samples: 18000000
+--- set signals done ---
+--- merge buffer done ---
+START = 3000000, STOP = 15000000, subchunk_length = 600000, num_subchunks = 20 
+--- init Sub Chunks done ---
+ DENTRO PROCESS SUBCHUNK , num_subchunk = 20 , tchunk = 0.000000
+Subchunk::timeInterpolation() at ichunk = 0 / samp = start 
+A priori delay : -4.050601171718e-07 s
+set->tau_pre : 0.000000000000e+00 s
+tau -4.050601171718e-07 s intsamp = -2 , frac_delay = 7.848196484846e-01 sub_iter: 0 / 20 signalsAlignment done 
+sub_iter: 0 / 20 combination done 
+subchunk[sub_iter].delay_res -1.342178058e+09 s ... tau and phase update done ... 
+Subchunk::timeInterpolation() at ichunk = 0 / samp = start 
+A priori delay : -4.050613329481e-07 s
+set->tau_pre : -4.643625487821e-08 s
+tau -4.514975878263e-07 s intsamp = -2 , frac_delay = 6.455072365210e-01 sub_iter: 1 / 20 signalsAlignment done 
+sub_iter: 1 / 20 combination done 
+Subchunk::timeInterpolation() at ichunk = 0 / samp = start 
+A priori delay : -4.050619395362e-07 s
+set->tau_pre : -4.643625487821e-08 s
+tau -4.514981944144e-07 s intsamp = -2 , frac_delay = 6.455054167568e-01 sub_iter: 2 / 20 signalsAlignment done 
+sub_iter: 2 / 20 combination done 
+Subchunk::timeInterpolation() at ichunk = 0 / samp = start 
+A priori delay : -4.050619369360e-07 s
+set->tau_pre : -4.643625487821e-08 s
+tau -4.514981918142e-07 s intsamp = -2 , frac_delay = 6.455054245574e-01 sub_iter: 3 / 20 signalsAlignment done 
+sub_iter: 3 / 20 combination done 
+Subchunk::timeInterpolation() at ichunk = 0 / samp = start 
+A priori delay : -4.050613251475e-07 s
+set->tau_pre : -4.643625487821e-08 s
+tau -4.514975800258e-07 s intsamp = -2 , frac_delay = 6.455072599227e-01 sub_iter: 4 / 20 signalsAlignment done 
+sub_iter: 4 / 20 combination done 
+Subchunk::timeInterpolation() at ichunk = 0 / samp = start 
+A priori delay : -4.050613313921e-07 s
+set->tau_pre : -4.643625487821e-08 s
+tau -4.514975862703e-07 s intsamp = -2 , frac_delay = 6.455072411891e-01 sub_iter: 5 / 20 signalsAlignment done 
+sub_iter: 5 / 20 combination done 
+subchunk[sub_iter].delay_res -1.288490686e+11 s ... tau and phase update done ... 
+Subchunk::timeInterpolation() at ichunk = 0 / samp = start 
+A priori delay : -4.050641876551e-07 s
+set->tau_pre : -5.895786386811e-08 s
+tau -4.640220515232e-07 s intsamp = -2 , frac_delay = 6.079338454304e-01 sub_iter: 6 / 20 signalsAlignment done 
+sub_iter: 6 / 20 combination done 
+Subchunk::timeInterpolation() at ichunk = 0 / samp = start 
+A priori delay : -4.050671004520e-07 s
+set->tau_pre : -5.895786386811e-08 s
+tau -4.640249643201e-07 s intsamp = -2 , frac_delay = 6.079251070398e-01 sub_iter: 7 / 20 signalsAlignment done 
+sub_iter: 7 / 20 combination done 
+Subchunk::timeInterpolation() at ichunk = 0 / samp = start 
+A priori delay : -4.050700697826e-07 s
+set->tau_pre : -5.895786386811e-08 s
+tau -4.640279336507e-07 s intsamp = -2 , frac_delay = 6.079161990478e-01 sub_iter: 8 / 20 signalsAlignment done 
+sub_iter: 8 / 20 combination done 
+Subchunk::timeInterpolation() at ichunk = 0 / samp = start 
+A priori delay : -4.050730956471e-07 s
+set->tau_pre : -5.895786386811e-08 s
+tau -4.640309595153e-07 s intsamp = -2 , frac_delay = 6.079071214542e-01 sub_iter: 9 / 20 signalsAlignment done 
+sub_iter: 9 / 20 combination done 
+Subchunk::timeInterpolation() at ichunk = 0 / samp = start 
+A priori delay : -4.050738219166e-07 s
+set->tau_pre : -5.895786386811e-08 s
+tau -4.640316857847e-07 s intsamp = -2 , frac_delay = 6.079049426459e-01 sub_iter: 10 / 20 signalsAlignment done 
+sub_iter: 10 / 20 combination done 
+subchunk[sub_iter].delay_res 6.871950821e+12 s ... tau and phase update done ... 
+Subchunk::timeInterpolation() at ichunk = 0 / samp = start 
+A priori delay : -4.050735406064e-07 s
+set->tau_pre : -5.899788066101e-08 s
+tau -4.640714212674e-07 s intsamp = -2 , frac_delay = 6.077857361977e-01 sub_iter: 11 / 20 signalsAlignment done 
+sub_iter: 11 / 20 combination done 
+Subchunk::timeInterpolation() at ichunk = 0 / samp = start 
+A priori delay : -4.050738558007e-07 s
+set->tau_pre : -5.899788066101e-08 s
+tau -4.640717364617e-07 s intsamp = -2 , frac_delay = 6.077847906150e-01 sub_iter: 12 / 20 signalsAlignment done 
+sub_iter: 12 / 20 combination done 
+Subchunk::timeInterpolation() at ichunk = 0 / samp = start 
+A priori delay : -4.050747674993e-07 s
+set->tau_pre : -5.899788066101e-08 s
+tau -4.640726481603e-07 s intsamp = -2 , frac_delay = 6.077820555192e-01 sub_iter: 13 / 20 signalsAlignment done 
+sub_iter: 13 / 20 combination done 
+Subchunk::timeInterpolation() at ichunk = 0 / samp = start 
+A priori delay : -4.050762757022e-07 s
+set->tau_pre : -5.899788066101e-08 s
+tau -4.640741563633e-07 s intsamp = -2 , frac_delay = 6.077775309102e-01 sub_iter: 14 / 20 signalsAlignment done 
+sub_iter: 14 / 20 combination done 
+Subchunk::timeInterpolation() at ichunk = 0 / samp = start 
+A priori delay : -4.050788329475e-07 s
+set->tau_pre : -5.899788066101e-08 s
+tau -4.640767136085e-07 s intsamp = -2 , frac_delay = 6.077698591744e-01 sub_iter: 15 / 20 signalsAlignment done 
+sub_iter: 15 / 20 combination done 
+subchunk[sub_iter].delay_res -1.889785949e+11 s ... tau and phase update done ... 
+Subchunk::timeInterpolation() at ichunk = 0 / samp = start 
+A priori delay : -4.050828602762e-07 s
+set->tau_pre : -6.179567445518e-08 s
+tau -4.668785347314e-07 s intsamp = -2 , frac_delay = 5.993643958059e-01 sub_iter: 16 / 20 signalsAlignment done 
+sub_iter: 16 / 20 combination done 
+Subchunk::timeInterpolation() at ichunk = 0 / samp = start 
+A priori delay : -4.050852314536e-07 s
+set->tau_pre : -6.179567445518e-08 s
+tau -4.668809059088e-07 s intsamp = -2 , frac_delay = 5.993572822737e-01 sub_iter: 17 / 20 signalsAlignment done 
+sub_iter: 17 / 20 combination done 
+Subchunk::timeInterpolation() at ichunk = 0 / samp = start 
+A priori delay : -4.050859464797e-07 s
+set->tau_pre : -6.179567445518e-08 s
+tau -4.668816209349e-07 s intsamp = -2 , frac_delay = 5.993551371954e-01 sub_iter: 18 / 20 signalsAlignment done 
+sub_iter: 18 / 20 combination done 
+Subchunk::timeInterpolation() at ichunk = 0 / samp = start 
+A priori delay : -4.050850053545e-07 s
+set->tau_pre : -6.179567445518e-08 s
+tau -4.668806798097e-07 s intsamp = -2 , frac_delay = 5.993579605709e-01 sub_iter: 19 / 20 signalsAlignment done 
+sub_iter: 19 / 20 combination done 
+--- process sub chunks done ---
+--- get Monitor done ---
+[DBG] getCombinedSignal ENTER: START=3000000 STOP=15000000 data_flow_c=0x56164abb2330
+
+[DBG]   phaseLO_polynomial[rec_1].size()=5
+TimeCPhase 2026-118 78364.999992390763 -5642098.16378999967128038406
+[DBG]   phaseLO_polynomial[rec_1].size()=5
+TimeCPhase 2026-118 78365.999992390763 -5568193.27905000001192092896
+[DBG]   phaseLO_polynomial[rec_1].size()=5
+TimeCPhase 2026-118 78366.999992390763 -5494284.97097999975085258484
+[DBG]   phaseLO_polynomial[rec_1].size()=5
+TimeCPhase 2026-118 78367.999992390763 -5420373.22006000019609928131
+--- get Combined signal done ---
+************************************************
+TEST: Delay : 2.3320951599999998912e-06
+TEST: Old Time Tag : 2026-118 78369.999994722858
+TEST: New Time Tag : 2026-118 78369.999992390763
+TEST: Delay : 2.3320951599999998912e-06
+TEST: Old Time Tag : 2026-118 78370.999994722858
+TEST: New Time Tag : 2026-118 78370.999992390763
+TEST: Delay : 2.3320951599999998912e-06
+TEST: Old Time Tag : 2026-118 78371.999994722858
+TEST: New Time Tag : 2026-118 78371.999992390763
+TEST: Delay : 2.3320951599999998912e-06
+TEST: Old Time Tag : 2026-118 78372.999994722858
+TEST: New Time Tag : 2026-118 78372.999992390763
+TEST: Delay : 2.3463810500000001801e-06
+TEST: Old Time Tag : 2026-118 78369.999994722858
+TEST: New Time Tag : 2026-118 78369.999992376477
+TEST: Delay : 2.3463810500000001801e-06
+TEST: Old Time Tag : 2026-118 78370.999994722858
+TEST: New Time Tag : 2026-118 78370.999992376477
+TEST: Delay : 2.3463810500000001801e-06
+TEST: Old Time Tag : 2026-118 78371.999994722858
+TEST: New Time Tag : 2026-118 78371.999992376477
+TEST: Delay : 2.3463810500000001801e-06
+TEST: Old Time Tag : 2026-118 78372.999994722858
+TEST: New Time Tag : 2026-118 78372.999992376477
+RDEF reader done, flag_1 : 0 falg_2 0 
+*** FD Interpolator ***
+Scanning header FD1
+Scanning header FD2
+
+*** Check Time Tag ***
+Yar, Month, Day, hour, minutes, seconds FD:
+yy_1: 2026
+month_1: 4
+dd_1: 28
+hh_1: 21
+mm_1: 42
+ss_1 : 0
+ss_2 : 0
+References time tag (year-doy-sod.pico)
+FD_1 Initial Time Tag : 2026-118 78120.000000000000
+RDEF Initial Time Tag : 2026-118 78369.999992390763
+Difference between FD_1 and RDEF (diffsec) : 249
+Difference between FD_1 and RDEF (diffpico) : 999992390762.83996582
+t0: 78369.99999239
+dt (diffsec+diffpico): 249.9999923907628272
+idx0 = round((dt)/0.1) = 2500
+idxL: 2540
+MEAN ELEVATION FROM FD: 10.699999999999992184, 10.699999999999992184
+Interpolation section
+Set data flow section
+dynamics section
+carrier offset and carrier rate section
+Compute SFSC carrier rate and carrier offset:
+idx0 : 2500
+Ft : 8410655713.765638
+FD1.data.SC_1W_RRR.size(): 72001
+FD2.data.SC_1W_RRR.size(): 72001
+FD1.data.SC_1W_RR[idx0] : -2.636031
+FD1.data.SC_1W_RRR[idx0] : -0.127754
+FD2.data.SC_1W_RRR[idx0] : -0.127753
+dFLO_1 : 3.509040e+00
+dFLO_2 : 3.508000e+00
+data_flow_1.chunk_header.carrier_rate : 7.508922e-02
+data_flow_2.chunk_header.carrier_rate : 7.610117e-02
+	Loss_1: 0.26086000000000020282
+	Loss_2: 0.33894000000000024109
+	T1: 43.260000000000012221
+	T2: 41.250000000000007105
+	G1: 68.739140000000006125
+	G2: 68.661060000000006198
+	G1_lin: 7480213.6092036645859
+	G2_lin: 7346931.6578961433843
+	Wnorm: 128.93196202853323484
+	data_flow_1.chunk_header.weight: 0.49035419299697735607
+	data_flow_2.chunk_header.weight: 0.50964580700302253291
+FD Initial DATE : 
+FD1 initial data: 
+2026/04/28 21:42: 0.000 
+FD2 initial data: 
+2026/04/28 21:42: 0.000 
+FD_1 Initial date (YYYY/MM/DD HH:MM:ss): 2026/4/28 21:42:0.000
+FD_2 Initial date (YYYY/MM/DD HH:MM:ss): 2026/4/28 21:42:0.000
+FD interpolator done 
+**************** RUN CHUNK 1 *****************
+Signal 1 stats:	Samples: 12000000
+Signal 2 stats:	Samples: 12000000
+--- set signals done ---
+--- merge buffer done ---
+START = 0, STOP = 12000000, subchunk_length = 600000, num_subchunks = 20 
+--- init Sub Chunks done ---
+ DENTRO PROCESS SUBCHUNK , num_subchunk = 20 , tchunk = 4.000000
+sub_iter: 0 / 20 signalsAlignment done 
+sub_iter: 0 / 20 combination done 
+subchunk[sub_iter].delay_res -4.643625488e-08 s ... tau and phase update done ... 
+sub_iter: 1 / 20 signalsAlignment done 
+sub_iter: 1 / 20 combination done 
+sub_iter: 2 / 20 signalsAlignment done 
+sub_iter: 2 / 20 combination done 
+sub_iter: 3 / 20 signalsAlignment done 
+sub_iter: 3 / 20 combination done 
+sub_iter: 4 / 20 signalsAlignment done 
+sub_iter: 4 / 20 combination done 
+sub_iter: 5 / 20 signalsAlignment done 
+sub_iter: 5 / 20 combination done 
+subchunk[sub_iter].delay_res -5.895786387e-08 s ... tau and phase update done ... 
+sub_iter: 6 / 20 signalsAlignment done 
+sub_iter: 6 / 20 combination done 
+sub_iter: 7 / 20 signalsAlignment done 
+sub_iter: 7 / 20 combination done 
+sub_iter: 8 / 20 signalsAlignment done 
+sub_iter: 8 / 20 combination done 
+sub_iter: 9 / 20 signalsAlignment done 
+sub_iter: 9 / 20 combination done 
+sub_iter: 10 / 20 signalsAlignment done 
+sub_iter: 10 / 20 combination done 
+subchunk[sub_iter].delay_res -5.899788066e-08 s ... tau and phase update done ... 
+sub_iter: 11 / 20 signalsAlignment done 
+sub_iter: 11 / 20 combination done 
+sub_iter: 12 / 20 signalsAlignment done 
+sub_iter: 12 / 20 combination done 
+sub_iter: 13 / 20 signalsAlignment done 
+sub_iter: 13 / 20 combination done 
+sub_iter: 14 / 20 signalsAlignment done 
+sub_iter: 14 / 20 combination done 
+sub_iter: 15 / 20 signalsAlignment done 
+sub_iter: 15 / 20 combination done 
+subchunk[sub_iter].delay_res -6.179567446e-08 s ... tau and phase update done ... 
+sub_iter: 16 / 20 signalsAlignment done 
+sub_iter: 16 / 20 combination done 
+sub_iter: 17 / 20 signalsAlignment done 
+sub_iter: 17 / 20 combination done 
+sub_iter: 18 / 20 signalsAlignment done 
+sub_iter: 18 / 20 combination done 
+sub_iter: 19 / 20 signalsAlignment done 
+sub_iter: 19 / 20 combination done 
+--- process sub chunks done ---
+--- get Monitor done ---
+[DBG] getCombinedSignal ENTER: START=0 STOP=12000000 data_flow_c=0x56164abb2330
+
+[DBG]   phaseLO_polynomial[rec_1].size()=5
+TimeCPhase 2026-118 78368.999992390763 -5346458.01083000004291534424
+[DBG]   phaseLO_polynomial[rec_1].size()=5
+TimeCPhase 2026-118 78369.999992390763 -5272539.32773000001907348633
+[DBG]   phaseLO_polynomial[rec_1].size()=5
+TimeCPhase 2026-118 78370.999992390763 -5198617.15130999963730573654
+[DBG]   phaseLO_polynomial[rec_1].size()=5
+TimeCPhase 2026-118 78371.999992390763 -5124691.46215999964624643326
+--- get Combined signal done ---
+************************************************
+TEST: Delay : 2.3320951599999998912e-06
+TEST: Old Time Tag : 2026-118 78373.999994722858
+TEST: New Time Tag : 2026-118 78373.999992390763
+TEST: Delay : 2.3320951599999998912e-06
+TEST: Old Time Tag : 2026-118 78374.999994722858
+TEST: New Time Tag : 2026-118 78374.999992390763
+TEST: Delay : 2.3320951599999998912e-06
+TEST: Old Time Tag : 2026-118 78375.999994722858
+TEST: New Time Tag : 2026-118 78375.999992390763
+TEST: Delay : 2.3320951599999998912e-06
+TEST: Old Time Tag : 2026-118 78376.999994722858
+TEST: New Time Tag : 2026-118 78376.999992390763
+TEST: Delay : 2.3463810500000001801e-06
+TEST: Old Time Tag : 2026-118 78373.999994722858
+TEST: New Time Tag : 2026-118 78373.999992376477
+TEST: Delay : 2.3463810500000001801e-06
+TEST: Old Time Tag : 2026-118 78374.999994722858
+TEST: New Time Tag : 2026-118 78374.999992376477
+TEST: Delay : 2.3463810500000001801e-06
+TEST: Old Time Tag : 2026-118 78375.999994722858
+TEST: New Time Tag : 2026-118 78375.999992376477
+TEST: Delay : 2.3463810500000001801e-06
+TEST: Old Time Tag : 2026-118 78376.999994722858
+TEST: New Time Tag : 2026-118 78376.999992376477
+RDEF reader done, flag_1 : 0 falg_2 0 
+*** FD Interpolator ***
+Scanning header FD1
+Scanning header FD2
+
+*** Check Time Tag ***
+Yar, Month, Day, hour, minutes, seconds FD:
+yy_1: 2026
+month_1: 4
+dd_1: 28
+hh_1: 21
+mm_1: 42
+ss_1 : 0
+ss_2 : 0
+References time tag (year-doy-sod.pico)
+FD_1 Initial Time Tag : 2026-118 78120.000000000000
+RDEF Initial Time Tag : 2026-118 78373.999992390763
+Difference between FD_1 and RDEF (diffsec) : 253
+Difference between FD_1 and RDEF (diffpico) : 999992390762.83996582
+t0: 78373.99999239
+dt (diffsec+diffpico): 253.9999923907628272
+idx0 = round((dt)/0.1) = 2540
+idxL: 2580
+MEAN ELEVATION FROM FD: 10.699999999999992184, 10.699999999999992184
+Interpolation section
+Set data flow section
+dynamics section
+carrier offset and carrier rate section
+Compute SFSC carrier rate and carrier offset:
+idx0 : 2540
+Ft : 8410655713.391996
+FD1.data.SC_1W_RRR.size(): 72001
+FD2.data.SC_1W_RRR.size(): 72001
+FD1.data.SC_1W_RR[idx0] : -2.636547
+FD1.data.SC_1W_RRR[idx0] : -0.130164
+FD2.data.SC_1W_RRR[idx0] : -0.130164
+dFLO_1 : 3.577880e+00
+dFLO_2 : 3.571540e+00
+data_flow_1.chunk_header.carrier_rate : 7.386160e-02
+data_flow_2.chunk_header.carrier_rate : 8.020160e-02
+	Loss_1: 0.26086000000000020282
+	Loss_2: 0.33894000000000024109
+	T1: 43.260000000000012221
+	T2: 41.250000000000007105
+	G1: 68.739140000000006125
+	G2: 68.661060000000006198
+	G1_lin: 7480213.6092036645859
+	G2_lin: 7346931.6578961433843
+	Wnorm: 128.93196202853323484
+	data_flow_1.chunk_header.weight: 0.49035419299697735607
+	data_flow_2.chunk_header.weight: 0.50964580700302253291
+FD Initial DATE : 
+FD1 initial data: 
+2026/04/28 21:42: 0.000 
+FD2 initial data: 
+2026/04/28 21:42: 0.000 
+FD_1 Initial date (YYYY/MM/DD HH:MM:ss): 2026/4/28 21:42:0.000
+FD_2 Initial date (YYYY/MM/DD HH:MM:ss): 2026/4/28 21:42:0.000
+FD interpolator done 
+**************** RUN CHUNK 2 *****************
+Signal 1 stats:	Samples: 12000000
+Signal 2 stats:	Samples: 12000000
+--- set signals done ---
+--- merge buffer done ---
+START = 0, STOP = 12000000, subchunk_length = 600000, num_subchunks = 20 
+--- init Sub Chunks done ---
+ DENTRO PROCESS SUBCHUNK , num_subchunk = 20 , tchunk = 8.000000
+sub_iter: 0 / 20 signalsAlignment done 
+sub_iter: 0 / 20 combination done 
+subchunk[sub_iter].delay_res -6.158122986e-08 s ... tau and phase update done ... 
+sub_iter: 1 / 20 signalsAlignment done 
+sub_iter: 1 / 20 combination done 
+sub_iter: 2 / 20 signalsAlignment done 
+sub_iter: 2 / 20 combination done 
+sub_iter: 3 / 20 signalsAlignment done 
+sub_iter: 3 / 20 combination done 
+sub_iter: 4 / 20 signalsAlignment done 
+sub_iter: 4 / 20 combination done 
+sub_iter: 5 / 20 signalsAlignment done 
+sub_iter: 5 / 20 combination done 
+subchunk[sub_iter].delay_res -6.242002501e-08 s ... tau and phase update done ... 
+sub_iter: 6 / 20 signalsAlignment done 
+sub_iter: 6 / 20 combination done 
+sub_iter: 7 / 20 signalsAlignment done 
+sub_iter: 7 / 20 combination done 
+sub_iter: 8 / 20 signalsAlignment done 
+sub_iter: 8 / 20 combination done 
+sub_iter: 9 / 20 signalsAlignment done 
+sub_iter: 9 / 20 combination done 
+sub_iter: 10 / 20 signalsAlignment done 
+sub_iter: 10 / 20 combination done 
+subchunk[sub_iter].delay_res -6.204568201e-08 s ... tau and phase update done ... 
+sub_iter: 11 / 20 signalsAlignment done 
+sub_iter: 11 / 20 combination done 
+sub_iter: 12 / 20 signalsAlignment done 
+sub_iter: 12 / 20 combination done 
+sub_iter: 13 / 20 signalsAlignment done 
+sub_iter: 13 / 20 combination done 
+sub_iter: 14 / 20 signalsAlignment done 
+sub_iter: 14 / 20 combination done 
+sub_iter: 15 / 20 signalsAlignment done 
+sub_iter: 15 / 20 combination done 
+subchunk[sub_iter].delay_res -6.335286199e-08 s ... tau and phase update done ... 
+sub_iter: 16 / 20 signalsAlignment done 
+sub_iter: 16 / 20 combination done 
+sub_iter: 17 / 20 signalsAlignment done 
+sub_iter: 17 / 20 combination done 
+sub_iter: 18 / 20 signalsAlignment done 
+sub_iter: 18 / 20 combination done 
+sub_iter: 19 / 20 signalsAlignment done 
+sub_iter: 19 / 20 combination done 
+--- process sub chunks done ---
+--- get Monitor done ---
+[DBG] getCombinedSignal ENTER: START=0 STOP=12000000 data_flow_c=0x56164abb2330
+
+[DBG]   phaseLO_polynomial[rec_1].size()=5
+TimeCPhase 2026-118 78372.999992390763 -5050762.24863000027835369110
+[DBG]   phaseLO_polynomial[rec_1].size()=5
+TimeCPhase 2026-118 78373.999992390763 -4976829.49901999998837709427
+[DBG]   phaseLO_polynomial[rec_1].size()=5
+TimeCPhase 2026-118 78374.999992390763 -4902893.19005999993532896042
+[DBG]   phaseLO_polynomial[rec_1].size()=5
+TimeCPhase 2026-118 78375.999992390763 -4828953.29839999973773956299
+--- get Combined signal done ---
+************************************************
+TEST: Delay : 2.3320951599999998912e-06
+TEST: Old Time Tag : 2026-118 78377.999994722858
+TEST: New Time Tag : 2026-118 78377.999992390763
+TEST: Delay : 2.3320951599999998912e-06
+TEST: Old Time Tag : 2026-118 78378.999994722858
+TEST: New Time Tag : 2026-118 78378.999992390763
+TEST: Delay : 2.3320951599999998912e-06
+TEST: Old Time Tag : 2026-118 78379.999994722858
+TEST: New Time Tag : 2026-118 78379.999992390763
+TEST: Delay : 2.3320951599999998912e-06
+TEST: Old Time Tag : 2026-118 78380.999994722858
+TEST: New Time Tag : 2026-118 78380.999992390763
+TEST: Delay : 2.3463810500000001801e-06
+TEST: Old Time Tag : 2026-118 78377.999994722858
+TEST: New Time Tag : 2026-118 78377.999992376477
+TEST: Delay : 2.3463810500000001801e-06
+TEST: Old Time Tag : 2026-118 78378.999994722858
+TEST: New Time Tag : 2026-118 78378.999992376477
+TEST: Delay : 2.3463810500000001801e-06
+TEST: Old Time Tag : 2026-118 78379.999994722858
+TEST: New Time Tag : 2026-118 78379.999992376477
+TEST: Delay : 2.3463810500000001801e-06
+TEST: Old Time Tag : 2026-118 78380.999994722858
+TEST: New Time Tag : 2026-118 78380.999992376477
+RDEF reader done, flag_1 : 0 falg_2 0 
+*** FD Interpolator ***
+Scanning header FD1
+Scanning header FD2
+
+*** Check Time Tag ***
+Yar, Month, Day, hour, minutes, seconds FD:
+yy_1: 2026
+month_1: 4
+dd_1: 28
+hh_1: 21
+mm_1: 42
+ss_1 : 0
+ss_2 : 0
+References time tag (year-doy-sod.pico)
+FD_1 Initial Time Tag : 2026-118 78120.000000000000
+RDEF Initial Time Tag : 2026-118 78377.999992390763
+Difference between FD_1 and RDEF (diffsec) : 257
+Difference between FD_1 and RDEF (diffpico) : 999992390762.83996582
+t0: 78377.99999239
+dt (diffsec+diffpico): 257.9999923907628272
+idx0 = round((dt)/0.1) = 2580
+idxL: 2620
+MEAN ELEVATION FROM FD: 10.699999999999992184, 10.699999999999992184
+Interpolation section
+Set data flow section
+dynamics section
+carrier offset and carrier rate section
+Compute SFSC carrier rate and carrier offset:
+idx0 : 2580
+Ft : 8410655713.027068
+FD1.data.SC_1W_RRR.size(): 72001
+FD2.data.SC_1W_RRR.size(): 72001
+FD1.data.SC_1W_RR[idx0] : -2.637072
+FD1.data.SC_1W_RRR[idx0] : -0.132572
+FD2.data.SC_1W_RRR[idx0] : -0.132572
+dFLO_1 : 3.640740e+00
+dFLO_2 : 3.641360e+00
+data_flow_1.chunk_header.carrier_rate : 7.855787e-02
+data_flow_2.chunk_header.carrier_rate : 7.793787e-02
+	Loss_1: 0.26086000000000020282
+	Loss_2: 0.33894000000000024109
+	T1: 43.260000000000012221
+	T2: 41.250000000000007105
+	G1: 68.739140000000006125
+	G2: 68.661060000000006198
+	G1_lin: 7480213.6092036645859
+	G2_lin: 7346931.6578961433843
+	Wnorm: 128.93196202853323484
+	data_flow_1.chunk_header.weight: 0.49035419299697735607
+	data_flow_2.chunk_header.weight: 0.50964580700302253291
+FD Initial DATE : 
+FD1 initial data: 
+2026/04/28 21:42: 0.000 
+FD2 initial data: 
+2026/04/28 21:42: 0.000 
+FD_1 Initial date (YYYY/MM/DD HH:MM:ss): 2026/4/28 21:42:0.000
+FD_2 Initial date (YYYY/MM/DD HH:MM:ss): 2026/4/28 21:42:0.000
+FD interpolator done 
+**************** RUN CHUNK 3 *****************
+Signal 1 stats:	Samples: 12000000
+Signal 2 stats:	Samples: 12000000
+--- set signals done ---
+--- merge buffer done ---
+START = 0, STOP = 12000000, subchunk_length = 600000, num_subchunks = 20 
+--- init Sub Chunks done ---
+ DENTRO PROCESS SUBCHUNK , num_subchunk = 20 , tchunk = 12.000000
+sub_iter: 0 / 20 signalsAlignment done 
+sub_iter: 0 / 20 combination done 
+subchunk[sub_iter].delay_res -6.194611437e-08 s ... tau and phase update done ... 
+sub_iter: 1 / 20 signalsAlignment done 
+sub_iter: 1 / 20 combination done 
+sub_iter: 2 / 20 signalsAlignment done 
+sub_iter: 2 / 20 combination done 
+sub_iter: 3 / 20 signalsAlignment done 
+sub_iter: 3 / 20 combination done 
+sub_iter: 4 / 20 signalsAlignment done 
+sub_iter: 4 / 20 combination done 
+sub_iter: 5 / 20 signalsAlignment done 
+sub_iter: 5 / 20 combination done 
+subchunk[sub_iter].delay_res -6.422437156e-08 s ... tau and phase update done ... 
+sub_iter: 6 / 20 signalsAlignment done 
+sub_iter: 6 / 20 combination done 
+sub_iter: 7 / 20 signalsAlignment done 
+sub_iter: 7 / 20 combination done 
+sub_iter: 8 / 20 signalsAlignment done 
+sub_iter: 8 / 20 combination done 
+sub_iter: 9 / 20 signalsAlignment done 
+sub_iter: 9 / 20 combination done 
+sub_iter: 10 / 20 signalsAlignment done 
+sub_iter: 10 / 20 combination done 
+subchunk[sub_iter].delay_res -6.265000324e-08 s ... tau and phase update done ... 
+sub_iter: 11 / 20 signalsAlignment done 
+sub_iter: 11 / 20 combination done 
+sub_iter: 12 / 20 signalsAlignment done 
+sub_iter: 12 / 20 combination done 
+sub_iter: 13 / 20 signalsAlignment done 
+sub_iter: 13 / 20 combination done 
+sub_iter: 14 / 20 signalsAlignment done 
+sub_iter: 14 / 20 combination done 
+sub_iter: 15 / 20 signalsAlignment done 
+sub_iter: 15 / 20 combination done 
+subchunk[sub_iter].delay_res -6.003803918e-08 s ... tau and phase update done ... 
+sub_iter: 16 / 20 signalsAlignment done 
+sub_iter: 16 / 20 combination done 
+sub_iter: 17 / 20 signalsAlignment done 
+sub_iter: 17 / 20 combination done 
+sub_iter: 18 / 20 signalsAlignment done 
+sub_iter: 18 / 20 combination done 
+sub_iter: 19 / 20 signalsAlignment done 
+sub_iter: 19 / 20 combination done 
+--- process sub chunks done ---
+--- get Monitor done ---
+[DBG] getCombinedSignal ENTER: START=0 STOP=12000000 data_flow_c=0x56164abb2330
+
+[DBG]   phaseLO_polynomial[rec_1].size()=5
+TimeCPhase 2026-118 78376.999992390763 -4755009.81243999954313039780
+[DBG]   phaseLO_polynomial[rec_1].size()=5
+TimeCPhase 2026-118 78377.999992390763 -4681062.72046000044792890549
+[DBG]   phaseLO_polynomial[rec_1].size()=5
+TimeCPhase 2026-118 78378.999992390763 -4607112.00305000040680170059
+[DBG]   phaseLO_polynomial[rec_1].size()=5
+TimeCPhase 2026-118 78379.999992390763 -4533157.64078000001609325409
+--- get Combined signal done ---
+************************************************
+
+...End of Correlator...
+FSC destructor
+Signal destructor
+FD destructor
+FD destructor
+Signal destructor
+Signal destructor
+Signal destructor
+Signal destructor
